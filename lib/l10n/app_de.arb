@@ -1,0 +1,76 @@
+{
+  "@@locale": "de",
+  "commonSkip": "Überspringen",
+  "commonNext": "Weiter",
+  "commonGetStarted": "Los geht’s",
+  "commonCancel": "Abbrechen",
+  "commonSend": "Senden",
+  "commonOk": "OK",
+  "onboarding1Title": "Hilfe zu bitten ist einfach",
+  "onboarding1Body": "Beschreibe, was du brauchst, wähle eine Kategorie und teile es. Menschen in deiner Nachbarschaft sehen dich.",
+  "onboarding2Title": "Anbieten, matchen, einander helfen",
+  "onboarding2Body": "Teile, was du anbieten kannst, vernetze dich rund um Anfragen und chatte sofort los.",
+  "onboarding3Title": "Lass den Kreislauf der Freundlichkeit beginnen",
+  "onboarding3Body": "Gewinne Vertrauen, indem du hilfst, und werde ein geschätzter Teil deiner Gemeinschaft.",
+  "loginWelcome": "Willkommen zurück",
+  "loginSubtitle": "Melde dich an, um Hilfegesuche in deiner Nähe zu entdecken.",
+  "email": "E-Mail",
+  "password": "Passwort",
+  "forgotPassword": "Passwort vergessen",
+  "signIn": "Anmelden",
+  "orDivider": "oder",
+  "continueDemo": "Als Demo fortfahren",
+  "noAccountSignUp": "Noch kein Konto? Registrieren",
+  "demoLoginHint": "Demo-Login: admin / admin",
+  "validEmailError": "Gib eine gültige E-Mail ein",
+  "enterPasswordError": "Gib dein Passwort ein",
+  "signInFailed": "Anmeldung fehlgeschlagen. Prüfe deine Daten oder nutze den Demo-Modus.",
+  "passwordReset": "Passwort zurücksetzen",
+  "passwordResetSent": "Ein Link zum Zurücksetzen des Passworts wurde an deine E-Mail gesendet.",
+  "passwordResetFailed": "Senden fehlgeschlagen. Wenn Firebase nicht verbunden ist, nutze den Demo-Modus.",
+  "navHome": "Start",
+  "navMap": "Karte",
+  "navConnections": "Verbindungen",
+  "navProfile": "Profil",
+  "addRequest": "Anfrage hinzufügen",
+  "greeting": "Hallo",
+  "greetingQuestion": "Wem helfen wir heute?",
+  "searchRequestsHint": "Anfragen suchen...",
+  "categoryAll": "Alle",
+  "activeRequests": "Aktive Anfragen",
+  "sortTooltip": "Sortieren",
+  "demoMode": "Demo-Modus",
+  "nearMe": "In meiner Nähe · {location}",
+  "@nearMe": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "noRequestsFound": "Keine passenden Anfragen",
+  "noRequestsHint": "Versuche eine andere Kategorie oder füge eine neue Anfrage hinzu.",
+  "iCanHelp": "Ich kann helfen",
+  "expired": "Abgelaufen",
+  "settingsTitle": "Einstellungen",
+  "darkTheme": "Dunkles Design",
+  "language": "Sprache",
+  "languageSystem": "Systemsprache",
+  "selectLanguage": "Sprache wählen",
+  "categoryFood": "Essen",
+  "categoryCleaning": "Reinigung",
+  "categoryHandcraft": "Handarbeit",
+  "categoryRepair": "Reparatur",
+  "categoryLessons": "Nachhilfe",
+  "categoryShopping": "Einkaufen",
+  "categoryCare": "Betreuung",
+  "categoryOther": "Sonstiges",
+  "daysLeft": "{count, plural, =1{Noch 1 Tag} other{Noch {count} Tage}}",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

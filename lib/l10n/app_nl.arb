@@ -1,0 +1,76 @@
+{
+  "@@locale": "nl",
+  "commonSkip": "Overslaan",
+  "commonNext": "Volgende",
+  "commonGetStarted": "Aan de slag",
+  "commonCancel": "Annuleren",
+  "commonSend": "Verzenden",
+  "commonOk": "OK",
+  "onboarding1Title": "Hulp vragen is makkelijk",
+  "onboarding1Body": "Beschrijf wat je nodig hebt, kies een categorie en deel het. Mensen in je buurt zien je.",
+  "onboarding2Title": "Bied aan, match, help elkaar",
+  "onboarding2Body": "Plaats wat je kunt aanbieden, verbind je rond verzoeken en begin direct te chatten.",
+  "onboarding3Title": "Laat de kring van vriendelijkheid beginnen",
+  "onboarding3Body": "Verdien vertrouwen door te helpen en word een gewaardeerd deel van je gemeenschap.",
+  "loginWelcome": "Welkom terug",
+  "loginSubtitle": "Log in om hulpverzoeken in je buurt te ontdekken.",
+  "email": "E-mail",
+  "password": "Wachtwoord",
+  "forgotPassword": "Wachtwoord vergeten",
+  "signIn": "Inloggen",
+  "orDivider": "of",
+  "continueDemo": "Doorgaan als demo",
+  "noAccountSignUp": "Nog geen account? Registreer",
+  "demoLoginHint": "Demo-login: admin / admin",
+  "validEmailError": "Voer een geldig e-mailadres in",
+  "enterPasswordError": "Voer je wachtwoord in",
+  "signInFailed": "Inloggen mislukt. Controleer je gegevens of gebruik de demomodus.",
+  "passwordReset": "Wachtwoord resetten",
+  "passwordResetSent": "Er is een link om je wachtwoord te resetten naar je e-mail gestuurd.",
+  "passwordResetFailed": "Verzenden mislukt. Als Firebase niet is verbonden, gebruik dan de demomodus.",
+  "navHome": "Home",
+  "navMap": "Kaart",
+  "navConnections": "Verbindingen",
+  "navProfile": "Profiel",
+  "addRequest": "Verzoek toevoegen",
+  "greeting": "Hallo",
+  "greetingQuestion": "Wie helpen we vandaag?",
+  "searchRequestsHint": "Zoek verzoeken...",
+  "categoryAll": "Alles",
+  "activeRequests": "Actieve verzoeken",
+  "sortTooltip": "Sorteren",
+  "demoMode": "Demomodus",
+  "nearMe": "Bij mij in de buurt · {location}",
+  "@nearMe": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "noRequestsFound": "Geen passende verzoeken",
+  "noRequestsHint": "Probeer een andere categorie of voeg een nieuw verzoek toe.",
+  "iCanHelp": "Ik kan helpen",
+  "expired": "Verlopen",
+  "settingsTitle": "Instellingen",
+  "darkTheme": "Donker thema",
+  "language": "Taal",
+  "languageSystem": "Systeemtaal",
+  "selectLanguage": "Kies taal",
+  "categoryFood": "Eten",
+  "categoryCleaning": "Schoonmaak",
+  "categoryHandcraft": "Handwerk",
+  "categoryRepair": "Reparatie",
+  "categoryLessons": "Lessen",
+  "categoryShopping": "Boodschappen",
+  "categoryCare": "Zorg",
+  "categoryOther": "Overig",
+  "daysLeft": "{count, plural, =1{Nog 1 dag} other{Nog {count} dagen}}",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

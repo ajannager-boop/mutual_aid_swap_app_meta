@@ -1,0 +1,76 @@
+{
+  "@@locale": "en",
+  "commonSkip": "Skip",
+  "commonNext": "Next",
+  "commonGetStarted": "Get started",
+  "commonCancel": "Cancel",
+  "commonSend": "Send",
+  "commonOk": "OK",
+  "onboarding1Title": "Asking for help is easy",
+  "onboarding1Body": "Describe what you need, pick a category and share it. People in your neighbourhood will see you.",
+  "onboarding2Title": "Offer, match, help each other",
+  "onboarding2Body": "Post what you can offer, connect around requests and start chatting right away.",
+  "onboarding3Title": "Let the kindness cycle begin",
+  "onboarding3Body": "Earn trust as you help and become a valued part of your community.",
+  "loginWelcome": "Welcome back",
+  "loginSubtitle": "Sign in to discover help requests around you.",
+  "email": "Email",
+  "password": "Password",
+  "forgotPassword": "Forgot password",
+  "signIn": "Sign in",
+  "orDivider": "or",
+  "continueDemo": "Continue as demo",
+  "noAccountSignUp": "No account yet? Sign up",
+  "demoLoginHint": "Demo login: admin / admin",
+  "validEmailError": "Enter a valid email",
+  "enterPasswordError": "Enter your password",
+  "signInFailed": "Sign-in failed. Check your details or use demo mode.",
+  "passwordReset": "Password reset",
+  "passwordResetSent": "A password reset link was sent to your email.",
+  "passwordResetFailed": "Could not send. If Firebase is not connected, use demo mode.",
+  "navHome": "Home",
+  "navMap": "Map",
+  "navConnections": "Connections",
+  "navProfile": "Profile",
+  "addRequest": "Add request",
+  "greeting": "Hello",
+  "greetingQuestion": "Who are we helping today?",
+  "searchRequestsHint": "Search requests...",
+  "categoryAll": "All",
+  "activeRequests": "Active requests",
+  "sortTooltip": "Sort",
+  "demoMode": "Demo mode",
+  "nearMe": "Near me · {location}",
+  "@nearMe": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "noRequestsFound": "No matching requests",
+  "noRequestsHint": "Try another category or add a new request.",
+  "iCanHelp": "I can help",
+  "expired": "Expired",
+  "settingsTitle": "Settings",
+  "darkTheme": "Dark theme",
+  "language": "Language",
+  "languageSystem": "System default",
+  "selectLanguage": "Select language",
+  "categoryFood": "Food",
+  "categoryCleaning": "Cleaning",
+  "categoryHandcraft": "Handcraft",
+  "categoryRepair": "Repair",
+  "categoryLessons": "Lessons",
+  "categoryShopping": "Shopping",
+  "categoryCare": "Care",
+  "categoryOther": "Other",
+  "daysLeft": "{count, plural, =1{1 day left} other{{count} days left}}",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

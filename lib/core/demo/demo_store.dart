@@ -25,6 +25,7 @@ class DemoStore {
   bool onboardingSeen = false;
   bool demoMode = false;
   String themeMode = 'light';
+  String languageCode = ''; // '' = system language
 
   String profileName = 'Demo Kullanıcı';
   String profileEmail = 'demo@paylas.app';
@@ -49,6 +50,7 @@ class DemoStore {
     onboardingSeen = _prefs!.getBool('onboarding_seen') ?? false;
     demoMode = _prefs!.getBool('demo_mode') ?? false;
     themeMode = _prefs!.getString('theme_mode') ?? 'light';
+    languageCode = _prefs!.getString('language_code') ?? '';
 
     final profileRaw = _prefs!.getString('demo_profile');
     if (profileRaw != null) {
@@ -157,6 +159,11 @@ class DemoStore {
   void setThemeMode(String value) {
     themeMode = value;
     _prefs?.setString('theme_mode', value);
+  }
+
+  void setLanguageCode(String value) {
+    languageCode = value;
+    _prefs?.setString('language_code', value);
   }
 
   // ---- Profile ----

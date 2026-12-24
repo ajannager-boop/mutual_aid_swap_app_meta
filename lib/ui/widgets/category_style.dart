@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/app_localizations.dart';
 
 class CategoryStyle {
   final IconData icon;
@@ -10,6 +11,33 @@ class CategoryStyle {
 }
 
 const List<String> kCategories = ['Yemek', 'Temizlik', 'El İşi', 'Diğer'];
+
+/// Display label for a stored category value, in the user's language.
+/// Stored values are still the Turkish names; migrating them to stable
+/// codes (food/cleaning/...) is the next step, this mapping is the bridge.
+String localizedCategory(BuildContext context, String category) {
+  final l10n = AppLocalizations.of(context)!;
+  switch (category) {
+    case 'Yemek':
+      return l10n.categoryFood;
+    case 'Temizlik':
+      return l10n.categoryCleaning;
+    case 'El İşi':
+      return l10n.categoryHandcraft;
+    case 'Tamir':
+      return l10n.categoryRepair;
+    case 'Ders':
+      return l10n.categoryLessons;
+    case 'Alışveriş':
+      return l10n.categoryShopping;
+    case 'Bakım':
+      return l10n.categoryCare;
+    case 'Tümü':
+      return l10n.categoryAll;
+    default:
+      return l10n.categoryOther;
+  }
+}
 
 CategoryStyle categoryStyle(String category) {
   switch (category) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/models/request_model.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 import 'category_style.dart';
 
 class RequestCard extends StatelessWidget {
@@ -21,7 +22,8 @@ class RequestCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = categoryStyle(request.offerCategory);
     final daysLeft = request.expiresAt.difference(DateTime.now()).inDays;
-    final daysLabel = daysLeft < 0 ? 'Süresi doldu' : '${daysLeft + 1} gün kaldı';
+    final l10n = AppLocalizations.of(context)!;
+    final daysLabel = daysLeft < 0 ? l10n.expired : l10n.daysLeft(daysLeft + 1);
     final surface = AppColors.surfaceOf(context);
     final text = AppColors.textOf(context);
     final muted = AppColors.mutedOf(context);
@@ -171,7 +173,7 @@ class RequestCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    request.offerCategory,
+                    localizedCategory(context, request.offerCategory),
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -184,7 +186,7 @@ class RequestCard extends StatelessWidget {
                   FilledButton.tonalIcon(
                     onPressed: onInterest,
                     icon: const Icon(Icons.favorite_rounded, size: 18),
-                    label: const Text('İlgileniyorum'),
+                    label: Text(l10n.iCanHelp),
                   ),
               ],
             ),

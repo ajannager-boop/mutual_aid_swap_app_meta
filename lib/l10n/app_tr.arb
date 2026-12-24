@@ -1,0 +1,76 @@
+{
+  "@@locale": "tr",
+  "commonSkip": "Atla",
+  "commonNext": "İleri",
+  "commonGetStarted": "Başlayalım",
+  "commonCancel": "İptal",
+  "commonSend": "Gönder",
+  "commonOk": "Tamam",
+  "onboarding1Title": "Yardım istemek çok kolay",
+  "onboarding1Body": "İhtiyacını kısaca anlat, kategorisini seç ve paylaş. Mahallendeki insanlar seni görsün.",
+  "onboarding2Title": "Sun, eşleş, yardımlaş",
+  "onboarding2Body": "Sunabileceğin şeyi paylaş, isteklere bağlan ve hemen sohbete başla.",
+  "onboarding3Title": "İyilik döngüsü başlasın",
+  "onboarding3Body": "Yardım ettikçe güven kazan, topluluğun değerli bir parçası ol.",
+  "loginWelcome": "Tekrar hoş geldin",
+  "loginSubtitle": "Yardım isteklerini keşfetmek için giriş yap.",
+  "email": "E-posta",
+  "password": "Şifre",
+  "forgotPassword": "Şifremi unuttum",
+  "signIn": "Giriş Yap",
+  "orDivider": "veya",
+  "continueDemo": "Demo olarak devam et",
+  "noAccountSignUp": "Hesabın yok mu? Kayıt ol",
+  "demoLoginHint": "Demo giriş: admin / admin",
+  "validEmailError": "Geçerli e-posta girin",
+  "enterPasswordError": "Şifre girin",
+  "signInFailed": "Giriş yapılamadı. Bilgileri kontrol edin veya demo modunu kullanın.",
+  "passwordReset": "Şifre Sıfırlama",
+  "passwordResetSent": "Şifre sıfırlama bağlantısı e-postana gönderildi.",
+  "passwordResetFailed": "Gönderilemedi. Firebase bağlı değilse demo modunu kullanın.",
+  "navHome": "Ana Sayfa",
+  "navMap": "Harita",
+  "navConnections": "Bağlantılar",
+  "navProfile": "Profil",
+  "addRequest": "İstek Ekle",
+  "greeting": "Merhaba",
+  "greetingQuestion": "Bugün kime yardım ediyoruz?",
+  "searchRequestsHint": "İstek ara...",
+  "categoryAll": "Tümü",
+  "activeRequests": "Aktif İstekler",
+  "sortTooltip": "Sırala",
+  "demoMode": "Demo Modu",
+  "nearMe": "Yakınımdakiler · {location}",
+  "@nearMe": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "noRequestsFound": "Uygun istek bulunamadı",
+  "noRequestsHint": "Farklı bir kategori seçebilir veya yeni istek ekleyebilirsin.",
+  "iCanHelp": "Yardım edebilirim",
+  "expired": "Süresi doldu",
+  "settingsTitle": "Ayarlar",
+  "darkTheme": "Koyu Tema",
+  "language": "Dil",
+  "languageSystem": "Sistem dili",
+  "selectLanguage": "Dil seç",
+  "categoryFood": "Yemek",
+  "categoryCleaning": "Temizlik",
+  "categoryHandcraft": "El İşi",
+  "categoryRepair": "Tamir",
+  "categoryLessons": "Ders",
+  "categoryShopping": "Alışveriş",
+  "categoryCare": "Bakım",
+  "categoryOther": "Diğer",
+  "daysLeft": "{count, plural, =1{1 gün kaldı} other{{count} gün kaldı}}",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/locale_provider.dart';
 import '../../core/theme/theme_provider.dart';
+import '../../l10n/app_localizations.dart';
 import 'login_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -78,7 +80,7 @@ class SettingsScreen extends ConsumerWidget {
     final isDark = AppColors.isDark(context);
     final text = AppColors.textOf(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Ayarlar')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.settingsTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -90,7 +92,7 @@ class SettingsScreen extends ConsumerWidget {
             child: SwitchListTile(
               secondary: const Icon(Icons.dark_mode_rounded, color: AppColors.primary),
               title: Text(
-                'Koyu Tema',
+                AppLocalizations.of(context)!.darkTheme,
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: text),
               ),
               value: isDark,
@@ -102,13 +104,14 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 10),
-          _tile(context, Icons.language_rounded, 'Dil', 'Türkçe (yakında EN)', () {
-            _showInfo(
-              context,
-              'Dil',
-              'Uygulama şu anda yalnızca Türkçe destekliyor. Çoklu dil desteği yakında eklenecek.',
-            );
-          }),
+          _tile(
+            context,
+            Icons.language_rounded,
+            AppLocalizations.of(context)!.language,
+            languageNativeNames[ref.watch(localeProvider)?.languageCode] ??
+                AppLocalizations.of(context)!.languageSystem,
+            () => _pickLanguage(context, ref),
+          ),
           _tile(context, Icons.privacy_tip_rounded, 'Gizlilik Politikası',
               'Verileriniz nasıl kullanılıyor?', () {
             _showInfo(
@@ -144,6 +147,42 @@ class SettingsScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _pickLanguage(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final current = ref.read(localeProvider)?.languageCode ?? '';
+    final selected = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(l10n.selectLanguage),
+        children: [
+          for (final code in ['', ...supportedLanguageCodes])
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, code),
+              child: Row(
+                children: [
+                  Icon(
+                    code == current
+                        ? Icons.radio_button_checked_rounded
+                        : Icons.radio_button_unchecked_rounded,
+                    color: AppColors.primary,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 12),
+                  Text(code.isEmpty
+                      ? l10n.languageSystem
+                      : languageNativeNames[code]!),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+    if (selected == null) return;
+    DemoStore.instance.setLanguageCode(selected);
+    ref.read(localeProvider.notifier).state =
+        selected.isEmpty ? null : Locale(selected);
   }
 
   Widget _tile(

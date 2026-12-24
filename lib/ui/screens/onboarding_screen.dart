@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../widgets/decorative_pattern.dart';
 import 'login_screen.dart';
 
@@ -13,26 +14,26 @@ class _OnboardingItem {
   const _OnboardingItem(this.icon, this.title, this.description, this.gradient);
 }
 
-const _items = [
-  _OnboardingItem(
-    Icons.volunteer_activism_rounded,
-    'Yardım istemek çok kolay',
-    'İhtiyacını kısaca anlat, kategorisini seç ve paylaş. Mahallendeki insanlar seni görsün.',
-    [Color(0xFF26A69A), Color(0xFF00695C)],
-  ),
-  _OnboardingItem(
-    Icons.handshake_rounded,
-    'Eşleş, konuş, yardımlaş',
-    'İlgilendiğin isteklere dokun, anında bağlantı kur ve sohbete başla.',
-    [Color(0xFF42A5F5), Color(0xFF1565C0)],
-  ),
-  _OnboardingItem(
-    Icons.favorite_rounded,
-    'İyilik döngüsü başlasın',
-    'Yardım ettikçe puan kazan, topluluğun güvenilir bir parçası ol.',
-    [Color(0xFFAB47BC), Color(0xFF6A1B9A)],
-  ),
-];
+List<_OnboardingItem> _items(AppLocalizations l10n) => [
+      _OnboardingItem(
+        Icons.emoji_people_rounded,
+        l10n.onboarding1Title,
+        l10n.onboarding1Body,
+        const [Color(0xFF26A69A), Color(0xFF00695C)],
+      ),
+      _OnboardingItem(
+        Icons.handshake_rounded,
+        l10n.onboarding2Title,
+        l10n.onboarding2Body,
+        const [Color(0xFF42A5F5), Color(0xFF1565C0)],
+      ),
+      _OnboardingItem(
+        Icons.favorite_rounded,
+        l10n.onboarding3Title,
+        l10n.onboarding3Body,
+        const [Color(0xFFAB47BC), Color(0xFF6A1B9A)],
+      ),
+    ];
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -60,7 +61,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isLast = _page == _items.length - 1;
+    final l10n = AppLocalizations.of(context)!;
+    final items = _items(l10n);
+    final isLast = _page == items.length - 1;
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -68,15 +71,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           children: [
             Align(
               alignment: Alignment.centerRight,
-              child: TextButton(onPressed: _finish, child: const Text('Atla')),
+              child: TextButton(onPressed: _finish, child: Text(l10n.commonSkip)),
             ),
             Expanded(
               child: PageView.builder(
                 controller: _controller,
                 onPageChanged: (i) => setState(() => _page = i),
-                itemCount: _items.length,
+                itemCount: items.length,
                 itemBuilder: (context, i) {
-                  final item = _items[i];
+                  final item = items[i];
                   return Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 28),
                     child: Column(
@@ -140,7 +143,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(_items.length, (i) {
+              children: List.generate(items.length, (i) {
                 final active = i == _page;
                 return AnimatedContainer(
                   duration: const Duration(milliseconds: 250),
@@ -171,7 +174,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       );
                     }
                   },
-                  child: Text(isLast ? 'Başlayalım' : 'İleri'),
+                  child: Text(isLast ? l10n.commonGetStarted : l10n.commonNext),
                 ),
               ),
             ),

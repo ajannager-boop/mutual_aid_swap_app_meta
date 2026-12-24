@@ -9,6 +9,7 @@ import '../../core/models/user_model.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/theme_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../widgets/category_style.dart';
 import '../widgets/decorative_pattern.dart';
 import '../widgets/map_view.dart';
@@ -213,6 +214,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final isDark = AppColors.isDark(context);
     return Scaffold(
       backgroundColor: isDark ? AppColors.darkBackground : AppColors.background,
@@ -231,26 +233,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         onDestinationSelected: (i) => setState(() => _tab = i),
         backgroundColor: AppColors.surfaceOf(context),
         indicatorColor: AppColors.primary.withOpacity(0.16),
-        destinations: const [
+        destinations: [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home_rounded, color: AppColors.primary),
-            label: 'Ana Sayfa',
+            label: l10n.navHome,
           ),
           NavigationDestination(
             icon: Icon(Icons.map_outlined),
             selectedIcon: Icon(Icons.map_rounded, color: AppColors.primary),
-            label: 'Harita',
+            label: l10n.navMap,
           ),
           NavigationDestination(
             icon: Icon(Icons.handshake_outlined),
             selectedIcon: Icon(Icons.handshake_rounded, color: AppColors.primary),
-            label: 'Bağlantılar',
+            label: l10n.navConnections,
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline_rounded),
             selectedIcon: Icon(Icons.person_rounded, color: AppColors.primary),
-            label: 'Profil',
+            label: l10n.navProfile,
           ),
         ],
       ),
@@ -260,7 +262,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
               icon: const Icon(Icons.add_rounded),
-              label: const Text('İstek Ekle'),
+              label: Text(l10n.addRequest),
             )
           : null,
     );
@@ -326,15 +328,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 children: [
                   Row(
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Merhaba 👋', style: TextStyle(color: Colors.white70, fontSize: 14)),
-                            SizedBox(height: 4),
+                            Text(AppLocalizations.of(context)!.greeting, style: const TextStyle(color: Colors.white70, fontSize: 14)),
+                            const SizedBox(height: 4),
                             Text(
-                              'Bugün kime yardım ediyoruz?',
-                              style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700),
+                              AppLocalizations.of(context)!.greetingQuestion,
+                              style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700),
                             ),
                           ],
                         ),
@@ -457,7 +459,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Row(
       children: [
         Text(
-          'Aktif İstekler',
+          AppLocalizations.of(context)!.activeRequests,
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: text),
         ),
         const SizedBox(width: 8),
@@ -474,7 +476,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ),
         const Spacer(),
         PopupMenuButton<String>(
-          tooltip: 'Sırala',
+          tooltip: AppLocalizations.of(context)!.sortTooltip,
           icon: Icon(
             Icons.sort_rounded,
             color: AppColors.mutedOf(context),
@@ -494,8 +496,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               color: const Color(0xFFFFF3E0),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Text(
-              'Demo Modu',
+            child: Text(
+              AppLocalizations.of(context)!.demoMode,
               style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFFF57C00)),
             ),
           ),
@@ -515,7 +517,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         });
       },
       decoration: InputDecoration(
-        hintText: 'İstek ara...',
+        hintText: AppLocalizations.of(context)!.searchRequestsHint,
         hintStyle: TextStyle(color: muted),
         prefixIcon: Icon(Icons.search_rounded, color: muted),
         suffixIcon: _query.isNotEmpty
@@ -562,7 +564,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     const SizedBox(width: 6),
                   ],
                   Text(
-                    c,
+                    localizedCategory(context, c),
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -585,7 +587,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Align(
       alignment: Alignment.centerLeft,
       child: FilterChip(
-        label: Text('Yakınımdakiler · $loc'),
+        label: Text(AppLocalizations.of(context)!.nearMe(loc)),
         selected: _nearby,
         onSelected: (v) => setState(() => _nearby = v),
         selectedColor: AppColors.primary.withOpacity(0.16),
@@ -642,12 +644,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            'Uygun istek bulunamadı',
+            AppLocalizations.of(context)!.noRequestsFound,
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: text),
           ),
           const SizedBox(height: 6),
           Text(
-            'Farklı bir kategori seçebilir veya yeni istek ekleyebilirsin.',
+            AppLocalizations.of(context)!.noRequestsHint,
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13, color: muted),
           ),

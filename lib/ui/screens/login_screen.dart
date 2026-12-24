@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../widgets/app_logo.dart';
 import 'home_screen.dart';
 import 'signup_screen.dart';
@@ -48,8 +49,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Giriş yapılamadı. Bilgileri kontrol edin veya demo modunu kullanın.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.signInFailed),
         ),
       );
     } finally {
@@ -63,15 +64,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text('Şifre Sıfırlama'),
+        title: Text(AppLocalizations.of(context)!.passwordReset),
         content: TextField(
           controller: ctrl,
           keyboardType: TextInputType.emailAddress,
-          decoration: const InputDecoration(labelText: 'E-posta'),
+          decoration: InputDecoration(labelText: AppLocalizations.of(context)!.email),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('İptal')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text.trim()), child: const Text('Gönder')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppLocalizations.of(context)!.commonCancel)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text.trim()), child: Text(AppLocalizations.of(context)!.commonSend)),
         ],
       ),
     );
@@ -80,12 +81,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       await ref.read(authRepositoryProvider).resetPassword(email);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Şifre sıfırlama bağlantısı e-postana gönderildi.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.passwordResetSent)),
       );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Gönderilemedi. Firebase bağlı değilse demo modunu kullanın.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.passwordResetFailed)),
       );
     }
   }
@@ -123,40 +124,40 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              'Tekrar hoş geldin 👋',
+                            Text(
+                              AppLocalizations.of(context)!.loginWelcome,
                               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.textDark),
                             ),
                             const SizedBox(height: 6),
-                            const Text(
-                              'Yardım isteklerini keşfetmek için giriş yap.',
+                            Text(
+                              AppLocalizations.of(context)!.loginSubtitle,
                               style: TextStyle(fontSize: 13, color: AppColors.textMuted),
                             ),
                             const SizedBox(height: 18),
                             TextFormField(
                               controller: _email,
                               keyboardType: TextInputType.emailAddress,
-                              decoration: const InputDecoration(
-                                labelText: 'E-posta',
+                              decoration: InputDecoration(
+                                labelText: AppLocalizations.of(context)!.email,
                                 prefixIcon: Icon(Icons.alternate_email_rounded, color: AppColors.textMuted),
                               ),
-                              validator: (v) => v!.isEmpty || !v.contains('@') ? 'Geçerli e-posta girin' : null,
+                              validator: (v) => v!.isEmpty || !v.contains('@') ? AppLocalizations.of(context)!.validEmailError : null,
                             ),
                             const SizedBox(height: 12),
                             TextFormField(
                               controller: _password,
                               obscureText: true,
-                              decoration: const InputDecoration(
-                                labelText: 'Şifre',
+                              decoration: InputDecoration(
+                                labelText: AppLocalizations.of(context)!.password,
                                 prefixIcon: Icon(Icons.lock_outline_rounded, color: AppColors.textMuted),
                               ),
-                              validator: (v) => v!.isEmpty ? 'Şifre girin' : null,
+                              validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.enterPasswordError : null,
                             ),
                             Align(
                               alignment: Alignment.centerRight,
                               child: TextButton(
                                 onPressed: _busy ? null : _forgotPassword,
-                                child: const Text('Şifremi unuttum'),
+                                child: Text(AppLocalizations.of(context)!.forgotPassword),
                               ),
                             ),
                             SizedBox(
@@ -170,16 +171,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         height: 20,
                                         child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                                       )
-                                    : const Text('Giriş Yap'),
+                                    : Text(AppLocalizations.of(context)!.signIn),
                               ),
                             ),
                             const SizedBox(height: 12),
                             Row(
-                              children: const [
+                              children: [
                                 Expanded(child: Divider(color: AppColors.border)),
                                 Padding(
                                   padding: EdgeInsets.symmetric(horizontal: 10),
-                                  child: Text('veya', style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
+                                  child: Text(AppLocalizations.of(context)!.orDivider, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
                                 ),
                                 Expanded(child: Divider(color: AppColors.border)),
                               ],
@@ -191,7 +192,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               child: OutlinedButton.icon(
                                 onPressed: _busy ? null : _enterDemo,
                                 icon: const Icon(Icons.explore_rounded, size: 20),
-                                label: const Text('Demo olarak devam et'),
+                                label: Text(AppLocalizations.of(context)!.continueDemo),
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: AppColors.primary,
                                   side: const BorderSide(color: AppColors.primary),
@@ -207,12 +208,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                     : () => Navigator.of(context).push(
                                           MaterialPageRoute(builder: (_) => const SignupScreen()),
                                         ),
-                                child: const Text('Hesabın yok mu? Kayıt ol'),
+                                child: Text(AppLocalizations.of(context)!.noAccountSignUp),
                               ),
                             ),
-                            const Center(
+                            Center(
                               child: Text(
-                                'Demo giriş: admin / admin',
+                                AppLocalizations.of(context)!.demoLoginHint,
                                 style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                               ),
                             ),
