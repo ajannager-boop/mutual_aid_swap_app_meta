@@ -10,12 +10,17 @@ import 'package:mutual_aid_swap_app/ui/screens/splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  try {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-  } catch (_) {
-    // Firebase yapılandırılmamışsa uygulama demo modunda açılır.
+  // Placeholder config ile Firebase başlatmak Android'de açılışı kilitliyor;
+  // gerçek config girilene kadar demo modunda açılır. Gerçek config'te bile
+  // başlatma takılırsa uygulama yine açılsın diye zaman aşımı var.
+  final firebaseOptions = DefaultFirebaseOptions.currentPlatform;
+  if (!firebaseOptions.apiKey.contains('PLACEHOLDER')) {
+    try {
+      await Firebase.initializeApp(options: firebaseOptions)
+          .timeout(const Duration(seconds: 5));
+    } catch (_) {
+      // Firebase başlatılamazsa uygulama demo modunda açılır.
+    }
   }
   await DemoStore.instance.init();
   runApp(const ProviderScope(child: MyApp()));
