@@ -203,4 +203,382 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get commonSave => 'Speichern';
+
+  @override
+  String get commonDelete => 'Löschen';
+
+  @override
+  String get commonEdit => 'Bearbeiten';
+
+  @override
+  String get commonClose => 'Schließen';
+
+  @override
+  String get commonAccept => 'Annehmen';
+
+  @override
+  String get commonReject => 'Ablehnen';
+
+  @override
+  String get commonComplete => 'Abschließen';
+
+  @override
+  String get commonGiveUp => 'Abbrechen';
+
+  @override
+  String get fullName => 'Vollständiger Name';
+
+  @override
+  String get enterYourName => 'Gib deinen Namen ein';
+
+  @override
+  String get location => 'Standort';
+
+  @override
+  String get category => 'Kategorie';
+
+  @override
+  String get userFallback => 'Nutzer';
+
+  @override
+  String get requestFallback => 'Anfrage';
+
+  @override
+  String get signUp => 'Registrieren';
+
+  @override
+  String get signUpTitle => 'Mach mit';
+
+  @override
+  String get signUpSubtitle =>
+      'Bitte um Hilfe, hilf anderen, gewinne Vertrauen.';
+
+  @override
+  String get createAccount => 'Konto erstellen';
+
+  @override
+  String get signUpFailed =>
+      'Registrierung fehlgeschlagen. Wenn Firebase nicht verbunden ist, nutze den Demo-Modus.';
+
+  @override
+  String get signUpNote =>
+      'Hinweis: Wenn Firebase nicht konfiguriert ist, funktioniert die echte Registrierung nicht; der Demo-Modus ist immer verfügbar.';
+
+  @override
+  String get newRequestTitle => 'Neue Anfrage erstellen';
+
+  @override
+  String get editRequestTitle => 'Anfrage bearbeiten';
+
+  @override
+  String get requestTitleLabel => 'Titel';
+
+  @override
+  String get requestDescriptionLabel => 'Beschreibung';
+
+  @override
+  String get rewardNoteLabel => 'Gegenleistung / Dankesnotiz (optional)';
+
+  @override
+  String get durationLabel => 'Dauer';
+
+  @override
+  String get create => 'Erstellen';
+
+  @override
+  String get enterTitleDescription => 'Bitte Titel und Beschreibung eingeben';
+
+  @override
+  String saveError(String error) {
+    return 'Speicherfehler: $error';
+  }
+
+  @override
+  String get requestPublishedTitle => 'Anfrage veröffentlicht';
+
+  @override
+  String requestPublishedBody(String title) {
+    return '\"$title\" wurde geteilt.';
+  }
+
+  @override
+  String get requestUpdatedTitle => 'Anfrage aktualisiert';
+
+  @override
+  String requestUpdatedBody(String title) {
+    return '\"$title\" wurde aktualisiert.';
+  }
+
+  @override
+  String get requestedBy => 'Angefragt von';
+
+  @override
+  String get inReturn => 'Gegenleistung';
+
+  @override
+  String get deadline => 'Frist';
+
+  @override
+  String get appTagline => 'Freundlichkeit wächst, wenn man sie teilt';
+
+  @override
+  String get communityNetwork => 'Netzwerk für gegenseitige Hilfe';
+
+  @override
+  String get completeHelpTitle => 'Hilfe abschließen';
+
+  @override
+  String get howWasExperience => 'Wie war deine Erfahrung? Gib eine Bewertung:';
+
+  @override
+  String get completeAndRateTooltip => 'Abschließen und bewerten';
+
+  @override
+  String get completed => 'Abgeschlossen';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get noMessagesYet => 'Noch keine Nachrichten — schreib die erste';
+
+  @override
+  String get writeMessageHint => 'Nachricht schreiben...';
+
+  @override
+  String get connectionCompletedThanks => 'Verbindung abgeschlossen. Danke!';
+
+  @override
+  String chatMessageSentBody(String title) {
+    return 'Du hast eine Nachricht im Chat „$title\" gesendet.';
+  }
+
+  @override
+  String completedWithStarsBody(String title, int stars) {
+    return '„$title\" wurde abgeschlossen und mit $stars Sternen bewertet.';
+  }
+
+  @override
+  String get myRequests => 'Meine Anfragen';
+
+  @override
+  String get noRequestsYet => 'Du hast noch keine Anfrage erstellt';
+
+  @override
+  String get noRequestsYetHint =>
+      'Starte mit „Anfrage hinzufügen\" auf dem Startbildschirm.';
+
+  @override
+  String get deleteRequestTitle => 'Diese Anfrage löschen?';
+
+  @override
+  String deleteRequestBody(String title) {
+    return '„$title\" wird dauerhaft gelöscht.';
+  }
+
+  @override
+  String get requestDeletedTitle => 'Anfrage gelöscht';
+
+  @override
+  String requestDeletedBody(String title) {
+    return '„$title\" wurde gelöscht.';
+  }
+
+  @override
+  String get requestClosedTitle => 'Anfrage geschlossen';
+
+  @override
+  String requestClosedBody(String title) {
+    return '„$title\" wurde geschlossen.';
+  }
+
+  @override
+  String get connectionAcceptedTitle => 'Verbindung angenommen';
+
+  @override
+  String get connectionRejectedTitle => 'Verbindung abgelehnt';
+
+  @override
+  String get interestAcceptedBody =>
+      'Das Interesse wurde angenommen, ihr könnt chatten.';
+
+  @override
+  String get interestRejectedBody => 'Das Interesse wurde abgelehnt.';
+
+  @override
+  String get statusOpen => 'Offen';
+
+  @override
+  String get statusClosed => 'Geschlossen';
+
+  @override
+  String get statusPending => 'Ausstehend';
+
+  @override
+  String get statusActive => 'Aktiv';
+
+  @override
+  String get statusRejected => 'Abgelehnt';
+
+  @override
+  String get notifications => 'Benachrichtigungen';
+
+  @override
+  String get noNotifications => 'Noch keine Benachrichtigungen';
+
+  @override
+  String get noNotificationsHint =>
+      'Aktivitäten zu Anfragen und Verbindungen erscheinen hier.';
+
+  @override
+  String get timeNow => 'jetzt';
+
+  @override
+  String minutesAgo(int count) {
+    return 'vor $count Min.';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    return 'vor $count Std.';
+  }
+
+  @override
+  String daysAgo(int count) {
+    return 'vor $count T.';
+  }
+
+  @override
+  String get editProfile => 'Profil bearbeiten';
+
+  @override
+  String get locationDistrict => 'Standort (Viertel / Bezirk)';
+
+  @override
+  String get skillsLabel => 'Fähigkeiten / was du anbieten kannst';
+
+  @override
+  String get couldNotSaveRetry =>
+      'Speichern fehlgeschlagen, bitte erneut versuchen.';
+
+  @override
+  String get interestSentTitle => 'Interesse gesendet';
+
+  @override
+  String interestSentBody(String title) {
+    return 'Dein Interesse an „$title\" wurde gespeichert. Du kannst im Tab Verbindungen chatten.';
+  }
+
+  @override
+  String get interestSavedSnack =>
+      'Interesse gespeichert — zum Tab Verbindungen hinzugefügt.';
+
+  @override
+  String get interestFailedSnack =>
+      'Interesse konnte nicht gespeichert werden, bitte erneut versuchen.';
+
+  @override
+  String get requestNoLongerAvailable =>
+      'Diese Anfrage ist nicht mehr verfügbar.';
+
+  @override
+  String openRequestsCount(int count) {
+    return '$count offene Anfragen';
+  }
+
+  @override
+  String get sortNewest => 'Neueste';
+
+  @override
+  String get sortEndingSoon => 'Endet bald';
+
+  @override
+  String get nearbyRequests => 'Anfragen in der Nähe';
+
+  @override
+  String get nearbyRequestsHint =>
+      'Entdecke Hilfegesuche in deiner Nähe auf der Karte.';
+
+  @override
+  String get connectionsSubtitle =>
+      'Anfragen, für die du dich interessierst, und ihr Status';
+
+  @override
+  String get noConnectionsYet => 'Noch keine Verbindungen';
+
+  @override
+  String get noConnectionsHint =>
+      'Wenn du bei einer Anfrage auf „Ich kann helfen\" tippst, erscheint sie hier.';
+
+  @override
+  String get chat => 'Chat';
+
+  @override
+  String get statInterests => 'Interessen';
+
+  @override
+  String get statHelps => 'Hilfen';
+
+  @override
+  String get statRating => 'Bewertung';
+
+  @override
+  String get logOut => 'Abmelden';
+
+  @override
+  String get deleteAccountTitle => 'Konto löschen?';
+
+  @override
+  String get deleteAccountBody =>
+      'Alle lokalen Daten und dein Demoprofil werden gelöscht. Das kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get deleteMyAccount => 'Mein Konto löschen';
+
+  @override
+  String get cannotBeUndone => 'Das kann nicht rückgängig gemacht werden';
+
+  @override
+  String get privacyPolicy => 'Datenschutz';
+
+  @override
+  String get privacySubtitle => 'Wie werden deine Daten verwendet?';
+
+  @override
+  String get privacyBody =>
+      'Im Demo-Modus werden alle Daten nur auf deinem Gerät gespeichert und nie an einen Server gesendet.\n\nIm Firebase-Modus werden Daten in Google Firebase (Auth + Firestore) gespeichert. Dein Standort wird nur auf Viertel-/Bezirksebene geteilt; dein genauer Standort wird nie geteilt.';
+
+  @override
+  String get helpFaq => 'Hilfe & FAQ';
+
+  @override
+  String get helpFaqSubtitle => 'Häufige Fragen';
+
+  @override
+  String get helpFaqBody =>
+      '• Wie erstelle ich eine Anfrage? Nutze die Schaltfläche „Anfrage hinzufügen\" auf dem Startbildschirm.\n• Was macht „Ich kann helfen\"? Es sendet eine Verbindungsanfrage; du kannst im Tab Verbindungen chatten.\n• Wie schließe ich eine Hilfe ab? Nutze die ✓-Schaltfläche im Chat, um abzuschließen und zu bewerten.\n• Was ist der Demo-Modus? Ein serverloser Modus mit Beispieldaten; deine Daten bleiben auf deinem Gerät.';
+
+  @override
+  String get aboutApp => 'Über die App';
+
+  @override
+  String get aboutBody =>
+      'Paylaş — Netzwerk für gegenseitige Hilfe\nVersion 1.0.0\n\nEine Plattform für gegenseitige Hilfe in der Nachbarschaft. Freundlichkeit wächst, wenn man sie teilt.';
+
+  @override
+  String durationDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newMessageTitle => 'Neue Nachricht';
 }

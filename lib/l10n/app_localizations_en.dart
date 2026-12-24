@@ -200,4 +200,379 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonDelete => 'Delete';
+
+  @override
+  String get commonEdit => 'Edit';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonAccept => 'Accept';
+
+  @override
+  String get commonReject => 'Reject';
+
+  @override
+  String get commonComplete => 'Complete';
+
+  @override
+  String get commonGiveUp => 'Never mind';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get enterYourName => 'Enter your name';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get userFallback => 'User';
+
+  @override
+  String get requestFallback => 'Request';
+
+  @override
+  String get signUp => 'Sign up';
+
+  @override
+  String get signUpTitle => 'Join us';
+
+  @override
+  String get signUpSubtitle => 'Ask for help, help others, earn trust.';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get signUpFailed =>
+      'Sign-up failed. If Firebase is not connected, use demo mode.';
+
+  @override
+  String get signUpNote =>
+      'Note: if Firebase is not configured, real sign-up will not work; demo mode is always available.';
+
+  @override
+  String get newRequestTitle => 'Create a new request';
+
+  @override
+  String get editRequestTitle => 'Edit request';
+
+  @override
+  String get requestTitleLabel => 'Title';
+
+  @override
+  String get requestDescriptionLabel => 'Description';
+
+  @override
+  String get rewardNoteLabel => 'In return / thank-you note (optional)';
+
+  @override
+  String get durationLabel => 'Duration';
+
+  @override
+  String get create => 'Create';
+
+  @override
+  String get enterTitleDescription => 'Please enter a title and description';
+
+  @override
+  String saveError(String error) {
+    return 'Save error: $error';
+  }
+
+  @override
+  String get requestPublishedTitle => 'Request published';
+
+  @override
+  String requestPublishedBody(String title) {
+    return '\"$title\" was shared.';
+  }
+
+  @override
+  String get requestUpdatedTitle => 'Request updated';
+
+  @override
+  String requestUpdatedBody(String title) {
+    return '\"$title\" was updated.';
+  }
+
+  @override
+  String get requestedBy => 'Requested by';
+
+  @override
+  String get inReturn => 'In return';
+
+  @override
+  String get deadline => 'Deadline';
+
+  @override
+  String get appTagline => 'Kindness grows when shared';
+
+  @override
+  String get communityNetwork => 'Mutual Aid Network';
+
+  @override
+  String get completeHelpTitle => 'Complete the help';
+
+  @override
+  String get howWasExperience => 'How was your experience? Give a rating:';
+
+  @override
+  String get completeAndRateTooltip => 'Complete and rate';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get noMessagesYet => 'No messages yet — write the first one';
+
+  @override
+  String get writeMessageHint => 'Write a message...';
+
+  @override
+  String get connectionCompletedThanks => 'Connection completed. Thank you!';
+
+  @override
+  String chatMessageSentBody(String title) {
+    return 'You sent a message in the \"$title\" chat.';
+  }
+
+  @override
+  String completedWithStarsBody(String title, int stars) {
+    return '\"$title\" was completed and rated $stars stars.';
+  }
+
+  @override
+  String get myRequests => 'My requests';
+
+  @override
+  String get noRequestsYet => 'You have not created a request yet';
+
+  @override
+  String get noRequestsYetHint =>
+      'Start with \"Add request\" on the home screen.';
+
+  @override
+  String get deleteRequestTitle => 'Delete this request?';
+
+  @override
+  String deleteRequestBody(String title) {
+    return '\"$title\" will be permanently deleted.';
+  }
+
+  @override
+  String get requestDeletedTitle => 'Request deleted';
+
+  @override
+  String requestDeletedBody(String title) {
+    return '\"$title\" was deleted.';
+  }
+
+  @override
+  String get requestClosedTitle => 'Request closed';
+
+  @override
+  String requestClosedBody(String title) {
+    return '\"$title\" was closed.';
+  }
+
+  @override
+  String get connectionAcceptedTitle => 'Connection accepted';
+
+  @override
+  String get connectionRejectedTitle => 'Connection rejected';
+
+  @override
+  String get interestAcceptedBody =>
+      'The interest was accepted, you can start chatting.';
+
+  @override
+  String get interestRejectedBody => 'The interest was rejected.';
+
+  @override
+  String get statusOpen => 'Open';
+
+  @override
+  String get statusClosed => 'Closed';
+
+  @override
+  String get statusPending => 'Pending';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusRejected => 'Rejected';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get noNotifications => 'No notifications yet';
+
+  @override
+  String get noNotificationsHint =>
+      'Request and connection activity will appear here.';
+
+  @override
+  String get timeNow => 'now';
+
+  @override
+  String minutesAgo(int count) {
+    return '$count min ago';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    return '$count h ago';
+  }
+
+  @override
+  String daysAgo(int count) {
+    return '$count d ago';
+  }
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get locationDistrict => 'Location (neighbourhood / district)';
+
+  @override
+  String get skillsLabel => 'Skills / what you can offer';
+
+  @override
+  String get couldNotSaveRetry => 'Could not save, please try again.';
+
+  @override
+  String get interestSentTitle => 'Interest sent';
+
+  @override
+  String interestSentBody(String title) {
+    return 'Your interest in \"$title\" was saved. You can start chatting from the Connections tab.';
+  }
+
+  @override
+  String get interestSavedSnack =>
+      'Interest saved — added to the Connections tab.';
+
+  @override
+  String get interestFailedSnack =>
+      'Could not save your interest, please try again.';
+
+  @override
+  String get requestNoLongerAvailable => 'This request is no longer available.';
+
+  @override
+  String openRequestsCount(int count) {
+    return '$count open requests';
+  }
+
+  @override
+  String get sortNewest => 'Newest';
+
+  @override
+  String get sortEndingSoon => 'Ending soon';
+
+  @override
+  String get nearbyRequests => 'Nearby requests';
+
+  @override
+  String get nearbyRequestsHint =>
+      'Discover help requests around you on the map.';
+
+  @override
+  String get connectionsSubtitle =>
+      'Requests you are interested in and their status';
+
+  @override
+  String get noConnectionsYet => 'No connections yet';
+
+  @override
+  String get noConnectionsHint =>
+      'When you tap \"I can help\" on a request, it appears here.';
+
+  @override
+  String get chat => 'Chat';
+
+  @override
+  String get statInterests => 'Interests';
+
+  @override
+  String get statHelps => 'Helps';
+
+  @override
+  String get statRating => 'Rating';
+
+  @override
+  String get logOut => 'Log out';
+
+  @override
+  String get deleteAccountTitle => 'Delete account?';
+
+  @override
+  String get deleteAccountBody =>
+      'All local data and your demo profile will be deleted. This cannot be undone.';
+
+  @override
+  String get deleteMyAccount => 'Delete my account';
+
+  @override
+  String get cannotBeUndone => 'This cannot be undone';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get privacySubtitle => 'How is your data used?';
+
+  @override
+  String get privacyBody =>
+      'In demo mode, all data is stored only on your device and never sent to a server.\n\nIn Firebase mode, data is stored in Google Firebase (Auth + Firestore). Your location is shared only at neighbourhood/district level; your exact location is never shared.';
+
+  @override
+  String get helpFaq => 'Help & FAQ';
+
+  @override
+  String get helpFaqSubtitle => 'Frequently asked questions';
+
+  @override
+  String get helpFaqBody =>
+      '• How do I create a request? Use the \"Add request\" button on the home screen.\n• What does \"I can help\" do? It sends a connection request; you can start chatting from the Connections tab.\n• How do I complete a help? Use the ✓ button in the chat screen to complete it and give a rating.\n• What is demo mode? A serverless mode with sample data; your data stays on your device.';
+
+  @override
+  String get aboutApp => 'About the app';
+
+  @override
+  String get aboutBody =>
+      'Paylaş — Mutual Aid Network\nVersion 1.0.0\n\nA neighbourhood mutual-aid and support platform. Kindness grows when shared.';
+
+  @override
+  String durationDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newMessageTitle => 'New message';
 }

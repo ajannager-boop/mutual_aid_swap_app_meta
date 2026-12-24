@@ -6,6 +6,7 @@ import '../../core/models/message_model.dart';
 import '../../core/models/request_model.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 
 class ChatScreen extends ConsumerStatefulWidget {
   final RequestModel request;
@@ -59,6 +60,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 
   Future<void> _send() async {
+    final l10n = AppLocalizations.of(context)!;
     final text = _controller.text.trim();
     if (text.isEmpty) return;
     _controller.clear();
@@ -68,8 +70,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           text: text,
         );
     DemoStore.instance.addNotification(
-      'Yeni mesaj',
-      '"${widget.request.title}" sohbetine mesaj gönderdin.',
+      l10n.newMessageTitle,
+      l10n.chatMessageSentBody(widget.request.title),
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {
@@ -83,6 +85,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 
   Future<void> _complete() async {
+    final l10n = AppLocalizations.of(context)!;
     final stars = await showDialog<int>(
       context: context,
       builder: (ctx) {
@@ -90,11 +93,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         return StatefulBuilder(
           builder: (ctx, setSt) => AlertDialog(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            title: const Text('Yardımı tamamla'),
+            title: Text(AppLocalizations.of(ctx)!.completeHelpTitle),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('Deneyimin nasıldı? Puan ver:'),
+                Text(AppLocalizations.of(ctx)!.howWasExperience),
                 const SizedBox(height: 10),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -112,8 +115,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               ],
             ),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('İptal')),
-              FilledButton(onPressed: () => Navigator.pop(ctx, selected), child: const Text('Tamamla')),
+              TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppLocalizations.of(ctx)!.commonCancel)),
+              FilledButton(onPressed: () => Navigator.pop(ctx, selected), child: Text(AppLocalizations.of(ctx)!.commonComplete)),
             ],
           ),
         );
@@ -133,12 +136,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       stars: stars,
     );
     DemoStore.instance.addNotification(
-      'Tamamlandı 🎉',
-      '"${widget.request.title}" tamamlandı ve $stars yıldız verildi.',
+      l10n.completed,
+      l10n.completedWithStarsBody(widget.request.title, stars),
     );
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Bağlantı tamamlandı. Teşekkürler! 🌟')),
+      SnackBar(content: Text(AppLocalizations.of(context)!.connectionCompletedThanks)),
     );
     Navigator.of(context).pop();
   }
@@ -161,7 +164,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
             ),
             Text(
-              isCompleted ? 'Tamamlandı' : 'Çevrimiçi',
+              isCompleted ? AppLocalizations.of(context)!.completed : AppLocalizations.of(context)!.online,
               style: TextStyle(
                 fontSize: 11,
                 color: isCompleted ? AppColors.primary : AppColors.primaryLight,
@@ -172,7 +175,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         actions: [
           if (!isCompleted)
             IconButton(
-              tooltip: 'Tamamla ve puanla',
+              tooltip: AppLocalizations.of(context)!.completeAndRateTooltip,
               onPressed: _complete,
               icon: const Icon(Icons.task_alt_rounded),
             ),
@@ -190,7 +193,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 if (list.isEmpty) {
                   return Center(
                     child: Text(
-                      'Henüz mesaj yok — ilk mesajı sen yaz 👋',
+                      AppLocalizations.of(context)!.noMessagesYet,
                       style: TextStyle(color: muted, fontSize: 13),
                     ),
                   );
@@ -259,7 +262,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       textInputAction: TextInputAction.send,
                       onSubmitted: (_) => _send(),
                       decoration: InputDecoration(
-                        hintText: 'Mesaj yaz...',
+                        hintText: AppLocalizations.of(context)!.writeMessageHint,
                         hintStyle: TextStyle(color: muted),
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,

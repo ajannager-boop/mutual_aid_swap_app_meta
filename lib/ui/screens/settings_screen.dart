@@ -33,13 +33,13 @@ class SettingsScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text('Hesabı sil?'),
-        content: const Text(
-          'Tüm yerel veriler ve demo profili silinecek. Bu işlem geri alınamaz.',
+        title: Text(AppLocalizations.of(ctx)!.deleteAccountTitle),
+        content: Text(
+          AppLocalizations.of(ctx)!.deleteAccountBody,
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Vazgeç')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Sil')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(AppLocalizations.of(ctx)!.commonGiveUp)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(AppLocalizations.of(ctx)!.commonDelete)),
         ],
       ),
     );
@@ -69,7 +69,7 @@ class SettingsScreen extends ConsumerWidget {
           child: Text(body, style: const TextStyle(height: 1.5)),
         ),
         actions: [
-          FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Tamam')),
+          FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(AppLocalizations.of(ctx)!.commonOk)),
         ],
       ),
     );
@@ -112,35 +112,35 @@ class SettingsScreen extends ConsumerWidget {
                 AppLocalizations.of(context)!.languageSystem,
             () => _pickLanguage(context, ref),
           ),
-          _tile(context, Icons.privacy_tip_rounded, 'Gizlilik Politikası',
-              'Verileriniz nasıl kullanılıyor?', () {
+          _tile(context, Icons.privacy_tip_rounded, AppLocalizations.of(context)!.privacyPolicy,
+              AppLocalizations.of(context)!.privacySubtitle, () {
             _showInfo(
               context,
-              'Gizlilik Politikası',
-              'Demo modunda tüm veriler yalnızca cihazınızda (tarayıcı yerel depolaması) saklanır ve sunucuya gönderilmez.\n\nFirebase modunda veriler Google Firebase (Auth + Firestore) altyapısında saklanır. Konumunuz yalnızca semt/ilçe düzeyinde paylaşılır; kesin konumunuz kimseyle paylaşılmaz.',
+              AppLocalizations.of(context)!.privacyPolicy,
+              AppLocalizations.of(context)!.privacyBody,
             );
           }),
-          _tile(context, Icons.help_outline_rounded, 'Yardım & SSS', 'Sıkça sorulan sorular', () {
+          _tile(context, Icons.help_outline_rounded, AppLocalizations.of(context)!.helpFaq, AppLocalizations.of(context)!.helpFaqSubtitle, () {
             _showInfo(
               context,
-              'Yardım & SSS',
-              '• Nasıl istek oluştururum? Ana sayfadaki "İstek Ekle" butonunu kullan.\n• İlgileniyorum ne yapar? İsteğe bağlantı isteği gönderir; Bağlantılar sekmesinden sohbete başlayabilirsin.\n• Yardımı nasıl tamamlarım? Sohbet ekranındaki ✓ butonuyla tamamlayıp puan verebilirsin.\n• Demo modu nedir? Sunucusuz çalışan örnek veri modudur; veriler cihazında saklanır.',
+              AppLocalizations.of(context)!.helpFaq,
+              AppLocalizations.of(context)!.helpFaqBody,
             );
           }),
-          _tile(context, Icons.info_outline_rounded, 'Uygulama Hakkında', 'Paylaş v1.0.0', () {
+          _tile(context, Icons.info_outline_rounded, AppLocalizations.of(context)!.aboutApp, 'Paylaş v1.0.0', () {
             _showInfo(
               context,
               'Paylaş',
-              'Paylaş — Yardımlaşma Ağı\nSürüm 1.0.0\n\nKomşular arası yardımlaşma ve karşılıklı destek platformu. İyilik paylaştıkça çoğalır. 💚',
+              AppLocalizations.of(context)!.aboutBody,
             );
           }),
           const SizedBox(height: 8),
-          _tile(context, Icons.logout_rounded, 'Çıkış Yap', '', () => _logout(context, ref)),
+          _tile(context, Icons.logout_rounded, AppLocalizations.of(context)!.logOut, '', () => _logout(context, ref)),
           _tile(
             context,
             Icons.delete_forever_rounded,
-            'Hesabımı Sil',
-            'Bu işlem geri alınamaz',
+            AppLocalizations.of(context)!.deleteMyAccount,
+            AppLocalizations.of(context)!.cannotBeUndone,
             () => _deleteAccount(context, ref),
             danger: true,
           ),

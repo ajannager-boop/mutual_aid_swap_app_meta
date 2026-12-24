@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 import 'home_screen.dart';
 
 class SignupScreen extends ConsumerStatefulWidget {
@@ -35,8 +36,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Kayıt başarısız. Firebase bağlı değilse demo modunu kullanın.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.signUpFailed),
         ),
       );
     } finally {
@@ -47,7 +48,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Kayıt Ol')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.signUp)),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -59,40 +60,40 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Aramıza katıl 🤝',
+                    Text(
+                      AppLocalizations.of(context)!.signUpTitle,
                       style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.textDark),
                     ),
                     const SizedBox(height: 6),
-                    const Text(
-                      'Yardım iste, yardım et, güven kazan.',
+                    Text(
+                      AppLocalizations.of(context)!.signUpSubtitle,
                       style: TextStyle(fontSize: 14, color: AppColors.textMuted),
                     ),
                     const SizedBox(height: 22),
                     TextFormField(
                       controller: _name,
-                      decoration: const InputDecoration(
-                        labelText: 'Ad Soyad',
+                      decoration: InputDecoration(
+                        labelText: AppLocalizations.of(context)!.fullName,
                         prefixIcon: Icon(Icons.person_outline_rounded, color: AppColors.textMuted),
                       ),
-                      validator: (v) => v!.trim().isEmpty ? 'Adınızı girin' : null,
+                      validator: (v) => v!.trim().isEmpty ? AppLocalizations.of(context)!.enterYourName : null,
                     ),
                     const SizedBox(height: 12),
                     TextFormField(
                       controller: _email,
                       keyboardType: TextInputType.emailAddress,
-                      decoration: const InputDecoration(
-                        labelText: 'E-posta',
+                      decoration: InputDecoration(
+                        labelText: AppLocalizations.of(context)!.email,
                         prefixIcon: Icon(Icons.alternate_email_rounded, color: AppColors.textMuted),
                       ),
-                      validator: (v) => v!.isEmpty || !v.contains('@') ? 'Geçerli e-posta girin' : null,
+                      validator: (v) => v!.isEmpty || !v.contains('@') ? AppLocalizations.of(context)!.validEmailError : null,
                     ),
                     const SizedBox(height: 12),
                     TextFormField(
                       controller: _password,
                       obscureText: true,
-                      decoration: const InputDecoration(
-                        labelText: 'Şifre',
+                      decoration: InputDecoration(
+                        labelText: AppLocalizations.of(context)!.password,
                         prefixIcon: Icon(Icons.lock_outline_rounded, color: AppColors.textMuted),
                       ),
                       validator: (v) => v!.length < 6 ? 'En az 6 karakter' : null,
@@ -109,12 +110,12 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                                 height: 20,
                                 child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                               )
-                            : const Text('Hesap Oluştur'),
+                            : Text(AppLocalizations.of(context)!.createAccount),
                       ),
                     ),
                     const SizedBox(height: 14),
-                    const Text(
-                      'Not: Firebase yapılandırılmadıysa gerçek kayıt çalışmaz; demo modu her zaman kullanılabilir.',
+                    Text(
+                      AppLocalizations.of(context)!.signUpNote,
                       style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                     ),
                   ],

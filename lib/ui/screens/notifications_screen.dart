@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -30,11 +31,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
 
   String _time(DateTime d) {
+    final l10n = AppLocalizations.of(context)!;
     final diff = DateTime.now().difference(d);
-    if (diff.inMinutes < 1) return 'şimdi';
-    if (diff.inMinutes < 60) return '${diff.inMinutes} dk önce';
-    if (diff.inHours < 24) return '${diff.inHours} saat önce';
-    return '${diff.inDays} gün önce';
+    if (diff.inMinutes < 1) return l10n.timeNow;
+    if (diff.inMinutes < 60) return l10n.minutesAgo(diff.inMinutes);
+    if (diff.inHours < 24) return l10n.hoursAgo(diff.inHours);
+    return l10n.daysAgo(diff.inDays);
   }
 
   @override
@@ -44,7 +46,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final muted = AppColors.mutedOf(context);
     final surface = AppColors.surfaceOf(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Bildirimler')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.notifications)),
       body: list.isEmpty
           ? Center(
               child: Column(
@@ -53,12 +55,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   Icon(Icons.notifications_none_rounded, size: 56, color: muted),
                   const SizedBox(height: 12),
                   Text(
-                    'Henüz bildirim yok',
+                    AppLocalizations.of(context)!.noNotifications,
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: text),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'İstek ve bağlantı hareketlerinde burada görünür.',
+                    AppLocalizations.of(context)!.noNotificationsHint,
                     style: TextStyle(fontSize: 13, color: muted),
                   ),
                 ],

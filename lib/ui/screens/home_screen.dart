@@ -44,7 +44,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   String _sort = 'new';
   Timer? _debounce;
   bool _nearby = false;
-  UserModel _profile = UserModel(uid: '', name: 'Kullanıcı');
+  UserModel _profile = UserModel(uid: '', name: '');
   int _unread = 0;
 
   String get _uid {
@@ -144,6 +144,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Future<void> _interest(RequestModel request) async {
+    final l10n = AppLocalizations.of(context)!;
     try {
       await ref.read(applicationRepositoryProvider).apply(
             requestId: request.id,
@@ -151,17 +152,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             applicantId: _uid,
           );
       DemoStore.instance.addNotification(
-        'İlgi gönderildi',
-        '"${request.title}" için ilgi kaydedildi. Bağlantılar sekmesinden sohbete başlayabilirsin.',
+        l10n.interestSentTitle,
+        l10n.interestSentBody(request.title),
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('İlgi kaydedildi — Bağlantılar sekmesine eklendi.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.interestSavedSnack)),
       );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('İlgi kaydedilemedi, tekrar deneyin.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.interestFailedSnack)),
       );
     }
   }
@@ -184,7 +185,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final req = _requestById(app.requestId);
     if (req == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('İstek artık mevcut değil.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.requestNoLongerAvailable)),
       );
       return;
     }
@@ -396,9 +397,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   const SizedBox(height: 18),
                   Row(
                     children: [
-                      _statPill(Icons.volunteer_activism_rounded, '${_openRequests.length} açık istek'),
+                      _statPill(Icons.volunteer_activism_rounded, AppLocalizations.of(context)!.openRequestsCount(_openRequests.length)),
                       const SizedBox(width: 10),
-                      _statPill(Icons.favorite_rounded, '${_myApplications.length} ilgi'),
+                      _statPill(Icons.favorite_rounded, '${_myApplications.length} ${AppLocalizations.of(context)!.statInterests}'),
                     ],
                   ),
                 ],
@@ -484,9 +485,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
           initialValue: _sort,
           onSelected: (v) => setState(() => _sort = v),
-          itemBuilder: (_) => const [
-            PopupMenuItem(value: 'new', child: Text('En yeni')),
-            PopupMenuItem(value: 'soon', child: Text('Süresi yakın')),
+          itemBuilder: (_) => [
+            PopupMenuItem(value: 'new', child: Text(AppLocalizations.of(context)!.sortNewest)),
+            PopupMenuItem(value: 'soon', child: Text(AppLocalizations.of(context)!.sortEndingSoon)),
           ],
         ),
         if (DemoStore.instance.demoMode)
@@ -662,8 +663,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Column(
       children: [
         _plainHeader(
-          'Yakındaki İstekler',
-          'Haritadan çevrendeki yardım isteklerini keşfet.',
+          AppLocalizations.of(context)!.nearbyRequests,
+          AppLocalizations.of(context)!.nearbyRequestsHint,
         ),
         Expanded(
           child: Padding(
@@ -684,7 +685,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final muted = AppColors.mutedOf(context);
     return Column(
       children: [
-        _plainHeader('Bağlantılar', 'İlgilendiğin istekler ve durumları'),
+        _plainHeader(AppLocalizations.of(context)!.navConnections, AppLocalizations.of(context)!.connectionsSubtitle),
         Expanded(
           child: apps.isEmpty
               ? Center(
@@ -694,12 +695,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       Icon(Icons.handshake_outlined, size: 56, color: muted),
                       const SizedBox(height: 12),
                       Text(
-                        'Henüz bağlantı yok',
+                        AppLocalizations.of(context)!.noConnectionsYet,
                         style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: text),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Bir isteğe "İlgileniyorum" deyince burada görünür.',
+                        AppLocalizations.of(context)!.noConnectionsHint,
                         style: TextStyle(fontSize: 13, color: muted),
                       ),
                     ],
@@ -725,19 +726,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     late Color statusColor;
     switch (app.status) {
       case 'pending':
-        statusLabel = 'Bekliyor';
+        statusLabel = AppLocalizations.of(context)!.statusPending;
         statusColor = const Color(0xFFF57C00);
         break;
       case 'active':
-        statusLabel = 'Aktif';
+        statusLabel = AppLocalizations.of(context)!.statusActive;
         statusColor = AppColors.primary;
         break;
       case 'completed':
-        statusLabel = 'Tamamlandı';
+        statusLabel = AppLocalizations.of(context)!.completed;
         statusColor = const Color(0xFF2E7D32);
         break;
       case 'rejected':
-        statusLabel = 'Reddedildi';
+        statusLabel = AppLocalizations.of(context)!.statusRejected;
         statusColor = const Color(0xFFC62828);
         break;
       default:
@@ -772,7 +773,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  req?.title ?? 'İstek',
+                  req?.title ?? AppLocalizations.of(context)!.requestFallback,
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: text),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -808,7 +809,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           const SizedBox(width: 8),
           FilledButton.tonal(
             onPressed: req == null ? null : () => _openChat(app),
-            child: const Text('Sohbet'),
+            child: Text(AppLocalizations.of(context)!.chat),
           ),
         ],
       ),
@@ -840,7 +841,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
           const SizedBox(height: 14),
           Text(
-            _profile.name.isEmpty ? 'Kullanıcı' : _profile.name,
+            _profile.name.isEmpty ? AppLocalizations.of(context)!.userFallback : _profile.name,
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: text),
           ),
           const SizedBox(height: 4),
@@ -865,7 +866,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 .push(MaterialPageRoute(builder: (_) => const ProfileEditScreen()))
                 .then((_) => _loadProfile()),
             icon: const Icon(Icons.edit_rounded, size: 18),
-            label: const Text('Profili Düzenle'),
+            label: Text(AppLocalizations.of(context)!.editProfile),
             style: OutlinedButton.styleFrom(
               foregroundColor: AppColors.primary,
               side: const BorderSide(color: AppColors.primary),
@@ -875,25 +876,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           const SizedBox(height: 20),
           Row(
             children: [
-              Expanded(child: _profileStat('${_myApplications.length}', 'İlgi')),
+              Expanded(child: _profileStat('${_myApplications.length}', AppLocalizations.of(context)!.statInterests)),
               const SizedBox(width: 10),
-              Expanded(child: _profileStat('${_profile.helpGiven}', 'Yardım')),
+              Expanded(child: _profileStat('${_profile.helpGiven}', AppLocalizations.of(context)!.statHelps)),
               const SizedBox(width: 10),
-              Expanded(child: _profileStat(rating > 0 ? rating.toStringAsFixed(1) : '—', 'Puan')),
+              Expanded(child: _profileStat(rating > 0 ? rating.toStringAsFixed(1) : '—', AppLocalizations.of(context)!.statRating)),
             ],
           ),
           const SizedBox(height: 20),
-          _profileTile(Icons.list_alt_rounded, 'İsteklerim', () {
+          _profileTile(Icons.list_alt_rounded, AppLocalizations.of(context)!.myRequests, () {
             Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const MyRequestsScreen()),
             );
           }),
-          _profileTile(Icons.notifications_rounded, 'Bildirimler', () {
+          _profileTile(Icons.notifications_rounded, AppLocalizations.of(context)!.notifications, () {
             Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const NotificationsScreen()),
             );
           }),
-          _profileTile(Icons.settings_rounded, 'Ayarlar', () {
+          _profileTile(Icons.settings_rounded, AppLocalizations.of(context)!.settingsTitle, () {
             Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const SettingsScreen()),
             );
@@ -916,7 +917,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               },
             ),
           ),
-          _profileTile(Icons.logout_rounded, 'Çıkış Yap', _logout),
+          _profileTile(Icons.logout_rounded, AppLocalizations.of(context)!.logOut, _logout),
         ],
       ),
     );

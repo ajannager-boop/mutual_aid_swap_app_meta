@@ -202,4 +202,380 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get commonSave => 'Opslaan';
+
+  @override
+  String get commonDelete => 'Verwijderen';
+
+  @override
+  String get commonEdit => 'Bewerken';
+
+  @override
+  String get commonClose => 'Sluiten';
+
+  @override
+  String get commonAccept => 'Accepteren';
+
+  @override
+  String get commonReject => 'Afwijzen';
+
+  @override
+  String get commonComplete => 'Voltooien';
+
+  @override
+  String get commonGiveUp => 'Laat maar';
+
+  @override
+  String get fullName => 'Volledige naam';
+
+  @override
+  String get enterYourName => 'Voer je naam in';
+
+  @override
+  String get location => 'Locatie';
+
+  @override
+  String get category => 'Categorie';
+
+  @override
+  String get userFallback => 'Gebruiker';
+
+  @override
+  String get requestFallback => 'Verzoek';
+
+  @override
+  String get signUp => 'Registreren';
+
+  @override
+  String get signUpTitle => 'Doe mee';
+
+  @override
+  String get signUpSubtitle => 'Vraag hulp, help anderen, verdien vertrouwen.';
+
+  @override
+  String get createAccount => 'Account aanmaken';
+
+  @override
+  String get signUpFailed =>
+      'Registratie mislukt. Als Firebase niet is verbonden, gebruik dan de demomodus.';
+
+  @override
+  String get signUpNote =>
+      'Let op: als Firebase niet is geconfigureerd, werkt echte registratie niet; de demomodus is altijd beschikbaar.';
+
+  @override
+  String get newRequestTitle => 'Nieuw verzoek maken';
+
+  @override
+  String get editRequestTitle => 'Verzoek bewerken';
+
+  @override
+  String get requestTitleLabel => 'Titel';
+
+  @override
+  String get requestDescriptionLabel => 'Beschrijving';
+
+  @override
+  String get rewardNoteLabel => 'Tegenprestatie / bedankje (optioneel)';
+
+  @override
+  String get durationLabel => 'Duur';
+
+  @override
+  String get create => 'Maken';
+
+  @override
+  String get enterTitleDescription => 'Voer een titel en beschrijving in';
+
+  @override
+  String saveError(String error) {
+    return 'Opslagfout: $error';
+  }
+
+  @override
+  String get requestPublishedTitle => 'Verzoek gepubliceerd';
+
+  @override
+  String requestPublishedBody(String title) {
+    return '\"$title\" is gedeeld.';
+  }
+
+  @override
+  String get requestUpdatedTitle => 'Verzoek bijgewerkt';
+
+  @override
+  String requestUpdatedBody(String title) {
+    return '\"$title\" is bijgewerkt.';
+  }
+
+  @override
+  String get requestedBy => 'Aangevraagd door';
+
+  @override
+  String get inReturn => 'Tegenprestatie';
+
+  @override
+  String get deadline => 'Deadline';
+
+  @override
+  String get appTagline => 'Vriendelijkheid groeit als je deelt';
+
+  @override
+  String get communityNetwork => 'Netwerk voor wederzijdse hulp';
+
+  @override
+  String get completeHelpTitle => 'Hulp voltooien';
+
+  @override
+  String get howWasExperience => 'Hoe was je ervaring? Geef een beoordeling:';
+
+  @override
+  String get completeAndRateTooltip => 'Voltooien en beoordelen';
+
+  @override
+  String get completed => 'Voltooid';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get noMessagesYet => 'Nog geen berichten — schrijf het eerste';
+
+  @override
+  String get writeMessageHint => 'Schrijf een bericht...';
+
+  @override
+  String get connectionCompletedThanks => 'Verbinding voltooid. Bedankt!';
+
+  @override
+  String chatMessageSentBody(String title) {
+    return 'Je stuurde een bericht in de chat \"$title\".';
+  }
+
+  @override
+  String completedWithStarsBody(String title, int stars) {
+    return '\"$title\" is voltooid en kreeg $stars sterren.';
+  }
+
+  @override
+  String get myRequests => 'Mijn verzoeken';
+
+  @override
+  String get noRequestsYet => 'Je hebt nog geen verzoek gemaakt';
+
+  @override
+  String get noRequestsYetHint =>
+      'Begin met \"Verzoek toevoegen\" op het homescherm.';
+
+  @override
+  String get deleteRequestTitle => 'Dit verzoek verwijderen?';
+
+  @override
+  String deleteRequestBody(String title) {
+    return '\"$title\" wordt permanent verwijderd.';
+  }
+
+  @override
+  String get requestDeletedTitle => 'Verzoek verwijderd';
+
+  @override
+  String requestDeletedBody(String title) {
+    return '\"$title\" is verwijderd.';
+  }
+
+  @override
+  String get requestClosedTitle => 'Verzoek gesloten';
+
+  @override
+  String requestClosedBody(String title) {
+    return '\"$title\" is gesloten.';
+  }
+
+  @override
+  String get connectionAcceptedTitle => 'Verbinding geaccepteerd';
+
+  @override
+  String get connectionRejectedTitle => 'Verbinding afgewezen';
+
+  @override
+  String get interestAcceptedBody =>
+      'De interesse is geaccepteerd, je kunt beginnen te chatten.';
+
+  @override
+  String get interestRejectedBody => 'De interesse is afgewezen.';
+
+  @override
+  String get statusOpen => 'Open';
+
+  @override
+  String get statusClosed => 'Gesloten';
+
+  @override
+  String get statusPending => 'In afwachting';
+
+  @override
+  String get statusActive => 'Actief';
+
+  @override
+  String get statusRejected => 'Afgewezen';
+
+  @override
+  String get notifications => 'Meldingen';
+
+  @override
+  String get noNotifications => 'Nog geen meldingen';
+
+  @override
+  String get noNotificationsHint =>
+      'Activiteit rond verzoeken en verbindingen verschijnt hier.';
+
+  @override
+  String get timeNow => 'nu';
+
+  @override
+  String minutesAgo(int count) {
+    return '$count min geleden';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    return '$count u geleden';
+  }
+
+  @override
+  String daysAgo(int count) {
+    return '$count d geleden';
+  }
+
+  @override
+  String get editProfile => 'Profiel bewerken';
+
+  @override
+  String get locationDistrict => 'Locatie (wijk / district)';
+
+  @override
+  String get skillsLabel => 'Vaardigheden / wat je kunt aanbieden';
+
+  @override
+  String get couldNotSaveRetry => 'Opslaan mislukt, probeer het opnieuw.';
+
+  @override
+  String get interestSentTitle => 'Interesse verzonden';
+
+  @override
+  String interestSentBody(String title) {
+    return 'Je interesse in \"$title\" is opgeslagen. Je kunt chatten via het tabblad Verbindingen.';
+  }
+
+  @override
+  String get interestSavedSnack =>
+      'Interesse opgeslagen — toegevoegd aan het tabblad Verbindingen.';
+
+  @override
+  String get interestFailedSnack =>
+      'Interesse opslaan mislukt, probeer het opnieuw.';
+
+  @override
+  String get requestNoLongerAvailable =>
+      'Dit verzoek is niet meer beschikbaar.';
+
+  @override
+  String openRequestsCount(int count) {
+    return '$count open verzoeken';
+  }
+
+  @override
+  String get sortNewest => 'Nieuwste';
+
+  @override
+  String get sortEndingSoon => 'Loopt binnenkort af';
+
+  @override
+  String get nearbyRequests => 'Verzoeken in de buurt';
+
+  @override
+  String get nearbyRequestsHint =>
+      'Ontdek hulpverzoeken in je buurt op de kaart.';
+
+  @override
+  String get connectionsSubtitle =>
+      'Verzoeken waarin je geïnteresseerd bent en hun status';
+
+  @override
+  String get noConnectionsYet => 'Nog geen verbindingen';
+
+  @override
+  String get noConnectionsHint =>
+      'Als je bij een verzoek op \"Ik kan helpen\" tikt, verschijnt het hier.';
+
+  @override
+  String get chat => 'Chat';
+
+  @override
+  String get statInterests => 'Interesses';
+
+  @override
+  String get statHelps => 'Hulp';
+
+  @override
+  String get statRating => 'Score';
+
+  @override
+  String get logOut => 'Uitloggen';
+
+  @override
+  String get deleteAccountTitle => 'Account verwijderen?';
+
+  @override
+  String get deleteAccountBody =>
+      'Alle lokale gegevens en je demoprofiel worden verwijderd. Dit kan niet ongedaan worden gemaakt.';
+
+  @override
+  String get deleteMyAccount => 'Mijn account verwijderen';
+
+  @override
+  String get cannotBeUndone => 'Dit kan niet ongedaan worden gemaakt';
+
+  @override
+  String get privacyPolicy => 'Privacybeleid';
+
+  @override
+  String get privacySubtitle => 'Hoe worden je gegevens gebruikt?';
+
+  @override
+  String get privacyBody =>
+      'In de demomodus worden alle gegevens alleen op je apparaat opgeslagen en nooit naar een server gestuurd.\n\nIn Firebase-modus worden gegevens opgeslagen in Google Firebase (Auth + Firestore). Je locatie wordt alleen op wijk-/districtniveau gedeeld; je exacte locatie wordt nooit gedeeld.';
+
+  @override
+  String get helpFaq => 'Hulp & FAQ';
+
+  @override
+  String get helpFaqSubtitle => 'Veelgestelde vragen';
+
+  @override
+  String get helpFaqBody =>
+      '• Hoe maak ik een verzoek? Gebruik de knop \"Verzoek toevoegen\" op het homescherm.\n• Wat doet \"Ik kan helpen\"? Het stuurt een verbindingsverzoek; je kunt chatten via het tabblad Verbindingen.\n• Hoe voltooi ik hulp? Gebruik de ✓-knop in het chatscherm om af te ronden en een beoordeling te geven.\n• Wat is de demomodus? Een serverloze modus met voorbeeldgegevens; je gegevens blijven op je apparaat.';
+
+  @override
+  String get aboutApp => 'Over de app';
+
+  @override
+  String get aboutBody =>
+      'Paylaş — Netwerk voor wederzijdse hulp\nVersie 1.0.0\n\nEen platform voor wederzijdse hulp in de buurt. Vriendelijkheid groeit als je deelt.';
+
+  @override
+  String durationDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dagen',
+      one: '1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newMessageTitle => 'Nieuw bericht';
 }

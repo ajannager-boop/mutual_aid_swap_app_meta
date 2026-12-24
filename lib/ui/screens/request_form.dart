@@ -5,6 +5,7 @@ import '../../core/demo/demo_store.dart';
 import '../../core/models/request_model.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../widgets/category_style.dart';
 
 class RequestFormDialog extends ConsumerStatefulWidget {
@@ -46,9 +47,10 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
   }
 
   Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context)!;
     if (_title.text.trim().isEmpty || _desc.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Lütfen başlık ve açıklama girin')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.enterTitleDescription)),
       );
       return;
     }
@@ -59,7 +61,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
     final uid = demo ? DemoStore.demoUid : (fireUser?.uid ?? '');
     final name = demo
         ? store.profileName
-        : (fireUser?.displayName ?? 'Kullanıcı');
+        : (fireUser?.displayName ?? AppLocalizations.of(context)!.userFallback);
     final repo = ref.read(requestRepositoryProvider);
     try {
       final existing = widget.existing;
@@ -72,7 +74,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           rewardNote: _reward.text.trim(),
           expiresAt: DateTime.now().add(Duration(days: _validDays)),
         ));
-        store.addNotification('İstek güncellendi', '"${_title.text.trim()}" güncellendi.');
+        store.addNotification(l10n.requestUpdatedTitle, l10n.requestUpdatedBody(_title.text.trim()));
       } else {
         await repo.createRequest(
           ownerId: uid,
@@ -84,14 +86,14 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           locationLabel: _location,
           rewardNote: _reward.text.trim(),
         );
-        store.addNotification('İstek yayınlandı', '"${_title.text.trim()}" paylaşıldı.');
+        store.addNotification(l10n.requestPublishedTitle, l10n.requestPublishedBody(_title.text.trim()));
       }
       if (!mounted) return;
       Navigator.of(context).pop(true);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Kayıt hatası: $e')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.saveError(e.toString()))),
       );
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -128,7 +130,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      isEdit ? 'İsteği Düzenle' : 'Yeni İstek Oluştur',
+                      isEdit ? AppLocalizations.of(context)!.editRequestTitle : AppLocalizations.of(context)!.newRequestTitle,
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
@@ -145,8 +147,8 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
               const SizedBox(height: 14),
               TextField(
                 controller: _title,
-                decoration: const InputDecoration(
-                  labelText: 'Başlık',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.requestTitleLabel,
                   prefixIcon: Icon(Icons.title_rounded, color: AppColors.textMuted),
                 ),
               ),
@@ -154,22 +156,22 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
               TextField(
                 controller: _desc,
                 maxLines: 2,
-                decoration: const InputDecoration(
-                  labelText: 'Açıklama',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.requestDescriptionLabel,
                   prefixIcon: Icon(Icons.notes_rounded, color: AppColors.textMuted),
                 ),
               ),
               const SizedBox(height: 10),
               TextField(
                 controller: _reward,
-                decoration: const InputDecoration(
-                  labelText: 'Karşılık / teşekkür notu (opsiyonel)',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.rewardNoteLabel,
                   prefixIcon: Icon(Icons.card_giftcard_rounded, color: AppColors.textMuted),
                 ),
               ),
               const SizedBox(height: 14),
-              const Text(
-                'Kategori',
+              Text(
+                AppLocalizations.of(context)!.category,
                 style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textMuted),
               ),
               const SizedBox(height: 6),
@@ -180,7 +182,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                   final style = categoryStyle(c);
                   final selected = _category == c;
                   return ChoiceChip(
-                    label: Text(c),
+                    label: Text(localizedCategory(context, c)),
                     avatar: Icon(style.icon, size: 15, color: selected ? Colors.white : style.color),
                     selected: selected,
                     selectedColor: AppColors.primary,
@@ -201,8 +203,8 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                   Expanded(
                     child: DropdownButtonFormField<String>(
                       initialValue: kDistricts.contains(_location) ? _location : 'Diğer',
-                      decoration: const InputDecoration(
-                        labelText: 'Konum',
+                      decoration: InputDecoration(
+                        labelText: AppLocalizations.of(context)!.location,
                         prefixIcon: Icon(Icons.location_on_outlined, color: AppColors.textMuted),
                       ),
                       items: kDistricts
@@ -215,9 +217,9 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                   Expanded(
                     child: DropdownButtonFormField<int>(
                       initialValue: _validDays,
-                      decoration: const InputDecoration(labelText: 'Süre'),
+                      decoration: InputDecoration(labelText: AppLocalizations.of(context)!.durationLabel),
                       items: kValidDayOptions
-                          .map((d) => DropdownMenuItem(value: d, child: Text('$d gün')))
+                          .map((d) => DropdownMenuItem(value: d, child: Text(AppLocalizations.of(context)!.durationDays(d))))
                           .toList(),
                       onChanged: (v) => setState(() => _validDays = v ?? _validDays),
                     ),
@@ -234,7 +236,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                         minimumSize: const Size.fromHeight(46),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                       ),
-                      child: const Text('İptal'),
+                      child: Text(AppLocalizations.of(context)!.commonCancel),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -248,7 +250,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                               height: 18,
                               child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                             )
-                          : Text(isEdit ? 'Kaydet' : 'Oluştur'),
+                          : Text(isEdit ? AppLocalizations.of(context)!.commonSave : AppLocalizations.of(context)!.create),
                     ),
                   ),
                 ],

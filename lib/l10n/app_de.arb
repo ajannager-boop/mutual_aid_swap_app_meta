@@ -72,5 +72,215 @@
         "type": "int"
       }
     }
-  }
+  },
+  "commonSave": "Speichern",
+  "commonDelete": "Löschen",
+  "commonEdit": "Bearbeiten",
+  "commonClose": "Schließen",
+  "commonAccept": "Annehmen",
+  "commonReject": "Ablehnen",
+  "commonComplete": "Abschließen",
+  "commonGiveUp": "Abbrechen",
+  "fullName": "Vollständiger Name",
+  "enterYourName": "Gib deinen Namen ein",
+  "location": "Standort",
+  "category": "Kategorie",
+  "userFallback": "Nutzer",
+  "requestFallback": "Anfrage",
+  "signUp": "Registrieren",
+  "signUpTitle": "Mach mit",
+  "signUpSubtitle": "Bitte um Hilfe, hilf anderen, gewinne Vertrauen.",
+  "createAccount": "Konto erstellen",
+  "signUpFailed": "Registrierung fehlgeschlagen. Wenn Firebase nicht verbunden ist, nutze den Demo-Modus.",
+  "signUpNote": "Hinweis: Wenn Firebase nicht konfiguriert ist, funktioniert die echte Registrierung nicht; der Demo-Modus ist immer verfügbar.",
+  "newRequestTitle": "Neue Anfrage erstellen",
+  "editRequestTitle": "Anfrage bearbeiten",
+  "requestTitleLabel": "Titel",
+  "requestDescriptionLabel": "Beschreibung",
+  "rewardNoteLabel": "Gegenleistung / Dankesnotiz (optional)",
+  "durationLabel": "Dauer",
+  "create": "Erstellen",
+  "enterTitleDescription": "Bitte Titel und Beschreibung eingeben",
+  "saveError": "Speicherfehler: {error}",
+  "@saveError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "requestPublishedTitle": "Anfrage veröffentlicht",
+  "requestPublishedBody": "\"{title}\" wurde geteilt.",
+  "@requestPublishedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestUpdatedTitle": "Anfrage aktualisiert",
+  "requestUpdatedBody": "\"{title}\" wurde aktualisiert.",
+  "@requestUpdatedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestedBy": "Angefragt von",
+  "inReturn": "Gegenleistung",
+  "deadline": "Frist",
+  "appTagline": "Freundlichkeit wächst, wenn man sie teilt",
+  "communityNetwork": "Netzwerk für gegenseitige Hilfe",
+  "completeHelpTitle": "Hilfe abschließen",
+  "howWasExperience": "Wie war deine Erfahrung? Gib eine Bewertung:",
+  "completeAndRateTooltip": "Abschließen und bewerten",
+  "completed": "Abgeschlossen",
+  "online": "Online",
+  "noMessagesYet": "Noch keine Nachrichten — schreib die erste",
+  "writeMessageHint": "Nachricht schreiben...",
+  "connectionCompletedThanks": "Verbindung abgeschlossen. Danke!",
+  "chatMessageSentBody": "Du hast eine Nachricht im Chat „{title}\" gesendet.",
+  "@chatMessageSentBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "completedWithStarsBody": "„{title}\" wurde abgeschlossen und mit {stars} Sternen bewertet.",
+  "@completedWithStarsBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "myRequests": "Meine Anfragen",
+  "noRequestsYet": "Du hast noch keine Anfrage erstellt",
+  "noRequestsYetHint": "Starte mit „Anfrage hinzufügen\" auf dem Startbildschirm.",
+  "deleteRequestTitle": "Diese Anfrage löschen?",
+  "deleteRequestBody": "„{title}\" wird dauerhaft gelöscht.",
+  "@deleteRequestBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestDeletedTitle": "Anfrage gelöscht",
+  "requestDeletedBody": "„{title}\" wurde gelöscht.",
+  "@requestDeletedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestClosedTitle": "Anfrage geschlossen",
+  "requestClosedBody": "„{title}\" wurde geschlossen.",
+  "@requestClosedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionAcceptedTitle": "Verbindung angenommen",
+  "connectionRejectedTitle": "Verbindung abgelehnt",
+  "interestAcceptedBody": "Das Interesse wurde angenommen, ihr könnt chatten.",
+  "interestRejectedBody": "Das Interesse wurde abgelehnt.",
+  "statusOpen": "Offen",
+  "statusClosed": "Geschlossen",
+  "statusPending": "Ausstehend",
+  "statusActive": "Aktiv",
+  "statusRejected": "Abgelehnt",
+  "notifications": "Benachrichtigungen",
+  "noNotifications": "Noch keine Benachrichtigungen",
+  "noNotificationsHint": "Aktivitäten zu Anfragen und Verbindungen erscheinen hier.",
+  "timeNow": "jetzt",
+  "minutesAgo": "vor {count} Min.",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "vor {count} Std.",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "vor {count} T.",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editProfile": "Profil bearbeiten",
+  "locationDistrict": "Standort (Viertel / Bezirk)",
+  "skillsLabel": "Fähigkeiten / was du anbieten kannst",
+  "couldNotSaveRetry": "Speichern fehlgeschlagen, bitte erneut versuchen.",
+  "interestSentTitle": "Interesse gesendet",
+  "interestSentBody": "Dein Interesse an „{title}\" wurde gespeichert. Du kannst im Tab Verbindungen chatten.",
+  "@interestSentBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "interestSavedSnack": "Interesse gespeichert — zum Tab Verbindungen hinzugefügt.",
+  "interestFailedSnack": "Interesse konnte nicht gespeichert werden, bitte erneut versuchen.",
+  "requestNoLongerAvailable": "Diese Anfrage ist nicht mehr verfügbar.",
+  "openRequestsCount": "{count} offene Anfragen",
+  "@openRequestsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sortNewest": "Neueste",
+  "sortEndingSoon": "Endet bald",
+  "nearbyRequests": "Anfragen in der Nähe",
+  "nearbyRequestsHint": "Entdecke Hilfegesuche in deiner Nähe auf der Karte.",
+  "connectionsSubtitle": "Anfragen, für die du dich interessierst, und ihr Status",
+  "noConnectionsYet": "Noch keine Verbindungen",
+  "noConnectionsHint": "Wenn du bei einer Anfrage auf „Ich kann helfen\" tippst, erscheint sie hier.",
+  "chat": "Chat",
+  "statInterests": "Interessen",
+  "statHelps": "Hilfen",
+  "statRating": "Bewertung",
+  "logOut": "Abmelden",
+  "deleteAccountTitle": "Konto löschen?",
+  "deleteAccountBody": "Alle lokalen Daten und dein Demoprofil werden gelöscht. Das kann nicht rückgängig gemacht werden.",
+  "deleteMyAccount": "Mein Konto löschen",
+  "cannotBeUndone": "Das kann nicht rückgängig gemacht werden",
+  "privacyPolicy": "Datenschutz",
+  "privacySubtitle": "Wie werden deine Daten verwendet?",
+  "privacyBody": "Im Demo-Modus werden alle Daten nur auf deinem Gerät gespeichert und nie an einen Server gesendet.\n\nIm Firebase-Modus werden Daten in Google Firebase (Auth + Firestore) gespeichert. Dein Standort wird nur auf Viertel-/Bezirksebene geteilt; dein genauer Standort wird nie geteilt.",
+  "helpFaq": "Hilfe & FAQ",
+  "helpFaqSubtitle": "Häufige Fragen",
+  "helpFaqBody": "• Wie erstelle ich eine Anfrage? Nutze die Schaltfläche „Anfrage hinzufügen\" auf dem Startbildschirm.\n• Was macht „Ich kann helfen\"? Es sendet eine Verbindungsanfrage; du kannst im Tab Verbindungen chatten.\n• Wie schließe ich eine Hilfe ab? Nutze die ✓-Schaltfläche im Chat, um abzuschließen und zu bewerten.\n• Was ist der Demo-Modus? Ein serverloser Modus mit Beispieldaten; deine Daten bleiben auf deinem Gerät.",
+  "aboutApp": "Über die App",
+  "aboutBody": "Paylaş — Netzwerk für gegenseitige Hilfe\nVersion 1.0.0\n\nEine Plattform für gegenseitige Hilfe in der Nachbarschaft. Freundlichkeit wächst, wenn man sie teilt.",
+  "durationDays": "{count, plural, =1{1 Tag} other{{count} Tage}}",
+  "@durationDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newMessageTitle": "Neue Nachricht"
 }

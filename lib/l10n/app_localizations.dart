@@ -452,6 +452,660 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 day left} other{{count} days left}}'**
   String daysLeft(int count);
+
+  /// No description provided for @commonSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonSave;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get commonDelete;
+
+  /// No description provided for @commonEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get commonEdit;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// No description provided for @commonAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get commonAccept;
+
+  /// No description provided for @commonReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get commonReject;
+
+  /// No description provided for @commonComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get commonComplete;
+
+  /// No description provided for @commonGiveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Never mind'**
+  String get commonGiveUp;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullName;
+
+  /// No description provided for @enterYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get enterYourName;
+
+  /// No description provided for @location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @userFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get userFallback;
+
+  /// No description provided for @requestFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get requestFallback;
+
+  /// No description provided for @signUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get signUp;
+
+  /// No description provided for @signUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join us'**
+  String get signUpTitle;
+
+  /// No description provided for @signUpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for help, help others, earn trust.'**
+  String get signUpSubtitle;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// No description provided for @signUpFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-up failed. If Firebase is not connected, use demo mode.'**
+  String get signUpFailed;
+
+  /// No description provided for @signUpNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: if Firebase is not configured, real sign-up will not work; demo mode is always available.'**
+  String get signUpNote;
+
+  /// No description provided for @newRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new request'**
+  String get newRequestTitle;
+
+  /// No description provided for @editRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit request'**
+  String get editRequestTitle;
+
+  /// No description provided for @requestTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get requestTitleLabel;
+
+  /// No description provided for @requestDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get requestDescriptionLabel;
+
+  /// No description provided for @rewardNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'In return / thank-you note (optional)'**
+  String get rewardNoteLabel;
+
+  /// No description provided for @durationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get durationLabel;
+
+  /// No description provided for @create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get create;
+
+  /// No description provided for @enterTitleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a title and description'**
+  String get enterTitleDescription;
+
+  /// No description provided for @saveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Save error: {error}'**
+  String saveError(String error);
+
+  /// No description provided for @requestPublishedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request published'**
+  String get requestPublishedTitle;
+
+  /// No description provided for @requestPublishedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" was shared.'**
+  String requestPublishedBody(String title);
+
+  /// No description provided for @requestUpdatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request updated'**
+  String get requestUpdatedTitle;
+
+  /// No description provided for @requestUpdatedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" was updated.'**
+  String requestUpdatedBody(String title);
+
+  /// No description provided for @requestedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested by'**
+  String get requestedBy;
+
+  /// No description provided for @inReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'In return'**
+  String get inReturn;
+
+  /// No description provided for @deadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get deadline;
+
+  /// No description provided for @appTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Kindness grows when shared'**
+  String get appTagline;
+
+  /// No description provided for @communityNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Mutual Aid Network'**
+  String get communityNetwork;
+
+  /// No description provided for @completeHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the help'**
+  String get completeHelpTitle;
+
+  /// No description provided for @howWasExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your experience? Give a rating:'**
+  String get howWasExperience;
+
+  /// No description provided for @completeAndRateTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete and rate'**
+  String get completeAndRateTooltip;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @online.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get online;
+
+  /// No description provided for @noMessagesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet — write the first one'**
+  String get noMessagesYet;
+
+  /// No description provided for @writeMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message...'**
+  String get writeMessageHint;
+
+  /// No description provided for @connectionCompletedThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection completed. Thank you!'**
+  String get connectionCompletedThanks;
+
+  /// No description provided for @chatMessageSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You sent a message in the \"{title}\" chat.'**
+  String chatMessageSentBody(String title);
+
+  /// No description provided for @completedWithStarsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" was completed and rated {stars} stars.'**
+  String completedWithStarsBody(String title, int stars);
+
+  /// No description provided for @myRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get myRequests;
+
+  /// No description provided for @noRequestsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not created a request yet'**
+  String get noRequestsYet;
+
+  /// No description provided for @noRequestsYetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with \"Add request\" on the home screen.'**
+  String get noRequestsYetHint;
+
+  /// No description provided for @deleteRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this request?'**
+  String get deleteRequestTitle;
+
+  /// No description provided for @deleteRequestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" will be permanently deleted.'**
+  String deleteRequestBody(String title);
+
+  /// No description provided for @requestDeletedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request deleted'**
+  String get requestDeletedTitle;
+
+  /// No description provided for @requestDeletedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" was deleted.'**
+  String requestDeletedBody(String title);
+
+  /// No description provided for @requestClosedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request closed'**
+  String get requestClosedTitle;
+
+  /// No description provided for @requestClosedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" was closed.'**
+  String requestClosedBody(String title);
+
+  /// No description provided for @connectionAcceptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection accepted'**
+  String get connectionAcceptedTitle;
+
+  /// No description provided for @connectionRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection rejected'**
+  String get connectionRejectedTitle;
+
+  /// No description provided for @interestAcceptedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The interest was accepted, you can start chatting.'**
+  String get interestAcceptedBody;
+
+  /// No description provided for @interestRejectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The interest was rejected.'**
+  String get interestRejectedBody;
+
+  /// No description provided for @statusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get statusOpen;
+
+  /// No description provided for @statusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get statusClosed;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get statusPending;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get statusActive;
+
+  /// No description provided for @statusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get statusRejected;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get noNotifications;
+
+  /// No description provided for @noNotificationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Request and connection activity will appear here.'**
+  String get noNotificationsHint;
+
+  /// No description provided for @timeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get timeNow;
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min ago'**
+  String minutesAgo(int count);
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h ago'**
+  String hoursAgo(int count);
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} d ago'**
+  String daysAgo(int count);
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
+  /// No description provided for @locationDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Location (neighbourhood / district)'**
+  String get locationDistrict;
+
+  /// No description provided for @skillsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills / what you can offer'**
+  String get skillsLabel;
+
+  /// No description provided for @couldNotSaveRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save, please try again.'**
+  String get couldNotSaveRetry;
+
+  /// No description provided for @interestSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest sent'**
+  String get interestSentTitle;
+
+  /// No description provided for @interestSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your interest in \"{title}\" was saved. You can start chatting from the Connections tab.'**
+  String interestSentBody(String title);
+
+  /// No description provided for @interestSavedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest saved — added to the Connections tab.'**
+  String get interestSavedSnack;
+
+  /// No description provided for @interestFailedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your interest, please try again.'**
+  String get interestFailedSnack;
+
+  /// No description provided for @requestNoLongerAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is no longer available.'**
+  String get requestNoLongerAvailable;
+
+  /// No description provided for @openRequestsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} open requests'**
+  String openRequestsCount(int count);
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get sortNewest;
+
+  /// No description provided for @sortEndingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending soon'**
+  String get sortEndingSoon;
+
+  /// No description provided for @nearbyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby requests'**
+  String get nearbyRequests;
+
+  /// No description provided for @nearbyRequestsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover help requests around you on the map.'**
+  String get nearbyRequestsHint;
+
+  /// No description provided for @connectionsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests you are interested in and their status'**
+  String get connectionsSubtitle;
+
+  /// No description provided for @noConnectionsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No connections yet'**
+  String get noConnectionsYet;
+
+  /// No description provided for @noConnectionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When you tap \"I can help\" on a request, it appears here.'**
+  String get noConnectionsHint;
+
+  /// No description provided for @chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get chat;
+
+  /// No description provided for @statInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'Interests'**
+  String get statInterests;
+
+  /// No description provided for @statHelps.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps'**
+  String get statHelps;
+
+  /// No description provided for @statRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get statRating;
+
+  /// No description provided for @logOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logOut;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All local data and your demo profile will be deleted. This cannot be undone.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteMyAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteMyAccount;
+
+  /// No description provided for @cannotBeUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone'**
+  String get cannotBeUndone;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @privacySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How is your data used?'**
+  String get privacySubtitle;
+
+  /// No description provided for @privacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'In demo mode, all data is stored only on your device and never sent to a server.\n\nIn Firebase mode, data is stored in Google Firebase (Auth + Firestore). Your location is shared only at neighbourhood/district level; your exact location is never shared.'**
+  String get privacyBody;
+
+  /// No description provided for @helpFaq.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & FAQ'**
+  String get helpFaq;
+
+  /// No description provided for @helpFaqSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently asked questions'**
+  String get helpFaqSubtitle;
+
+  /// No description provided for @helpFaqBody.
+  ///
+  /// In en, this message translates to:
+  /// **'• How do I create a request? Use the \"Add request\" button on the home screen.\n• What does \"I can help\" do? It sends a connection request; you can start chatting from the Connections tab.\n• How do I complete a help? Use the ✓ button in the chat screen to complete it and give a rating.\n• What is demo mode? A serverless mode with sample data; your data stays on your device.'**
+  String get helpFaqBody;
+
+  /// No description provided for @aboutApp.
+  ///
+  /// In en, this message translates to:
+  /// **'About the app'**
+  String get aboutApp;
+
+  /// No description provided for @aboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Paylaş — Mutual Aid Network\nVersion 1.0.0\n\nA neighbourhood mutual-aid and support platform. Kindness grows when shared.'**
+  String get aboutBody;
+
+  /// No description provided for @durationDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String durationDays(int count);
+
+  /// No description provided for @newMessageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New message'**
+  String get newMessageTitle;
 }
 
 class _AppLocalizationsDelegate

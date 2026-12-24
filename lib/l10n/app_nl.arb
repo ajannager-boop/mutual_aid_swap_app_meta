@@ -72,5 +72,215 @@
         "type": "int"
       }
     }
-  }
+  },
+  "commonSave": "Opslaan",
+  "commonDelete": "Verwijderen",
+  "commonEdit": "Bewerken",
+  "commonClose": "Sluiten",
+  "commonAccept": "Accepteren",
+  "commonReject": "Afwijzen",
+  "commonComplete": "Voltooien",
+  "commonGiveUp": "Laat maar",
+  "fullName": "Volledige naam",
+  "enterYourName": "Voer je naam in",
+  "location": "Locatie",
+  "category": "Categorie",
+  "userFallback": "Gebruiker",
+  "requestFallback": "Verzoek",
+  "signUp": "Registreren",
+  "signUpTitle": "Doe mee",
+  "signUpSubtitle": "Vraag hulp, help anderen, verdien vertrouwen.",
+  "createAccount": "Account aanmaken",
+  "signUpFailed": "Registratie mislukt. Als Firebase niet is verbonden, gebruik dan de demomodus.",
+  "signUpNote": "Let op: als Firebase niet is geconfigureerd, werkt echte registratie niet; de demomodus is altijd beschikbaar.",
+  "newRequestTitle": "Nieuw verzoek maken",
+  "editRequestTitle": "Verzoek bewerken",
+  "requestTitleLabel": "Titel",
+  "requestDescriptionLabel": "Beschrijving",
+  "rewardNoteLabel": "Tegenprestatie / bedankje (optioneel)",
+  "durationLabel": "Duur",
+  "create": "Maken",
+  "enterTitleDescription": "Voer een titel en beschrijving in",
+  "saveError": "Opslagfout: {error}",
+  "@saveError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "requestPublishedTitle": "Verzoek gepubliceerd",
+  "requestPublishedBody": "\"{title}\" is gedeeld.",
+  "@requestPublishedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestUpdatedTitle": "Verzoek bijgewerkt",
+  "requestUpdatedBody": "\"{title}\" is bijgewerkt.",
+  "@requestUpdatedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestedBy": "Aangevraagd door",
+  "inReturn": "Tegenprestatie",
+  "deadline": "Deadline",
+  "appTagline": "Vriendelijkheid groeit als je deelt",
+  "communityNetwork": "Netwerk voor wederzijdse hulp",
+  "completeHelpTitle": "Hulp voltooien",
+  "howWasExperience": "Hoe was je ervaring? Geef een beoordeling:",
+  "completeAndRateTooltip": "Voltooien en beoordelen",
+  "completed": "Voltooid",
+  "online": "Online",
+  "noMessagesYet": "Nog geen berichten — schrijf het eerste",
+  "writeMessageHint": "Schrijf een bericht...",
+  "connectionCompletedThanks": "Verbinding voltooid. Bedankt!",
+  "chatMessageSentBody": "Je stuurde een bericht in de chat \"{title}\".",
+  "@chatMessageSentBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "completedWithStarsBody": "\"{title}\" is voltooid en kreeg {stars} sterren.",
+  "@completedWithStarsBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "myRequests": "Mijn verzoeken",
+  "noRequestsYet": "Je hebt nog geen verzoek gemaakt",
+  "noRequestsYetHint": "Begin met \"Verzoek toevoegen\" op het homescherm.",
+  "deleteRequestTitle": "Dit verzoek verwijderen?",
+  "deleteRequestBody": "\"{title}\" wordt permanent verwijderd.",
+  "@deleteRequestBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestDeletedTitle": "Verzoek verwijderd",
+  "requestDeletedBody": "\"{title}\" is verwijderd.",
+  "@requestDeletedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestClosedTitle": "Verzoek gesloten",
+  "requestClosedBody": "\"{title}\" is gesloten.",
+  "@requestClosedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionAcceptedTitle": "Verbinding geaccepteerd",
+  "connectionRejectedTitle": "Verbinding afgewezen",
+  "interestAcceptedBody": "De interesse is geaccepteerd, je kunt beginnen te chatten.",
+  "interestRejectedBody": "De interesse is afgewezen.",
+  "statusOpen": "Open",
+  "statusClosed": "Gesloten",
+  "statusPending": "In afwachting",
+  "statusActive": "Actief",
+  "statusRejected": "Afgewezen",
+  "notifications": "Meldingen",
+  "noNotifications": "Nog geen meldingen",
+  "noNotificationsHint": "Activiteit rond verzoeken en verbindingen verschijnt hier.",
+  "timeNow": "nu",
+  "minutesAgo": "{count} min geleden",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count} u geleden",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "{count} d geleden",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editProfile": "Profiel bewerken",
+  "locationDistrict": "Locatie (wijk / district)",
+  "skillsLabel": "Vaardigheden / wat je kunt aanbieden",
+  "couldNotSaveRetry": "Opslaan mislukt, probeer het opnieuw.",
+  "interestSentTitle": "Interesse verzonden",
+  "interestSentBody": "Je interesse in \"{title}\" is opgeslagen. Je kunt chatten via het tabblad Verbindingen.",
+  "@interestSentBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "interestSavedSnack": "Interesse opgeslagen — toegevoegd aan het tabblad Verbindingen.",
+  "interestFailedSnack": "Interesse opslaan mislukt, probeer het opnieuw.",
+  "requestNoLongerAvailable": "Dit verzoek is niet meer beschikbaar.",
+  "openRequestsCount": "{count} open verzoeken",
+  "@openRequestsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sortNewest": "Nieuwste",
+  "sortEndingSoon": "Loopt binnenkort af",
+  "nearbyRequests": "Verzoeken in de buurt",
+  "nearbyRequestsHint": "Ontdek hulpverzoeken in je buurt op de kaart.",
+  "connectionsSubtitle": "Verzoeken waarin je geïnteresseerd bent en hun status",
+  "noConnectionsYet": "Nog geen verbindingen",
+  "noConnectionsHint": "Als je bij een verzoek op \"Ik kan helpen\" tikt, verschijnt het hier.",
+  "chat": "Chat",
+  "statInterests": "Interesses",
+  "statHelps": "Hulp",
+  "statRating": "Score",
+  "logOut": "Uitloggen",
+  "deleteAccountTitle": "Account verwijderen?",
+  "deleteAccountBody": "Alle lokale gegevens en je demoprofiel worden verwijderd. Dit kan niet ongedaan worden gemaakt.",
+  "deleteMyAccount": "Mijn account verwijderen",
+  "cannotBeUndone": "Dit kan niet ongedaan worden gemaakt",
+  "privacyPolicy": "Privacybeleid",
+  "privacySubtitle": "Hoe worden je gegevens gebruikt?",
+  "privacyBody": "In de demomodus worden alle gegevens alleen op je apparaat opgeslagen en nooit naar een server gestuurd.\n\nIn Firebase-modus worden gegevens opgeslagen in Google Firebase (Auth + Firestore). Je locatie wordt alleen op wijk-/districtniveau gedeeld; je exacte locatie wordt nooit gedeeld.",
+  "helpFaq": "Hulp & FAQ",
+  "helpFaqSubtitle": "Veelgestelde vragen",
+  "helpFaqBody": "• Hoe maak ik een verzoek? Gebruik de knop \"Verzoek toevoegen\" op het homescherm.\n• Wat doet \"Ik kan helpen\"? Het stuurt een verbindingsverzoek; je kunt chatten via het tabblad Verbindingen.\n• Hoe voltooi ik hulp? Gebruik de ✓-knop in het chatscherm om af te ronden en een beoordeling te geven.\n• Wat is de demomodus? Een serverloze modus met voorbeeldgegevens; je gegevens blijven op je apparaat.",
+  "aboutApp": "Over de app",
+  "aboutBody": "Paylaş — Netwerk voor wederzijdse hulp\nVersie 1.0.0\n\nEen platform voor wederzijdse hulp in de buurt. Vriendelijkheid groeit als je deelt.",
+  "durationDays": "{count, plural, =1{1 dag} other{{count} dagen}}",
+  "@durationDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newMessageTitle": "Nieuw bericht"
 }

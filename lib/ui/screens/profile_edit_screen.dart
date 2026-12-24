@@ -4,6 +4,8 @@ import '../../core/constants.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/models/user_model.dart';
 import '../../core/providers.dart';
+import '../../l10n/app_localizations.dart';
+import '../widgets/category_style.dart';
 
 class ProfileEditScreen extends ConsumerStatefulWidget {
   const ProfileEditScreen({super.key});
@@ -54,7 +56,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
   Future<void> _save() async {
     if (_name.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Adınızı girin')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.enterYourName)),
       );
       return;
     }
@@ -84,7 +86,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Kaydedilemedi, tekrar deneyin.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.couldNotSaveRetry)),
       );
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -101,7 +103,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Profili Düzenle')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.editProfile)),
       body: !_loaded
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
@@ -111,8 +113,8 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                 children: [
                   TextField(
                     controller: _name,
-                    decoration: const InputDecoration(
-                      labelText: 'Ad Soyad',
+                    decoration: InputDecoration(
+                      labelText: AppLocalizations.of(context)!.fullName,
                       prefixIcon: Icon(Icons.person_outline_rounded),
                     ),
                   ),
@@ -120,14 +122,14 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                   TextField(
                     controller: _email,
                     keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(
-                      labelText: 'E-posta',
+                    decoration: InputDecoration(
+                      labelText: AppLocalizations.of(context)!.email,
                       prefixIcon: Icon(Icons.alternate_email_rounded),
                     ),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    'Konum (semt / ilçe)',
+                  Text(
+                    AppLocalizations.of(context)!.locationDistrict,
                     style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
@@ -139,8 +141,8 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                     onChanged: (v) => setState(() => _location = v ?? _location),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    'Beceriler / Yapabileceklerin',
+                  Text(
+                    AppLocalizations.of(context)!.skillsLabel,
                     style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
@@ -150,7 +152,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                     children: kSkillOptions.map((s) {
                       final selected = _skills.contains(s);
                       return FilterChip(
-                        label: Text(s),
+                        label: Text(localizedCategory(context, s)),
                         selected: selected,
                         onSelected: (v) => setState(() {
                           if (v) {
@@ -174,7 +176,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                               height: 20,
                               child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                             )
-                          : const Text('Kaydet'),
+                          : Text(AppLocalizations.of(context)!.commonSave),
                     ),
                   ),
                 ],

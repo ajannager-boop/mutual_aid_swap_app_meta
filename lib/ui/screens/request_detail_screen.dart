@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/models/request_model.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../widgets/category_style.dart';
 import '../widgets/decorative_pattern.dart';
 
@@ -13,7 +14,8 @@ class RequestDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = categoryStyle(request.offerCategory);
     final daysLeft = request.expiresAt.difference(DateTime.now()).inDays;
-    final daysLabel = daysLeft < 0 ? 'Süresi doldu' : '${daysLeft + 1} gün kaldı';
+    final l10n = AppLocalizations.of(context)!;
+    final daysLabel = daysLeft < 0 ? l10n.expired : l10n.daysLeft(daysLeft + 1);
     final text = AppColors.textOf(context);
     final muted = AppColors.mutedOf(context);
     final surface = AppColors.surfaceOf(context);
@@ -106,21 +108,21 @@ class RequestDetailScreen extends StatelessWidget {
                     decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(18)),
                     child: Column(
                       children: [
-                        _infoRow(Icons.person_rounded, 'İsteyen', request.ownerName, text, muted),
+                        _infoRow(Icons.person_rounded, l10n.requestedBy, request.ownerName, text, muted),
                         Divider(height: 26, color: AppColors.borderOf(context)),
-                        _infoRow(Icons.category_rounded, 'Kategori', request.offerCategory, text, muted),
+                        _infoRow(Icons.category_rounded, l10n.category, localizedCategory(context, request.offerCategory), text, muted),
                         if (request.locationLabel.isNotEmpty) ...[
                           Divider(height: 26, color: AppColors.borderOf(context)),
-                          _infoRow(Icons.location_on_outlined, 'Konum', request.locationLabel, text, muted),
+                          _infoRow(Icons.location_on_outlined, l10n.location, request.locationLabel, text, muted),
                         ],
                         if (request.rewardNote.isNotEmpty) ...[
                           Divider(height: 26, color: AppColors.borderOf(context)),
-                          _infoRow(Icons.card_giftcard_rounded, 'Karşılık', request.rewardNote, text, muted),
+                          _infoRow(Icons.card_giftcard_rounded, l10n.inReturn, request.rewardNote, text, muted),
                         ],
                         Divider(height: 26, color: AppColors.borderOf(context)),
                         _infoRow(
                           Icons.event_rounded,
-                          'Son tarih',
+                          l10n.deadline,
                           '${request.expiresAt.day}/${request.expiresAt.month}/${request.expiresAt.year}',
                           text,
                           muted,
@@ -135,7 +137,7 @@ class RequestDetailScreen extends StatelessWidget {
                     child: FilledButton.icon(
                       onPressed: () => Navigator.of(context).pop(true),
                       icon: const Icon(Icons.favorite_rounded),
-                      label: const Text('İlgileniyorum'),
+                      label: Text(l10n.iCanHelp),
                       style: FilledButton.styleFrom(
                         backgroundColor: style.color,
                         foregroundColor: Colors.white,

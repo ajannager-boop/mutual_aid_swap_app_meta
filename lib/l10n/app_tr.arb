@@ -72,5 +72,215 @@
         "type": "int"
       }
     }
-  }
+  },
+  "commonSave": "Kaydet",
+  "commonDelete": "Sil",
+  "commonEdit": "Düzenle",
+  "commonClose": "Kapat",
+  "commonAccept": "Kabul Et",
+  "commonReject": "Reddet",
+  "commonComplete": "Tamamla",
+  "commonGiveUp": "Vazgeç",
+  "fullName": "Ad Soyad",
+  "enterYourName": "Adınızı girin",
+  "location": "Konum",
+  "category": "Kategori",
+  "userFallback": "Kullanıcı",
+  "requestFallback": "İstek",
+  "signUp": "Kayıt Ol",
+  "signUpTitle": "Aramıza katıl",
+  "signUpSubtitle": "Yardım iste, yardım et, güven kazan.",
+  "createAccount": "Hesap Oluştur",
+  "signUpFailed": "Kayıt başarısız. Firebase bağlı değilse demo modunu kullanın.",
+  "signUpNote": "Not: Firebase yapılandırılmadıysa gerçek kayıt çalışmaz; demo modu her zaman kullanılabilir.",
+  "newRequestTitle": "Yeni İstek Oluştur",
+  "editRequestTitle": "İsteği Düzenle",
+  "requestTitleLabel": "Başlık",
+  "requestDescriptionLabel": "Açıklama",
+  "rewardNoteLabel": "Karşılık / teşekkür notu (opsiyonel)",
+  "durationLabel": "Süre",
+  "create": "Oluştur",
+  "enterTitleDescription": "Lütfen başlık ve açıklama girin",
+  "saveError": "Kayıt hatası: {error}",
+  "@saveError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "requestPublishedTitle": "İstek yayınlandı",
+  "requestPublishedBody": "\"{title}\" paylaşıldı.",
+  "@requestPublishedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestUpdatedTitle": "İstek güncellendi",
+  "requestUpdatedBody": "\"{title}\" güncellendi.",
+  "@requestUpdatedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestedBy": "İsteyen",
+  "inReturn": "Karşılık",
+  "deadline": "Son tarih",
+  "appTagline": "İyilik paylaştıkça çoğalır",
+  "communityNetwork": "Yardımlaşma Ağı",
+  "completeHelpTitle": "Yardımı tamamla",
+  "howWasExperience": "Deneyimin nasıldı? Puan ver:",
+  "completeAndRateTooltip": "Tamamla ve puanla",
+  "completed": "Tamamlandı",
+  "online": "Çevrimiçi",
+  "noMessagesYet": "Henüz mesaj yok — ilk mesajı sen yaz",
+  "writeMessageHint": "Mesaj yaz...",
+  "connectionCompletedThanks": "Bağlantı tamamlandı. Teşekkürler!",
+  "chatMessageSentBody": "\"{title}\" sohbetine mesaj gönderdin.",
+  "@chatMessageSentBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "completedWithStarsBody": "\"{title}\" tamamlandı ve {stars} yıldız verildi.",
+  "@completedWithStarsBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "myRequests": "İsteklerim",
+  "noRequestsYet": "Henüz istek oluşturmadın",
+  "noRequestsYetHint": "Ana sayfadaki \"İstek Ekle\" ile başlayabilirsin.",
+  "deleteRequestTitle": "İsteği sil?",
+  "deleteRequestBody": "\"{title}\" kalıcı olarak silinecek.",
+  "@deleteRequestBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestDeletedTitle": "İstek silindi",
+  "requestDeletedBody": "\"{title}\" silindi.",
+  "@requestDeletedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestClosedTitle": "İstek kapatıldı",
+  "requestClosedBody": "\"{title}\" kapatıldı.",
+  "@requestClosedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionAcceptedTitle": "Bağlantı kabul edildi",
+  "connectionRejectedTitle": "Bağlantı reddedildi",
+  "interestAcceptedBody": "İlgi kabul edildi, sohbet başlayabilir.",
+  "interestRejectedBody": "İlgi reddedildi.",
+  "statusOpen": "Açık",
+  "statusClosed": "Kapatıldı",
+  "statusPending": "Bekliyor",
+  "statusActive": "Aktif",
+  "statusRejected": "Reddedildi",
+  "notifications": "Bildirimler",
+  "noNotifications": "Henüz bildirim yok",
+  "noNotificationsHint": "İstek ve bağlantı hareketlerinde burada görünür.",
+  "timeNow": "şimdi",
+  "minutesAgo": "{count} dk önce",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count} saat önce",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "{count} gün önce",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editProfile": "Profili Düzenle",
+  "locationDistrict": "Konum (semt / ilçe)",
+  "skillsLabel": "Beceriler / Yapabileceklerin",
+  "couldNotSaveRetry": "Kaydedilemedi, tekrar deneyin.",
+  "interestSentTitle": "İlgi gönderildi",
+  "interestSentBody": "\"{title}\" için ilgi kaydedildi. Bağlantılar sekmesinden sohbete başlayabilirsin.",
+  "@interestSentBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "interestSavedSnack": "İlgi kaydedildi — Bağlantılar sekmesine eklendi.",
+  "interestFailedSnack": "İlgi kaydedilemedi, tekrar deneyin.",
+  "requestNoLongerAvailable": "İstek artık mevcut değil.",
+  "openRequestsCount": "{count} açık istek",
+  "@openRequestsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sortNewest": "En yeni",
+  "sortEndingSoon": "Süresi yakın",
+  "nearbyRequests": "Yakındaki İstekler",
+  "nearbyRequestsHint": "Haritadan çevrendeki yardım isteklerini keşfet.",
+  "connectionsSubtitle": "İlgilendiğin istekler ve durumları",
+  "noConnectionsYet": "Henüz bağlantı yok",
+  "noConnectionsHint": "Bir isteğe \"Yardım edebilirim\" deyince burada görünür.",
+  "chat": "Sohbet",
+  "statInterests": "İlgi",
+  "statHelps": "Yardım",
+  "statRating": "Puan",
+  "logOut": "Çıkış Yap",
+  "deleteAccountTitle": "Hesabı sil?",
+  "deleteAccountBody": "Tüm yerel veriler ve demo profili silinecek. Bu işlem geri alınamaz.",
+  "deleteMyAccount": "Hesabımı Sil",
+  "cannotBeUndone": "Bu işlem geri alınamaz",
+  "privacyPolicy": "Gizlilik Politikası",
+  "privacySubtitle": "Verileriniz nasıl kullanılıyor?",
+  "privacyBody": "Demo modunda tüm veriler yalnızca cihazınızda saklanır ve sunucuya gönderilmez.\n\nFirebase modunda veriler Google Firebase (Auth + Firestore) altyapısında saklanır. Konumunuz yalnızca semt/ilçe düzeyinde paylaşılır; kesin konumunuz kimseyle paylaşılmaz.",
+  "helpFaq": "Yardım & SSS",
+  "helpFaqSubtitle": "Sıkça sorulan sorular",
+  "helpFaqBody": "• Nasıl istek oluştururum? Ana sayfadaki \"İstek Ekle\" butonunu kullan.\n• \"Yardım edebilirim\" ne yapar? İsteğe bağlantı isteği gönderir; Bağlantılar sekmesinden sohbete başlayabilirsin.\n• Yardımı nasıl tamamlarım? Sohbet ekranındaki ✓ butonuyla tamamlayıp puan verebilirsin.\n• Demo modu nedir? Sunucusuz çalışan örnek veri modudur; veriler cihazında saklanır.",
+  "aboutApp": "Uygulama Hakkında",
+  "aboutBody": "Paylaş — Yardımlaşma Ağı\nSürüm 1.0.0\n\nKomşular arası yardımlaşma ve karşılıklı destek platformu. İyilik paylaştıkça çoğalır.",
+  "durationDays": "{count, plural, =1{1 gün} other{{count} gün}}",
+  "@durationDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newMessageTitle": "Yeni mesaj"
 }

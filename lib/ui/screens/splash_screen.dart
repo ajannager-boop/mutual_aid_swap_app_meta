@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/decorative_pattern.dart';
 import 'home_screen.dart';
@@ -77,7 +78,7 @@ class _SplashScreenState extends State<SplashScreen> {
               bottom: 44,
               child: Center(
                 child: Text(
-                  'İyilik paylaştıkça çoğalır',
+                  AppLocalizations.of(context)!.appTagline,
                   style: TextStyle(
                     color: Colors.white.withOpacity(0.85),
                     fontSize: 13,

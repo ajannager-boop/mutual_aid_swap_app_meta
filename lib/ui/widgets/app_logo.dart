@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Özel çizim marka ikonu (kalp formu).
 class BrandMark extends StatelessWidget {
@@ -103,7 +104,7 @@ class AppLogo extends StatelessWidget {
               ),
             ),
             Text(
-              'Yardımlaşma Ağı',
+              AppLocalizations.of(context)!.communityNetwork,
               style: TextStyle(
                 fontSize: size * 0.2,
                 color: textColor.withOpacity(0.85),

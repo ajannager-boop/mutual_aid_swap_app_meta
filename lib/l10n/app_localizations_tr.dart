@@ -201,4 +201,376 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get commonSave => 'Kaydet';
+
+  @override
+  String get commonDelete => 'Sil';
+
+  @override
+  String get commonEdit => 'Düzenle';
+
+  @override
+  String get commonClose => 'Kapat';
+
+  @override
+  String get commonAccept => 'Kabul Et';
+
+  @override
+  String get commonReject => 'Reddet';
+
+  @override
+  String get commonComplete => 'Tamamla';
+
+  @override
+  String get commonGiveUp => 'Vazgeç';
+
+  @override
+  String get fullName => 'Ad Soyad';
+
+  @override
+  String get enterYourName => 'Adınızı girin';
+
+  @override
+  String get location => 'Konum';
+
+  @override
+  String get category => 'Kategori';
+
+  @override
+  String get userFallback => 'Kullanıcı';
+
+  @override
+  String get requestFallback => 'İstek';
+
+  @override
+  String get signUp => 'Kayıt Ol';
+
+  @override
+  String get signUpTitle => 'Aramıza katıl';
+
+  @override
+  String get signUpSubtitle => 'Yardım iste, yardım et, güven kazan.';
+
+  @override
+  String get createAccount => 'Hesap Oluştur';
+
+  @override
+  String get signUpFailed =>
+      'Kayıt başarısız. Firebase bağlı değilse demo modunu kullanın.';
+
+  @override
+  String get signUpNote =>
+      'Not: Firebase yapılandırılmadıysa gerçek kayıt çalışmaz; demo modu her zaman kullanılabilir.';
+
+  @override
+  String get newRequestTitle => 'Yeni İstek Oluştur';
+
+  @override
+  String get editRequestTitle => 'İsteği Düzenle';
+
+  @override
+  String get requestTitleLabel => 'Başlık';
+
+  @override
+  String get requestDescriptionLabel => 'Açıklama';
+
+  @override
+  String get rewardNoteLabel => 'Karşılık / teşekkür notu (opsiyonel)';
+
+  @override
+  String get durationLabel => 'Süre';
+
+  @override
+  String get create => 'Oluştur';
+
+  @override
+  String get enterTitleDescription => 'Lütfen başlık ve açıklama girin';
+
+  @override
+  String saveError(String error) {
+    return 'Kayıt hatası: $error';
+  }
+
+  @override
+  String get requestPublishedTitle => 'İstek yayınlandı';
+
+  @override
+  String requestPublishedBody(String title) {
+    return '\"$title\" paylaşıldı.';
+  }
+
+  @override
+  String get requestUpdatedTitle => 'İstek güncellendi';
+
+  @override
+  String requestUpdatedBody(String title) {
+    return '\"$title\" güncellendi.';
+  }
+
+  @override
+  String get requestedBy => 'İsteyen';
+
+  @override
+  String get inReturn => 'Karşılık';
+
+  @override
+  String get deadline => 'Son tarih';
+
+  @override
+  String get appTagline => 'İyilik paylaştıkça çoğalır';
+
+  @override
+  String get communityNetwork => 'Yardımlaşma Ağı';
+
+  @override
+  String get completeHelpTitle => 'Yardımı tamamla';
+
+  @override
+  String get howWasExperience => 'Deneyimin nasıldı? Puan ver:';
+
+  @override
+  String get completeAndRateTooltip => 'Tamamla ve puanla';
+
+  @override
+  String get completed => 'Tamamlandı';
+
+  @override
+  String get online => 'Çevrimiçi';
+
+  @override
+  String get noMessagesYet => 'Henüz mesaj yok — ilk mesajı sen yaz';
+
+  @override
+  String get writeMessageHint => 'Mesaj yaz...';
+
+  @override
+  String get connectionCompletedThanks => 'Bağlantı tamamlandı. Teşekkürler!';
+
+  @override
+  String chatMessageSentBody(String title) {
+    return '\"$title\" sohbetine mesaj gönderdin.';
+  }
+
+  @override
+  String completedWithStarsBody(String title, int stars) {
+    return '\"$title\" tamamlandı ve $stars yıldız verildi.';
+  }
+
+  @override
+  String get myRequests => 'İsteklerim';
+
+  @override
+  String get noRequestsYet => 'Henüz istek oluşturmadın';
+
+  @override
+  String get noRequestsYetHint =>
+      'Ana sayfadaki \"İstek Ekle\" ile başlayabilirsin.';
+
+  @override
+  String get deleteRequestTitle => 'İsteği sil?';
+
+  @override
+  String deleteRequestBody(String title) {
+    return '\"$title\" kalıcı olarak silinecek.';
+  }
+
+  @override
+  String get requestDeletedTitle => 'İstek silindi';
+
+  @override
+  String requestDeletedBody(String title) {
+    return '\"$title\" silindi.';
+  }
+
+  @override
+  String get requestClosedTitle => 'İstek kapatıldı';
+
+  @override
+  String requestClosedBody(String title) {
+    return '\"$title\" kapatıldı.';
+  }
+
+  @override
+  String get connectionAcceptedTitle => 'Bağlantı kabul edildi';
+
+  @override
+  String get connectionRejectedTitle => 'Bağlantı reddedildi';
+
+  @override
+  String get interestAcceptedBody => 'İlgi kabul edildi, sohbet başlayabilir.';
+
+  @override
+  String get interestRejectedBody => 'İlgi reddedildi.';
+
+  @override
+  String get statusOpen => 'Açık';
+
+  @override
+  String get statusClosed => 'Kapatıldı';
+
+  @override
+  String get statusPending => 'Bekliyor';
+
+  @override
+  String get statusActive => 'Aktif';
+
+  @override
+  String get statusRejected => 'Reddedildi';
+
+  @override
+  String get notifications => 'Bildirimler';
+
+  @override
+  String get noNotifications => 'Henüz bildirim yok';
+
+  @override
+  String get noNotificationsHint =>
+      'İstek ve bağlantı hareketlerinde burada görünür.';
+
+  @override
+  String get timeNow => 'şimdi';
+
+  @override
+  String minutesAgo(int count) {
+    return '$count dk önce';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    return '$count saat önce';
+  }
+
+  @override
+  String daysAgo(int count) {
+    return '$count gün önce';
+  }
+
+  @override
+  String get editProfile => 'Profili Düzenle';
+
+  @override
+  String get locationDistrict => 'Konum (semt / ilçe)';
+
+  @override
+  String get skillsLabel => 'Beceriler / Yapabileceklerin';
+
+  @override
+  String get couldNotSaveRetry => 'Kaydedilemedi, tekrar deneyin.';
+
+  @override
+  String get interestSentTitle => 'İlgi gönderildi';
+
+  @override
+  String interestSentBody(String title) {
+    return '\"$title\" için ilgi kaydedildi. Bağlantılar sekmesinden sohbete başlayabilirsin.';
+  }
+
+  @override
+  String get interestSavedSnack =>
+      'İlgi kaydedildi — Bağlantılar sekmesine eklendi.';
+
+  @override
+  String get interestFailedSnack => 'İlgi kaydedilemedi, tekrar deneyin.';
+
+  @override
+  String get requestNoLongerAvailable => 'İstek artık mevcut değil.';
+
+  @override
+  String openRequestsCount(int count) {
+    return '$count açık istek';
+  }
+
+  @override
+  String get sortNewest => 'En yeni';
+
+  @override
+  String get sortEndingSoon => 'Süresi yakın';
+
+  @override
+  String get nearbyRequests => 'Yakındaki İstekler';
+
+  @override
+  String get nearbyRequestsHint =>
+      'Haritadan çevrendeki yardım isteklerini keşfet.';
+
+  @override
+  String get connectionsSubtitle => 'İlgilendiğin istekler ve durumları';
+
+  @override
+  String get noConnectionsYet => 'Henüz bağlantı yok';
+
+  @override
+  String get noConnectionsHint =>
+      'Bir isteğe \"Yardım edebilirim\" deyince burada görünür.';
+
+  @override
+  String get chat => 'Sohbet';
+
+  @override
+  String get statInterests => 'İlgi';
+
+  @override
+  String get statHelps => 'Yardım';
+
+  @override
+  String get statRating => 'Puan';
+
+  @override
+  String get logOut => 'Çıkış Yap';
+
+  @override
+  String get deleteAccountTitle => 'Hesabı sil?';
+
+  @override
+  String get deleteAccountBody =>
+      'Tüm yerel veriler ve demo profili silinecek. Bu işlem geri alınamaz.';
+
+  @override
+  String get deleteMyAccount => 'Hesabımı Sil';
+
+  @override
+  String get cannotBeUndone => 'Bu işlem geri alınamaz';
+
+  @override
+  String get privacyPolicy => 'Gizlilik Politikası';
+
+  @override
+  String get privacySubtitle => 'Verileriniz nasıl kullanılıyor?';
+
+  @override
+  String get privacyBody =>
+      'Demo modunda tüm veriler yalnızca cihazınızda saklanır ve sunucuya gönderilmez.\n\nFirebase modunda veriler Google Firebase (Auth + Firestore) altyapısında saklanır. Konumunuz yalnızca semt/ilçe düzeyinde paylaşılır; kesin konumunuz kimseyle paylaşılmaz.';
+
+  @override
+  String get helpFaq => 'Yardım & SSS';
+
+  @override
+  String get helpFaqSubtitle => 'Sıkça sorulan sorular';
+
+  @override
+  String get helpFaqBody =>
+      '• Nasıl istek oluştururum? Ana sayfadaki \"İstek Ekle\" butonunu kullan.\n• \"Yardım edebilirim\" ne yapar? İsteğe bağlantı isteği gönderir; Bağlantılar sekmesinden sohbete başlayabilirsin.\n• Yardımı nasıl tamamlarım? Sohbet ekranındaki ✓ butonuyla tamamlayıp puan verebilirsin.\n• Demo modu nedir? Sunucusuz çalışan örnek veri modudur; veriler cihazında saklanır.';
+
+  @override
+  String get aboutApp => 'Uygulama Hakkında';
+
+  @override
+  String get aboutBody =>
+      'Paylaş — Yardımlaşma Ağı\nSürüm 1.0.0\n\nKomşular arası yardımlaşma ve karşılıklı destek platformu. İyilik paylaştıkça çoğalır.';
+
+  @override
+  String durationDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün',
+      one: '1 gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newMessageTitle => 'Yeni mesaj';
 }

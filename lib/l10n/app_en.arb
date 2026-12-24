@@ -72,5 +72,215 @@
         "type": "int"
       }
     }
-  }
+  },
+  "commonSave": "Save",
+  "commonDelete": "Delete",
+  "commonEdit": "Edit",
+  "commonClose": "Close",
+  "commonAccept": "Accept",
+  "commonReject": "Reject",
+  "commonComplete": "Complete",
+  "commonGiveUp": "Never mind",
+  "fullName": "Full name",
+  "enterYourName": "Enter your name",
+  "location": "Location",
+  "category": "Category",
+  "userFallback": "User",
+  "requestFallback": "Request",
+  "signUp": "Sign up",
+  "signUpTitle": "Join us",
+  "signUpSubtitle": "Ask for help, help others, earn trust.",
+  "createAccount": "Create account",
+  "signUpFailed": "Sign-up failed. If Firebase is not connected, use demo mode.",
+  "signUpNote": "Note: if Firebase is not configured, real sign-up will not work; demo mode is always available.",
+  "newRequestTitle": "Create a new request",
+  "editRequestTitle": "Edit request",
+  "requestTitleLabel": "Title",
+  "requestDescriptionLabel": "Description",
+  "rewardNoteLabel": "In return / thank-you note (optional)",
+  "durationLabel": "Duration",
+  "create": "Create",
+  "enterTitleDescription": "Please enter a title and description",
+  "saveError": "Save error: {error}",
+  "@saveError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "requestPublishedTitle": "Request published",
+  "requestPublishedBody": "\"{title}\" was shared.",
+  "@requestPublishedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestUpdatedTitle": "Request updated",
+  "requestUpdatedBody": "\"{title}\" was updated.",
+  "@requestUpdatedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestedBy": "Requested by",
+  "inReturn": "In return",
+  "deadline": "Deadline",
+  "appTagline": "Kindness grows when shared",
+  "communityNetwork": "Mutual Aid Network",
+  "completeHelpTitle": "Complete the help",
+  "howWasExperience": "How was your experience? Give a rating:",
+  "completeAndRateTooltip": "Complete and rate",
+  "completed": "Completed",
+  "online": "Online",
+  "noMessagesYet": "No messages yet — write the first one",
+  "writeMessageHint": "Write a message...",
+  "connectionCompletedThanks": "Connection completed. Thank you!",
+  "chatMessageSentBody": "You sent a message in the \"{title}\" chat.",
+  "@chatMessageSentBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "completedWithStarsBody": "\"{title}\" was completed and rated {stars} stars.",
+  "@completedWithStarsBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "myRequests": "My requests",
+  "noRequestsYet": "You have not created a request yet",
+  "noRequestsYetHint": "Start with \"Add request\" on the home screen.",
+  "deleteRequestTitle": "Delete this request?",
+  "deleteRequestBody": "\"{title}\" will be permanently deleted.",
+  "@deleteRequestBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestDeletedTitle": "Request deleted",
+  "requestDeletedBody": "\"{title}\" was deleted.",
+  "@requestDeletedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "requestClosedTitle": "Request closed",
+  "requestClosedBody": "\"{title}\" was closed.",
+  "@requestClosedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionAcceptedTitle": "Connection accepted",
+  "connectionRejectedTitle": "Connection rejected",
+  "interestAcceptedBody": "The interest was accepted, you can start chatting.",
+  "interestRejectedBody": "The interest was rejected.",
+  "statusOpen": "Open",
+  "statusClosed": "Closed",
+  "statusPending": "Pending",
+  "statusActive": "Active",
+  "statusRejected": "Rejected",
+  "notifications": "Notifications",
+  "noNotifications": "No notifications yet",
+  "noNotificationsHint": "Request and connection activity will appear here.",
+  "timeNow": "now",
+  "minutesAgo": "{count} min ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count} h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "{count} d ago",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editProfile": "Edit profile",
+  "locationDistrict": "Location (neighbourhood / district)",
+  "skillsLabel": "Skills / what you can offer",
+  "couldNotSaveRetry": "Could not save, please try again.",
+  "interestSentTitle": "Interest sent",
+  "interestSentBody": "Your interest in \"{title}\" was saved. You can start chatting from the Connections tab.",
+  "@interestSentBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "interestSavedSnack": "Interest saved — added to the Connections tab.",
+  "interestFailedSnack": "Could not save your interest, please try again.",
+  "requestNoLongerAvailable": "This request is no longer available.",
+  "openRequestsCount": "{count} open requests",
+  "@openRequestsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sortNewest": "Newest",
+  "sortEndingSoon": "Ending soon",
+  "nearbyRequests": "Nearby requests",
+  "nearbyRequestsHint": "Discover help requests around you on the map.",
+  "connectionsSubtitle": "Requests you are interested in and their status",
+  "noConnectionsYet": "No connections yet",
+  "noConnectionsHint": "When you tap \"I can help\" on a request, it appears here.",
+  "chat": "Chat",
+  "statInterests": "Interests",
+  "statHelps": "Helps",
+  "statRating": "Rating",
+  "logOut": "Log out",
+  "deleteAccountTitle": "Delete account?",
+  "deleteAccountBody": "All local data and your demo profile will be deleted. This cannot be undone.",
+  "deleteMyAccount": "Delete my account",
+  "cannotBeUndone": "This cannot be undone",
+  "privacyPolicy": "Privacy policy",
+  "privacySubtitle": "How is your data used?",
+  "privacyBody": "In demo mode, all data is stored only on your device and never sent to a server.\n\nIn Firebase mode, data is stored in Google Firebase (Auth + Firestore). Your location is shared only at neighbourhood/district level; your exact location is never shared.",
+  "helpFaq": "Help & FAQ",
+  "helpFaqSubtitle": "Frequently asked questions",
+  "helpFaqBody": "• How do I create a request? Use the \"Add request\" button on the home screen.\n• What does \"I can help\" do? It sends a connection request; you can start chatting from the Connections tab.\n• How do I complete a help? Use the ✓ button in the chat screen to complete it and give a rating.\n• What is demo mode? A serverless mode with sample data; your data stays on your device.",
+  "aboutApp": "About the app",
+  "aboutBody": "Paylaş — Mutual Aid Network\nVersion 1.0.0\n\nA neighbourhood mutual-aid and support platform. Kindness grows when shared.",
+  "durationDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@durationDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newMessageTitle": "New message"
 }
