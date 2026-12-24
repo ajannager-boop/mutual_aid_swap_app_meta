@@ -1,23 +1,7 @@
-const List<String> kDistricts = [
-  'Kadıköy',
-  'Beşiktaş',
-  'Ataşehir',
-  'Üsküdar',
-  'Bakırköy',
-  'Şişli',
-  'Maltepe',
-  'Diğer',
-];
+import 'categories.dart';
 
-const List<String> kSkillOptions = [
-  'Yemek',
-  'Temizlik',
-  'El İşi',
-  'Tamir',
-  'Ders',
-  'Alışveriş',
-  'Bakım',
-  'Diğer',
-];
+/// Skill options share the category codes: what you can offer uses the
+/// same vocabulary as what people request, so matching stays trivial.
+const List<String> kSkillOptions = kCategoryCodes;
 
 const List<int> kValidDayOptions = [3, 7, 14];

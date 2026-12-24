@@ -11,6 +11,10 @@ abstract class RequestRepository {
     required String offerCategory,
     required int validDays,
     String locationLabel = '',
+    String countryCode = '',
+    String city = '',
+    double? latitude,
+    double? longitude,
     String rewardNote = '',
   });
 

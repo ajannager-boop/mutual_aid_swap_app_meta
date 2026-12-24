@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/models/request_model.dart';
+import '../../core/places.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -20,7 +21,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
   late final TextEditingController _desc;
   late final TextEditingController _reward;
   late String _category;
-  late String _location;
+  late Place _place;
   late int _validDays;
   bool _busy = false;
 
@@ -32,9 +33,13 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
     _desc = TextEditingController(text: e?.description ?? '');
     _reward = TextEditingController(text: e?.rewardNote ?? '');
     _category = e?.offerCategory ?? kCategories.first;
-    _location = (e != null && e.locationLabel.isNotEmpty)
-        ? e.locationLabel
-        : DemoStore.instance.profileLocation;
+    _place = placeOrDefault(
+      (e != null && e.city.isNotEmpty)
+          ? e.city
+          : (e?.locationLabel.isNotEmpty ?? false)
+              ? e!.locationLabel
+              : DemoStore.instance.profileCity,
+    );
     _validDays = 7;
   }
 
@@ -70,7 +75,11 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           title: _title.text.trim(),
           description: _desc.text.trim(),
           offerCategory: _category,
-          locationLabel: _location,
+          locationLabel: _place.city,
+          countryCode: _place.countryCode,
+          city: _place.city,
+          latitude: _place.latitude,
+          longitude: _place.longitude,
           rewardNote: _reward.text.trim(),
           expiresAt: DateTime.now().add(Duration(days: _validDays)),
         ));
@@ -83,7 +92,11 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           description: _desc.text.trim(),
           offerCategory: _category,
           validDays: _validDays,
-          locationLabel: _location,
+          locationLabel: _place.city,
+          countryCode: _place.countryCode,
+          city: _place.city,
+          latitude: _place.latitude,
+          longitude: _place.longitude,
           rewardNote: _reward.text.trim(),
         );
         store.addNotification(l10n.requestPublishedTitle, l10n.requestPublishedBody(_title.text.trim()));
@@ -202,15 +215,16 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                 children: [
                   Expanded(
                     child: DropdownButtonFormField<String>(
-                      initialValue: kDistricts.contains(_location) ? _location : 'Diğer',
+                      initialValue: _place.id,
                       decoration: InputDecoration(
                         labelText: AppLocalizations.of(context)!.location,
                         prefixIcon: Icon(Icons.location_on_outlined, color: AppColors.textMuted),
                       ),
-                      items: kDistricts
-                          .map((d) => DropdownMenuItem(value: d, child: Text(d)))
+                      items: kPlaces
+                          .map((p) => DropdownMenuItem(value: p.id, child: Text(p.label)))
                           .toList(),
-                      onChanged: (v) => setState(() => _location = v ?? _location),
+                      onChanged: (v) => setState(
+                          () => _place = placeById(v) ?? _place),
                     ),
                   ),
                   const SizedBox(width: 10),

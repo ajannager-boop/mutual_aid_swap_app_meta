@@ -39,7 +39,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _searchController = TextEditingController();
   bool _loading = true;
   int _tab = 0;
-  String _category = 'Tümü';
+  String _category = 'all';
   String _query = '';
   String _sort = 'new';
   Timer? _debounce;
@@ -128,13 +128,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   List<RequestModel> _filteredRequests() {
     final list = _openRequests.where((r) {
       final matchesCategory =
-          _category == 'Tümü' || r.offerCategory == _category;
+          _category == 'all' || r.offerCategory == _category;
       final matchesQuery = _query.isEmpty ||
           r.title.toLowerCase().contains(_query) ||
           r.description.toLowerCase().contains(_query);
       final matchesNearby = !_nearby ||
-          r.locationLabel.isEmpty ||
-          r.locationLabel == _profile.locationLabel;
+          (r.city.isNotEmpty && _profile.city.isNotEmpty
+              ? r.city == _profile.city
+              : r.locationLabel.isEmpty ||
+                  r.locationLabel == _profile.locationLabel);
       return matchesCategory && matchesQuery && matchesNearby;
     }).toList();
     list.sort((a, b) => _sort == 'soon'
@@ -535,7 +537,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Widget _buildCategoryChips() {
-    final cats = ['Tümü', ...kCategories];
+    final cats = ['all', ...kCategories];
     final surface = AppColors.surfaceOf(context);
     final text = AppColors.textOf(context);
     final border = AppColors.borderOf(context);
@@ -560,7 +562,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               child: Row(
                 children: [
-                  if (c != 'Tümü') ...[
+                  if (c != 'all') ...[
                     Icon(categoryStyle(c).icon, size: 16, color: selected ? Colors.white : categoryStyle(c).color),
                     const SizedBox(width: 6),
                   ],
@@ -718,7 +720,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   Widget _connectionCard(ApplicationModel app) {
     final req = _requestById(app.requestId);
-    final style = categoryStyle(req?.offerCategory ?? 'Diğer');
+    final style = categoryStyle(req?.offerCategory ?? 'other');
     final text = AppColors.textOf(context);
     final muted = AppColors.mutedOf(context);
     final surface = AppColors.surfaceOf(context);

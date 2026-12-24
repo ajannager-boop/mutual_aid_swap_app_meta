@@ -21,7 +21,7 @@ void main() {
       final parsed = RequestModel.fromJson(r.toJson(), id: 'r1');
       expect(parsed.id, 'r1');
       expect(parsed.title, 'Çorba');
-      expect(parsed.offerCategory, 'Yemek');
+      expect(parsed.offerCategory, 'food'); // legacy name normalized to code
       expect(parsed.locationLabel, 'Kadıköy');
       expect(parsed.rewardNote, 'Kurabiye');
       expect(parsed.status, 'open');
@@ -55,7 +55,7 @@ void main() {
       );
       final parsed = UserModel.fromJson(u.toJson(), uid: 'u1');
       expect(parsed.name, 'Ali');
-      expect(parsed.skills, ['Tamir']);
+      expect(parsed.skills, ['repair']); // legacy skill name normalized to code
       final updated = parsed.copyWith(rating: 4.5);
       expect(updated.rating, 4.5);
     });

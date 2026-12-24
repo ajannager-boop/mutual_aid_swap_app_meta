@@ -1,3 +1,5 @@
+import '../categories.dart';
+
 class RequestModel {
   final String id;
   final String ownerId;
@@ -6,7 +8,11 @@ class RequestModel {
   final String description;
   final String offerCategory;
   final String status; // open | accepted | completed | expired
-  final String locationLabel;
+  final String locationLabel; // display city name
+  final String countryCode; // ISO alpha-2, '' if unknown
+  final String city;
+  final double? latitude;
+  final double? longitude;
   final String rewardNote;
   final DateTime createdAt;
   final DateTime expiresAt;
@@ -17,13 +23,18 @@ class RequestModel {
     this.ownerName = 'Demo Kullanıcı',
     required this.title,
     required this.description,
-    required this.offerCategory,
+    required String offerCategory,
     this.status = 'open',
     this.locationLabel = '',
+    this.countryCode = '',
+    this.city = '',
+    this.latitude,
+    this.longitude,
     this.rewardNote = '',
     DateTime? createdAt,
     required this.expiresAt,
-  }) : createdAt = createdAt ?? DateTime.now();
+  })  : offerCategory = categoryCode(offerCategory),
+        createdAt = createdAt ?? DateTime.now();
 
   bool get isOpen => status == 'open';
   bool get isExpired => expiresAt.isBefore(DateTime.now());
@@ -38,6 +49,10 @@ class RequestModel {
     String? offerCategory,
     String? status,
     String? locationLabel,
+    String? countryCode,
+    String? city,
+    double? latitude,
+    double? longitude,
     String? rewardNote,
     DateTime? createdAt,
     DateTime? expiresAt,
@@ -51,6 +66,10 @@ class RequestModel {
       offerCategory: offerCategory ?? this.offerCategory,
       status: status ?? this.status,
       locationLabel: locationLabel ?? this.locationLabel,
+      countryCode: countryCode ?? this.countryCode,
+      city: city ?? this.city,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
       rewardNote: rewardNote ?? this.rewardNote,
       createdAt: createdAt ?? this.createdAt,
       expiresAt: expiresAt ?? this.expiresAt,
@@ -66,6 +85,10 @@ class RequestModel {
         'offerCategory': offerCategory,
         'status': status,
         'locationLabel': locationLabel,
+        'countryCode': countryCode,
+        'city': city,
+        'latitude': latitude,
+        'longitude': longitude,
         'rewardNote': rewardNote,
         'createdAt': createdAt.toIso8601String(),
         'expiresAt': expiresAt.toIso8601String(),
@@ -78,9 +101,13 @@ class RequestModel {
       ownerName: (json['ownerName'] ?? 'Demo Kullanıcı').toString(),
       title: (json['title'] ?? '').toString(),
       description: (json['description'] ?? '').toString(),
-      offerCategory: (json['offerCategory'] ?? 'Diğer').toString(),
+      offerCategory: (json['offerCategory'] ?? 'other').toString(),
       status: (json['status'] ?? 'open').toString(),
       locationLabel: (json['locationLabel'] ?? '').toString(),
+      countryCode: (json['countryCode'] ?? '').toString(),
+      city: (json['city'] ?? '').toString(),
+      latitude: (json['latitude'] is num) ? (json['latitude'] as num).toDouble() : null,
+      longitude: (json['longitude'] is num) ? (json['longitude'] as num).toDouble() : null,
       rewardNote: (json['rewardNote'] ?? '').toString(),
       createdAt: _parseDate(json['createdAt']),
       expiresAt: _parseDate(json['expiresAt']),

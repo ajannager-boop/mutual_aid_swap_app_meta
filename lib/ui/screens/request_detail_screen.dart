@@ -113,7 +113,15 @@ class RequestDetailScreen extends StatelessWidget {
                         _infoRow(Icons.category_rounded, l10n.category, localizedCategory(context, request.offerCategory), text, muted),
                         if (request.locationLabel.isNotEmpty) ...[
                           Divider(height: 26, color: AppColors.borderOf(context)),
-                          _infoRow(Icons.location_on_outlined, l10n.location, request.locationLabel, text, muted),
+                          _infoRow(
+                            Icons.location_on_outlined,
+                            l10n.location,
+                            request.countryCode.isEmpty
+                                ? request.locationLabel
+                                : '${request.locationLabel}, ${request.countryCode}',
+                            text,
+                            muted,
+                          ),
                         ],
                         if (request.rewardNote.isNotEmpty) ...[
                           Divider(height: 26, color: AppColors.borderOf(context)),

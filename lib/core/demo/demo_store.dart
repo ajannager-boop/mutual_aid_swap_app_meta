@@ -3,12 +3,14 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../categories.dart';
 import '../models/application_model.dart';
 import '../models/message_model.dart';
 import '../models/notification_model.dart';
 import '../models/request_model.dart';
 import '../models/reward_model.dart';
 import '../models/user_model.dart';
+import '../places.dart';
 
 export '../models/notification_model.dart';
 
@@ -29,7 +31,11 @@ class DemoStore {
 
   String profileName = 'Demo Kullanıcı';
   String profileEmail = 'demo@paylas.app';
-  String profileLocation = 'Kadıköy';
+  String profileLocation = 'Eindhoven';
+  String profileCountryCode = 'NL';
+  String profileCity = 'Eindhoven';
+  double? profileLatitude = 51.4416;
+  double? profileLongitude = 5.4697;
   List<String> profileSkills = [];
 
   final List<RequestModel> requests = [];
@@ -59,8 +65,24 @@ class DemoStore {
         profileName = (map['name'] ?? profileName).toString();
         profileEmail = (map['email'] ?? profileEmail).toString();
         profileLocation = (map['locationLabel'] ?? profileLocation).toString();
+        profileCountryCode = (map['countryCode'] ?? '').toString();
+        profileCity = (map['city'] ?? '').toString();
+        profileLatitude =
+            (map['latitude'] is num) ? (map['latitude'] as num).toDouble() : null;
+        profileLongitude =
+            (map['longitude'] is num) ? (map['longitude'] as num).toDouble() : null;
+        // Migrate legacy district labels / Turkish skill names to codes.
+        final legacyPlace = placeByLabel(profileLocation);
+        if (legacyPlace != null && profileCity.isEmpty) {
+          profileLocation = legacyPlace.city;
+          profileCountryCode = legacyPlace.countryCode;
+          profileCity = legacyPlace.city;
+          profileLatitude = legacyPlace.latitude;
+          profileLongitude = legacyPlace.longitude;
+        }
         profileSkills = (map['skills'] as List<dynamic>? ?? const [])
-            .map((e) => e.toString())
+            .map((e) => categoryCode(e.toString()))
+            .toSet()
             .toList();
       } catch (_) {}
     }
@@ -142,6 +164,10 @@ class DemoStore {
         'name': profileName,
         'email': profileEmail,
         'locationLabel': profileLocation,
+        'countryCode': profileCountryCode,
+        'city': profileCity,
+        'latitude': profileLatitude,
+        'longitude': profileLongitude,
         'skills': profileSkills,
       }));
 
@@ -175,6 +201,10 @@ class DemoStore {
       email: profileEmail,
       skills: List<String>.from(profileSkills),
       locationLabel: profileLocation,
+      countryCode: profileCountryCode,
+      city: profileCity,
+      latitude: profileLatitude,
+      longitude: profileLongitude,
       rating: ratingFor(uid),
       helpGiven: applications
           .where((a) => a.applicantId == uid && a.status == 'completed')
@@ -189,12 +219,20 @@ class DemoStore {
     required String name,
     required String email,
     required String locationLabel,
+    String countryCode = '',
+    String city = '',
+    double? latitude,
+    double? longitude,
     required List<String> skills,
   }) {
     profileName = name;
     profileEmail = email;
     profileLocation = locationLabel;
-    profileSkills = List<String>.from(skills);
+    profileCountryCode = countryCode;
+    profileCity = city;
+    profileLatitude = latitude;
+    profileLongitude = longitude;
+    profileSkills = skills.map(categoryCode).toSet().toList();
     _persistProfile();
     _notify();
   }
@@ -211,6 +249,10 @@ class DemoStore {
     required String offerCategory,
     required int validDays,
     String locationLabel = '',
+    String countryCode = '',
+    String city = '',
+    double? latitude,
+    double? longitude,
     String rewardNote = '',
   }) {
     final now = DateTime.now();
@@ -222,6 +264,10 @@ class DemoStore {
       description: description,
       offerCategory: offerCategory,
       locationLabel: locationLabel,
+      countryCode: countryCode,
+      city: city,
+      latitude: latitude,
+      longitude: longitude,
       rewardNote: rewardNote,
       createdAt: now,
       expiresAt: now.add(Duration(days: validDays)),
@@ -267,8 +313,12 @@ class DemoStore {
         ownerName: 'Ayşe K.',
         title: 'Sıcak çorba ihtiyacım var',
         description: 'Akşam yemeği için sıcak çorba yapabilecek biri arıyorum.',
-        offerCategory: 'Yemek',
-        locationLabel: 'Kadıköy',
+        offerCategory: 'food',
+        locationLabel: 'Istanbul',
+        countryCode: 'TR',
+        city: 'Istanbul',
+        latitude: 41.0082,
+        longitude: 28.9784,
         rewardNote: 'Karşılığında ev yapımı kurabiye 🍪',
         createdAt: now.subtract(const Duration(hours: 3)),
         expiresAt: now.add(const Duration(days: 3)),
@@ -279,8 +329,12 @@ class DemoStore {
         ownerName: 'Mehmet T.',
         title: 'Bahçe temizliği yardımı',
         description: 'Bahçedeki yaprakları toplayıp temizlemeye ihtiyacım var.',
-        offerCategory: 'Temizlik',
-        locationLabel: 'Beşiktaş',
+        offerCategory: 'cleaning',
+        locationLabel: 'Istanbul',
+        countryCode: 'TR',
+        city: 'Istanbul',
+        latitude: 41.0082,
+        longitude: 28.9784,
         rewardNote: 'Öğle yemeği benden 🍽️',
         createdAt: now.subtract(const Duration(hours: 8)),
         expiresAt: now.add(const Duration(days: 2)),
@@ -291,8 +345,12 @@ class DemoStore {
         ownerName: 'Zeynep A.',
         title: 'Kazak örme öğretimi',
         description: 'El yapımı kazak örmeyi öğrenmek istiyorum.',
-        offerCategory: 'El İşi',
-        locationLabel: 'Ataşehir',
+        offerCategory: 'handcraft',
+        locationLabel: 'Istanbul',
+        countryCode: 'TR',
+        city: 'Istanbul',
+        latitude: 41.0082,
+        longitude: 28.9784,
         rewardNote: 'Birlikte kahve içeriz ☕',
         createdAt: now.subtract(const Duration(days: 1)),
         expiresAt: now.add(const Duration(days: 5)),
@@ -417,7 +475,11 @@ class DemoStore {
     ratings.clear();
     profileName = 'Demo Kullanıcı';
     profileEmail = 'demo@paylas.app';
-    profileLocation = 'Kadıköy';
+    profileLocation = 'Eindhoven';
+    profileCountryCode = 'NL';
+    profileCity = 'Eindhoven';
+    profileLatitude = 51.4416;
+    profileLongitude = 5.4697;
     profileSkills = [];
     onboardingSeen = false;
     demoMode = false;

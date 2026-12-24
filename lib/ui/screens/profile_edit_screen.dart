@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/models/user_model.dart';
+import '../../core/places.dart';
 import '../../core/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/category_style.dart';
@@ -16,7 +17,7 @@ class ProfileEditScreen extends ConsumerStatefulWidget {
 class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
   final _name = TextEditingController();
   final _email = TextEditingController();
-  String _location = 'Kadıköy';
+  Place _place = placeOrDefault(null);
   final Set<String> _skills = {};
   bool _busy = false;
   bool _loaded = false;
@@ -41,11 +42,11 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
     setState(() {
       _name.text = user?.name ?? DemoStore.instance.profileName;
       _email.text = user?.email ?? DemoStore.instance.profileEmail;
-      _location = (user != null &&
-              user.locationLabel.isNotEmpty &&
-              kDistricts.contains(user.locationLabel))
-          ? user.locationLabel
-          : 'Kadıköy';
+      _place = placeOrDefault(
+        (user != null && user.city.isNotEmpty)
+            ? user.city
+            : user?.locationLabel,
+      );
       _skills
         ..clear()
         ..addAll(user?.skills ?? const []);
@@ -66,7 +67,11 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
         DemoStore.instance.saveProfile(
           name: _name.text.trim(),
           email: _email.text.trim(),
-          locationLabel: _location,
+          locationLabel: _place.city,
+          countryCode: _place.countryCode,
+          city: _place.city,
+          latitude: _place.latitude,
+          longitude: _place.longitude,
           skills: _skills.toList(),
         );
       } else {
@@ -77,7 +82,11 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
               uid: uid,
               name: _name.text.trim(),
               email: _email.text.trim(),
-              locationLabel: _location,
+              locationLabel: _place.city,
+              countryCode: _place.countryCode,
+              city: _place.city,
+              latitude: _place.latitude,
+              longitude: _place.longitude,
               skills: _skills.toList(),
             ));
       }
@@ -129,16 +138,17 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    AppLocalizations.of(context)!.locationDistrict,
+                    AppLocalizations.of(context)!.location,
                     style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
                   DropdownButtonFormField<String>(
-                    initialValue: kDistricts.contains(_location) ? _location : 'Diğer',
-                    items: kDistricts
-                        .map((d) => DropdownMenuItem(value: d, child: Text(d)))
+                    initialValue: _place.id,
+                    items: kPlaces
+                        .map((p) => DropdownMenuItem(value: p.id, child: Text(p.label)))
                         .toList(),
-                    onChanged: (v) => setState(() => _location = v ?? _location),
+                    onChanged: (v) =>
+                        setState(() => _place = placeById(v) ?? _place),
                   ),
                   const SizedBox(height: 16),
                   Text(

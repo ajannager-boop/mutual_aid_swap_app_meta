@@ -28,6 +28,10 @@ class DemoRequestRepository implements RequestRepository {
     required String offerCategory,
     required int validDays,
     String locationLabel = '',
+    String countryCode = '',
+    String city = '',
+    double? latitude,
+    double? longitude,
     String rewardNote = '',
   }) async {
     return _store.addRequest(
@@ -38,6 +42,10 @@ class DemoRequestRepository implements RequestRepository {
       offerCategory: offerCategory,
       validDays: validDays,
       locationLabel: locationLabel,
+      countryCode: countryCode,
+      city: city,
+      latitude: latitude,
+      longitude: longitude,
       rewardNote: rewardNote,
     );
   }
@@ -117,6 +125,10 @@ class DemoUserRepository implements UserRepository {
       name: user.name,
       email: user.email,
       locationLabel: user.locationLabel,
+      countryCode: user.countryCode,
+      city: user.city,
+      latitude: user.latitude,
+      longitude: user.longitude,
       skills: user.skills,
     );
   }

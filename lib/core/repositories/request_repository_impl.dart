@@ -25,6 +25,10 @@ class RequestRepositoryImpl implements RequestRepository {
     required String offerCategory,
     required int validDays,
     String locationLabel = '',
+    String countryCode = '',
+    String city = '',
+    double? latitude,
+    double? longitude,
     String rewardNote = '',
   }) async {
     final doc = _db.collection('requests').doc();
@@ -37,6 +41,10 @@ class RequestRepositoryImpl implements RequestRepository {
       description: description,
       offerCategory: offerCategory,
       locationLabel: locationLabel,
+      countryCode: countryCode,
+      city: city,
+      latitude: latitude,
+      longitude: longitude,
       rewardNote: rewardNote,
       createdAt: now,
       expiresAt: now.add(Duration(days: validDays)),
