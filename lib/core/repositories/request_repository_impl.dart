@@ -34,6 +34,8 @@ class RequestRepositoryImpl implements RequestRepository {
     double? longitude,
     String rewardNote = '',
     bool ownerVerified = false,
+    int capacity = 1,
+    DateTime? eventAt,
   }) async {
     final doc = _db.collection('requests').doc();
     final now = DateTime.now();
@@ -55,6 +57,8 @@ class RequestRepositoryImpl implements RequestRepository {
       rewardNote: rewardNote,
       createdAt: now,
       expiresAt: now.add(Duration(days: validDays)),
+      capacity: capacity,
+      eventAt: eventAt,
     );
     await doc.set(request.toJson()
       ..remove('id')

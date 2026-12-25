@@ -302,7 +302,9 @@ class RequestCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    localizedCategory(context, request.offerCategory),
+                    request.subcategory.isEmpty
+                        ? localizedCategory(context, request.offerCategory)
+                        : localizedSkill(context, request.subcategory),
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -310,6 +312,34 @@ class RequestCard extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (request.isGroup) ...[
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary
+                          .withOpacity(isDark ? 0.25 : 0.12),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.groups_rounded,
+                            size: 13, color: AppColors.primary),
+                        const SizedBox(width: 5),
+                        Text(
+                          '${request.capacity}',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
                 const Spacer(),
                 if (showInterestButton)
                   FilledButton.tonalIcon(

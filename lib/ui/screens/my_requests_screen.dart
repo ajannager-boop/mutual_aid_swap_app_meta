@@ -10,6 +10,7 @@ import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/category_style.dart';
+import 'group_chat_screen.dart';
 import 'request_form.dart';
 
 class MyRequestsScreen extends ConsumerStatefulWidget {
@@ -104,6 +105,20 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
 
   Future<void> _accept(ApplicationModel a, bool accept) async {
     final l10n = AppLocalizations.of(context)!;
+    if (accept) {
+      final listing = _all.where((r) => r.id == a.requestId).firstOrNull;
+      if (listing != null && listing.isGroup) {
+        final active = _apps
+            .where((x) => x.requestId == listing.id && x.status == 'active')
+            .length;
+        if (active >= listing.capacity) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.groupFull)),
+          );
+          return;
+        }
+      }
+    }
     await ref
         .read(applicationRepositoryProvider)
         .setStatus(a.id, accept ? 'active' : 'rejected');
@@ -291,6 +306,34 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
+                      if (r.isGroup) ...[
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            Icon(Icons.groups_rounded, size: 16, color: muted),
+                            const SizedBox(width: 6),
+                            Text(
+                              AppLocalizations.of(context)!.participantsOf(
+                                incoming
+                                    .where((a) => a.status == 'active')
+                                    .length,
+                                r.capacity,
+                              ),
+                              style: TextStyle(fontSize: 12, color: muted),
+                            ),
+                            const Spacer(),
+                            TextButton.icon(
+                              onPressed: () =>
+                                  Navigator.of(context).push(MaterialPageRoute(
+                                builder: (_) => GroupChatScreen(request: r),
+                              )),
+                              icon: const Icon(Icons.forum_rounded, size: 16),
+                              label: Text(
+                                  AppLocalizations.of(context)!.groupChat),
+                            ),
+                          ],
+                        ),
+                      ],
                       if (incoming.isNotEmpty) ...[
                         const SizedBox(height: 10),
                         Text(

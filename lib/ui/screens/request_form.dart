@@ -28,6 +28,9 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
   late Place _place;
   late int _validDays;
   bool _busy = false;
+  bool _isGroup = false;
+  int _capacity = 6;
+  DateTime? _eventAt;
 
   @override
   void initState() {
@@ -38,6 +41,9 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
     _reward = TextEditingController(text: e?.rewardNote ?? '');
     _category = e?.offerCategory ?? kCategories.first;
     _subcategory = e?.subcategory ?? '';
+    _isGroup = (e?.capacity ?? 1) > 1;
+    _capacity = _isGroup ? e!.capacity : 6;
+    _eventAt = e?.eventAt;
     _kind = e?.kind ?? 'request';
     _place = e != null
         ? placeFromStored(
@@ -104,6 +110,8 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           offerCategory: _category,
           subcategory: _subcategory,
           kind: _kind,
+          capacity: _isGroup ? _capacity : 1,
+          eventAt: _isGroup ? _eventAt : null,
           locationLabel: _place.city,
           countryCode: _place.countryCode,
           city: _place.city,
@@ -121,6 +129,8 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           offerCategory: _category,
           subcategory: _subcategory,
           kind: _kind,
+          capacity: _isGroup ? _capacity : 1,
+          eventAt: _isGroup ? _eventAt : null,
           validDays: _validDays,
           locationLabel: _place.city,
           countryCode: _place.countryCode,
@@ -345,6 +355,67 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                 onChanged: (p) => setState(() => _place = p),
               ),
               const SizedBox(height: 12),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(AppLocalizations.of(context)!.groupActivity),
+                subtitle:
+                    Text(AppLocalizations.of(context)!.groupActivityHint),
+                value: _isGroup,
+                onChanged: (v) => setState(() => _isGroup = v),
+              ),
+              if (_isGroup) ...[
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                          AppLocalizations.of(context)!.capacityLabel),
+                    ),
+                    IconButton(
+                      onPressed: _capacity > 2
+                          ? () => setState(() => _capacity--)
+                          : null,
+                      icon: const Icon(Icons.remove_circle_outline_rounded),
+                    ),
+                    Text('$_capacity',
+                        style: const TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.w700)),
+                    IconButton(
+                      onPressed: _capacity < 20
+                          ? () => setState(() => _capacity++)
+                          : null,
+                      icon: const Icon(Icons.add_circle_outline_rounded),
+                    ),
+                  ],
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton.icon(
+                    onPressed: () async {
+                      final now = DateTime.now();
+                      final date = await showDatePicker(
+                        context: context,
+                        initialDate: _eventAt ?? now.add(const Duration(days: 2)),
+                        firstDate: now,
+                        lastDate: now.add(const Duration(days: 180)),
+                      );
+                      if (date == null || !context.mounted) return;
+                      final time = await showTimePicker(
+                        context: context,
+                        initialTime: TimeOfDay.fromDateTime(
+                            _eventAt ?? now.add(const Duration(days: 2))),
+                      );
+                      if (time == null) return;
+                      setState(() => _eventAt = DateTime(date.year,
+                          date.month, date.day, time.hour, time.minute));
+                    },
+                    icon: const Icon(Icons.event_rounded, size: 18),
+                    label: Text(_eventAt == null
+                        ? AppLocalizations.of(context)!.pickDateTime
+                        : '${_eventAt!.day}.${_eventAt!.month}.${_eventAt!.year} ${_eventAt!.hour.toString().padLeft(2, '0')}:${_eventAt!.minute.toString().padLeft(2, '0')}'),
+                  ),
+                ),
+                const SizedBox(height: 4),
+              ],
               Align(
                 alignment: Alignment.centerLeft,
                 child: SizedBox(

@@ -564,5 +564,32 @@
   "skillsHint": "Pick up to 12. Shown on your public profile.",
   "ratingCommentHint": "Add a short comment (optional)",
   "viewProfile": "View profile",
-  "noActiveListings": "No active listings"
+  "noActiveListings": "No active listings",
+  "groupActivity": "Group activity",
+  "groupActivityHint": "Accept several people and chat together as a group.",
+  "capacityLabel": "Participants",
+  "eventDateLabel": "Event date & time",
+  "pickDateTime": "Pick date & time",
+  "groupChat": "Group chat",
+  "spotsUpTo": "Group · up to {count} people",
+  "@spotsUpTo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "participantsOf": "{count}/{capacity} participants",
+  "@participantsOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
+  "groupFull": "Group is full",
+  "joinGroup": "Join group"
 }

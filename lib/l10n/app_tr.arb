@@ -465,5 +465,15 @@
   "skillsHint": "En fazla 12 seç. Herkese açık profilinde görünür.",
   "ratingCommentHint": "Kısa bir yorum ekle (isteğe bağlı)",
   "viewProfile": "Profili gör",
-  "noActiveListings": "Aktif ilan yok"
+  "noActiveListings": "Aktif ilan yok",
+  "groupActivity": "Grup etkinliği",
+  "groupActivityHint": "Birden çok kişiyi kabul et, grupça sohbet edin.",
+  "capacityLabel": "Katılımcı sayısı",
+  "eventDateLabel": "Etkinlik tarihi ve saati",
+  "pickDateTime": "Tarih ve saat seç",
+  "groupChat": "Grup sohbeti",
+  "spotsUpTo": "Grup · en fazla {count} kişi",
+  "participantsOf": "{count}/{capacity} katılımcı",
+  "groupFull": "Grup doldu",
+  "joinGroup": "Gruba katıl"
 }

@@ -19,6 +19,8 @@ class RequestModel {
   final String rewardNote;
   final DateTime createdAt;
   final DateTime expiresAt;
+  final int capacity; // 1 = one-to-one, >1 = group activity
+  final DateTime? eventAt;
 
   RequestModel({
     required this.id,
@@ -39,6 +41,8 @@ class RequestModel {
     this.rewardNote = '',
     DateTime? createdAt,
     required this.expiresAt,
+    this.capacity = 1,
+    this.eventAt,
   })  : offerCategory = categoryCode(offerCategory),
         subcategory = kSkillCategory[subcategory] == categoryCode(offerCategory)
             ? subcategory
@@ -47,6 +51,7 @@ class RequestModel {
 
   bool get isOpen => status == 'open';
   bool get isOffer => kind == 'offer';
+  bool get isGroup => capacity > 1;
   bool get isExpired => expiresAt.isBefore(DateTime.now());
   int get daysLeft => expiresAt.difference(DateTime.now()).inDays;
 
@@ -69,6 +74,8 @@ class RequestModel {
     String? rewardNote,
     DateTime? createdAt,
     DateTime? expiresAt,
+    int? capacity,
+    DateTime? eventAt,
   }) {
     return RequestModel(
       id: id ?? this.id,
@@ -89,6 +96,8 @@ class RequestModel {
       rewardNote: rewardNote ?? this.rewardNote,
       createdAt: createdAt ?? this.createdAt,
       expiresAt: expiresAt ?? this.expiresAt,
+      capacity: capacity ?? this.capacity,
+      eventAt: eventAt ?? this.eventAt,
     );
   }
 
@@ -111,6 +120,8 @@ class RequestModel {
         'rewardNote': rewardNote,
         'createdAt': createdAt.toIso8601String(),
         'expiresAt': expiresAt.toIso8601String(),
+        'capacity': capacity,
+        'eventAt': eventAt?.toIso8601String(),
       };
 
   factory RequestModel.fromJson(Map<String, dynamic> json, {String? id}) {
@@ -135,6 +146,10 @@ class RequestModel {
       rewardNote: (json['rewardNote'] ?? '').toString(),
       createdAt: _parseDate(json['createdAt']),
       expiresAt: _parseDate(json['expiresAt']),
+      capacity: (json['capacity'] is num)
+          ? (json['capacity'] as num).toInt().clamp(1, 50)
+          : 1,
+      eventAt: DateTime.tryParse((json['eventAt'] ?? '').toString()),
     );
   }
 

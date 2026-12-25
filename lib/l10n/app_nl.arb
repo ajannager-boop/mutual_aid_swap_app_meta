@@ -465,5 +465,15 @@
   "skillsHint": "Kies er maximaal 12. Zichtbaar op je openbare profiel.",
   "ratingCommentHint": "Voeg een korte opmerking toe (optioneel)",
   "viewProfile": "Profiel bekijken",
-  "noActiveListings": "Geen actieve advertenties"
+  "noActiveListings": "Geen actieve advertenties",
+  "groupActivity": "Groepsactiviteit",
+  "groupActivityHint": "Accepteer meerdere mensen en chat samen als groep.",
+  "capacityLabel": "Deelnemers",
+  "eventDateLabel": "Datum & tijd activiteit",
+  "pickDateTime": "Kies datum & tijd",
+  "groupChat": "Groepschat",
+  "spotsUpTo": "Groep · max. {count} personen",
+  "participantsOf": "{count}/{capacity} deelnemers",
+  "groupFull": "Groep is vol",
+  "joinGroup": "Deelnemen aan groep"
 }

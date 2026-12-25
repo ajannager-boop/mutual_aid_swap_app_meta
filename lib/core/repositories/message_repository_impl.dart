@@ -33,4 +33,36 @@ class MessageRepositoryImpl implements MessageRepository {
     );
     await doc.set(message.toJson()..remove('id'));
   }
+
+  CollectionReference<Map<String, dynamic>> _groupMessages(
+          String requestId) =>
+      _db.collection('requests').doc(requestId).collection('groupMessages');
+
+  @override
+  Stream<List<MessageModel>> watchGroupMessages(String requestId) {
+    return _groupMessages(requestId)
+        .orderBy('createdAt')
+        .snapshots()
+        .map((snap) => snap.docs
+            .map((d) => MessageModel.fromJson(d.data(), id: d.id))
+            .toList());
+  }
+
+  @override
+  Future<void> sendGroupMessage({
+    required String requestId,
+    required String senderId,
+    required String senderName,
+    required String text,
+  }) async {
+    final doc = _groupMessages(requestId).doc();
+    final message = MessageModel(
+      id: doc.id,
+      applicationId: requestId,
+      senderId: senderId,
+      senderName: senderName,
+      text: text,
+    );
+    await doc.set(message.toJson()..remove('id'));
+  }
 }

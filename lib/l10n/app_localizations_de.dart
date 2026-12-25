@@ -1152,4 +1152,39 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noActiveListings => 'Keine aktiven Anzeigen';
+
+  @override
+  String get groupActivity => 'Gruppenaktivität';
+
+  @override
+  String get groupActivityHint =>
+      'Mehrere Personen annehmen und gemeinsam als Gruppe chatten.';
+
+  @override
+  String get capacityLabel => 'Teilnehmer';
+
+  @override
+  String get eventDateLabel => 'Datum & Uhrzeit';
+
+  @override
+  String get pickDateTime => 'Datum & Uhrzeit wählen';
+
+  @override
+  String get groupChat => 'Gruppenchat';
+
+  @override
+  String spotsUpTo(int count) {
+    return 'Gruppe · bis zu $count Personen';
+  }
+
+  @override
+  String participantsOf(int count, int capacity) {
+    return '$count/$capacity Teilnehmer';
+  }
+
+  @override
+  String get groupFull => 'Gruppe ist voll';
+
+  @override
+  String get joinGroup => 'Gruppe beitreten';
 }

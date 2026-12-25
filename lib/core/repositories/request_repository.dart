@@ -19,6 +19,8 @@ abstract class RequestRepository {
     double? longitude,
     String rewardNote = '',
     bool ownerVerified = false,
+    int capacity = 1,
+    DateTime? eventAt,
   });
 
   Future<void> updateRequest(RequestModel request);

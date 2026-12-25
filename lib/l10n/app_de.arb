@@ -465,5 +465,15 @@
   "skillsHint": "Bis zu 12 auswählen. Sichtbar auf deinem öffentlichen Profil.",
   "ratingCommentHint": "Kurzen Kommentar hinzufügen (optional)",
   "viewProfile": "Profil ansehen",
-  "noActiveListings": "Keine aktiven Anzeigen"
+  "noActiveListings": "Keine aktiven Anzeigen",
+  "groupActivity": "Gruppenaktivität",
+  "groupActivityHint": "Mehrere Personen annehmen und gemeinsam als Gruppe chatten.",
+  "capacityLabel": "Teilnehmer",
+  "eventDateLabel": "Datum & Uhrzeit",
+  "pickDateTime": "Datum & Uhrzeit wählen",
+  "groupChat": "Gruppenchat",
+  "spotsUpTo": "Gruppe · bis zu {count} Personen",
+  "participantsOf": "{count}/{capacity} Teilnehmer",
+  "groupFull": "Gruppe ist voll",
+  "joinGroup": "Gruppe beitreten"
 }

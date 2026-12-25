@@ -2162,6 +2162,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No active listings'**
   String get noActiveListings;
+
+  /// No description provided for @groupActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Group activity'**
+  String get groupActivity;
+
+  /// No description provided for @groupActivityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept several people and chat together as a group.'**
+  String get groupActivityHint;
+
+  /// No description provided for @capacityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get capacityLabel;
+
+  /// No description provided for @eventDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Event date & time'**
+  String get eventDateLabel;
+
+  /// No description provided for @pickDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick date & time'**
+  String get pickDateTime;
+
+  /// No description provided for @groupChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Group chat'**
+  String get groupChat;
+
+  /// No description provided for @spotsUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Group · up to {count} people'**
+  String spotsUpTo(int count);
+
+  /// No description provided for @participantsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}/{capacity} participants'**
+  String participantsOf(int count, int capacity);
+
+  /// No description provided for @groupFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Group is full'**
+  String get groupFull;
+
+  /// No description provided for @joinGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Join group'**
+  String get joinGroup;
 }
 
 class _AppLocalizationsDelegate

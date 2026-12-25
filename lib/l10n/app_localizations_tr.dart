@@ -1140,4 +1140,39 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noActiveListings => 'Aktif ilan yok';
+
+  @override
+  String get groupActivity => 'Grup etkinliği';
+
+  @override
+  String get groupActivityHint =>
+      'Birden çok kişiyi kabul et, grupça sohbet edin.';
+
+  @override
+  String get capacityLabel => 'Katılımcı sayısı';
+
+  @override
+  String get eventDateLabel => 'Etkinlik tarihi ve saati';
+
+  @override
+  String get pickDateTime => 'Tarih ve saat seç';
+
+  @override
+  String get groupChat => 'Grup sohbeti';
+
+  @override
+  String spotsUpTo(int count) {
+    return 'Grup · en fazla $count kişi';
+  }
+
+  @override
+  String participantsOf(int count, int capacity) {
+    return '$count/$capacity katılımcı';
+  }
+
+  @override
+  String get groupFull => 'Grup doldu';
+
+  @override
+  String get joinGroup => 'Gruba katıl';
 }

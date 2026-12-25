@@ -45,6 +45,7 @@ class DemoStore {
   final List<RequestModel> requests = [];
   final List<ApplicationModel> applications = [];
   final Map<String, List<MessageModel>> messages = {};
+  final Map<String, List<MessageModel>> groupMessages = {};
   final List<AppNotification> notifications = [];
   final List<RewardModel> ratings = [];
 
@@ -169,7 +170,8 @@ class DemoStore {
   /// demo user's own listing (accept flow), so every core flow is
   /// reachable in demo mode without a second device.
   void _seedDemoConnections() {
-    if (applications.isNotEmpty) return;
+    // Idempotent per seed id so new demo content (e.g. the group
+    // activity) also reaches installs with persisted demo data.
     final now = DateTime.now();
     final eindhoven = placeById('nl-eindhoven')!;
     if (!requests.any((r) => r.id == 'demo-own')) {
@@ -193,7 +195,39 @@ class DemoStore {
       ));
       _persistRequests();
     }
+    if (!requests.any((r) => r.id == 'demo-group')) {
+      requests.add(RequestModel(
+        id: 'demo-group',
+        ownerId: 'seed-demo-group',
+        ownerName: 'Elif D.',
+        ownerVerified: true,
+        title: 'Sunday walking group in Genneper Parken',
+        description:
+            'Easy 5 km walk, coffee afterwards. Everyone welcome, dogs too. We meet at the main entrance.',
+        offerCategory: 'social',
+        subcategory: 'walking_buddy',
+        kind: 'offer',
+        locationLabel: eindhoven.city,
+        countryCode: eindhoven.countryCode,
+        city: eindhoven.city,
+        latitude: eindhoven.latitude,
+        longitude: eindhoven.longitude,
+        createdAt: now.subtract(const Duration(hours: 10)),
+        expiresAt: now.add(const Duration(days: 6)),
+        capacity: 8,
+        eventAt: now.add(const Duration(days: 2, hours: 3)),
+      ));
+      _persistRequests();
+    }
     applications.addAll([
+      ApplicationModel(
+        id: 'demo-app-group',
+        requestId: 'demo-group',
+        ownerId: 'seed-demo-group',
+        applicantId: demoUid,
+        status: 'active',
+        createdAt: now.subtract(const Duration(hours: 2)),
+      ),
       ApplicationModel(
         id: 'demo-app-active',
         requestId: 'demo-2',
@@ -211,7 +245,25 @@ class DemoStore {
         createdAt: now.subtract(const Duration(hours: 1)),
       ),
     ]);
-    messages['demo-app-active'] = [
+    groupMessages.putIfAbsent('demo-group', () => [
+      MessageModel(
+        id: 'demo-gm-1',
+        applicationId: 'demo-group',
+        senderId: 'seed-demo-group',
+        senderName: 'Elif D.',
+        text: 'Herkese merhaba! Pazar 10:00 ana girişte buluşuyoruz.',
+        createdAt: now.subtract(const Duration(hours: 2)),
+      ),
+      MessageModel(
+        id: 'demo-gm-2',
+        applicationId: 'demo-group',
+        senderId: 'seed-demo-5',
+        senderName: 'Jonas B.',
+        text: 'I will bring coffee for everyone!',
+        createdAt: now.subtract(const Duration(hours: 1)),
+      ),
+    ]);
+    messages.putIfAbsent('demo-app-active', () => [
       MessageModel(
         id: 'demo-msg-1',
         applicationId: 'demo-app-active',
@@ -226,7 +278,7 @@ class DemoStore {
         text: 'Arka lastik patlak, iç lastiği aldım. Cumartesi uygun mu?',
         createdAt: now.subtract(const Duration(hours: 3, minutes: -12)),
       ),
-    ];
+    ]);
     if (notifications.isEmpty) {
       notifications.addAll([
         AppNotification(
@@ -252,6 +304,8 @@ class DemoStore {
       ]);
       _persistNotifications();
     }
+    final seenApps = <String>{};
+    applications.retainWhere((a) => seenApps.add(a.id));
     _persistApplications();
     _persistMessages();
   }
@@ -434,6 +488,8 @@ class DemoStore {
     double? longitude,
     String rewardNote = '',
     bool ownerVerified = false,
+    int capacity = 1,
+    DateTime? eventAt,
   }) {
     final now = DateTime.now();
     final req = RequestModel(
@@ -454,6 +510,8 @@ class DemoStore {
       rewardNote: rewardNote,
       createdAt: now,
       expiresAt: now.add(Duration(days: validDays)),
+      capacity: capacity,
+      eventAt: eventAt,
     );
     requests.insert(0, req);
     _persistRequests();
@@ -688,6 +746,23 @@ class DemoStore {
 
   // ---- Messages ----
   /// Messages are keyed by application id (one thread per connection).
+  List<MessageModel> groupMessagesOf(String requestId) =>
+      List<MessageModel>.from(groupMessages[requestId] ?? const []);
+
+  void addGroupMessage(String requestId,
+      {required String senderId,
+      required String senderName,
+      required String text}) {
+    groupMessages.putIfAbsent(requestId, () => []).add(MessageModel(
+          id: 'gm-${DateTime.now().millisecondsSinceEpoch}',
+          applicationId: requestId,
+          senderId: senderId,
+          senderName: senderName,
+          text: text,
+        ));
+    _notify();
+  }
+
   List<MessageModel> messagesOf(String applicationId) =>
       List<MessageModel>.from(messages[applicationId] ?? const []);
 

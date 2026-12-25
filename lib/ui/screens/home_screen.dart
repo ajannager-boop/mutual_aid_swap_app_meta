@@ -19,6 +19,7 @@ import '../widgets/map_view.dart';
 import '../widgets/request_card.dart';
 import '../widgets/shimmer_card.dart';
 import 'chat_screen.dart';
+import 'group_chat_screen.dart';
 import 'login_screen.dart';
 import 'my_requests_screen.dart';
 import 'notifications_screen.dart';
@@ -1174,8 +1175,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           const SizedBox(width: 8),
           if (app.status == 'active' || app.status == 'completed')
             FilledButton.tonal(
-              onPressed: req == null ? null : () => _openChat(app),
-              child: Text(AppLocalizations.of(context)!.chat),
+              onPressed: req == null
+                  ? null
+                  : () => req.isGroup
+                      ? Navigator.of(context).push(MaterialPageRoute(
+                          builder: (_) => GroupChatScreen(request: req)))
+                      : _openChat(app),
+              child: Text(req?.isGroup == true
+                  ? AppLocalizations.of(context)!.groupChat
+                  : AppLocalizations.of(context)!.chat),
             )
           else
             Chip(

@@ -9,4 +9,15 @@ abstract class MessageRepository {
     required String senderId,
     required String text,
   });
+
+  /// Group-activity chat: one thread per listing, visible to the
+  /// organizer and accepted participants only (rules enforce via
+  /// the listing's participants list).
+  Stream<List<MessageModel>> watchGroupMessages(String requestId);
+  Future<void> sendGroupMessage({
+    required String requestId,
+    required String senderId,
+    required String senderName,
+    required String text,
+  });
 }

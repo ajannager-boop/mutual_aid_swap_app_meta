@@ -38,6 +38,8 @@ class DemoRequestRepository implements RequestRepository {
     double? longitude,
     String rewardNote = '',
     bool ownerVerified = false,
+    int capacity = 1,
+    DateTime? eventAt,
   }) async {
     return _store.addRequest(
       ownerId: ownerId,
@@ -55,6 +57,8 @@ class DemoRequestRepository implements RequestRepository {
       longitude: longitude,
       rewardNote: rewardNote,
       ownerVerified: ownerVerified,
+      capacity: capacity,
+      eventAt: eventAt,
     );
   }
 
@@ -121,6 +125,25 @@ class DemoMessageRepository implements MessageRepository {
     required String text,
   }) async {
     _store.addMessage(applicationId, senderId: senderId, text: text);
+  }
+
+  @override
+  Stream<List<MessageModel>> watchGroupMessages(String requestId) async* {
+    yield _store.groupMessagesOf(requestId);
+    await for (final _ in _store.changes) {
+      yield _store.groupMessagesOf(requestId);
+    }
+  }
+
+  @override
+  Future<void> sendGroupMessage({
+    required String requestId,
+    required String senderId,
+    required String senderName,
+    required String text,
+  }) async {
+    _store.addGroupMessage(requestId,
+        senderId: senderId, senderName: senderName, text: text);
   }
 }
 

@@ -238,6 +238,18 @@ class RequestDetailScreen extends StatelessWidget {
                         ),
                         Divider(height: 26, color: AppColors.borderOf(context)),
                         _infoRow(Icons.category_rounded, l10n.category, request.subcategory.isEmpty ? localizedCategory(context, request.offerCategory) : '${localizedCategory(context, request.offerCategory)} · ${localizedSkill(context, request.subcategory)}', text, muted),
+                        if (request.isGroup) ...[
+                          Divider(height: 26, color: AppColors.borderOf(context)),
+                          _infoRow(
+                            Icons.groups_rounded,
+                            l10n.groupActivity,
+                            request.eventAt == null
+                                ? l10n.spotsUpTo(request.capacity)
+                                : '${l10n.spotsUpTo(request.capacity)} · ${DateFormat.MMMEd(Localizations.localeOf(context).languageCode).add_Hm().format(request.eventAt!)}',
+                            text,
+                            muted,
+                          ),
+                        ],
                         if (request.locationLabel.isNotEmpty) ...[
                           Divider(height: 26, color: AppColors.borderOf(context)),
                           InkWell(
@@ -313,7 +325,7 @@ class RequestDetailScreen extends StatelessWidget {
                     child: FilledButton.icon(
                       onPressed: () => Navigator.of(context).pop(true),
                       icon: const Icon(Icons.favorite_rounded),
-                      label: Text(request.isOffer ? l10n.iAmInterested : l10n.iCanHelp),
+                      label: Text(request.isGroup ? l10n.joinGroup : (request.isOffer ? l10n.iAmInterested : l10n.iCanHelp)),
                       style: FilledButton.styleFrom(
                         backgroundColor: style.color,
                         foregroundColor: Colors.white,

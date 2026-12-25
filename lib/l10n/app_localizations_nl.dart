@@ -1148,4 +1148,39 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get noActiveListings => 'Geen actieve advertenties';
+
+  @override
+  String get groupActivity => 'Groepsactiviteit';
+
+  @override
+  String get groupActivityHint =>
+      'Accepteer meerdere mensen en chat samen als groep.';
+
+  @override
+  String get capacityLabel => 'Deelnemers';
+
+  @override
+  String get eventDateLabel => 'Datum & tijd activiteit';
+
+  @override
+  String get pickDateTime => 'Kies datum & tijd';
+
+  @override
+  String get groupChat => 'Groepschat';
+
+  @override
+  String spotsUpTo(int count) {
+    return 'Groep · max. $count personen';
+  }
+
+  @override
+  String participantsOf(int count, int capacity) {
+    return '$count/$capacity deelnemers';
+  }
+
+  @override
+  String get groupFull => 'Groep is vol';
+
+  @override
+  String get joinGroup => 'Deelnemen aan groep';
 }
