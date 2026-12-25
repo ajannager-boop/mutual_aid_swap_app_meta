@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../geo.dart';
 import '../models/request_model.dart';
 import 'request_repository.dart';
 
@@ -47,8 +48,8 @@ class RequestRepositoryImpl implements RequestRepository {
       locationLabel: locationLabel,
       countryCode: countryCode,
       city: city,
-      latitude: latitude,
-      longitude: longitude,
+      latitude: approximateCoordinateOrNull(latitude),
+      longitude: approximateCoordinateOrNull(longitude),
       rewardNote: rewardNote,
       createdAt: now,
       expiresAt: now.add(Duration(days: validDays)),
@@ -61,10 +62,13 @@ class RequestRepositoryImpl implements RequestRepository {
 
   @override
   Future<void> updateRequest(RequestModel request) async {
+    final data = request.toJson()..remove('id');
+    data['latitude'] = approximateCoordinateOrNull(request.latitude);
+    data['longitude'] = approximateCoordinateOrNull(request.longitude);
     await _db
         .collection('requests')
         .doc(request.id)
-        .set(request.toJson()..remove('id'), SetOptions(merge: true));
+        .set(data, SetOptions(merge: true));
   }
 
   @override

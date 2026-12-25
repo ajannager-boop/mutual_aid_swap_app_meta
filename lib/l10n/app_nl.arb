@@ -319,7 +319,7 @@
   "blockConfirmBody": "Je ziet hun advertenties niet meer. Je kunt dit later opheffen in Instellingen.",
   "userBlocked": "Gebruiker geblokkeerd. Hun advertenties zijn verborgen.",
   "safetyTipsTitle": "Blijf veilig",
-  "safetyTipsBody": "Spreek eerst af op een openbare plek, vertel iemand waar je heen gaat en deel nooit je exacte adres of betaalgegevens in de chat.",
+  "safetyTipsBody": "Advertenties tonen alleen een globale omgeving. Spreek zo mogelijk eerst af op een openbare plek, vertel iemand waar je heen gaat en deel je exacte adres alleen in de chat nadat jullie het eens zijn en het goed voelt. Deel nooit betaalgegevens.",
   "waitingForAcceptance": "Wachten",
   "passwordTooShort": "Minimaal 6 tekens",
   "signInRequired": "Log opnieuw in om verder te gaan.",
@@ -351,5 +351,9 @@
   "verifiedBadge": "Bevestigd e-mailadres",
   "profileCompleteTitle": "Maak je profiel compleet",
   "profileCompleteBody": "Voeg je stad en vaardigheden toe zodat buren je kunnen vinden en vertrouwen.",
-  "profileCompleteAction": "Profiel bewerken"
+  "profileCompleteAction": "Profiel bewerken",
+  "placeSearchHint": "Zoek je stad (wereldwijd)",
+  "placeSearchEmpty": "Geen stad gevonden. Probeer een andere spelling.",
+  "placeSearchFailed": "Stad zoeken niet beschikbaar. Controleer je verbinding.",
+  "locationPrivacyNote": "Alleen je globale omgeving (stad) is openbaar zichtbaar. Deel je exacte adres alleen in de chat als je dat zelf wilt."
 }

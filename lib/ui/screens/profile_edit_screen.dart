@@ -7,6 +7,7 @@ import '../../core/places.dart';
 import '../../core/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/category_style.dart';
+import '../widgets/place_picker.dart';
 
 class ProfileEditScreen extends ConsumerStatefulWidget {
   const ProfileEditScreen({super.key});
@@ -42,10 +43,12 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
     setState(() {
       _name.text = user?.name ?? DemoStore.instance.profileName;
       _email.text = user?.email ?? DemoStore.instance.profileEmail;
-      _place = placeOrDefault(
-        (user != null && user.city.isNotEmpty)
-            ? user.city
-            : user?.locationLabel,
+      _place = placeFromStored(
+        city: user?.city,
+        countryCode: user?.countryCode,
+        latitude: user?.latitude,
+        longitude: user?.longitude,
+        label: user?.locationLabel,
       );
       _skills
         ..clear()
@@ -142,14 +145,12 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                     style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
-                  DropdownButtonFormField<String>(
-                    initialValue: _place.id,
-                    items: kPlaces
-                        .map((p) => DropdownMenuItem(value: p.id, child: Text(p.label)))
-                        .toList(),
-                    onChanged: (v) =>
-                        setState(() => _place = placeById(v) ?? _place),
-                  ),
+                  if (_loaded)
+                    PlacePicker(
+                      key: ValueKey(_place.id),
+                      initialPlace: _place,
+                      onChanged: (p) => setState(() => _place = p),
+                    ),
                   const SizedBox(height: 16),
                   Text(
                     AppLocalizations.of(context)!.skillsLabel,

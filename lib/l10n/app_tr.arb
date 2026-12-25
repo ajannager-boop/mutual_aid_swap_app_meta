@@ -319,7 +319,7 @@
   "blockConfirmBody": "İlanlarını artık görmeyeceksin. Daha sonra Ayarlar’dan engeli kaldırabilirsin.",
   "userBlocked": "Kullanıcı engellendi. İlanları gizlendi.",
   "safetyTipsTitle": "Güvende kal",
-  "safetyTipsBody": "Önce kamusal bir yerde buluş, birine nereye gittiğini söyle ve kesin ev adresini ya da ödeme bilgilerini sohbette asla paylaşma.",
+  "safetyTipsBody": "İlanlarda yalnızca tahmini bölge görünür. Mümkünse önce kamusal bir yerde buluş, birine nereye gittiğini söyle ve tam adresini yalnızca anlaştıktan ve kendini rahat hissettikten sonra sohbette paylaş. Ödeme bilgilerini asla paylaşma.",
   "waitingForAcceptance": "Bekleniyor",
   "passwordTooShort": "En az 6 karakter",
   "signInRequired": "Devam etmek için lütfen tekrar giriş yap.",
@@ -351,5 +351,9 @@
   "verifiedBadge": "Doğrulanmış e-posta",
   "profileCompleteTitle": "Profilini tamamla",
   "profileCompleteBody": "Komşuların seni bulup güvenebilmesi için şehrini ve becerilerini ekle.",
-  "profileCompleteAction": "Profili düzenle"
+  "profileCompleteAction": "Profili düzenle",
+  "placeSearchHint": "Şehrini ara (dünya geneli)",
+  "placeSearchEmpty": "Şehir bulunamadı. Farklı yazmayı dene.",
+  "placeSearchFailed": "Şehir araması kullanılamıyor. Bağlantını kontrol et.",
+  "locationPrivacyNote": "Herkese yalnızca tahmini bölgen (şehir) gösterilir. Tam adresini istersen sohbette kendin paylaşırsın."
 }

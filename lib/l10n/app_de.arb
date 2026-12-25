@@ -319,7 +319,7 @@
   "blockConfirmBody": "Du siehst ihre Anzeigen nicht mehr. Du kannst die Blockierung später in den Einstellungen aufheben.",
   "userBlocked": "Nutzer blockiert. Seine Anzeigen sind ausgeblendet.",
   "safetyTipsTitle": "Bleib sicher",
-  "safetyTipsBody": "Triff dich zuerst an einem öffentlichen Ort, sag jemandem, wohin du gehst, und teile nie deine genaue Adresse oder Zahlungsdaten im Chat.",
+  "safetyTipsBody": "Einträge zeigen nur eine ungefähre Gegend. Triff dich wenn möglich zuerst an einem öffentlichen Ort, sag jemandem, wohin du gehst, und teile deine genaue Adresse nur im Chat, nachdem ihr euch geeinigt habt und es sich gut anfühlt. Teile niemals Zahlungsdaten.",
   "waitingForAcceptance": "Warten",
   "passwordTooShort": "Mindestens 6 Zeichen",
   "signInRequired": "Bitte melde dich erneut an, um fortzufahren.",
@@ -351,5 +351,9 @@
   "verifiedBadge": "Bestätigte E-Mail",
   "profileCompleteTitle": "Profil vervollständigen",
   "profileCompleteBody": "Füge deine Stadt und Fähigkeiten hinzu, damit Nachbarn dich finden und dir vertrauen können.",
-  "profileCompleteAction": "Profil bearbeiten"
+  "profileCompleteAction": "Profil bearbeiten",
+  "placeSearchHint": "Stadt suchen (weltweit)",
+  "placeSearchEmpty": "Keine Stadt gefunden. Andere Schreibweise versuchen.",
+  "placeSearchFailed": "Stadtsuche nicht verfügbar. Verbindung prüfen.",
+  "locationPrivacyNote": "Öffentlich wird nur deine ungefähre Gegend (Stadt) gezeigt. Deine genaue Adresse teilst du nur im Chat, wenn du es möchtest."
 }

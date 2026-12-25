@@ -3,9 +3,11 @@ import 'package:mutual_aid_swap_app/core/geo.dart';
 import 'package:mutual_aid_swap_app/core/models/notification_model.dart';
 import 'package:mutual_aid_swap_app/core/models/request_model.dart';
 import 'package:mutual_aid_swap_app/core/models/user_model.dart';
+import 'package:mutual_aid_swap_app/core/place_search.dart';
 
 void main() {
   verifiedTests();
+  placeSearchTests();
   test('haversine Eindhoven to Amsterdam is about 110 km', () {
     final km = haversineKm(51.4416, 5.4697, 52.3676, 4.9041);
     expect(km, greaterThan(100));
@@ -68,5 +70,26 @@ void verifiedTests() {
       expiresAt: DateTime(2027),
     );
     expect(RequestModel.fromJson(listing.toJson()).ownerVerified, isTrue);
+  });
+}
+
+void placeSearchTests() {
+  test('Nominatim parser keeps city-level places and dedupes', () {
+    const body = '''
+    [
+      {"lat":"51.6978","lon":"5.3037","address":{"city":"s-Hertogenbosch","country_code":"nl"}},
+      {"lat":"51.70","lon":"5.30","address":{"city":"s-Hertogenbosch","country_code":"nl"}},
+      {"lat":"41.0","lon":"28.9","address":{"town":"Üsküdar","country_code":"tr"}},
+      {"lat":"x","lon":"y","address":{"city":"Nowhere","country_code":"zz"}},
+      {"lat":"52.0","lon":"5.0","address":{"country_code":"nl"}}
+    ]''';
+    final places = parseNominatimResults(body);
+    expect(places.length, 2);
+    expect(places.first.label, 's-Hertogenbosch, NL');
+    // Coordinates are snapped to a ~1 km grid, never exact.
+    expect(places.first.latitude, 51.7);
+    expect(places.first.longitude, 5.3);
+    expect(places.last.city, 'Üsküdar');
+    expect(parseNominatimResults('{}'), isEmpty);
   });
 }

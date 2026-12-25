@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../categories.dart';
+import '../geo.dart';
 import '../models/application_model.dart';
 import '../models/message_model.dart';
 import '../models/notification_model.dart';
@@ -385,8 +386,8 @@ class DemoStore {
     profileLocation = locationLabel;
     profileCountryCode = countryCode;
     profileCity = city;
-    profileLatitude = latitude;
-    profileLongitude = longitude;
+    profileLatitude = approximateCoordinateOrNull(latitude);
+    profileLongitude = approximateCoordinateOrNull(longitude);
     profileSkills = skills.map(categoryCode).toSet().toList();
     _persistProfile();
     _notify();
@@ -425,8 +426,8 @@ class DemoStore {
       locationLabel: locationLabel,
       countryCode: countryCode,
       city: city,
-      latitude: latitude,
-      longitude: longitude,
+      latitude: approximateCoordinateOrNull(latitude),
+      longitude: approximateCoordinateOrNull(longitude),
       rewardNote: rewardNote,
       createdAt: now,
       expiresAt: now.add(Duration(days: validDays)),

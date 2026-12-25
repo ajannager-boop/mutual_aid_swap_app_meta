@@ -1284,7 +1284,7 @@ abstract class AppLocalizations {
   /// No description provided for @safetyTipsBody.
   ///
   /// In en, this message translates to:
-  /// **'Meet in a public place first, tell someone where you are going, and never share your exact home address or payment details in chat.'**
+  /// **'Listings only show an approximate area. Meet in a public place first when you can, tell someone where you are going, and share your exact address in chat only after you have agreed and feel comfortable. Never share payment details.'**
   String get safetyTipsBody;
 
   /// No description provided for @waitingForAcceptance.
@@ -1478,6 +1478,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit profile'**
   String get profileCompleteAction;
+
+  /// No description provided for @placeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your city (worldwide)'**
+  String get placeSearchHint;
+
+  /// No description provided for @placeSearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No city found. Try another spelling.'**
+  String get placeSearchEmpty;
+
+  /// No description provided for @placeSearchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'City search unavailable. Check your connection.'**
+  String get placeSearchFailed;
+
+  /// No description provided for @locationPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your approximate area (city) is shown publicly. Share your exact address in chat only if you choose to.'**
+  String get locationPrivacyNote;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,5 @@
+import 'geo.dart';
+
 /// A selectable city with the structured location fields stored on
 /// requests and profiles. locationLabel stays as the human-readable
 /// city name for display; countryCode/city/coordinates are the
@@ -70,3 +72,24 @@ Place? placeByLabel(String? label) {
 /// Eindhoven (founder's city / first pilot candidate).
 Place placeOrDefault(String? label) =>
     placeByLabel(label) ?? placeById('nl-eindhoven')!;
+
+/// Rebuilds the picker place from stored structured fields, preserving
+/// geocoded cities that are not in the seed list. Falls back to the
+/// seed resolution / Eindhoven default when fields are incomplete.
+Place placeFromStored({
+  String? city,
+  String? countryCode,
+  double? latitude,
+  double? longitude,
+  String? label,
+}) {
+  final c = (city ?? '').trim();
+  final cc = (countryCode ?? '').trim().toUpperCase();
+  if (c.isNotEmpty && cc.length == 2 && latitude != null && longitude != null) {
+    return placeByLabel(c) ??
+        Place('${cc.toLowerCase()}-${c.toLowerCase()}', c, cc,
+            approximateCoordinate(latitude),
+            approximateCoordinate(longitude));
+  }
+  return placeOrDefault(label ?? city);
+}

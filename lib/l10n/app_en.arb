@@ -319,7 +319,7 @@
   "blockConfirmBody": "You will no longer see their listings. You can unblock them later in Settings.",
   "userBlocked": "User blocked. Their listings are hidden.",
   "safetyTipsTitle": "Stay safe",
-  "safetyTipsBody": "Meet in a public place first, tell someone where you are going, and never share your exact home address or payment details in chat.",
+  "safetyTipsBody": "Listings only show an approximate area. Meet in a public place first when you can, tell someone where you are going, and share your exact address in chat only after you have agreed and feel comfortable. Never share payment details.",
   "waitingForAcceptance": "Waiting",
   "passwordTooShort": "At least 6 characters",
   "signInRequired": "Please sign in again to continue.",
@@ -419,5 +419,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "placeSearchHint": "Search your city (worldwide)",
+  "placeSearchEmpty": "No city found. Try another spelling.",
+  "placeSearchFailed": "City search unavailable. Check your connection.",
+  "locationPrivacyNote": "Only your approximate area (city) is shown publicly. Share your exact address in chat only if you choose to."
 }

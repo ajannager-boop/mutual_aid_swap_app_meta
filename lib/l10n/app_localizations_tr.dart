@@ -667,7 +667,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get safetyTipsBody =>
-      'Önce kamusal bir yerde buluş, birine nereye gittiğini söyle ve kesin ev adresini ya da ödeme bilgilerini sohbette asla paylaşma.';
+      'İlanlarda yalnızca tahmini bölge görünür. Mümkünse önce kamusal bir yerde buluş, birine nereye gittiğini söyle ve tam adresini yalnızca anlaştıktan ve kendini rahat hissettikten sonra sohbette paylaş. Ödeme bilgilerini asla paylaşma.';
 
   @override
   String get waitingForAcceptance => 'Bekleniyor';
@@ -784,4 +784,18 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get profileCompleteAction => 'Profili düzenle';
+
+  @override
+  String get placeSearchHint => 'Şehrini ara (dünya geneli)';
+
+  @override
+  String get placeSearchEmpty => 'Şehir bulunamadı. Farklı yazmayı dene.';
+
+  @override
+  String get placeSearchFailed =>
+      'Şehir araması kullanılamıyor. Bağlantını kontrol et.';
+
+  @override
+  String get locationPrivacyNote =>
+      'Herkese yalnızca tahmini bölgen (şehir) gösterilir. Tam adresini istersen sohbette kendin paylaşırsın.';
 }

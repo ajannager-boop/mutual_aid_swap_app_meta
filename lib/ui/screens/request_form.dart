@@ -8,6 +8,7 @@ import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/category_style.dart';
+import '../widgets/place_picker.dart';
 
 class RequestFormDialog extends ConsumerStatefulWidget {
   final RequestModel? existing;
@@ -35,13 +36,21 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
     _reward = TextEditingController(text: e?.rewardNote ?? '');
     _category = e?.offerCategory ?? kCategories.first;
     _kind = e?.kind ?? 'request';
-    _place = placeOrDefault(
-      (e != null && e.city.isNotEmpty)
-          ? e.city
-          : (e?.locationLabel.isNotEmpty ?? false)
-              ? e!.locationLabel
-              : DemoStore.instance.profileCity,
-    );
+    _place = e != null
+        ? placeFromStored(
+            city: e.city,
+            countryCode: e.countryCode,
+            latitude: e.latitude,
+            longitude: e.longitude,
+            label: e.locationLabel,
+          )
+        : placeFromStored(
+            city: DemoStore.instance.profileCity,
+            countryCode: DemoStore.instance.profileCountryCode,
+            latitude: DemoStore.instance.profileLatitude,
+            longitude: DemoStore.instance.profileLongitude,
+            label: DemoStore.instance.profileLocation,
+          );
     _validDays = 7;
   }
 
@@ -282,38 +291,31 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                 }).toList(),
               ),
               const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    flex: 3,
-                    child: DropdownButtonFormField<String>(
-                      isExpanded: true,
-                      initialValue: _place.id,
-                      decoration: InputDecoration(
-                        labelText: AppLocalizations.of(context)!.location,
-                        prefixIcon: Icon(Icons.location_on_outlined, color: AppColors.textMuted),
-                      ),
-                      items: kPlaces
-                          .map((p) => DropdownMenuItem(value: p.id, child: Text(p.label)))
-                          .toList(),
-                      onChanged: (v) => setState(
-                          () => _place = placeById(v) ?? _place),
-                    ),
+              PlacePicker(
+                initialPlace: _place,
+                onChanged: (p) => setState(() => _place = p),
+              ),
+              const SizedBox(height: 12),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: SizedBox(
+                  width: 220,
+                  child: DropdownButtonFormField<int>(
+                    isExpanded: true,
+                    initialValue: _validDays,
+                    decoration: InputDecoration(
+                        labelText:
+                            AppLocalizations.of(context)!.durationLabel),
+                    items: kValidDayOptions
+                        .map((d) => DropdownMenuItem(
+                            value: d,
+                            child: Text(AppLocalizations.of(context)!
+                                .durationDays(d))))
+                        .toList(),
+                    onChanged: (v) =>
+                        setState(() => _validDays = v ?? _validDays),
                   ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    flex: 2,
-                    child: DropdownButtonFormField<int>(
-                      isExpanded: true,
-                      initialValue: _validDays,
-                      decoration: InputDecoration(labelText: AppLocalizations.of(context)!.durationLabel),
-                      items: kValidDayOptions
-                          .map((d) => DropdownMenuItem(value: d, child: Text(AppLocalizations.of(context)!.durationDays(d))))
-                          .toList(),
-                      onChanged: (v) => setState(() => _validDays = v ?? _validDays),
-                    ),
-                  ),
-                ],
+                ),
               ),
               const SizedBox(height: 16),
               Row(

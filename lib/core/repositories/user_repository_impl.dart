@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import '../geo.dart';
 import '../models/user_model.dart';
 import 'user_repository.dart';
 
@@ -34,7 +35,9 @@ class UserRepositoryImpl implements UserRepository {
       // Verified state comes from Auth, never from client input;
       // rules also pin it to the ID-token claim.
       ..['emailVerified'] =
-          FirebaseAuth.instance.currentUser?.emailVerified ?? false;
+          FirebaseAuth.instance.currentUser?.emailVerified ?? false
+      ..['latitude'] = approximateCoordinateOrNull(user.latitude)
+      ..['longitude'] = approximateCoordinateOrNull(user.longitude);
     await _db
         .collection('users')
         .doc(user.uid)

@@ -36,3 +36,17 @@ double haversineKm(double lat1, double lng1, double lat2, double lng2) {
   final dLng = radiusKm * math.sin(angle) / (111.32 * cosLat);
   return (lat: lat + dLat, lng: lng + dLng);
 }
+
+/// Snaps a coordinate to a ~1 km grid (2 decimal places).
+///
+/// Privacy rule (Ercan, 2026-12-25): the app never stores or shows a
+/// user's real location. Listings and profiles keep city-level,
+/// grid-snapped coordinates only; the exact address is shared by the
+/// user in chat if they choose. Applied at every write boundary
+/// (place search results, listing create/update, profile save) so a
+/// precise geocode can never leak into storage.
+double approximateCoordinate(double value) =>
+    (value * 100).roundToDouble() / 100;
+
+double? approximateCoordinateOrNull(double? value) =>
+    value == null ? null : approximateCoordinate(value);

@@ -676,7 +676,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get safetyTipsBody =>
-      'Triff dich zuerst an einem öffentlichen Ort, sag jemandem, wohin du gehst, und teile nie deine genaue Adresse oder Zahlungsdaten im Chat.';
+      'Einträge zeigen nur eine ungefähre Gegend. Triff dich wenn möglich zuerst an einem öffentlichen Ort, sag jemandem, wohin du gehst, und teile deine genaue Adresse nur im Chat, nachdem ihr euch geeinigt habt und es sich gut anfühlt. Teile niemals Zahlungsdaten.';
 
   @override
   String get waitingForAcceptance => 'Warten';
@@ -793,4 +793,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get profileCompleteAction => 'Profil bearbeiten';
+
+  @override
+  String get placeSearchHint => 'Stadt suchen (weltweit)';
+
+  @override
+  String get placeSearchEmpty =>
+      'Keine Stadt gefunden. Andere Schreibweise versuchen.';
+
+  @override
+  String get placeSearchFailed =>
+      'Stadtsuche nicht verfügbar. Verbindung prüfen.';
+
+  @override
+  String get locationPrivacyNote =>
+      'Öffentlich wird nur deine ungefähre Gegend (Stadt) gezeigt. Deine genaue Adresse teilst du nur im Chat, wenn du es möchtest.';
 }

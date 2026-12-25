@@ -669,7 +669,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get safetyTipsBody =>
-      'Meet in a public place first, tell someone where you are going, and never share your exact home address or payment details in chat.';
+      'Listings only show an approximate area. Meet in a public place first when you can, tell someone where you are going, and share your exact address in chat only after you have agreed and feel comfortable. Never share payment details.';
 
   @override
   String get waitingForAcceptance => 'Waiting';
@@ -785,4 +785,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileCompleteAction => 'Edit profile';
+
+  @override
+  String get placeSearchHint => 'Search your city (worldwide)';
+
+  @override
+  String get placeSearchEmpty => 'No city found. Try another spelling.';
+
+  @override
+  String get placeSearchFailed =>
+      'City search unavailable. Check your connection.';
+
+  @override
+  String get locationPrivacyNote =>
+      'Only your approximate area (city) is shown publicly. Share your exact address in chat only if you choose to.';
 }

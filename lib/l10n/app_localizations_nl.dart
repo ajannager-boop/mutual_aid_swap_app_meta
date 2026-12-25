@@ -672,7 +672,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get safetyTipsBody =>
-      'Spreek eerst af op een openbare plek, vertel iemand waar je heen gaat en deel nooit je exacte adres of betaalgegevens in de chat.';
+      'Advertenties tonen alleen een globale omgeving. Spreek zo mogelijk eerst af op een openbare plek, vertel iemand waar je heen gaat en deel je exacte adres alleen in de chat nadat jullie het eens zijn en het goed voelt. Deel nooit betaalgegevens.';
 
   @override
   String get waitingForAcceptance => 'Wachten';
@@ -789,4 +789,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get profileCompleteAction => 'Profiel bewerken';
+
+  @override
+  String get placeSearchHint => 'Zoek je stad (wereldwijd)';
+
+  @override
+  String get placeSearchEmpty =>
+      'Geen stad gevonden. Probeer een andere spelling.';
+
+  @override
+  String get placeSearchFailed =>
+      'Stad zoeken niet beschikbaar. Controleer je verbinding.';
+
+  @override
+  String get locationPrivacyNote =>
+      'Alleen je globale omgeving (stad) is openbaar zichtbaar. Deel je exacte adres alleen in de chat als je dat zelf wilt.';
 }
