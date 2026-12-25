@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:google_mlkit_language_id/google_mlkit_language_id.dart';
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
+import 'web_translator.dart';
 
 class TranslationResult {
   final String text;
@@ -12,8 +13,9 @@ class TranslationResult {
 ///
 /// Messages never leave the phone: language identification and
 /// translation run locally, language models (~30 MB each) download
-/// once per language. Web/PWA has no ML Kit, so it returns null and
-/// the original text is shown. Results are cached per session so
+/// once per language. On the PWA, Chrome's built-in Translator API
+/// does the same on-device where available; other browsers show the
+/// original text. Results are cached per session so
 /// scrolling a thread does not re-translate.
 abstract final class TranslationService {
   static final Map<String, TranslationResult?> _cache = {};
@@ -22,15 +24,20 @@ abstract final class TranslationService {
   static Future<TranslationResult?> translateTo(
       String text, String targetCode) {
     final trimmed = text.trim();
-    if (kIsWeb || trimmed.length < 2 || !trimmed.contains(RegExp(r'[A-Za-zÀ-ÿ]'))) {
+    if (trimmed.length < 2 || !trimmed.contains(RegExp(r'[A-Za-zÀ-ÿ]'))) {
       return Future.value(null);
     }
     final key = '$targetCode\n$trimmed';
     if (_cache.containsKey(key)) return Future.value(_cache[key]);
     return _inFlight.putIfAbsent(key, () async {
       try {
-        final result = await _translate(trimmed, targetCode)
-            .timeout(const Duration(seconds: 90));
+        final result = kIsWeb
+            ? await webTranslate(trimmed, targetCode)
+                .timeout(const Duration(seconds: 90))
+                .then((r) =>
+                    r == null ? null : TranslationResult(r.$1, r.$2))
+            : await _translate(trimmed, targetCode)
+                .timeout(const Duration(seconds: 90));
         _cache[key] = result;
         return result;
       } catch (_) {

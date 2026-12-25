@@ -121,3 +121,38 @@ kuralların başkasının sohbetini/puanını engellediğini doğrulama.
   açık profil dokümanında yok.
 - App Check (Play Integrity) kapalı teste yakın eklenmeli;
   Spark planda da çalışır.
+
+## Google ile giriş (kod hazır, konsol adımı bekliyor)
+
+Kod tarafı tamam (commit d8d5b2a): giriş/kayıt ekranlarında
+"Google ile devam et", yalnızca temel profil + e-posta izni,
+e-posta/şifre yedek olarak duruyor. Etkinleştirmek için:
+
+1. Firebase Console → Authentication → Sign-in method → **Google**
+   → Enable, destek e-postası seç, Save.
+2. Android için web client ID gerekir: aynı ekranda görünen
+   "Web client ID" değerini Muse'a ver (gizli değildir) ya da
+   Project settings → Android app → güncel `google-services.json`
+   indir; Muse `lib/core/google_sign_in_config.dart` içine işler.
+3. PWA popup akışı ek ayar istemez; sağlayıcı açılınca çalışır.
+
+Sağlayıcı açılmadan düğme "henüz etkin değil" mesajı gösterir.
+
+## Release / Play öncesi kontrol listesi
+
+- [ ] Google sağlayıcısı etkin + web client ID kodda (yukarıda)
+- [ ] Release keystore oluştur (Ercan'ın makinesinde, şifre onda),
+      `android/app/build.gradle.kts` release signing debug yerine
+      keystore'a bağlanacak
+- [ ] Release + Play App Signing SHA-1/SHA-256: Firebase Android
+      app, API key kısıtı ve App Check Play Integrity'ye ekle
+- [ ] App Check metriklerinde verified Android/web istekleri gör,
+      sonra enforcement aç
+- [ ] Gizlilik politikası URL'si hazır:
+      https://paylas-yardimlasma.web.app/privacy.html
+- [ ] Data Safety formu: hesap (ad/e-posta), kullanıcı içeriği
+      (ilan/mesaj), yaklaşık konum (şehir), cihaz içi çeviri
+      (veri cihazdan çıkmaz), hesap silme uygulama içinde var
+- [ ] Mağaza metinleri TR/EN/NL/DE + ekran görüntüleri
+- [ ] Demo modu üretimde kalacak mı kararı
+- [ ] Nihai marka adı kararı (Paylaş global için tartışmalı)
