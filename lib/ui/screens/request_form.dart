@@ -1,4 +1,7 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants.dart';
 import '../../core/demo/demo_store.dart';
@@ -29,6 +32,9 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
   late int _validDays;
   bool _busy = false;
   bool _isGroup = false;
+  Uint8List? _photoBytes;
+  bool _photoRemoved = false;
+  bool _photoLoaded = false;
   int _capacity = 6;
   DateTime? _eventAt;
 
@@ -77,6 +83,36 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
     super.dispose();
   }
 
+  Future<void> _loadExistingPhoto() async {
+    final e = widget.existing;
+    if (e == null || !e.hasPhoto || _photoLoaded) return;
+    _photoLoaded = true;
+    final bytes = await ref.read(photoRepositoryProvider).getPhoto(e.id);
+    if (bytes != null && mounted) setState(() => _photoBytes = bytes);
+  }
+
+  Future<void> _pickPhoto() async {
+    // Recompress on pick: caps size for Firestore and strips EXIF.
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1200,
+      maxHeight: 1200,
+      imageQuality: 72,
+    );
+    if (picked == null) return;
+    final bytes = await picked.readAsBytes();
+    if (!mounted) return;
+    if (bytes.length > 300000) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(AppLocalizations.of(context)!.photoTooLarge)));
+      return;
+    }
+    setState(() {
+      _photoBytes = bytes;
+      _photoRemoved = false;
+    });
+  }
+
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context)!;
     if (_title.text.trim().isEmpty || _desc.text.trim().isEmpty) {
@@ -101,10 +137,17 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
       return;
     }
     final repo = ref.read(requestRepositoryProvider);
+    final photoRepo = ref.read(photoRepositoryProvider);
     try {
       final existing = widget.existing;
       if (existing != null) {
+        if (_photoBytes != null) {
+          await photoRepo.setPhoto(existing.id, uid, _photoBytes!);
+        } else if (_photoRemoved) {
+          await photoRepo.deletePhoto(existing.id);
+        }
         await repo.updateRequest(existing.copyWith(
+          hasPhoto: _photoBytes != null,
           title: _title.text.trim(),
           description: _desc.text.trim(),
           offerCategory: _category,
@@ -121,7 +164,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           expiresAt: DateTime.now().add(Duration(days: _validDays)),
         ));
       } else {
-        await repo.createRequest(
+        final created = await repo.createRequest(
           ownerId: uid,
           ownerName: name,
           title: _title.text.trim(),
@@ -140,6 +183,10 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           rewardNote: _reward.text.trim(),
           ownerVerified: demo ? true : (fireUser?.emailVerified ?? false),
         );
+        if (_photoBytes != null) {
+          await photoRepo.setPhoto(created.id, uid, _photoBytes!);
+          await repo.updateRequest(created.copyWith(hasPhoto: true));
+        }
       }
       if (!mounted) return;
       Navigator.of(context).pop(true);
@@ -289,6 +336,38 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                   prefixIcon: Icon(Icons.card_giftcard_rounded, color: AppColors.textMuted),
                 ),
               ),
+              const SizedBox(height: 12),
+              Builder(builder: (ctx) {
+                _loadExistingPhoto();
+                final l10n = AppLocalizations.of(ctx)!;
+                return Row(
+                  children: [
+                    if (_photoBytes != null) ...[
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.memory(_photoBytes!,
+                            width: 64, height: 64, fit: BoxFit.cover),
+                      ),
+                      const SizedBox(width: 10),
+                    ],
+                    OutlinedButton.icon(
+                      onPressed: _pickPhoto,
+                      icon: const Icon(Icons.photo_library_rounded, size: 18),
+                      label: Text(_photoBytes == null
+                          ? l10n.addPhoto
+                          : l10n.changePhoto),
+                    ),
+                    if (_photoBytes != null)
+                      TextButton(
+                        onPressed: () => setState(() {
+                          _photoBytes = null;
+                          _photoRemoved = true;
+                        }),
+                        child: Text(l10n.removePhoto),
+                      ),
+                  ],
+                );
+              }),
               const SizedBox(height: 14),
               Text(
                 AppLocalizations.of(context)!.category,

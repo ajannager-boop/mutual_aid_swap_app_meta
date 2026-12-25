@@ -22,6 +22,7 @@ class RequestModel {
   final int capacity; // 1 = one-to-one, >1 = group activity
   final DateTime? eventAt;
   final List<String> participants; // owner + accepted applicants
+  final bool hasPhoto;
 
   RequestModel({
     required this.id,
@@ -45,6 +46,7 @@ class RequestModel {
     this.capacity = 1,
     this.eventAt,
     List<String>? participants,
+    this.hasPhoto = false,
   })  : offerCategory = categoryCode(offerCategory),
         subcategory = kSkillCategory[subcategory] == categoryCode(offerCategory)
             ? subcategory
@@ -82,6 +84,7 @@ class RequestModel {
     int? capacity,
     DateTime? eventAt,
     List<String>? participants,
+    bool? hasPhoto,
   }) {
     return RequestModel(
       id: id ?? this.id,
@@ -105,6 +108,7 @@ class RequestModel {
       capacity: capacity ?? this.capacity,
       eventAt: eventAt ?? this.eventAt,
       participants: participants ?? this.participants,
+      hasPhoto: hasPhoto ?? this.hasPhoto,
     );
   }
 
@@ -130,6 +134,7 @@ class RequestModel {
         'capacity': capacity,
         'eventAt': eventAt?.toIso8601String(),
         'participants': participants,
+        'hasPhoto': hasPhoto,
       };
 
   factory RequestModel.fromJson(Map<String, dynamic> json, {String? id}) {
@@ -161,6 +166,7 @@ class RequestModel {
       participants: (json['participants'] as List<dynamic>? ?? const [])
           .map((e) => e.toString())
           .toList(),
+      hasPhoto: json['hasPhoto'] == true,
     );
   }
 

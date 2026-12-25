@@ -2378,6 +2378,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You were removed from {title}.'**
   String notifParticipantRemovedBody(String title);
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get addPhoto;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changePhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removePhoto;
+
+  /// No description provided for @photoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo is too large even after compression. Try another one.'**
+  String get photoTooLarge;
 }
 
 class _AppLocalizationsDelegate

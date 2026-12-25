@@ -546,5 +546,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "addPhoto": "Foto toevoegen",
+  "changePhoto": "Foto wijzigen",
+  "removePhoto": "Verwijderen",
+  "photoTooLarge": "Foto is zelfs na compressie te groot. Probeer een andere."
 }

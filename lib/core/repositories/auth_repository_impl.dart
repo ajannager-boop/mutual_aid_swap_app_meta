@@ -124,9 +124,25 @@ class AuthRepositoryImpl implements AuthRepository {
       await deleteDocs(snap.docs.map((d) => d.reference));
     }
 
-    // Own listings.
-    await deleteQuery(
-        _db.collection('requests').where('ownerId', isEqualTo: uid));
+    // Own listing photos, then own listings.
+    final ownListings = await _db
+        .collection('requests')
+        .where('ownerId', isEqualTo: uid)
+        .get();
+    await deleteDocs(ownListings.docs
+        .map((d) => _db.collection('listingPhotos').doc(d.id)));
+    await deleteDocs(ownListings.docs.map((d) => d.reference));
+    // Group messages sent in other people's groups.
+    final joined = await _db
+        .collection('requests')
+        .where('participants', arrayContains: uid)
+        .get();
+    for (final listing in joined.docs) {
+      if (listing.data()['ownerId'] == uid) continue;
+      await deleteQuery(listing.reference
+          .collection('groupMessages')
+          .where('senderId', isEqualTo: uid));
+    }
     // Applications on both sides, with own sent messages first.
     for (final field in ['applicantId', 'ownerId']) {
       final apps = await _db

@@ -1268,4 +1268,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String notifParticipantRemovedBody(String title) {
     return '$title grubundan çıkarıldın.';
   }
+
+  @override
+  String get addPhoto => 'Fotoğraf ekle';
+
+  @override
+  String get changePhoto => 'Fotoğrafı değiştir';
+
+  @override
+  String get removePhoto => 'Kaldır';
+
+  @override
+  String get photoTooLarge =>
+      'Fotoğraf sıkıştırmadan sonra bile çok büyük. Başka bir tane dene.';
 }

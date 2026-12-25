@@ -1269,4 +1269,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifParticipantRemovedBody(String title) {
     return 'You were removed from $title.';
   }
+
+  @override
+  String get addPhoto => 'Add photo';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get removePhoto => 'Remove';
+
+  @override
+  String get photoTooLarge =>
+      'Photo is too large even after compression. Try another one.';
 }

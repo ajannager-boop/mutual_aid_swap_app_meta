@@ -546,5 +546,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "addPhoto": "Fotoğraf ekle",
+  "changePhoto": "Fotoğrafı değiştir",
+  "removePhoto": "Kaldır",
+  "photoTooLarge": "Fotoğraf sıkıştırmadan sonra bile çok büyük. Başka bir tane dene."
 }

@@ -1276,4 +1276,17 @@ class AppLocalizationsNl extends AppLocalizations {
   String notifParticipantRemovedBody(String title) {
     return 'Je bent verwijderd uit $title.';
   }
+
+  @override
+  String get addPhoto => 'Foto toevoegen';
+
+  @override
+  String get changePhoto => 'Foto wijzigen';
+
+  @override
+  String get removePhoto => 'Verwijderen';
+
+  @override
+  String get photoTooLarge =>
+      'Foto is zelfs na compressie te groot. Probeer een andere.';
 }

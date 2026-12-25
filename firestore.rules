@@ -168,6 +168,25 @@ service cloud.firestore {
       }
     }
 
+    // One optional listing photo (compressed JPEG base64). Separate
+    // doc so feed streams never carry image data. Only the listing
+    // owner writes; any signed-in user reads (listing is public to
+    // members). Size cap keeps docs far below the 1 MiB limit.
+    match /listingPhotos/{requestId} {
+      function listingOwner() {
+        return get(/databases/$(database)/documents/requests/$(requestId))
+          .data.ownerId;
+      }
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && request.auth.uid == listingOwner()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.data is string
+        && request.resource.data.data.size() <= 400000;
+      allow delete: if isSignedIn()
+        && resource.data.ownerId == request.auth.uid;
+    }
+
     // Connection applications: only the two parties can see them.
     match /applications/{applicationId} {
       function isParty() {

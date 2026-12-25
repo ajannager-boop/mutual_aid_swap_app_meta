@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/category_style.dart';
 import '../widgets/decorative_pattern.dart';
+import '../widgets/listing_photo.dart';
 import '../widgets/safety_menu.dart';
 import '../widgets/translatable_text.dart';
 import '../widgets/map_view.dart';
@@ -67,13 +68,24 @@ class RequestDetailScreen extends StatelessWidget {
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
+                    if (request.hasPhoto)
+                      Positioned.fill(
+                        child: ListingPhoto(
+                          request: request,
+                          width: double.infinity,
+                          height: double.infinity,
+                          borderRadius: 0,
+                          fallback: const SizedBox.shrink(),
+                        ),
+                      ),
                     const Positioned.fill(
                       child: DecorativePattern(opacity: 0.14),
                     ),
-                    Hero(
-                      tag: 'req-icon-${request.id}',
-                      child: Container(
-                        width: 96,
+                    if (!request.hasPhoto)
+                      Hero(
+                        tag: 'req-icon-${request.id}',
+                        child: Container(
+                          width: 96,
                         height: 96,
                         decoration: BoxDecoration(
                           color: Colors.white.withOpacity(0.2),
@@ -83,9 +95,10 @@ class RequestDetailScreen extends StatelessWidget {
                             width: 1.5,
                           ),
                         ),
-                        child: Icon(style.icon, size: 52, color: Colors.white),
+                          child:
+                              Icon(style.icon, size: 52, color: Colors.white),
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),

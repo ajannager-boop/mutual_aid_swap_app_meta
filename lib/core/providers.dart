@@ -9,6 +9,7 @@ import 'repositories/demo_repositories.dart';
 import 'repositories/message_repository.dart';
 import 'repositories/message_repository_impl.dart';
 import 'repositories/notification_repository.dart';
+import 'repositories/photo_repository.dart';
 import 'repositories/request_repository.dart';
 import 'repositories/rating_repository.dart';
 import 'repositories/request_repository_impl.dart';
@@ -46,6 +47,11 @@ final notificationRepositoryProvider =
     Provider<NotificationRepository>((ref) {
   ref.watch(demoModeProvider);
   return NotificationRepository.create();
+});
+
+final photoRepositoryProvider = Provider<PhotoRepository>((ref) {
+  ref.watch(demoModeProvider);
+  return PhotoRepository.create();
 });
 
 final userRepositoryProvider = Provider<UserRepository>((ref) {

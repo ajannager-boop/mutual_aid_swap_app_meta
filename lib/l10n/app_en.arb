@@ -662,5 +662,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "addPhoto": "Add photo",
+  "changePhoto": "Change photo",
+  "removePhoto": "Remove",
+  "photoTooLarge": "Photo is too large even after compression. Try another one."
 }

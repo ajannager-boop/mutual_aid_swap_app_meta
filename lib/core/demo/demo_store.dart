@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'demo_photo.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../categories.dart';
@@ -117,6 +119,14 @@ class DemoStore {
         (m, {id}) => AppNotification.fromJson(m), notifications);
     _loadList('demo_ratings', RewardModel.fromJson, ratings);
     final blockedRaw = _prefs!.getString('blocked_users');
+    final photosRaw = _prefs!.getString('demo_listing_photos');
+    if (photosRaw != null) {
+      try {
+        (jsonDecode(photosRaw) as Map<String, dynamic>).forEach((k, v) {
+          listingPhotos[k] = v.toString();
+        });
+      } catch (_) {}
+    }
     if (blockedRaw != null) {
       try {
         (jsonDecode(blockedRaw) as Map<String, dynamic>)
@@ -184,6 +194,34 @@ class DemoStore {
     // activity) also reaches installs with persisted demo data.
     final now = DateTime.now();
     final eindhoven = placeById('nl-eindhoven')!;
+    // Persisted demo listings from before the taxonomy recategorize.
+    const seedCategories = {
+      'demo-1': ('transport', 'heavy_lifting'),
+      'demo-2': ('vehicle', 'bike_repair'),
+      'demo-3': ('food', 'grocery_shopping'),
+      'demo-4': ('food', 'home_cooking'),
+      'demo-5': ('education', 'conversation_practice'),
+      'demo-6': ('education', 'math'),
+      'demo-7': ('food', 'home_cooking'),
+      'demo-8': ('home_repair', 'painting'),
+    };
+    var migrated = false;
+    for (var i = 0; i < requests.length; i++) {
+      final seed = seedCategories[requests[i].id];
+      if (seed != null && requests[i].offerCategory != seed.$1) {
+        requests[i] = requests[i]
+            .copyWith(offerCategory: seed.$1, subcategory: seed.$2);
+        migrated = true;
+      }
+    }
+    if (migrated) _persistRequests();
+    // Demo photo for the sofa listing (also for persisted installs).
+    listingPhotos.putIfAbsent('demo-1', () => demoSofaPhotoBase64);
+    final pi = requests.indexWhere((r) => r.id == 'demo-1');
+    if (pi != -1 && !requests[pi].hasPhoto) {
+      requests[pi] = requests[pi].copyWith(hasPhoto: true);
+      _persistRequests();
+    }
     // Persisted demo-group from before participants existed.
     final gi = requests.indexWhere((r) => r.id == 'demo-group');
     if (gi != -1 && requests[gi].participants.isEmpty) {
@@ -553,6 +591,18 @@ class DemoStore {
     _persistRequests();
     _persistApplications();
     _persistMessages();
+    _notify();
+  }
+
+  final Map<String, String> listingPhotos = {};
+
+  void setListingPhoto(String requestId, String? base64) {
+    if (base64 == null) {
+      listingPhotos.remove(requestId);
+    } else {
+      listingPhotos[requestId] = base64;
+    }
+    _prefs?.setString('demo_listing_photos', jsonEncode(listingPhotos));
     _notify();
   }
 

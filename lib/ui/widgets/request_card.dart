@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'listing_photo.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/models/request_model.dart';
 import '../../core/theme/app_theme.dart';
@@ -61,7 +62,12 @@ class RequestCard extends StatelessWidget {
               children: [
                 Hero(
                   tag: 'req-icon-${request.id}',
-                  child: Container(
+                  child: ListingPhoto(
+                    request: request,
+                    width: 52,
+                    height: 52,
+                    borderRadius: 16,
+                    fallback: Container(
                     width: 52,
                     height: 52,
                     decoration: BoxDecoration(
@@ -79,7 +85,8 @@ class RequestCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    child: Icon(style.icon, color: Colors.white, size: 26),
+                      child: Icon(style.icon, color: Colors.white, size: 26),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),

@@ -60,6 +60,10 @@ def update_doc(actor, path, fields):
 def get_doc(actor, path):
     return http('GET', f'{FS}/{path}', token=users[actor]['token'])
 
+def delete_doc(actor, path):
+    st, _ = http('DELETE', f'{FS}/{path}', token=users[actor]['token'])
+    return st
+
 def notify(actor, recipient_uid, nid, fields):
     # server timestamp via commit transform (rules require createdAt == request.time)
     body = {'writes': [{
@@ -234,6 +238,23 @@ try:
     check('self-notification other type denied', st == 403, f'http {st}')
     st, _ = get_doc('B', f"users/{users['A']['uid']}/notifications/{exp_id}")
     check('other user cannot read A notifications', st == 403, f'http {st}')
+
+    # --- listing photo rules ---
+    st = set_doc('A', f'listingPhotos/{req1}', track=False, fields={
+        'ownerId': users['A']['uid'], 'data': 'aGVsbG8='})
+    check('owner sets listing photo', st == 200, f'http {st}')
+    st, _ = get_doc('B', f'listingPhotos/{req1}')
+    check('signed-in user reads photo', st == 200, f'http {st}')
+    st = set_doc('B', f'listingPhotos/{req1}', {
+        'ownerId': users['B']['uid'], 'data': 'aGVsbG8='})
+    check('non-owner cannot overwrite photo', st == 403, f'http {st}')
+    st = set_doc('A', f'listingPhotos/{req1}', track=False, fields={
+        'ownerId': users['A']['uid'], 'data': 'x' * 400001})
+    check('oversize photo denied', st == 403, f'http {st}')
+    st = delete_doc('B', f'listingPhotos/{req1}')
+    check('non-owner cannot delete photo', st == 403, f'http {st}')
+    st = delete_doc('A', f'listingPhotos/{req1}')
+    check('owner deletes photo', st == 200, f'http {st}')
 
     # --- group phase 2: waitlist, rsvp, removal, new notification types ---
     # Group is full (capacity 2, B+C accepted). A second group with
