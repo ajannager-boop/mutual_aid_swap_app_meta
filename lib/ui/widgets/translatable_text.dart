@@ -14,12 +14,19 @@ class TranslatableText extends StatefulWidget {
   final String original;
   final TextStyle style;
   final Color mutedColor;
+  final int? maxLines;
+
+  /// Cards hide the "Translating…" line to avoid layout jitter;
+  /// the original text simply swaps when the translation lands.
+  final bool showLoading;
 
   const TranslatableText({
     super.key,
     required this.original,
     required this.style,
     required this.mutedColor,
+    this.maxLines,
+    this.showLoading = true,
   });
 
   @override
@@ -65,8 +72,11 @@ class _TranslatableTextState extends State<TranslatableText> {
         Text(
           showingTranslated ? translated : widget.original,
           style: widget.style,
+          maxLines: widget.maxLines,
+          overflow:
+              widget.maxLines == null ? null : TextOverflow.ellipsis,
         ),
-        if (_loading)
+        if (_loading && widget.showLoading)
           Padding(
             padding: const EdgeInsets.only(top: 3),
             child: Text(l10n.translating,

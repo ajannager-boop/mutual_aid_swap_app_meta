@@ -229,7 +229,33 @@ class RequestDetailScreen extends StatelessWidget {
                         ],
                         if (request.rewardNote.isNotEmpty) ...[
                           Divider(height: 26, color: AppColors.borderOf(context)),
-                          _infoRow(Icons.card_giftcard_rounded, l10n.inReturn, request.rewardNote, text, muted),
+                          if (translateContent)
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  width: 38,
+                                  height: 38,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primary.withOpacity(0.12),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: const Icon(Icons.card_giftcard_rounded, size: 20, color: AppColors.primary),
+                                ),
+                                const SizedBox(width: 12),
+                                Text(l10n.inReturn, style: TextStyle(fontSize: 13, color: muted)),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: TranslatableText(
+                                    original: request.rewardNote,
+                                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: text),
+                                    mutedColor: muted,
+                                  ),
+                                ),
+                              ],
+                            )
+                          else
+                            _infoRow(Icons.card_giftcard_rounded, l10n.inReturn, request.rewardNote, text, muted),
                         ],
                         Divider(height: 26, color: AppColors.borderOf(context)),
                         _infoRow(

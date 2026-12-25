@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import '../../core/demo/demo_store.dart';
 import '../../core/models/request_model.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import 'category_style.dart';
+import 'translatable_text.dart';
 
 class RequestCard extends StatelessWidget {
   final RequestModel request;
@@ -85,25 +87,51 @@ class RequestCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        request.title,
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
-                          color: text,
+                      if (DemoStore.instance.translateMessages)
+                        TranslatableText(
+                          original: request.title,
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            color: text,
+                          ),
+                          mutedColor: muted,
+                          maxLines: 2,
+                          showLoading: false,
+                        )
+                      else
+                        Text(
+                          request.title,
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            color: text,
+                          ),
                         ),
-                      ),
                       const SizedBox(height: 4),
-                      Text(
-                        request.description,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: muted,
-                          height: 1.35,
+                      if (DemoStore.instance.translateMessages)
+                        TranslatableText(
+                          original: request.description,
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: muted,
+                            height: 1.35,
+                          ),
+                          mutedColor: muted,
+                          maxLines: 2,
+                          showLoading: false,
+                        )
+                      else
+                        Text(
+                          request.description,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: muted,
+                            height: 1.35,
+                          ),
                         ),
-                      ),
                       const SizedBox(height: 6),
                       Wrap(
                         spacing: 10,
