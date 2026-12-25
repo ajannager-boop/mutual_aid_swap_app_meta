@@ -203,6 +203,31 @@ class DemoStore {
         createdAt: now.subtract(const Duration(hours: 3, minutes: -12)),
       ),
     ];
+    if (notifications.isEmpty) {
+      notifications.addAll([
+        AppNotification(
+          id: 'demo-notif-application',
+          type: NotificationType.applicationReceived,
+          actorId: 'seed-demo-7',
+          actorName: 'Ayşe K.',
+          listingId: 'demo-own',
+          listingTitle: 'Looking for a ladder this weekend',
+          applicationId: 'demo-app-pending',
+          createdAt: now.subtract(const Duration(hours: 1)),
+        ),
+        AppNotification(
+          id: 'demo-notif-message',
+          type: NotificationType.messageReceived,
+          actorId: 'seed-demo-2',
+          actorName: 'Emre K.',
+          listingId: 'demo-2',
+          listingTitle: 'Bisiklet tamiri yapabilirim',
+          applicationId: 'demo-app-active',
+          createdAt: now.subtract(const Duration(hours: 3)),
+        ),
+      ]);
+      _persistNotifications();
+    }
     _persistApplications();
     _persistMessages();
   }
@@ -639,6 +664,36 @@ class DemoStore {
         id: 'n-${DateTime.now().microsecondsSinceEpoch}',
         title: title,
         body: body,
+      ),
+    );
+    _persistNotifications();
+    _notify();
+  }
+
+  void addTypedNotification({
+    required String type,
+    required String actorId,
+    String actorName = '',
+    String listingId = '',
+    String listingTitle = '',
+    String applicationId = '',
+    int stars = 0,
+    String? dedupeKey,
+  }) {
+    if (dedupeKey != null && notifications.any((n) => n.id == dedupeKey)) {
+      return;
+    }
+    notifications.insert(
+      0,
+      AppNotification(
+        id: dedupeKey ?? 'n-${DateTime.now().microsecondsSinceEpoch}',
+        type: type,
+        actorId: actorId,
+        actorName: actorName,
+        listingId: listingId,
+        listingTitle: listingTitle,
+        applicationId: applicationId,
+        stars: stars,
       ),
     );
     _persistNotifications();

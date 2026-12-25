@@ -63,7 +63,6 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
   }
 
   Future<void> _delete(RequestModel r) async {
-    final l10n = AppLocalizations.of(context)!;
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -78,13 +77,10 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
     );
     if (ok != true) return;
     await ref.read(requestRepositoryProvider).deleteRequest(r.id);
-    DemoStore.instance.addNotification(l10n.requestDeletedTitle, l10n.requestDeletedBody(r.title));
   }
 
   Future<void> _close(RequestModel r) async {
-    final l10n = AppLocalizations.of(context)!;
     await ref.read(requestRepositoryProvider).setStatus(r.id, 'closed');
-    DemoStore.instance.addNotification(l10n.requestClosedTitle, l10n.requestClosedBody(r.title));
   }
 
   Future<void> _accept(ApplicationModel a, bool accept) async {
@@ -92,9 +88,25 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
     await ref
         .read(applicationRepositoryProvider)
         .setStatus(a.id, accept ? 'active' : 'rejected');
-    DemoStore.instance.addNotification(
-      accept ? l10n.connectionAcceptedTitle : l10n.connectionRejectedTitle,
-      accept ? l10n.interestAcceptedBody : l10n.interestRejectedBody,
+    final listing = _all.where((r) => r.id == a.requestId).firstOrNull;
+    await ref.read(notificationRepositoryProvider).notify(
+          recipientId: a.applicantId,
+          type: accept
+              ? NotificationType.applicationAccepted
+              : NotificationType.applicationRejected,
+          actorId: a.ownerId,
+          actorName: listing?.ownerName ?? '',
+          listingId: a.requestId,
+          listingTitle: listing?.title ?? '',
+          applicationId: a.id,
+        );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(accept
+            ? l10n.connectionAcceptedTitle
+            : l10n.connectionRejectedTitle),
+      ),
     );
   }
 

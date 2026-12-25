@@ -497,7 +497,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get nearbyRequestsHint =>
-      'Ontdek hulpverzoeken in je buurt op de kaart.';
+      'Aanvragen en aanbiedingen bij jou in de buurt. Pins tonen het globale gebied, geen exact adres.';
 
   @override
   String get connectionsSubtitle =>
@@ -682,4 +682,63 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get signInRequired => 'Log opnieuw in om verder te gaan.';
+
+  @override
+  String get notifApplicationReceivedTitle => 'Nieuwe interesse';
+
+  @override
+  String notifApplicationReceivedBody(String actor, String listing) {
+    return '$actor heeft interesse in “$listing”.';
+  }
+
+  @override
+  String get notifApplicationAcceptedTitle => 'Interesse geaccepteerd';
+
+  @override
+  String notifApplicationAcceptedBody(String listing) {
+    return 'Je interesse in “$listing” is geaccepteerd. Je kunt beginnen met chatten.';
+  }
+
+  @override
+  String get notifApplicationRejectedTitle => 'Interesse afgewezen';
+
+  @override
+  String notifApplicationRejectedBody(String listing) {
+    return 'Je interesse in “$listing” is deze keer afgewezen.';
+  }
+
+  @override
+  String get notifMessageReceivedTitle => 'Nieuw bericht';
+
+  @override
+  String notifMessageReceivedBody(String actor, String listing) {
+    return '$actor stuurde je een bericht over “$listing”.';
+  }
+
+  @override
+  String get notifHelpCompletedTitle => 'Hulp voltooid';
+
+  @override
+  String notifHelpCompletedBody(String actor, String listing, int stars) {
+    return '$actor markeerde “$listing” als voltooid en gaf $stars sterren.';
+  }
+
+  @override
+  String get mapApproximateArea => 'Globaal gebied';
+
+  @override
+  String get mapNoListings => 'Nog geen advertenties op de kaart';
+
+  @override
+  String mapListingsCount(int count) {
+    return '$count advertenties';
+  }
+
+  @override
+  String mapDistanceKm(String km) {
+    return '$km km verderop';
+  }
+
+  @override
+  String get mapYourArea => 'Jouw gebied';
 }

@@ -500,7 +500,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get nearbyRequestsHint =>
-      'Entdecke Hilfegesuche in deiner Nähe auf der Karte.';
+      'Gesuche und Angebote in deiner Nähe. Pins zeigen das ungefähre Gebiet, keine genaue Adresse.';
 
   @override
   String get connectionsSubtitle =>
@@ -686,4 +686,63 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get signInRequired => 'Bitte melde dich erneut an, um fortzufahren.';
+
+  @override
+  String get notifApplicationReceivedTitle => 'Neues Interesse';
+
+  @override
+  String notifApplicationReceivedBody(String actor, String listing) {
+    return '$actor interessiert sich für „$listing“.';
+  }
+
+  @override
+  String get notifApplicationAcceptedTitle => 'Interesse angenommen';
+
+  @override
+  String notifApplicationAcceptedBody(String listing) {
+    return 'Dein Interesse an „$listing“ wurde angenommen. Du kannst jetzt chatten.';
+  }
+
+  @override
+  String get notifApplicationRejectedTitle => 'Interesse abgelehnt';
+
+  @override
+  String notifApplicationRejectedBody(String listing) {
+    return 'Dein Interesse an „$listing“ wurde diesmal abgelehnt.';
+  }
+
+  @override
+  String get notifMessageReceivedTitle => 'Neue Nachricht';
+
+  @override
+  String notifMessageReceivedBody(String actor, String listing) {
+    return '$actor hat dir eine Nachricht zu „$listing“ geschickt.';
+  }
+
+  @override
+  String get notifHelpCompletedTitle => 'Hilfe abgeschlossen';
+
+  @override
+  String notifHelpCompletedBody(String actor, String listing, int stars) {
+    return '$actor hat „$listing“ als abgeschlossen markiert und $stars Sterne vergeben.';
+  }
+
+  @override
+  String get mapApproximateArea => 'Ungefähres Gebiet';
+
+  @override
+  String get mapNoListings => 'Noch keine Einträge auf der Karte';
+
+  @override
+  String mapListingsCount(int count) {
+    return '$count Einträge';
+  }
+
+  @override
+  String mapDistanceKm(String km) {
+    return '$km km entfernt';
+  }
+
+  @override
+  String get mapYourArea => 'Dein Gebiet';
 }

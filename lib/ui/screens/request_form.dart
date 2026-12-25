@@ -93,7 +93,6 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           rewardNote: _reward.text.trim(),
           expiresAt: DateTime.now().add(Duration(days: _validDays)),
         ));
-        store.addNotification(l10n.listingUpdatedTitle, l10n.requestUpdatedBody(_title.text.trim()));
       } else {
         await repo.createRequest(
           ownerId: uid,
@@ -110,7 +109,6 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           longitude: _place.longitude,
           rewardNote: _reward.text.trim(),
         );
-        store.addNotification(l10n.listingPublishedTitle, l10n.requestPublishedBody(_title.text.trim()));
       }
       if (!mounted) return;
       Navigator.of(context).pop(true);

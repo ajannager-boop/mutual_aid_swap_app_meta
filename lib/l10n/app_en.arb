@@ -253,7 +253,7 @@
   "sortNewest": "Newest",
   "sortEndingSoon": "Ending soon",
   "nearbyRequests": "Nearby requests",
-  "nearbyRequestsHint": "Discover help requests around you on the map.",
+  "nearbyRequestsHint": "Requests and offers around you. Pins show the approximate area, not an exact address.",
   "connectionsSubtitle": "Requests you are interested in and their status",
   "noConnectionsYet": "No connections yet",
   "noConnectionsHint": "When you tap \"I can help\" on a request, it appears here.",
@@ -322,5 +322,81 @@
   "safetyTipsBody": "Meet in a public place first, tell someone where you are going, and never share your exact home address or payment details in chat.",
   "waitingForAcceptance": "Waiting",
   "passwordTooShort": "At least 6 characters",
-  "signInRequired": "Please sign in again to continue."
+  "signInRequired": "Please sign in again to continue.",
+  "notifApplicationReceivedTitle": "New interest",
+  "notifApplicationReceivedBody": "{actor} is interested in “{listing}”.",
+  "notifApplicationAcceptedTitle": "Interest accepted",
+  "notifApplicationAcceptedBody": "Your interest in “{listing}” was accepted. You can start chatting.",
+  "notifApplicationRejectedTitle": "Interest declined",
+  "notifApplicationRejectedBody": "Your interest in “{listing}” was declined this time.",
+  "notifMessageReceivedTitle": "New message",
+  "notifMessageReceivedBody": "{actor} sent you a message about “{listing}”.",
+  "notifHelpCompletedTitle": "Help completed",
+  "notifHelpCompletedBody": "{actor} marked “{listing}” completed and rated {stars} stars.",
+  "mapApproximateArea": "Approximate area",
+  "mapNoListings": "No listings on the map yet",
+  "mapListingsCount": "{count} listings",
+  "mapDistanceKm": "{km} km away",
+  "mapYourArea": "Your area",
+  "@notifApplicationReceivedBody": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "listing": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifApplicationAcceptedBody": {
+    "placeholders": {
+      "listing": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifApplicationRejectedBody": {
+    "placeholders": {
+      "listing": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifMessageReceivedBody": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "listing": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifHelpCompletedBody": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "listing": {
+        "type": "String"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "@mapListingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@mapDistanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  }
 }

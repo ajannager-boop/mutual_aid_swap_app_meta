@@ -17,6 +17,8 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: any
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
 
 flutter:
   generate: true

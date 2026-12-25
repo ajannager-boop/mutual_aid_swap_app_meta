@@ -495,7 +495,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nearbyRequestsHint =>
-      'Discover help requests around you on the map.';
+      'Requests and offers around you. Pins show the approximate area, not an exact address.';
 
   @override
   String get connectionsSubtitle =>
@@ -679,4 +679,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInRequired => 'Please sign in again to continue.';
+
+  @override
+  String get notifApplicationReceivedTitle => 'New interest';
+
+  @override
+  String notifApplicationReceivedBody(String actor, String listing) {
+    return '$actor is interested in “$listing”.';
+  }
+
+  @override
+  String get notifApplicationAcceptedTitle => 'Interest accepted';
+
+  @override
+  String notifApplicationAcceptedBody(String listing) {
+    return 'Your interest in “$listing” was accepted. You can start chatting.';
+  }
+
+  @override
+  String get notifApplicationRejectedTitle => 'Interest declined';
+
+  @override
+  String notifApplicationRejectedBody(String listing) {
+    return 'Your interest in “$listing” was declined this time.';
+  }
+
+  @override
+  String get notifMessageReceivedTitle => 'New message';
+
+  @override
+  String notifMessageReceivedBody(String actor, String listing) {
+    return '$actor sent you a message about “$listing”.';
+  }
+
+  @override
+  String get notifHelpCompletedTitle => 'Help completed';
+
+  @override
+  String notifHelpCompletedBody(String actor, String listing, int stars) {
+    return '$actor marked “$listing” completed and rated $stars stars.';
+  }
+
+  @override
+  String get mapApproximateArea => 'Approximate area';
+
+  @override
+  String get mapNoListings => 'No listings on the map yet';
+
+  @override
+  String mapListingsCount(int count) {
+    return '$count listings';
+  }
+
+  @override
+  String mapDistanceKm(String km) {
+    return '$km km away';
+  }
+
+  @override
+  String get mapYourArea => 'Your area';
 }

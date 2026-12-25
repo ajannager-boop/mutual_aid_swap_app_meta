@@ -44,6 +44,35 @@ service cloud.firestore {
       match /blocks/{blockedId} {
         allow read, write: if isOwner(userId);
       }
+
+      // In-app notification inbox. Other signed-in users may drop a
+      // typed event here (actor must be themselves, never a
+      // self-notification); only the recipient can read, mark read,
+      // or delete. Text is rendered client-side from type + params.
+      match /notifications/{notificationId} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isSignedIn()
+          && userId != request.auth.uid
+          && request.resource.data.actorId == request.auth.uid
+          && request.resource.data.type in [
+               'application_received', 'application_accepted',
+               'application_rejected', 'message_received',
+               'help_completed']
+          && request.resource.data.read == false
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.actorName is string
+          && request.resource.data.actorName.size() <= 80
+          && request.resource.data.listingTitle is string
+          && request.resource.data.listingTitle.size() <= 120
+          && request.resource.data.keys().hasOnly([
+               'type', 'actorId', 'actorName', 'listingId',
+               'listingTitle', 'applicationId', 'stars', 'read',
+               'createdAt']);
+        allow update: if isOwner(userId)
+          && request.resource.data.diff(resource.data)
+               .affectedKeys().hasOnly(['read'])
+          && request.resource.data.read == true;
+      }
     }
 
     // Listings (requests + offers): members read, owner writes.

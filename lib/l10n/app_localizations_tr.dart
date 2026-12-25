@@ -494,7 +494,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get nearbyRequestsHint =>
-      'Haritadan çevrendeki yardım isteklerini keşfet.';
+      'Çevrendeki istekler ve sunulanlar. Pinler tam adresi değil, yaklaşık bölgeyi gösterir.';
 
   @override
   String get connectionsSubtitle => 'İlgilendiğin istekler ve durumları';
@@ -677,4 +677,63 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get signInRequired => 'Devam etmek için lütfen tekrar giriş yap.';
+
+  @override
+  String get notifApplicationReceivedTitle => 'Yeni ilgi';
+
+  @override
+  String notifApplicationReceivedBody(String actor, String listing) {
+    return '$actor, “$listing” ilanınla ilgileniyor.';
+  }
+
+  @override
+  String get notifApplicationAcceptedTitle => 'İlgin kabul edildi';
+
+  @override
+  String notifApplicationAcceptedBody(String listing) {
+    return '“$listing” için ilgin kabul edildi. Sohbete başlayabilirsin.';
+  }
+
+  @override
+  String get notifApplicationRejectedTitle => 'İlgin kabul edilmedi';
+
+  @override
+  String notifApplicationRejectedBody(String listing) {
+    return '“$listing” için ilgin bu sefer kabul edilmedi.';
+  }
+
+  @override
+  String get notifMessageReceivedTitle => 'Yeni mesaj';
+
+  @override
+  String notifMessageReceivedBody(String actor, String listing) {
+    return '$actor, “$listing” hakkında sana mesaj gönderdi.';
+  }
+
+  @override
+  String get notifHelpCompletedTitle => 'Yardım tamamlandı';
+
+  @override
+  String notifHelpCompletedBody(String actor, String listing, int stars) {
+    return '$actor, “$listing” yardımını tamamlandı işaretledi ve $stars yıldız verdi.';
+  }
+
+  @override
+  String get mapApproximateArea => 'Yaklaşık bölge';
+
+  @override
+  String get mapNoListings => 'Haritada henüz ilan yok';
+
+  @override
+  String mapListingsCount(int count) {
+    return '$count ilan';
+  }
+
+  @override
+  String mapDistanceKm(String km) {
+    return '$km km uzakta';
+  }
+
+  @override
+  String get mapYourArea => 'Bölgen';
 }

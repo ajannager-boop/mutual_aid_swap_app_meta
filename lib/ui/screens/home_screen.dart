@@ -37,6 +37,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   late final StreamSubscription<List<RequestModel>> _reqSub;
   late final StreamSubscription<List<ApplicationModel>> _appSub;
   late final StreamSubscription<void> _storeSub;
+  late final StreamSubscription<List<AppNotification>> _notifSub;
   final _searchController = TextEditingController();
   bool _loading = true;
   int _tab = 0;
@@ -84,14 +85,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       // Signing out revokes Firestore access while listeners are
       // closing; that expected permission error is not user-facing.
     });
-    _unread = DemoStore.instance.unreadNotifications;
+    _notifSub = ref
+        .read(notificationRepositoryProvider)
+        .watchNotifications(_uid)
+        .listen((list) {
+      if (!mounted) return;
+      setState(() => _unread = list.where((n) => !n.read).length);
+    }, onError: (_) {});
     if (DemoStore.instance.demoMode) {
       _profile = DemoStore.instance.demoUser();
     }
     _storeSub = DemoStore.instance.changes.listen((_) {
       if (!mounted) return;
       setState(() {
-        _unread = DemoStore.instance.unreadNotifications;
         if (DemoStore.instance.demoMode) {
           _profile = DemoStore.instance.demoUser();
         }
@@ -113,6 +119,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     _reqSub.cancel();
     _appSub.cancel();
     _storeSub.cancel();
+    _notifSub.cancel();
     _searchController.dispose();
     super.dispose();
   }
@@ -174,17 +181,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Future<void> _interest(RequestModel request) async {
-    final l10n = AppLocalizations.of(context)!;
     try {
       await ref.read(applicationRepositoryProvider).apply(
             requestId: request.id,
             ownerId: request.ownerId,
             applicantId: _uid,
           );
-      DemoStore.instance.addNotification(
-        l10n.interestSentTitle,
-        l10n.interestSentBody(request.title),
-      );
+      await ref.read(notificationRepositoryProvider).notify(
+            recipientId: request.ownerId,
+            type: NotificationType.applicationReceived,
+            actorId: _uid,
+            actorName: _profile.name.isNotEmpty
+                ? _profile.name
+                : (currentFirebaseUser()?.displayName ?? ''),
+            listingId: request.id,
+            listingTitle: request.title,
+            applicationId: '${request.id}_$_uid',
+          );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(AppLocalizations.of(context)!.interestSavedSnack)),
@@ -195,6 +208,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         SnackBar(content: Text(AppLocalizations.of(context)!.interestFailedSnack)),
       );
     }
+  }
+
+  void _openNotifications() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => NotificationsScreen(
+          onOpenListing: (id) {
+            final request = _requestById(id);
+            if (request != null) _openDetail(request);
+          },
+          onOpenConnections: () => setState(() => _tab = 2),
+        ),
+      ),
+    );
   }
 
   Future<void> _showAddDialog() async {
@@ -411,9 +438,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ),
                       GestureDetector(
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(builder: (_) => const NotificationsScreen()),
-                        ),
+                        onTap: _openNotifications,
                         child: Stack(
                           clipBehavior: Clip.none,
                           children: [
@@ -805,9 +830,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.all(20),
-            child: MapPreview(
-              requests: _openRequests,
+            child: ListingMap(
+              requests: _openRequests
+                  .where((r) =>
+                      r.ownerId == _uid ||
+                      !DemoStore.instance.isBlocked(r.ownerId))
+                  .toList(),
               onTapRequest: _openDetail,
+              centerLat: _profile.latitude ?? 0,
+              centerLng: _profile.longitude ?? 0,
+              centerLabel: _profile.countryCode.isNotEmpty
+                  ? '${_profile.city}, ${_profile.countryCode}'
+                  : _profile.locationLabel,
             ),
           ),
         ),
@@ -1053,11 +1087,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               MaterialPageRoute(builder: (_) => const MyRequestsScreen()),
             );
           }),
-          _profileTile(Icons.notifications_rounded, AppLocalizations.of(context)!.notifications, () {
-            Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const NotificationsScreen()),
-            );
-          }),
+          _profileTile(Icons.notifications_rounded,
+              AppLocalizations.of(context)!.notifications, _openNotifications),
           _profileTile(Icons.settings_rounded, AppLocalizations.of(context)!.settingsTitle, () {
             Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const SettingsScreen()),

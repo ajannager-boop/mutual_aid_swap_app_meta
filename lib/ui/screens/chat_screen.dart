@@ -43,7 +43,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 
   Future<void> _send() async {
-    final l10n = AppLocalizations.of(context)!;
     final text = _controller.text.trim();
     if (text.isEmpty) return;
     _controller.clear();
@@ -52,10 +51,23 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           senderId: _uid,
           text: text,
         );
-    DemoStore.instance.addNotification(
-      l10n.newMessageTitle,
-      l10n.chatMessageSentBody(widget.request.title),
-    );
+    final otherUid = _uid == widget.application.ownerId
+        ? widget.application.applicantId
+        : widget.application.ownerId;
+    final now = DateTime.now();
+    final day =
+        '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}';
+    await ref.read(notificationRepositoryProvider).notify(
+          recipientId: otherUid,
+          type: NotificationType.messageReceived,
+          actorId: _uid,
+          actorName: currentFirebaseUser()?.displayName ??
+              DemoStore.instance.profileName,
+          listingId: widget.request.id,
+          listingTitle: widget.request.title,
+          applicationId: widget.application.id,
+          dedupeKey: 'msg_${widget.application.id}_${otherUid}_$day',
+        );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
@@ -68,7 +80,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 
   Future<void> _complete() async {
-    final l10n = AppLocalizations.of(context)!;
     final stars = await showDialog<int>(
       context: context,
       builder: (ctx) {
@@ -123,10 +134,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           toUid: otherUid,
           stars: stars,
         );
-    DemoStore.instance.addNotification(
-      l10n.completed,
-      l10n.completedWithStarsBody(widget.request.title, stars),
-    );
+    await ref.read(notificationRepositoryProvider).notify(
+          recipientId: otherUid,
+          type: NotificationType.helpCompleted,
+          actorId: _uid,
+          actorName: currentFirebaseUser()?.displayName ??
+              DemoStore.instance.profileName,
+          listingId: widget.request.id,
+          listingTitle: widget.request.title,
+          applicationId: widget.application.id,
+          stars: stars,
+        );
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(AppLocalizations.of(context)!.connectionCompletedThanks)),

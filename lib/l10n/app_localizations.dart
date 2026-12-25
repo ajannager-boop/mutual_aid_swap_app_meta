@@ -972,7 +972,7 @@ abstract class AppLocalizations {
   /// No description provided for @nearbyRequestsHint.
   ///
   /// In en, this message translates to:
-  /// **'Discover help requests around you on the map.'**
+  /// **'Requests and offers around you. Pins show the approximate area, not an exact address.'**
   String get nearbyRequestsHint;
 
   /// No description provided for @connectionsSubtitle.
@@ -1304,6 +1304,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please sign in again to continue.'**
   String get signInRequired;
+
+  /// No description provided for @notifApplicationReceivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New interest'**
+  String get notifApplicationReceivedTitle;
+
+  /// No description provided for @notifApplicationReceivedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} is interested in “{listing}”.'**
+  String notifApplicationReceivedBody(String actor, String listing);
+
+  /// No description provided for @notifApplicationAcceptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest accepted'**
+  String get notifApplicationAcceptedTitle;
+
+  /// No description provided for @notifApplicationAcceptedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your interest in “{listing}” was accepted. You can start chatting.'**
+  String notifApplicationAcceptedBody(String listing);
+
+  /// No description provided for @notifApplicationRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest declined'**
+  String get notifApplicationRejectedTitle;
+
+  /// No description provided for @notifApplicationRejectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your interest in “{listing}” was declined this time.'**
+  String notifApplicationRejectedBody(String listing);
+
+  /// No description provided for @notifMessageReceivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New message'**
+  String get notifMessageReceivedTitle;
+
+  /// No description provided for @notifMessageReceivedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} sent you a message about “{listing}”.'**
+  String notifMessageReceivedBody(String actor, String listing);
+
+  /// No description provided for @notifHelpCompletedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help completed'**
+  String get notifHelpCompletedTitle;
+
+  /// No description provided for @notifHelpCompletedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} marked “{listing}” completed and rated {stars} stars.'**
+  String notifHelpCompletedBody(String actor, String listing, int stars);
+
+  /// No description provided for @mapApproximateArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate area'**
+  String get mapApproximateArea;
+
+  /// No description provided for @mapNoListings.
+  ///
+  /// In en, this message translates to:
+  /// **'No listings on the map yet'**
+  String get mapNoListings;
+
+  /// No description provided for @mapListingsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} listings'**
+  String mapListingsCount(int count);
+
+  /// No description provided for @mapDistanceKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String mapDistanceKm(String km);
+
+  /// No description provided for @mapYourArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Your area'**
+  String get mapYourArea;
 }
 
 class _AppLocalizationsDelegate
