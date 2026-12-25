@@ -90,9 +90,13 @@ def lerp(a, b, t):
     return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
-def render(size, pad=0.0, transparent=False):
-    """pad: fraction of canvas kept empty on each side (maskable /
-    adaptive foreground safe zone)."""
+def render(size, sx=0.86, sy=1.36, transparent=False):
+    """Artwork transform around center. Base geometry spans 91% x
+    50% of canvas (wide, short band -> looked small on launchers,
+    Ercan 2026-12-26). sx/sy stretch it to fill the icon:
+    legacy/PWA bbox ~78% x 68%; adaptive foreground bbox ~58% x
+    50% of the 108dp canvas = ~87% x 75% of the visible 72dp
+    viewport, wrists/fingertips inside the safe-zone circle."""
     s = size * SS
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0) if transparent else BG + (255,))
     # Horizontal gradient: deep at wrists (edges) -> amber at center.
@@ -103,15 +107,15 @@ def render(size, pad=0.0, transparent=False):
     grad = grad.resize((s, s))
     mask = Image.new("L", (s, s), 0)
     md = ImageDraw.Draw(mask)
-    scale = 1 - 2 * pad
     def tf(pts):
-        return [((pad + x * scale) * s, (pad + y * scale) * s) for x, y in pts]
+        return [((0.5 + (x - 0.5) * sx) * s,
+                 (0.5 + (y - 0.5) * sy) * s) for x, y in pts]
     for rotated in (False, True):
         md.polygon(tf(hand_points(rotated)), fill=255)
     img.paste(grad, (0, 0), mask)
     # Finger lines in background color (or erase when transparent).
     d = ImageDraw.Draw(img)
-    width = max(2, round(s * 0.008 * scale))
+    width = max(2, round(s * 0.008 * sx))
     for rotated in (False, True):
         for pts in line_points(rotated):
             d.line(tf(pts), fill=(0, 0, 0, 0) if transparent else BG + (255,),
@@ -130,8 +134,8 @@ def main():
     # PWA + favicon (hands fill the frame).
     save(render(192).convert("RGB"), "web/icons/Icon-192.png")
     save(render(512).convert("RGB"), "web/icons/Icon-512.png")
-    save(render(192, pad=0.14).convert("RGB"), "web/icons/Icon-maskable-192.png")
-    save(render(512, pad=0.14).convert("RGB"), "web/icons/Icon-maskable-512.png")
+    save(render(192, sx=0.74, sy=1.16).convert("RGB"), "web/icons/Icon-maskable-192.png")
+    save(render(512, sx=0.74, sy=1.16).convert("RGB"), "web/icons/Icon-maskable-512.png")
     save(render(64).convert("RGB"), "web/favicon.png")
     # Android launcher (legacy square) + adaptive foreground.
     densities = {"mdpi": (48, 108), "hdpi": (72, 162), "xhdpi": (96, 216),
@@ -140,7 +144,7 @@ def main():
         save(render(launcher).convert("RGB"),
              f"android/app/src/main/res/mipmap-{name}/ic_launcher.png")
         # Foreground: transparent, artwork inside adaptive safe zone.
-        save(render(fg, pad=0.16, transparent=True),
+        save(render(fg, sx=0.64, sy=1.0, transparent=True),
              f"android/app/src/main/res/mipmap-{name}/ic_launcher_foreground.png")
     # Preview for review.
     save(render(512).convert("RGB"), "tool/elver-icon-preview.png")
