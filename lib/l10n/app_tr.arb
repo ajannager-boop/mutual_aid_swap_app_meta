@@ -550,5 +550,8 @@
   "addPhoto": "Fotoğraf ekle",
   "changePhoto": "Fotoğrafı değiştir",
   "removePhoto": "Kaldır",
-  "photoTooLarge": "Fotoğraf sıkıştırmadan sonra bile çok büyük. Başka bir tane dene."
+  "photoTooLarge": "Fotoğraf sıkıştırmadan sonra bile çok büyük. Başka bir tane dene.",
+  "signInWrongCredentials": "E-posta veya şifre hatalı.",
+  "signInTooManyAttempts": "Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar dene.",
+  "signInNetworkError": "Ağ hatası. Bağlantını kontrol edip tekrar dene."
 }

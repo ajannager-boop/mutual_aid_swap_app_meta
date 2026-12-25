@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/demo/demo_store.dart';
@@ -43,12 +44,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (_) => const HomeScreen()),
       );
-    } catch (_) {
+    } catch (e) {
       if (!mounted) return;
+      final l10n = AppLocalizations.of(context)!;
+      final code = e is FirebaseAuthException ? e.code : '';
+      final message = switch (code) {
+        'wrong-password' ||
+        'user-not-found' ||
+        'invalid-credential' ||
+        'invalid-email' =>
+          l10n.signInWrongCredentials,
+        'too-many-requests' => l10n.signInTooManyAttempts,
+        'network-request-failed' => l10n.signInNetworkError,
+        _ => l10n.signInFailed,
+      };
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.signInFailed),
-        ),
+        SnackBar(content: Text(message)),
       );
     } finally {
       if (mounted) setState(() => _busy = false);

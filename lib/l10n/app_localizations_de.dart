@@ -1293,4 +1293,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get photoTooLarge =>
       'Foto ist selbst nach Komprimierung zu groß. Versuche ein anderes.';
+
+  @override
+  String get signInWrongCredentials => 'E-Mail oder Passwort ist falsch.';
+
+  @override
+  String get signInTooManyAttempts =>
+      'Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.';
+
+  @override
+  String get signInNetworkError =>
+      'Netzwerkfehler. Prüfe deine Verbindung und versuche es erneut.';
 }

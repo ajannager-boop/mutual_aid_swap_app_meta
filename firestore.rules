@@ -210,8 +210,11 @@ service cloud.firestore {
         && request.resource.data.ownerId == request.auth.uid
         && request.resource.data.data is string
         && request.resource.data.data.size() <= 400000;
+      // resource == null: deleting a photo doc that never existed
+      // (account deletion batches every own listing) must not fail.
       allow delete: if isSignedIn()
-        && resource.data.ownerId == request.auth.uid;
+        && (resource == null
+            || resource.data.ownerId == request.auth.uid);
     }
 
     // Connection applications: only the two parties can see them.

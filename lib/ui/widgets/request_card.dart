@@ -299,23 +299,27 @@ class RequestCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: style.color.withOpacity(isDark ? 0.22 : 0.10),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    request.subcategory.isEmpty
-                        ? localizedCategory(context, request.offerCategory)
-                        : localizedSkill(context, request.subcategory),
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: style.color,
+                Flexible(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: style.color.withOpacity(isDark ? 0.22 : 0.10),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      request.subcategory.isEmpty
+                          ? localizedCategory(context, request.offerCategory)
+                          : localizedSkill(context, request.subcategory),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: style.color,
+                      ),
                     ),
                   ),
                 ),

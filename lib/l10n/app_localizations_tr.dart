@@ -1281,4 +1281,15 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get photoTooLarge =>
       'Fotoğraf sıkıştırmadan sonra bile çok büyük. Başka bir tane dene.';
+
+  @override
+  String get signInWrongCredentials => 'E-posta veya şifre hatalı.';
+
+  @override
+  String get signInTooManyAttempts =>
+      'Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar dene.';
+
+  @override
+  String get signInNetworkError =>
+      'Ağ hatası. Bağlantını kontrol edip tekrar dene.';
 }

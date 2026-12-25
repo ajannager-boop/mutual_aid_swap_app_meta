@@ -130,6 +130,7 @@ class AuthRepositoryImpl implements AuthRepository {
         .where('ownerId', isEqualTo: uid)
         .get();
     await deleteDocs(ownListings.docs
+        .where((d) => d.data()['hasPhoto'] == true)
         .map((d) => _db.collection('listingPhotos').doc(d.id)));
     await deleteDocs(ownListings.docs.map((d) => d.reference));
     // Group messages sent in other people's groups.

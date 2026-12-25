@@ -550,5 +550,8 @@
   "addPhoto": "Foto toevoegen",
   "changePhoto": "Foto wijzigen",
   "removePhoto": "Verwijderen",
-  "photoTooLarge": "Foto is zelfs na compressie te groot. Probeer een andere."
+  "photoTooLarge": "Foto is zelfs na compressie te groot. Probeer een andere.",
+  "signInWrongCredentials": "E-mail of wachtwoord is onjuist.",
+  "signInTooManyAttempts": "Te veel pogingen. Wacht een paar minuten en probeer opnieuw.",
+  "signInNetworkError": "Netwerkfout. Controleer je verbinding en probeer opnieuw."
 }

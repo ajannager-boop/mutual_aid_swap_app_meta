@@ -550,5 +550,8 @@
   "addPhoto": "Foto hinzufügen",
   "changePhoto": "Foto ändern",
   "removePhoto": "Entfernen",
-  "photoTooLarge": "Foto ist selbst nach Komprimierung zu groß. Versuche ein anderes."
+  "photoTooLarge": "Foto ist selbst nach Komprimierung zu groß. Versuche ein anderes.",
+  "signInWrongCredentials": "E-Mail oder Passwort ist falsch.",
+  "signInTooManyAttempts": "Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.",
+  "signInNetworkError": "Netzwerkfehler. Prüfe deine Verbindung und versuche es erneut."
 }

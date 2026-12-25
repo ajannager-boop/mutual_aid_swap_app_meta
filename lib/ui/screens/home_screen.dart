@@ -905,8 +905,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       return const SizedBox.shrink();
     }
     final l10n = AppLocalizations.of(context)!;
-    final text = AppColors.textOf(context);
-    final muted = AppColors.mutedOf(context);
+    // Banner background is always cream, so text stays dark in
+    // both themes (theme text would be white-on-cream in dark).
+    const text = Color(0xFF4E342E);
+    const muted = Color(0xFF6D4C41);
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(14),

@@ -2402,6 +2402,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photo is too large even after compression. Try another one.'**
   String get photoTooLarge;
+
+  /// No description provided for @signInWrongCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or password is incorrect.'**
+  String get signInWrongCredentials;
+
+  /// No description provided for @signInTooManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a few minutes and try again.'**
+  String get signInTooManyAttempts;
+
+  /// No description provided for @signInNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Network error. Check your connection and try again.'**
+  String get signInNetworkError;
 }
 
 class _AppLocalizationsDelegate

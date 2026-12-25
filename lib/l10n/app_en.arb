@@ -666,5 +666,8 @@
   "addPhoto": "Add photo",
   "changePhoto": "Change photo",
   "removePhoto": "Remove",
-  "photoTooLarge": "Photo is too large even after compression. Try another one."
+  "photoTooLarge": "Photo is too large even after compression. Try another one.",
+  "signInWrongCredentials": "Email or password is incorrect.",
+  "signInTooManyAttempts": "Too many attempts. Wait a few minutes and try again.",
+  "signInNetworkError": "Network error. Check your connection and try again."
 }

@@ -1289,4 +1289,15 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get photoTooLarge =>
       'Foto is zelfs na compressie te groot. Probeer een andere.';
+
+  @override
+  String get signInWrongCredentials => 'E-mail of wachtwoord is onjuist.';
+
+  @override
+  String get signInTooManyAttempts =>
+      'Te veel pogingen. Wacht een paar minuten en probeer opnieuw.';
+
+  @override
+  String get signInNetworkError =>
+      'Netwerkfout. Controleer je verbinding en probeer opnieuw.';
 }
