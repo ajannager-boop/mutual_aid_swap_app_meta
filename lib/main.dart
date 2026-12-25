@@ -1,4 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,10 +20,16 @@ Future<void> main() async {
   final firebaseOptions = DefaultFirebaseOptions.currentPlatform;
   if (!firebaseOptions.apiKey.contains('PLACEHOLDER')) {
     try {
-      await Firebase.initializeApp(options: firebaseOptions)
-          .timeout(const Duration(seconds: 5));
-    } catch (_) {
-      // Firebase başlatılamazsa uygulama demo modunda açılır.
+      // Android reads its config from google-services.json; passing
+      // explicit options there can stall startup, so only web (and
+      // other platforms) pass options explicitly.
+      await (kIsWeb
+              ? Firebase.initializeApp(options: firebaseOptions)
+              : Firebase.initializeApp())
+          .timeout(const Duration(seconds: 8));
+      debugPrint('Firebase initialized for ${firebaseOptions.projectId}');
+    } catch (e) {
+      debugPrint('Firebase init failed, demo fallback: $e');
     }
   }
   await DemoStore.instance.init();

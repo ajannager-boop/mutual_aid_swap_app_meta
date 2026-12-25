@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "45991107741",
+    "project_id": "paylas-yardimlasma",
+    "storage_bucket": "paylas-yardimlasma.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:45991107741:android:17f124e6b955aa62e24874",
+        "android_client_info": {
+          "package_name": "com.nagerlabs.mutualaid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD96-KKaLmYcIH9A0gyXJnf6JQEanMd2eQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
