@@ -126,10 +126,17 @@ class DemoMessageRepository implements MessageRepository {
   final _store = DemoStore.instance;
 
   @override
-  Stream<List<MessageModel>> watchMessages(String applicationId) async* {
-    yield _store.messagesOf(applicationId);
+  Stream<List<MessageModel>> watchMessages(String applicationId,
+      {int? limit}) async* {
+    List<MessageModel> window() {
+      final all = _store.messagesOf(applicationId);
+      if (limit == null || all.length <= limit) return all;
+      return all.sublist(all.length - limit);
+    }
+
+    yield window();
     await for (final _ in _store.changes) {
-      yield _store.messagesOf(applicationId);
+      yield window();
     }
   }
 
@@ -143,10 +150,17 @@ class DemoMessageRepository implements MessageRepository {
   }
 
   @override
-  Stream<List<MessageModel>> watchGroupMessages(String requestId) async* {
-    yield _store.groupMessagesOf(requestId);
+  Stream<List<MessageModel>> watchGroupMessages(String requestId,
+      {int? limit}) async* {
+    List<MessageModel> window() {
+      final all = _store.groupMessagesOf(requestId);
+      if (limit == null || all.length <= limit) return all;
+      return all.sublist(all.length - limit);
+    }
+
+    yield window();
     await for (final _ in _store.changes) {
-      yield _store.groupMessagesOf(requestId);
+      yield window();
     }
   }
 

@@ -154,7 +154,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   /// Chat threads the user can see: 1:1 per application in a chat
   /// status, group thread per group listing (deduped across the
   /// user's applications on it). Bounded: one listener per thread,
-  /// messages already capped by chat usage; preview/unread derive
+  /// messages capped at kPreviewMessageLimit; preview/unread derive
   /// from the same stream the chat screen uses.
   String? _threadKeyFor(ApplicationModel app) {
     if (!['chatting', 'active', 'completed'].contains(app.status)) {
@@ -183,8 +183,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     wanted.forEach((key, isGroup) {
       if (_threadSubs.containsKey(key)) return;
       final stream = isGroup
-          ? repo.watchGroupMessages(key.substring(6))
-          : repo.watchMessages(key);
+          ? repo.watchGroupMessages(key.substring(6),
+              limit: kPreviewMessageLimit)
+          : repo.watchMessages(key, limit: kPreviewMessageLimit);
       _threadSubs[key] = stream.listen((msgs) {
         if (!mounted) return;
         setState(() => _threadMessages[key] = msgs);

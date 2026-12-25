@@ -9,13 +9,15 @@ class MessageRepositoryImpl implements MessageRepository {
       _db.collection('applications').doc(applicationId).collection('messages');
 
   @override
-  Stream<List<MessageModel>> watchMessages(String applicationId) {
-    return _messages(applicationId)
-        .orderBy('createdAt')
-        .snapshots()
-        .map((snap) => snap.docs
-            .map((d) => MessageModel.fromJson(d.data(), id: d.id))
-            .toList());
+  Stream<List<MessageModel>> watchMessages(String applicationId,
+      {int? limit}) {
+    var query = _messages(applicationId).orderBy('createdAt', descending: true);
+    if (limit != null) query = query.limit(limit);
+    return query.snapshots().map((snap) => snap.docs
+        .map((d) => MessageModel.fromJson(d.data(), id: d.id))
+        .toList()
+        .reversed
+        .toList());
   }
 
   @override
@@ -39,13 +41,16 @@ class MessageRepositoryImpl implements MessageRepository {
       _db.collection('requests').doc(requestId).collection('groupMessages');
 
   @override
-  Stream<List<MessageModel>> watchGroupMessages(String requestId) {
-    return _groupMessages(requestId)
-        .orderBy('createdAt')
-        .snapshots()
-        .map((snap) => snap.docs
-            .map((d) => MessageModel.fromJson(d.data(), id: d.id))
-            .toList());
+  Stream<List<MessageModel>> watchGroupMessages(String requestId,
+      {int? limit}) {
+    var query =
+        _groupMessages(requestId).orderBy('createdAt', descending: true);
+    if (limit != null) query = query.limit(limit);
+    return query.snapshots().map((snap) => snap.docs
+        .map((d) => MessageModel.fromJson(d.data(), id: d.id))
+        .toList()
+        .reversed
+        .toList());
   }
 
   @override

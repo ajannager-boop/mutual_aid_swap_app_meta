@@ -9,6 +9,7 @@ import '../../core/models/application_model.dart';
 import '../../core/models/message_model.dart';
 import '../../core/models/request_model.dart';
 import '../../core/providers.dart';
+import '../../core/connections_logic.dart';
 import '../../core/rate_limiter.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -35,6 +36,31 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
   List<ApplicationModel> _apps = const [];
   final Map<String, String> _names = {};
   final Set<String> _ratedApps = {};
+  DateTime? _readMarkedThrough;
+
+  /// See ChatScreen._markSeen: visible messages are read.
+  void _markSeen(List<MessageModel> list) {
+    DateTime? latest;
+    for (final m in list) {
+      if (m.senderId != _uid &&
+          (latest == null || m.createdAt.isAfter(latest))) {
+        latest = m.createdAt;
+      }
+    }
+    if (latest == null) return;
+    if (_readMarkedThrough != null &&
+        !_readMarkedThrough!.isBefore(latest)) {
+      return;
+    }
+    _readMarkedThrough = latest;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref
+          .read(personalRepositoryProvider)
+          .markRead(_uid, 'group_${_req.id}');
+    });
+  }
+
   StreamSubscription<List<RequestModel>>? _reqSub;
   StreamSubscription<List<ApplicationModel>>? _appSub;
 
@@ -578,7 +604,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
             child: StreamBuilder<List<MessageModel>>(
               stream: ref
                   .read(messageRepositoryProvider)
-                  .watchGroupMessages(req.id),
+                  .watchGroupMessages(req.id, limit: kChatHistoryLimit),
               builder: (context, snap) {
                 // Messages from people I blocked stay hidden.
                 final list = (snap.data ?? const <MessageModel>[])
@@ -586,6 +612,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                         m.senderId == _uid ||
                         !DemoStore.instance.isBlocked(m.senderId))
                     .toList();
+                _markSeen(list);
                 if (list.isEmpty) {
                   return Center(
                     child: EmptyState(

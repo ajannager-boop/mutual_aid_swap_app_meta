@@ -5,6 +5,14 @@ import 'models/request_model.dart';
 /// and recurring listings. Kept side-effect free so they are unit
 /// testable without Firebase or the demo store.
 
+/// Bounded message windows. Chat screens load the newest
+/// [kChatHistoryLimit] messages; connections preview/unread use
+/// the newest [kPreviewMessageLimit], so an unread badge caps at
+/// that many per thread (displayed as-is; exact counts beyond the
+/// window are not worth unbounded reads on the free plan).
+const int kChatHistoryLimit = 200;
+const int kPreviewMessageLimit = 50;
+
 /// Thread key for a 1:1 application chat.
 String appThreadKey(String applicationId) => applicationId;
 

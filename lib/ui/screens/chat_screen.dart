@@ -5,6 +5,7 @@ import '../../core/models/application_model.dart';
 import '../../core/models/message_model.dart';
 import '../../core/models/request_model.dart';
 import '../../core/providers.dart';
+import '../../core/connections_logic.dart';
 import '../../core/rate_limiter.dart';
 import '../../core/theme/app_theme.dart';
 import '../widgets/translatable_text.dart';
@@ -31,6 +32,32 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   late String _status = widget.application.status;
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
+  DateTime? _readMarkedThrough;
+
+  /// Messages arriving while this screen is open are read by
+  /// definition; advance readState so leaving does not resurrect
+  /// an unread badge for messages already seen.
+  void _markSeen(List<MessageModel> list) {
+    DateTime? latest;
+    for (final m in list) {
+      if (m.senderId != _uid &&
+          (latest == null || m.createdAt.isAfter(latest))) {
+        latest = m.createdAt;
+      }
+    }
+    if (latest == null) return;
+    if (_readMarkedThrough != null &&
+        !_readMarkedThrough!.isBefore(latest)) {
+      return;
+    }
+    _readMarkedThrough = latest;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref
+          .read(personalRepositoryProvider)
+          .markRead(_uid, widget.application.id);
+    });
+  }
 
   String get _uid {
     if (DemoStore.instance.demoMode) return DemoStore.demoUid;
@@ -340,9 +367,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             child: StreamBuilder<List<MessageModel>>(
               stream: ref
                   .read(messageRepositoryProvider)
-                  .watchMessages(widget.application.id),
+                  .watchMessages(widget.application.id, limit: kChatHistoryLimit),
               builder: (context, snap) {
                 final list = snap.data ?? const <MessageModel>[];
+                _markSeen(list);
                 if (list.isEmpty) {
                   return Center(
                     child: EmptyState(
