@@ -81,11 +81,16 @@ kurallar (`firestore.rules`), indeksler (`firestore.indexes.json`),
 - App Check istemci kodu eklendi (2026-12-25): Android debug build'de
   debug provider, release'da Play Integrity; web reCAPTCHA Enterprise (Fraud Defense) site key; classic reCAPTCHA v3 is deprecated in the console (seen 2026-12-25)
   `lib/core/app_check_config.dart` içine girilince aktif olur.
-  Emülatör ilk denemede beklenen 403'ü aldı: konsolda App Check kaydı,
-  debug token allowlist ve iki API anahtarına da "Firebase App Check
-  API" eklenmeden token verilmez. Enforcement, Android + web token
-  metrikleri konsolda doğrulandıktan ve release Play Integrity kapalı
-  testte görüldükten sonra açılmalı; erken enforcement gerçek
+  Emülatör ilk denemede beklenen 403'ü aldı. 2026-12-25'te Ercan
+  konsol adımlarını tamamladı: Android Play Integrity kaydı, emülatör
+  debug token allowlist, web Fraud Defense (reCAPTCHA Enterprise)
+  kaydı + site key koda gömüldü (commit a7460df), iki API anahtarına
+  da "Firebase App Check API" eklendi. Doğrulama: emülatör logunda
+  "App Check active, token received"; canlı PWA onboarding'e sorunsuz
+  açıldı (web token değişimi konsol metriklerinden izlenecek).
+  Enforcement hâlâ kapalı: Android + web metriklerinde verified
+  istekler görüldükten ve release Play Integrity kapalı testte
+  doğrulandıktan sonra açılmalı; erken enforcement gerçek
   kullanıcıları kilitleyebilir.
 - Kalan sertleştirme: App Check konsol kaydı + enforcement kararı;
   Storage/Messaging/Remote Config eklenirse ilgili API'ler anahtar
