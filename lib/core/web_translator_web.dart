@@ -27,30 +27,32 @@ String? _string(JSAny? value) => value is JSString ? value.toDart : null;
 /// (reported 2026-12-25: Turkish UI, English listing untranslated).
 /// Wait for the first pointer/key interaction, then proceed; the
 /// pending translations resolve right after the user's first tap.
-Future<void> _waitForActivation() async {
+bool _hasBeenActive() {
   try {
     final nav = globalContext.getProperty('navigator'.toJS);
     if (nav is JSObject) {
       final ua = nav.getProperty('userActivation'.toJS);
       if (ua is JSObject) {
         final active = ua.getProperty('hasBeenActive'.toJS);
-        if (active is JSBoolean && active.toDart) return;
+        if (active is JSBoolean && active.toDart) return true;
       }
     }
-    final doc = globalContext.getProperty('document'.toJS);
-    if (doc is! JSObject) return;
-    final completer = Completer<void>();
-    void done(JSAny? _) {
-      if (!completer.isCompleted) completer.complete();
-    }
+  } catch (_) {}
+  return false;
+}
 
-    final cb = done.toJS;
-    final once = JSObject()..setProperty('once'.toJS, true.toJS);
-    doc.callMethod('addEventListener'.toJS, 'pointerdown'.toJS, cb, once);
-    doc.callMethod('addEventListener'.toJS, 'keydown'.toJS, cb, once);
-    await completer.future;
-  } catch (_) {
-    // If activation plumbing fails, fall through and try create().
+Future<void> _waitForActivation() async {
+  // Poll hasBeenActive instead of listening for pointerdown on
+  // document: the listener version never fired through Flutter's
+  // glass pane, so first-load translations stayed pending until a
+  // language change rebuilt the widgets after the user had already
+  // clicked through Profile (reported 2026-12-25). Polling sees the
+  // first tap anywhere and releases every pending translation.
+  // Cap the wait so a never-touched page does not hold futures
+  // forever; widget retries re-enter and wait again.
+  for (var i = 0; i < 750; i++) {
+    if (_hasBeenActive()) return;
+    await Future<void>.delayed(const Duration(milliseconds: 400));
   }
 }
 
@@ -58,7 +60,17 @@ Future<String?> _detectLanguage(String text) async {
   final factory = globalContext.getProperty('LanguageDetector'.toJS);
   if (factory == null || factory.isUndefinedOrNull) return null;
   if (_detector == null) {
-    await _waitForActivation();
+    // Only a model download needs a user gesture. When the detector
+    // model is already on the device, create immediately so the
+    // first page load translates without waiting for a tap.
+    String? availability;
+    try {
+      availability = _string(
+          await _await((factory as JSObject).callMethod('availability'.toJS)));
+    } catch (_) {}
+    if (availability != 'available' && availability != 'readily') {
+      await _waitForActivation();
+    }
     _detector = await _await(
         (factory as JSObject).callMethod('create'.toJS)) as JSObject?;
   }
@@ -125,6 +137,7 @@ Future<void> _maybeRunDiag() async {
       for (final pair in [
         ('nl', 'en'), ('de', 'en'), ('tr', 'en'),
         ('en', 'tr'), ('en', 'nl'), ('en', 'de'),
+        ('tr', 'nl'), ('tr', 'de'), ('nl', 'tr'), ('de', 'tr'),
       ]) {
         try {
           final a = _string(await _await(factory.callMethod(
@@ -166,6 +179,31 @@ Future<void> _maybeRunDiag() async {
   } catch (_) {}
 }
 
+Future<String?> _translatePair(
+    JSObject factory, String text, String source, String target) async {
+  final key = '$source>$target';
+  var translator = _translators[key];
+  if (translator == null) {
+    // Many cards translate at once; share one creation per pair so
+    // concurrent model downloads don't race each other.
+    translator = await (_translatorCreations[key] ??=
+        _createTranslator(factory, source, target));
+    if (translator == null) {
+      _translatorCreations.remove(key);
+      return null;
+    }
+    _translators[key] = translator;
+  }
+  final translated =
+      _string(await _await(translator.callMethod('translate'.toJS, text.toJS)));
+  if (translated == null ||
+      translated.trim().isEmpty ||
+      translated.trim() == text.trim()) {
+    return null;
+  }
+  return translated;
+}
+
 Future<(String, String)?> webTranslate(String text, String targetCode) async {
   unawaited(_maybeRunDiag());
   try {
@@ -175,27 +213,24 @@ Future<(String, String)?> webTranslate(String text, String targetCode) async {
     if (source == null || source == 'und' || source == targetCode) {
       return null;
     }
-    final key = '$source>$targetCode';
-    var translator = _translators[key];
-    if (translator == null) {
-      // Many cards translate at once; share one creation per pair so
-      // concurrent model downloads don't race each other.
-      translator = await (_translatorCreations[key] ??=
-          _createTranslator(factory as JSObject, source, targetCode));
-      if (translator == null) {
-        _translatorCreations.remove(key);
-        return null;
+    final direct =
+        await _translatePair(factory as JSObject, text, source, targetCode);
+    if (direct != null) return (direct, source);
+    // Chrome's pair coverage is English-centric: tr>en and en>nl/de
+    // work, but tr>nl and tr>de do not (reported 2026-12-25: Dutch/
+    // German UI left Turkish listings untranslated while other
+    // languages translated). Pivot through English, like ML Kit
+    // does on Android.
+    if (source != 'en' && targetCode != 'en') {
+      final viaEnglish =
+          await _translatePair(factory, text, source, 'en');
+      if (viaEnglish != null) {
+        final pivoted =
+            await _translatePair(factory, viaEnglish, 'en', targetCode);
+        if (pivoted != null) return (pivoted, source);
       }
-      _translators[key] = translator;
     }
-    final translated =
-        _string(await _await(translator.callMethod('translate'.toJS, text.toJS)));
-    if (translated == null ||
-        translated.trim().isEmpty ||
-        translated.trim() == text.trim()) {
-      return null;
-    }
-    return (translated, source);
+    return null;
   } catch (_) {
     return null;
   }
