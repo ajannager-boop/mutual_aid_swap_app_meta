@@ -10,6 +10,27 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == uid;
     }
 
+    // Approximate-location privacy, enforced server-side: stored
+    // coordinates must be rounded to 2 decimals (~1 km grid).
+    function isApproxCoord(v, limit) {
+      return v == null
+        || (v is number && v >= -limit && v <= limit
+            && math.abs(v * 100 - math.floor(v * 100 + 0.5)) < 0.001);
+    }
+
+    function validProfileFields(data) {
+      return data.get('name', '') is string
+        && data.get('name', '').size() <= 80
+        && data.get('bio', '') is string
+        && data.get('bio', '').size() <= 240
+        && data.get('skills', []) is list
+        && data.get('skills', []).size() <= 12
+        && data.get('languages', []) is list
+        && data.get('languages', []).size() <= 8
+        && isApproxCoord(data.get('latitude', null), 90)
+        && isApproxCoord(data.get('longitude', null), 180);
+    }
+
     function isValidCategory(c) {
       return c in ['home_repair', 'cleaning', 'food', 'care',
                    'education', 'tech', 'transport', 'vehicle',
@@ -25,6 +46,7 @@ service cloud.firestore {
       allow get: if isSignedIn();
       allow list: if isOwner(userId);
       allow create: if isOwner(userId)
+        && validProfileFields(request.resource.data)
         && !('email' in request.resource.data)
         && request.resource.data.get('emailVerified', false)
              == request.auth.token.get('email_verified', false)
@@ -32,6 +54,7 @@ service cloud.firestore {
         && request.resource.data.get('helpGiven', 0) == 0
         && request.resource.data.get('helpReceived', 0) == 0;
       allow update: if isOwner(userId)
+        && validProfileFields(request.resource.data)
         && !('email' in request.resource.data)
         && request.resource.data.get('emailVerified',
              resource.data.get('emailVerified', false))
@@ -110,6 +133,8 @@ service cloud.firestore {
         && request.resource.data.description is string
         && request.resource.data.description.size() <= 2000
         && request.resource.data.participants == [request.auth.uid]
+        && isApproxCoord(request.resource.data.get('latitude', null), 90)
+        && isApproxCoord(request.resource.data.get('longitude', null), 180)
         && request.resource.data.get('ownerVerified', false)
              == request.auth.token.get('email_verified', false);
       // Owner edits their listing; an accepted applicant may only be
@@ -118,6 +143,8 @@ service cloud.firestore {
       allow update: if isSignedIn() && (
         (resource.data.ownerId == request.auth.uid
           && request.resource.data.ownerId == resource.data.ownerId
+          && isApproxCoord(request.resource.data.get('latitude', null), 90)
+          && isApproxCoord(request.resource.data.get('longitude', null), 180)
           // Capacity is enforced here, not only in the client: when
           // participants change, the list may hold at most the owner
           // plus `capacity` accepted applicants. Without this, a

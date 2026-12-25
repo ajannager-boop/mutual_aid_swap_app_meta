@@ -239,6 +239,22 @@ try:
     st, _ = get_doc('B', f"users/{users['A']['uid']}/notifications/{exp_id}")
     check('other user cannot read A notifications', st == 403, f'http {st}')
 
+    # --- approximate-coordinate + profile field rules ---
+    req_precise = f'e2e{ts}precise'
+    st = set_doc('A', f'requests/{req_precise}', {
+        'ownerId': users['A']['uid'], 'ownerName': 'E2E Owner', 'ownerVerified': False,
+        'title': 'Precise coords', 'description': 'x', 'offerCategory': 'other',
+        'subcategory': '', 'kind': 'request', 'status': 'open',
+        'locationLabel': 'Eindhoven', 'countryCode': 'NL', 'city': 'Eindhoven',
+        'latitude': 51.4416, 'longitude': 5.4697, 'rewardNote': '',
+        'createdAt': now_iso(), 'expiresAt': now_iso(7), 'capacity': 1,
+        'eventAt': None, 'participants': [users['A']['uid']]}, track=False)
+    check('precise coordinates denied', st == 403, f'http {st}')
+    st = update_doc('A', f"users/{users['A']['uid']}", {'latitude': 51.4416})
+    check('precise profile coordinates denied', st == 403, f'http {st}')
+    st = update_doc('A', f"users/{users['A']['uid']}", {'bio': 'x' * 241})
+    check('oversize bio denied', st == 403, f'http {st}')
+
     # --- listing photo rules ---
     st = set_doc('A', f'listingPhotos/{req1}', track=False, fields={
         'ownerId': users['A']['uid'], 'data': 'aGVsbG8='})
