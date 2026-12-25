@@ -53,6 +53,7 @@ class RequestDetailScreen extends StatelessWidget {
                 reporterId: DemoStore.instance.demoMode
                     ? DemoStore.demoUid
                     : (FirebaseAuth.instance.currentUser?.uid ?? ''),
+                hasPhoto: request.hasPhoto,
                 onBlocked: () => Navigator.of(context).pop(false),
               ),
             ],

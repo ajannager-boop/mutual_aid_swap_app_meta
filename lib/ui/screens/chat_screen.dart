@@ -5,6 +5,7 @@ import '../../core/models/application_model.dart';
 import '../../core/models/message_model.dart';
 import '../../core/models/request_model.dart';
 import '../../core/providers.dart';
+import '../../core/rate_limiter.dart';
 import '../../core/theme/app_theme.dart';
 import '../widgets/translatable_text.dart';
 import '../../l10n/app_localizations.dart';
@@ -36,8 +37,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 
   bool get _isOwner => _uid == widget.application.ownerId;
+  String get _otherUid => _isOwner
+      ? widget.application.applicantId
+      : widget.application.ownerId;
+  bool get _otherBlocked => DemoStore.instance.isBlocked(_otherUid);
   bool get _canWrite =>
-      _status == 'chatting' || _status == 'active' || _status == 'completed';
+      !_otherBlocked &&
+      (_status == 'chatting' || _status == 'active' || _status == 'completed');
 
   /// Owner selects this person from the chat. Filling the last
   /// spot moves everyone else to the waitlist with a notification.
@@ -100,7 +106,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
   Future<void> _send() async {
     final text = _controller.text.trim();
-    if (text.isEmpty) return;
+    if (text.isEmpty || !_canWrite) return;
+    if (!await RateLimiter.tryAcquire('messages', kMessageLimit)) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(AppLocalizations.of(context)!.rateLimitReached)));
+      return;
+    }
     _controller.clear();
     await ref.read(messageRepositoryProvider).sendMessage(
           applicationId: widget.application.id,
@@ -410,7 +422,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           if (!_canWrite)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: Text(AppLocalizations.of(context)!.chatClosedNote,
+              child: Text(
+                  _otherBlocked
+                      ? AppLocalizations.of(context)!.blockedChatNote
+                      : AppLocalizations.of(context)!.chatClosedNote,
                   style: TextStyle(fontSize: 12.5, color: muted)),
             ),
           SafeArea(

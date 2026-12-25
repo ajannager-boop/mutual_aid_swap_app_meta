@@ -87,6 +87,26 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
 
   Future<void> _close(RequestModel r) async {
     await ref.read(requestRepositoryProvider).setStatus(r.id, 'closed');
+    // Pending/chatting/waitlisted people get a closing note and
+    // their interest ends; selected (active) connections continue.
+    for (final app in _apps.where((a) =>
+        a.requestId == r.id &&
+        (a.status == 'pending' ||
+            a.status == 'chatting' ||
+            a.status == 'waitlisted'))) {
+      await ref
+          .read(applicationRepositoryProvider)
+          .setStatus(app.id, 'not_selected');
+      await ref.read(notificationRepositoryProvider).notify(
+            recipientId: app.applicantId,
+            type: NotificationType.listingClosed,
+            actorId: _uid,
+            actorName: r.ownerName,
+            listingId: r.id,
+            listingTitle: r.title,
+            applicationId: app.id,
+          );
+    }
   }
 
   Future<String> _nameOf(String uid) async {
@@ -494,6 +514,7 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                             'completed' => l10n.completed,
                             'not_selected' => l10n.statusNotSelected,
                             'rejected' => l10n.statusRejected,
+                            'withdrawn' => l10n.statusWithdrawn,
                             'removed' => l10n.notifParticipantRemovedTitle,
                             _ => a.status,
                           };

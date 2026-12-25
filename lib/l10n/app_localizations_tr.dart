@@ -1481,4 +1481,56 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get reportDismissedSnack =>
       'Şikâyet kapatıldı. Tüm şikâyetler gösteriliyor.';
+
+  @override
+  String get withdrawInterest => 'Geri çek';
+
+  @override
+  String get giveUpSpot => 'Yerimden vazgeç';
+
+  @override
+  String get withdrawConfirmTitle => 'Bu ilandan çekilmek istiyor musun?';
+
+  @override
+  String get withdrawConfirmBody =>
+      'Sahibine haber verilecek. Yerin vardıysa bekleme listesindeki kişilere açılır.';
+
+  @override
+  String get statusWithdrawn => 'Çekildi';
+
+  @override
+  String get withdrawnSnack => 'Çekildin. Sahibine haber verildi.';
+
+  @override
+  String get notifApplicantWithdrawnTitle => 'Bir kişi çekildi';
+
+  @override
+  String notifApplicantWithdrawnBody(String title) {
+    return '\"$title\" için ilgilenen bir kişi çekildi.';
+  }
+
+  @override
+  String get notifListingClosedTitle => 'İlan kapandı';
+
+  @override
+  String notifListingClosedBody(String title) {
+    return '\"$title\" kapandı veya süresi doldu, ilgin sona erdi. Teklifin için teşekkürler!';
+  }
+
+  @override
+  String get reportReasonPhoto => 'Uygunsuz fotoğraf';
+
+  @override
+  String get photoReportChip => 'Fotoğraf şikâyeti';
+
+  @override
+  String get rateLimitReached =>
+      'Bunu çok sık yapıyorsun. Biraz bekleyip tekrar dene.';
+
+  @override
+  String get blockedChatNote =>
+      'Bu kişiyi engelledin, bu sohbet kapalı. Tekrar yazmak için Ayarlar’dan engeli kaldır.';
+
+  @override
+  String get clearDate => 'Tarihi temizle';
 }

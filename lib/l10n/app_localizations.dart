@@ -2750,6 +2750,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Report dismissed. Showing all reports.'**
   String get reportDismissedSnack;
+
+  /// No description provided for @withdrawInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get withdrawInterest;
+
+  /// No description provided for @giveUpSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Give up my spot'**
+  String get giveUpSpot;
+
+  /// No description provided for @withdrawConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw from this listing?'**
+  String get withdrawConfirmTitle;
+
+  /// No description provided for @withdrawConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner will be notified. If you had a spot, it opens for people on the waitlist.'**
+  String get withdrawConfirmBody;
+
+  /// No description provided for @statusWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get statusWithdrawn;
+
+  /// No description provided for @withdrawnSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'You withdrew. The owner was notified.'**
+  String get withdrawnSnack;
+
+  /// No description provided for @notifApplicantWithdrawnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone withdrew'**
+  String get notifApplicantWithdrawnTitle;
+
+  /// No description provided for @notifApplicantWithdrawnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For \"{title}\" an interested person withdrew.'**
+  String notifApplicantWithdrawnBody(String title);
+
+  /// No description provided for @notifListingClosedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing closed'**
+  String get notifListingClosedTitle;
+
+  /// No description provided for @notifListingClosedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" was closed or expired, so your interest ended. Thanks for offering!'**
+  String notifListingClosedBody(String title);
+
+  /// No description provided for @reportReasonPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate photo'**
+  String get reportReasonPhoto;
+
+  /// No description provided for @photoReportChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo report'**
+  String get photoReportChip;
+
+  /// No description provided for @rateLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You are doing this too often. Please wait a bit and try again.'**
+  String get rateLimitReached;
+
+  /// No description provided for @blockedChatNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You blocked this person, so this chat is closed. Unblock them in Settings to write again.'**
+  String get blockedChatNote;
+
+  /// No description provided for @clearDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get clearDate;
 }
 
 class _AppLocalizationsDelegate

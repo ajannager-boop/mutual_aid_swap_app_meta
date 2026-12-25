@@ -657,5 +657,34 @@
   },
   "removeSelected": "Seçimi kaldır",
   "reportReviewedSnack": "İncelendi işaretlendi. Tüm şikâyetler gösteriliyor.",
-  "reportDismissedSnack": "Şikâyet kapatıldı. Tüm şikâyetler gösteriliyor."
+  "reportDismissedSnack": "Şikâyet kapatıldı. Tüm şikâyetler gösteriliyor.",
+  "withdrawInterest": "Geri çek",
+  "giveUpSpot": "Yerimden vazgeç",
+  "withdrawConfirmTitle": "Bu ilandan çekilmek istiyor musun?",
+  "withdrawConfirmBody": "Sahibine haber verilecek. Yerin vardıysa bekleme listesindeki kişilere açılır.",
+  "statusWithdrawn": "Çekildi",
+  "withdrawnSnack": "Çekildin. Sahibine haber verildi.",
+  "notifApplicantWithdrawnTitle": "Bir kişi çekildi",
+  "notifApplicantWithdrawnBody": "\"{title}\" için ilgilenen bir kişi çekildi.",
+  "@notifApplicantWithdrawnBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifListingClosedTitle": "İlan kapandı",
+  "notifListingClosedBody": "\"{title}\" kapandı veya süresi doldu, ilgin sona erdi. Teklifin için teşekkürler!",
+  "@notifListingClosedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reportReasonPhoto": "Uygunsuz fotoğraf",
+  "photoReportChip": "Fotoğraf şikâyeti",
+  "rateLimitReached": "Bunu çok sık yapıyorsun. Biraz bekleyip tekrar dene.",
+  "blockedChatNote": "Bu kişiyi engelledin, bu sohbet kapalı. Tekrar yazmak için Ayarlar’dan engeli kaldır.",
+  "clearDate": "Tarihi temizle"
 }

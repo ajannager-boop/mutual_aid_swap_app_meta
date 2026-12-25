@@ -408,6 +408,49 @@ try:
     st = update_doc('A', f'applications/{appC4}', {'status': 'chatting'})
     check('owner chats with waitlisted C after spot opens', st == 200, f'http {st}')
 
+    # --- withdraw / reapply / block / closing notifications ---
+    st = update_doc('C', f'applications/{appC4}', {'status': 'withdrawn'})
+    check('applicant withdraws from chatting', st == 200, f'http {st}')
+    st = notify('C', users['A']['uid'], f'e2e{ts}nwd', {
+        'type': 'applicant_withdrawn', 'actorId': users['C']['uid'], 'actorName': 'E2E Third',
+        'listingId': req4, 'listingTitle': 'E2E selection listing', 'applicationId': appC4,
+        'stars': 0, 'read': False})
+    if st == 200: created.append(('A', f"users/{users['A']['uid']}/notifications/e2e{ts}nwd"))
+    check('applicant_withdrawn notification', st == 200, f'http {st}')
+    st = update_doc('B', f'applications/{appC4}', {'status': 'withdrawn'})
+    check('outsider cannot withdraw someone else', st == 403, f'http {st}')
+    st = update_doc('C', f'applications/{appC4}', {'status': 'pending', 'intro': 'Back again'})
+    check('applicant re-applies after withdraw', st == 200, f'http {st}')
+    st = update_doc('A', f'applications/{appC4}', {'status': 'chatting'})
+    check('owner chats again after re-apply', st == 200, f'http {st}')
+    st = set_doc('A', f"users/{users['A']['uid']}/blocks/{users['C']['uid']}",
+                 {'name': 'E2E Third', 'createdAt': now_iso()})
+    check('A blocks C', st == 200, f'http {st}')
+    st = set_doc('C', f'applications/{appC4}/messages/e2e{ts}mblocked', {
+        'applicationId': appC4, 'senderId': users['C']['uid'], 'senderName': '',
+        'text': 'still here?', 'createdAt': now_iso(), 'read': False}, track=False)
+    check('blocked user cannot message blocker', st == 403, f'http {st}')
+    st = set_doc('A', f'applications/{appC4}/messages/e2e{ts}mblocked2', {
+        'applicationId': appC4, 'senderId': users['A']['uid'], 'senderName': '',
+        'text': 'blocked thread', 'createdAt': now_iso(), 'read': False}, track=False)
+    check('blocker cannot message blocked user either', st == 403, f'http {st}')
+    st = delete_doc('A', f"users/{users['A']['uid']}/blocks/{users['C']['uid']}")
+    check('A unblocks C', st == 200, f'http {st}')
+    st = set_doc('C', f'applications/{appC4}/messages/e2e{ts}munblocked', {
+        'applicationId': appC4, 'senderId': users['C']['uid'], 'senderName': '',
+        'text': 'thanks for unblocking', 'createdAt': now_iso(), 'read': False})
+    check('unblocked user can message again', st == 200, f'http {st}')
+    st = notify('A', users['C']['uid'], f'e2e{ts}nclosed', {
+        'type': 'listing_closed', 'actorId': users['A']['uid'], 'actorName': 'E2E Owner',
+        'listingId': req4, 'listingTitle': 'E2E selection listing', 'applicationId': appC4,
+        'stars': 0, 'read': False})
+    if st == 200: created.append(('C', f"users/{users['C']['uid']}/notifications/e2e{ts}nclosed"))
+    check('listing_closed notification', st == 200, f'http {st}')
+    st = set_doc('C', f'reports/e2e{ts}photorep', {
+        'listingId': req4, 'ownerId': users['A']['uid'], 'reporterId': users['C']['uid'],
+        'reason': 'photo', 'status': 'open', 'createdAt': now_iso()})
+    check('photo report filed', st == 200, f'http {st}')
+
     # Moderation: reports are admin-only, nobody can self-grant admin
     # or ban others. (Admin happy path needs a console-created
     # admins/{uid} doc, so only the denials are provable here.)

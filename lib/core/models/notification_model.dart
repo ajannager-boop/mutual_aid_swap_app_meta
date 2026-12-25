@@ -103,4 +103,6 @@ abstract final class NotificationType {
   static const chatStarted = 'chat_started';
   static const notSelected = 'not_selected';
   static const spotOpened = 'spot_opened';
+  static const listingClosed = 'listing_closed';
+  static const applicantWithdrawn = 'applicant_withdrawn';
 }

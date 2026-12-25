@@ -8,7 +8,10 @@ import '../../core/local_notifications.dart';
 import '../../core/models/application_model.dart';
 import '../../core/models/request_model.dart';
 import '../../core/models/user_model.dart';
+import '../../core/application_flow.dart';
 import '../../core/providers.dart';
+import '../../core/rate_limiter.dart';
+import '../../core/repositories/safety_repository.dart';
 import '../../core/taxonomy.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -147,6 +150,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             listingTitle: r.title,
             dedupeKey: key,
           );
+      // Applicants must not be left hanging on an expired listing:
+      // end open interest and tell them once (deduped).
+      for (final app in _applications.where((a) =>
+          a.requestId == r.id && endsOnListingClose(a.status))) {
+        ref
+            .read(applicationRepositoryProvider)
+            .setStatus(app.id, 'not_selected');
+        ref.read(notificationRepositoryProvider).notify(
+              recipientId: app.applicantId,
+              type: NotificationType.listingClosed,
+              actorId: _uid,
+              actorName: r.ownerName,
+              listingId: r.id,
+              listingTitle: r.title,
+              applicationId: app.id,
+              dedupeKey: 'closed_${app.id}_${r.expiresAt.millisecondsSinceEpoch}',
+            );
+      }
     }
   }
 
@@ -175,6 +196,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Future<void> _loadProfile() async {
+    SafetyRepository().loadBlocks(_uid);
     try {
       final user = await ref.read(userRepositoryProvider).getUser(_uid);
       if (user != null && mounted) setState(() => _profile = user);
@@ -292,6 +314,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
     );
     if (send != true || !mounted) return;
+    if (!await RateLimiter.tryAcquire('applications', kApplicationLimit)) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.rateLimitReached)));
+      return;
+    }
     try {
       await ref.read(applicationRepositoryProvider).apply(
             requestId: request.id,
@@ -435,6 +463,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
       floatingActionButton: _tab == 0
           ? FloatingActionButton.extended(
+              elevation: 2,
+              highlightElevation: 2,
               onPressed: _showAddDialog,
               backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
@@ -1156,6 +1186,59 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
+  Future<void> _withdraw(ApplicationModel app) async {
+    final l10n = AppLocalizations.of(context)!;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.withdrawConfirmTitle),
+        content: Text(l10n.withdrawConfirmBody),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(l10n.commonCancel)),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(app.status == 'active'
+                  ? l10n.giveUpSpot
+                  : l10n.withdrawInterest)),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final req = _requestById(app.requestId);
+    final wasActive = app.status == 'active';
+    await ref
+        .read(applicationRepositoryProvider)
+        .setStatus(app.id, 'withdrawn');
+    await ref.read(notificationRepositoryProvider).notify(
+          recipientId: app.ownerId,
+          type: NotificationType.applicantWithdrawn,
+          actorId: _uid,
+          actorName: _profile.name,
+          listingId: app.requestId,
+          listingTitle: req?.title ?? '',
+          applicationId: app.id,
+        );
+    if (wasActive) {
+      for (final w in _applications.where((a) =>
+          a.requestId == app.requestId && a.status == 'waitlisted')) {
+        await ref.read(notificationRepositoryProvider).notify(
+              recipientId: w.applicantId,
+              type: NotificationType.spotOpened,
+              actorId: _uid,
+              actorName: _profile.name,
+              listingId: app.requestId,
+              listingTitle: req?.title ?? '',
+              applicationId: w.id,
+            );
+      }
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(l10n.withdrawnSnack)));
+  }
+
   Widget _connectionCard(ApplicationModel app) {
     final req = _requestById(app.requestId);
     final style = categoryStyle(req?.offerCategory ?? 'other');
@@ -1197,6 +1280,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         statusLabel = AppLocalizations.of(context)!.notifParticipantRemovedTitle;
         statusColor = const Color(0xFFC62828);
         break;
+      case 'withdrawn':
+        statusLabel = AppLocalizations.of(context)!.statusWithdrawn;
+        statusColor = muted;
+        break;
       default:
         statusLabel = app.status;
         statusColor = muted;
@@ -1208,8 +1295,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         color: surface,
         borderRadius: BorderRadius.circular(18),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
+          Row(
+            children: [
           Container(
             width: 46,
             height: 46,
@@ -1298,6 +1388,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 style: const TextStyle(fontSize: 12),
               ),
               visualDensity: VisualDensity.compact,
+            ),
+            ],
+          ),
+          if (app.applicantId == _uid && canWithdraw(app.status))
+            TextButton.icon(
+              onPressed: () => _withdraw(app),
+              icon: const Icon(Icons.undo_rounded, size: 16),
+              label: Text(app.status == 'active'
+                  ? AppLocalizations.of(context)!.giveUpSpot
+                  : AppLocalizations.of(context)!.withdrawInterest),
             ),
         ],
       ),

@@ -61,6 +61,7 @@ class _ModerationScreenState extends ConsumerState<ModerationScreen> {
         'spam' => l10n.reportReasonSpam,
         'inappropriate' => l10n.reportReasonInappropriate,
         'safety' => l10n.reportReasonSafety,
+        'photo' => l10n.reportReasonPhoto,
         _ => l10n.reportReasonOther,
       };
 
@@ -175,6 +176,16 @@ class _ModerationScreenState extends ConsumerState<ModerationScreen> {
                                         _reasonLabel(l10n, report.reason)),
                                     visualDensity: VisualDensity.compact,
                                   ),
+                                  const SizedBox(width: 8),
+                                  if (report.reason == 'photo' ||
+                                      listing?.hasPhoto == true)
+                                    Chip(
+                                      avatar: const Icon(
+                                          Icons.photo_outlined,
+                                          size: 15),
+                                      label: Text(l10n.photoReportChip),
+                                      visualDensity: VisualDensity.compact,
+                                    ),
                                   const SizedBox(width: 8),
                                   Chip(
                                     label: Text(

@@ -773,5 +773,34 @@
   },
   "removeSelected": "Remove selection",
   "reportReviewedSnack": "Marked as reviewed. Showing all reports.",
-  "reportDismissedSnack": "Report dismissed. Showing all reports."
+  "reportDismissedSnack": "Report dismissed. Showing all reports.",
+  "withdrawInterest": "Withdraw",
+  "giveUpSpot": "Give up my spot",
+  "withdrawConfirmTitle": "Withdraw from this listing?",
+  "withdrawConfirmBody": "The owner will be notified. If you had a spot, it opens for people on the waitlist.",
+  "statusWithdrawn": "Withdrawn",
+  "withdrawnSnack": "You withdrew. The owner was notified.",
+  "notifApplicantWithdrawnTitle": "Someone withdrew",
+  "notifApplicantWithdrawnBody": "For \"{title}\" an interested person withdrew.",
+  "@notifApplicantWithdrawnBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifListingClosedTitle": "Listing closed",
+  "notifListingClosedBody": "\"{title}\" was closed or expired, so your interest ended. Thanks for offering!",
+  "@notifListingClosedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reportReasonPhoto": "Inappropriate photo",
+  "photoReportChip": "Photo report",
+  "rateLimitReached": "You are doing this too often. Please wait a bit and try again.",
+  "blockedChatNote": "You blocked this person, so this chat is closed. Unblock them in Settings to write again.",
+  "clearDate": "Clear date"
 }

@@ -17,6 +17,13 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
+    // True when either user blocked the other. Rules-side exists()
+    // checks are not limited by the blocks subcollection read rule.
+    function blockedEither(a, b) {
+      return exists(/databases/$(database)/documents/users/$(a)/blocks/$(b))
+        || exists(/databases/$(database)/documents/users/$(b)/blocks/$(a));
+    }
+
     function isBanned() {
       return isSignedIn()
         && exists(/databases/$(database)/documents/banned/$(request.auth.uid));
@@ -103,7 +110,8 @@ service cloud.firestore {
                     'help_completed', 'group_message',
                     'event_cancelled', 'participant_removed',
                     'event_completed', 'chat_started', 'not_selected',
-                    'spot_opened'])
+                    'spot_opened', 'listing_closed',
+                    'applicant_withdrawn'])
               // Self-generated notices: own listing expiry and own
               // upcoming-event reminder (no server scheduler).
               || (userId == request.auth.uid
@@ -198,6 +206,9 @@ service cloud.firestore {
         allow read: if isParticipant();
         allow create: if isParticipant() && !isBanned()
           && request.resource.data.senderId == request.auth.uid
+          && !blockedEither(request.auth.uid,
+               get(/databases/$(database)/documents/requests/$(requestId))
+                 .data.ownerId)
           && request.resource.data.text is string
           && request.resource.data.text.size() > 0
           && request.resource.data.text.size() <= 2000
@@ -252,7 +263,8 @@ service cloud.firestore {
         && request.resource.data.get('intro', '') is string
         && request.resource.data.get('intro', '').size() <= 280
         && referencedListing().ownerId == request.resource.data.ownerId
-        && referencedListing().status == 'open';
+        && referencedListing().status == 'open'
+        && !blockedEither(request.auth.uid, request.resource.data.ownerId);
       // Only the listing owner can accept/reject a pending application;
       // either party can complete an active connection. This prevents an
       // applicant from self-accepting through a direct API call.
@@ -263,7 +275,9 @@ service cloud.firestore {
           // the rest move to the waitlist; when the listing closes,
           // they become not_selected. Either party completes active.
           (request.resource.data.diff(resource.data)
-               .affectedKeys().hasOnly(['status'])
+               .affectedKeys().hasOnly(['status', 'intro'])
+            && request.resource.data.get('intro', '') is string
+            && request.resource.data.get('intro', '').size() <= 280
             && (
               (resource.data.ownerId == request.auth.uid
                 && resource.data.status in ['pending', 'waitlisted']
@@ -280,6 +294,17 @@ service cloud.firestore {
                 && request.resource.data.status == 'removed')
               || (resource.data.status == 'active'
                 && request.resource.data.status == 'completed')
+              // Applicant withdraws interest or gives up a spot.
+              || (resource.data.applicantId == request.auth.uid
+                && resource.data.status
+                     in ['pending', 'chatting', 'waitlisted', 'active']
+                && request.resource.data.status == 'withdrawn')
+              // Applicant re-applies after withdraw/reject/not-selected.
+              || (resource.data.applicantId == request.auth.uid
+                && resource.data.status
+                     in ['withdrawn', 'rejected', 'not_selected']
+                && request.resource.data.status
+                     in ['pending', 'waitlisted'])
             ))
           // RSVP: only the applicant, only the rsvp field.
           || (resource.data.applicantId == request.auth.uid
@@ -307,6 +332,8 @@ service cloud.firestore {
       }
       allow read: if isChatParty();
       allow create: if isChatParty() && !isBanned()
+        && !blockedEither(parentApplication().ownerId,
+             parentApplication().applicantId)
         && request.resource.data.senderId == request.auth.uid
         && request.resource.data.applicationId == applicationId
         && request.resource.data.text is string
@@ -354,7 +381,7 @@ service cloud.firestore {
       allow create: if isSignedIn() && !isBanned()
         && request.resource.data.reporterId == request.auth.uid
         && request.resource.data.reason
-             in ['spam', 'inappropriate', 'safety', 'other']
+             in ['spam', 'inappropriate', 'safety', 'other', 'photo']
         && request.resource.data.status == 'open';
       allow read: if isAdmin();
       // Reporter may withdraw their own still-open report.

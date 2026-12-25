@@ -131,6 +131,16 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           body: l10n.notifNotSelectedBody(_titleOf(n)),
           icon: Icons.hourglass_top_rounded,
         ),
+      NotificationType.listingClosed => (
+          title: l10n.notifListingClosedTitle,
+          body: l10n.notifListingClosedBody(_titleOf(n)),
+          icon: Icons.lock_outline_rounded,
+        ),
+      NotificationType.applicantWithdrawn => (
+          title: l10n.notifApplicantWithdrawnTitle,
+          body: l10n.notifApplicantWithdrawnBody(_titleOf(n)),
+          icon: Icons.undo_rounded,
+        ),
       NotificationType.spotOpened => (
           title: l10n.notifSpotOpenedTitle,
           body: l10n.notifSpotOpenedBody(_titleOf(n)),
@@ -161,7 +171,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         n.type == NotificationType.eventCompleted ||
         n.type == NotificationType.chatStarted ||
         n.type == NotificationType.notSelected ||
-        n.type == NotificationType.spotOpened) {
+        n.type == NotificationType.spotOpened ||
+        n.type == NotificationType.listingClosed ||
+        n.type == NotificationType.applicantWithdrawn) {
       Navigator.of(context).pop();
       widget.onOpenConnections?.call();
     } else if (n.listingId.isNotEmpty) {

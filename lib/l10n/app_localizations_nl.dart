@@ -1489,4 +1489,57 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get reportDismissedSnack =>
       'Melding gesloten. Alle meldingen worden getoond.';
+
+  @override
+  String get withdrawInterest => 'Intrekken';
+
+  @override
+  String get giveUpSpot => 'Mijn plek opgeven';
+
+  @override
+  String get withdrawConfirmTitle => 'Je terugtrekken van deze advertentie?';
+
+  @override
+  String get withdrawConfirmBody =>
+      'De eigenaar krijgt bericht. Als je een plek had, komt die vrij voor de wachtlijst.';
+
+  @override
+  String get statusWithdrawn => 'Ingetrokken';
+
+  @override
+  String get withdrawnSnack =>
+      'Je hebt je teruggetrokken. De eigenaar is ingelicht.';
+
+  @override
+  String get notifApplicantWithdrawnTitle => 'Iemand heeft zich teruggetrokken';
+
+  @override
+  String notifApplicantWithdrawnBody(String title) {
+    return 'Voor \"$title\" heeft een geïnteresseerde zich teruggetrokken.';
+  }
+
+  @override
+  String get notifListingClosedTitle => 'Advertentie gesloten';
+
+  @override
+  String notifListingClosedBody(String title) {
+    return '\"$title\" is gesloten of verlopen, dus je interesse is beëindigd. Bedankt voor je aanbod!';
+  }
+
+  @override
+  String get reportReasonPhoto => 'Ongepaste foto';
+
+  @override
+  String get photoReportChip => 'Fotomelding';
+
+  @override
+  String get rateLimitReached =>
+      'Je doet dit te vaak. Wacht even en probeer opnieuw.';
+
+  @override
+  String get blockedChatNote =>
+      'Je hebt deze persoon geblokkeerd, dus deze chat is gesloten. Deblokkeer in Instellingen om weer te schrijven.';
+
+  @override
+  String get clearDate => 'Datum wissen';
 }

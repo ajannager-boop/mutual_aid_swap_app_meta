@@ -183,14 +183,17 @@ class SettingsScreen extends ConsumerWidget {
               AppLocalizations.of(context)!.safetyTipsBody,
             ),
           ),
-          _tile(
-            context,
-            Icons.block_rounded,
-            AppLocalizations.of(context)!.blockedUsers,
-            DemoStore.instance.blockedUsers.isEmpty
-                ? AppLocalizations.of(context)!.noBlockedUsers
-                : '${DemoStore.instance.blockedUsers.length}',
-            () => _showBlockedUsers(context, ref),
+          FutureBuilder<void>(
+            future: SafetyRepository().loadBlocks(currentFirebaseUid()),
+            builder: (context, _) => _tile(
+              context,
+              Icons.block_rounded,
+              AppLocalizations.of(context)!.blockedUsers,
+              DemoStore.instance.blockedUsers.isEmpty
+                  ? AppLocalizations.of(context)!.noBlockedUsers
+                  : '${DemoStore.instance.blockedUsers.length}',
+              () => _showBlockedUsers(context, ref),
+            ),
           ),
           FutureBuilder<bool>(
             future: ref
@@ -273,7 +276,7 @@ class SettingsScreen extends ConsumerWidget {
                                 await SafetyRepository().unblockUser(
                                   blockerId: DemoStore.instance.demoMode
                                       ? DemoStore.demoUid
-                                      : '',
+                                      : currentFirebaseUid(),
                                   blockedId: e.key,
                                 );
                                 setSt(() {});

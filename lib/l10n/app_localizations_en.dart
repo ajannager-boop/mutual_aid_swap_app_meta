@@ -1478,4 +1478,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportDismissedSnack => 'Report dismissed. Showing all reports.';
+
+  @override
+  String get withdrawInterest => 'Withdraw';
+
+  @override
+  String get giveUpSpot => 'Give up my spot';
+
+  @override
+  String get withdrawConfirmTitle => 'Withdraw from this listing?';
+
+  @override
+  String get withdrawConfirmBody =>
+      'The owner will be notified. If you had a spot, it opens for people on the waitlist.';
+
+  @override
+  String get statusWithdrawn => 'Withdrawn';
+
+  @override
+  String get withdrawnSnack => 'You withdrew. The owner was notified.';
+
+  @override
+  String get notifApplicantWithdrawnTitle => 'Someone withdrew';
+
+  @override
+  String notifApplicantWithdrawnBody(String title) {
+    return 'For \"$title\" an interested person withdrew.';
+  }
+
+  @override
+  String get notifListingClosedTitle => 'Listing closed';
+
+  @override
+  String notifListingClosedBody(String title) {
+    return '\"$title\" was closed or expired, so your interest ended. Thanks for offering!';
+  }
+
+  @override
+  String get reportReasonPhoto => 'Inappropriate photo';
+
+  @override
+  String get photoReportChip => 'Photo report';
+
+  @override
+  String get rateLimitReached =>
+      'You are doing this too often. Please wait a bit and try again.';
+
+  @override
+  String get blockedChatNote =>
+      'You blocked this person, so this chat is closed. Unblock them in Settings to write again.';
+
+  @override
+  String get clearDate => 'Clear date';
 }

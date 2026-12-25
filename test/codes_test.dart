@@ -38,7 +38,8 @@ void main() {
     expect(back.offerCategory, 'cleaning');
     expect(back.countryCode, 'NL');
     expect(back.city, 'Eindhoven');
-    expect(back.latitude, 51.4416);
+    // Coordinates round to ~1 km grid on read (privacy).
+    expect(back.latitude, 51.44);
   });
 
   test('legacy request json without location fields still loads', () {

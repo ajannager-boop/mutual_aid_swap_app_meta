@@ -83,6 +83,7 @@ class RequestModel {
     DateTime? expiresAt,
     int? capacity,
     DateTime? eventAt,
+    bool clearEventAt = false,
     List<String>? participants,
     bool? hasPhoto,
   }) {
@@ -106,7 +107,7 @@ class RequestModel {
       createdAt: createdAt ?? this.createdAt,
       expiresAt: expiresAt ?? this.expiresAt,
       capacity: capacity ?? this.capacity,
-      eventAt: eventAt ?? this.eventAt,
+      eventAt: clearEventAt ? null : (eventAt ?? this.eventAt),
       participants: participants ?? this.participants,
       hasPhoto: hasPhoto ?? this.hasPhoto,
     );
@@ -154,8 +155,10 @@ class RequestModel {
       locationLabel: (json['locationLabel'] ?? '').toString(),
       countryCode: (json['countryCode'] ?? '').toString(),
       city: (json['city'] ?? '').toString(),
-      latitude: (json['latitude'] is num) ? (json['latitude'] as num).toDouble() : null,
-      longitude: (json['longitude'] is num) ? (json['longitude'] as num).toDouble() : null,
+      // Legacy docs may hold precise coordinates; round on read so
+      // nothing precise ever reaches the UI or map.
+      latitude: approxCoord(json['latitude']),
+      longitude: approxCoord(json['longitude']),
       rewardNote: (json['rewardNote'] ?? '').toString(),
       createdAt: _parseDate(json['createdAt']),
       expiresAt: _parseDate(json['expiresAt']),
@@ -168,6 +171,11 @@ class RequestModel {
           .toList(),
       hasPhoto: json['hasPhoto'] == true,
     );
+  }
+
+  static double? approxCoord(dynamic value) {
+    if (value is! num) return null;
+    return (value.toDouble() * 100).round() / 100;
   }
 
   static DateTime _parseDate(dynamic value) {

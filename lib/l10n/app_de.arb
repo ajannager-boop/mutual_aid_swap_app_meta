@@ -657,5 +657,34 @@
   },
   "removeSelected": "Auswahl entfernen",
   "reportReviewedSnack": "Als geprüft markiert. Alle Meldungen werden angezeigt.",
-  "reportDismissedSnack": "Meldung geschlossen. Alle Meldungen werden angezeigt."
+  "reportDismissedSnack": "Meldung geschlossen. Alle Meldungen werden angezeigt.",
+  "withdrawInterest": "Zurückziehen",
+  "giveUpSpot": "Meinen Platz aufgeben",
+  "withdrawConfirmTitle": "Von dieser Anzeige zurückziehen?",
+  "withdrawConfirmBody": "Der Besitzer wird benachrichtigt. Hattest du einen Platz, wird er für die Warteliste frei.",
+  "statusWithdrawn": "Zurückgezogen",
+  "withdrawnSnack": "Du hast dich zurückgezogen. Der Besitzer wurde benachrichtigt.",
+  "notifApplicantWithdrawnTitle": "Jemand hat sich zurückgezogen",
+  "notifApplicantWithdrawnBody": "Für \"{title}\" hat sich eine interessierte Person zurückgezogen.",
+  "@notifApplicantWithdrawnBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifListingClosedTitle": "Anzeige geschlossen",
+  "notifListingClosedBody": "\"{title}\" wurde geschlossen oder ist abgelaufen, dein Interesse endete. Danke für dein Angebot!",
+  "@notifListingClosedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reportReasonPhoto": "Unangemessenes Foto",
+  "photoReportChip": "Fotomeldung",
+  "rateLimitReached": "Du machst das zu oft. Bitte warte kurz und versuch es erneut.",
+  "blockedChatNote": "Du hast diese Person blockiert, dieser Chat ist geschlossen. Entsperre sie in den Einstellungen, um wieder zu schreiben.",
+  "clearDate": "Datum löschen"
 }

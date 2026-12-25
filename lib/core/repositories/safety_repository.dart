@@ -57,6 +57,25 @@ class SafetyRepository {
     } catch (_) {}
   }
 
+  /// Loads the signed-in user's Firestore block list into the local
+  /// mirror, so feed filtering and the Settings subtitle are right
+  /// after a fresh sign-in (previously only same-device blocks
+  /// showed, and the subtitle wrongly said "no one blocked").
+  Future<void> loadBlocks(String uid) async {
+    if (_demo || uid.isEmpty) return;
+    try {
+      final snap = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(uid)
+          .collection('blocks')
+          .get();
+      for (final doc in snap.docs) {
+        DemoStore.instance
+            .blockUser(doc.id, (doc.data()['name'] ?? '').toString());
+      }
+    } catch (_) {}
+  }
+
   Future<void> unblockUser({
     required String blockerId,
     required String blockedId,

@@ -9,6 +9,7 @@ import '../../core/models/application_model.dart';
 import '../../core/models/message_model.dart';
 import '../../core/models/request_model.dart';
 import '../../core/providers.dart';
+import '../../core/rate_limiter.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/translatable_text.dart';
@@ -211,6 +212,17 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
   Future<void> _send() async {
     final text = _controller.text.trim();
     if (text.isEmpty) return;
+    // Organizer<->sender blocks are also enforced in rules; this
+    // covers the organizer-blocked-me case in the UI.
+    if (DemoStore.instance.isBlocked(_req.ownerId) && _uid != _req.ownerId) {
+      return;
+    }
+    if (!await RateLimiter.tryAcquire('messages', kMessageLimit)) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(AppLocalizations.of(context)!.rateLimitReached)));
+      return;
+    }
     _controller.clear();
     await ref.read(messageRepositoryProvider).sendGroupMessage(
           requestId: _req.id,
@@ -564,7 +576,12 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                   .read(messageRepositoryProvider)
                   .watchGroupMessages(req.id),
               builder: (context, snap) {
-                final list = snap.data ?? const <MessageModel>[];
+                // Messages from people I blocked stay hidden.
+                final list = (snap.data ?? const <MessageModel>[])
+                    .where((m) =>
+                        m.senderId == _uid ||
+                        !DemoStore.instance.isBlocked(m.senderId))
+                    .toList();
                 if (list.isEmpty) {
                   return Center(
                     child: Text(l10n.groupActivityHint,

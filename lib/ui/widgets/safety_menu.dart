@@ -10,6 +10,10 @@ class SafetyMenu extends StatelessWidget {
   final String reporterId;
   final VoidCallback? onBlocked;
 
+  /// When the listing has a photo, the report dialog also offers
+  /// the dedicated inappropriate-photo reason for moderation.
+  final bool hasPhoto;
+
   const SafetyMenu({
     super.key,
     required this.listingId,
@@ -17,11 +21,13 @@ class SafetyMenu extends StatelessWidget {
     required this.ownerName,
     required this.reporterId,
     this.onBlocked,
+    this.hasPhoto = false,
   });
 
   Future<void> _report(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
     final reasons = <(String, String)>[
+      if (hasPhoto) ('photo', l10n.reportReasonPhoto),
       ('spam', l10n.reportReasonSpam),
       ('inappropriate', l10n.reportReasonInappropriate),
       ('safety', l10n.reportReasonSafety),
@@ -96,6 +102,7 @@ class SafetyMenu extends StatelessWidget {
     if (ownerId.isEmpty || ownerId == reporterId) {
       return const SizedBox.shrink();
     }
+    final menuColor = Theme.of(context).colorScheme.onSurface;
     return PopupMenuButton<String>(
       icon: const Icon(Icons.more_vert_rounded),
       onSelected: (v) => v == 'report' ? _report(context) : _block(context),
@@ -104,9 +111,9 @@ class SafetyMenu extends StatelessWidget {
           value: 'report',
           child: Row(
             children: [
-              const Icon(Icons.flag_outlined, size: 19),
+              Icon(Icons.flag_outlined, size: 19, color: menuColor),
               const SizedBox(width: 10),
-              Text(l10n.report),
+              Text(l10n.report, style: TextStyle(color: menuColor)),
             ],
           ),
         ),
@@ -114,9 +121,9 @@ class SafetyMenu extends StatelessWidget {
           value: 'block',
           child: Row(
             children: [
-              const Icon(Icons.block_rounded, size: 19),
+              Icon(Icons.block_rounded, size: 19, color: menuColor),
               const SizedBox(width: 10),
-              Text(l10n.blockUser),
+              Text(l10n.blockUser, style: TextStyle(color: menuColor)),
             ],
           ),
         ),

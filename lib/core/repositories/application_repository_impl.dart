@@ -67,7 +67,20 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
     // duplicate applications for the same listing + applicant.
     final doc = _db.collection('applications').doc('${requestId}_$applicantId');
     final existing = await doc.get();
-    if (existing.exists) return;
+    if (existing.exists) {
+      // Re-apply after withdraw/reject/not-selected reopens the
+      // same deterministic application instead of duplicating it.
+      final status = (existing.data()?['status'] ?? '').toString();
+      if (status == 'withdrawn' ||
+          status == 'rejected' ||
+          status == 'not_selected') {
+        await doc.update({
+          'status': waitlist ? 'waitlisted' : 'pending',
+          'intro': intro.trim(),
+        });
+      }
+      return;
+    }
     final application = ApplicationModel(
       id: doc.id,
       requestId: requestId,
@@ -94,7 +107,7 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
         });
       }
     }
-    if (status == 'removed' || status == 'rejected') {
+    if (status == 'removed' || status == 'rejected' || status == 'withdrawn') {
       final snap = await ref.get();
       final data = snap.data();
       if (data != null) {

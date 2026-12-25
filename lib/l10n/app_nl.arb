@@ -657,5 +657,34 @@
   },
   "removeSelected": "Selectie verwijderen",
   "reportReviewedSnack": "Gemarkeerd als beoordeeld. Alle meldingen worden getoond.",
-  "reportDismissedSnack": "Melding gesloten. Alle meldingen worden getoond."
+  "reportDismissedSnack": "Melding gesloten. Alle meldingen worden getoond.",
+  "withdrawInterest": "Intrekken",
+  "giveUpSpot": "Mijn plek opgeven",
+  "withdrawConfirmTitle": "Je terugtrekken van deze advertentie?",
+  "withdrawConfirmBody": "De eigenaar krijgt bericht. Als je een plek had, komt die vrij voor de wachtlijst.",
+  "statusWithdrawn": "Ingetrokken",
+  "withdrawnSnack": "Je hebt je teruggetrokken. De eigenaar is ingelicht.",
+  "notifApplicantWithdrawnTitle": "Iemand heeft zich teruggetrokken",
+  "notifApplicantWithdrawnBody": "Voor \"{title}\" heeft een geïnteresseerde zich teruggetrokken.",
+  "@notifApplicantWithdrawnBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifListingClosedTitle": "Advertentie gesloten",
+  "notifListingClosedBody": "\"{title}\" is gesloten of verlopen, dus je interesse is beëindigd. Bedankt voor je aanbod!",
+  "@notifListingClosedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reportReasonPhoto": "Ongepaste foto",
+  "photoReportChip": "Fotomelding",
+  "rateLimitReached": "Je doet dit te vaak. Wacht even en probeer opnieuw.",
+  "blockedChatNote": "Je hebt deze persoon geblokkeerd, dus deze chat is gesloten. Deblokkeer in Instellingen om weer te schrijven.",
+  "clearDate": "Datum wissen"
 }

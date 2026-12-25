@@ -962,8 +962,16 @@ class DemoStore {
     bool waitlist = false,
     String intro = '',
   }) {
-    if (applications.any(
-        (a) => a.requestId == requestId && a.applicantId == applicantId)) {
+    final existingIdx = applications.indexWhere(
+        (a) => a.requestId == requestId && a.applicantId == applicantId);
+    if (existingIdx != -1) {
+      final s = applications[existingIdx].status;
+      if (s == 'withdrawn' || s == 'rejected' || s == 'not_selected') {
+        applications[existingIdx] = applications[existingIdx]
+            .copyWith(status: waitlist ? 'waitlisted' : 'pending');
+        _persistApplications();
+        _notify();
+      }
       return;
     }
     applications.insert(
@@ -1006,7 +1014,7 @@ class DemoStore {
       if (status == 'active' && !parts.contains(app.applicantId)) {
         parts.add(app.applicantId);
       }
-      if (status == 'removed' || status == 'rejected') {
+      if (status == 'removed' || status == 'rejected' || status == 'withdrawn') {
         parts.remove(app.applicantId);
       }
       requests[ri] = requests[ri].copyWith(participants: parts);

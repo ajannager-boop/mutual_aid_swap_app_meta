@@ -8,6 +8,7 @@ import '../../core/demo/demo_store.dart';
 import '../../core/models/request_model.dart';
 import '../../core/places.dart';
 import '../../core/providers.dart';
+import '../../core/rate_limiter.dart';
 import '../../core/taxonomy.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -153,6 +154,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           kind: _kind,
           capacity: _capacity,
           eventAt: _capacity > 1 ? _eventAt : null,
+          clearEventAt: _capacity <= 1 || _eventAt == null,
           locationLabel: _place.city,
           countryCode: _place.countryCode,
           city: _place.city,
@@ -162,6 +164,12 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           expiresAt: DateTime.now().add(Duration(days: _validDays)),
         ));
       } else {
+        if (!await RateLimiter.tryAcquire('listings', kListingLimit)) {
+          if (!mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(l10n.rateLimitReached)));
+          return;
+        }
         final created = await repo.createRequest(
           ownerId: uid,
           ownerName: name,
@@ -203,7 +211,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
     final isEdit = widget.existing != null;
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surfaceOf(context),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: SingleChildScrollView(
@@ -217,7 +225,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE0F2F1),
+                      color: AppColors.softOf(context),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Icon(
@@ -229,16 +237,16 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                   Expanded(
                     child: Text(
                       isEdit ? AppLocalizations.of(context)!.editListingTitle : (_kind == 'offer' ? AppLocalizations.of(context)!.newOfferTitle : AppLocalizations.of(context)!.newRequestTitle),
-                      style: const TextStyle(
+                                  style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.textDark,
+                        color: AppColors.textOf(context),
                       ),
                     ),
                   ),
                   IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close_rounded, color: AppColors.textMuted),
+                    icon: Icon(Icons.close_rounded, color: AppColors.mutedOf(context)),
                   ),
                 ],
               ),
@@ -246,7 +254,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
               Container(
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF0F5F6),
+                  color: AppColors.softOf(context),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Row(
@@ -289,7 +297,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                                     size: 17,
                                     color: _kind == option.$1
                                         ? AppColors.primary
-                                        : AppColors.textMuted),
+                                        : AppColors.mutedOf(context)),
                                 const SizedBox(width: 7),
                                 Text(
                                   option.$2,
@@ -298,7 +306,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                                     fontWeight: FontWeight.w700,
                                     color: _kind == option.$1
                                         ? AppColors.primary
-                                        : AppColors.textMuted,
+                                        : AppColors.mutedOf(context),
                                   ),
                                 ),
                               ],
@@ -314,7 +322,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                 controller: _title,
                 decoration: InputDecoration(
                   labelText: AppLocalizations.of(context)!.requestTitleLabel,
-                  prefixIcon: Icon(Icons.title_rounded, color: AppColors.textMuted),
+                  prefixIcon: Icon(Icons.title_rounded, color: AppColors.mutedOf(context)),
                 ),
               ),
               const SizedBox(height: 10),
@@ -323,7 +331,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                 maxLines: 2,
                 decoration: InputDecoration(
                   labelText: AppLocalizations.of(context)!.requestDescriptionLabel,
-                  prefixIcon: Icon(Icons.notes_rounded, color: AppColors.textMuted),
+                  prefixIcon: Icon(Icons.notes_rounded, color: AppColors.mutedOf(context)),
                 ),
               ),
               const SizedBox(height: 10),
@@ -331,7 +339,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                 controller: _reward,
                 decoration: InputDecoration(
                   labelText: AppLocalizations.of(context)!.rewardNoteLabel,
-                  prefixIcon: Icon(Icons.card_giftcard_rounded, color: AppColors.textMuted),
+                  prefixIcon: Icon(Icons.card_giftcard_rounded, color: AppColors.mutedOf(context)),
                 ),
               ),
               const SizedBox(height: 12),
@@ -369,7 +377,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
               const SizedBox(height: 14),
               Text(
                 AppLocalizations.of(context)!.category,
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textMuted),
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.mutedOf(context)),
               ),
               const SizedBox(height: 6),
               Wrap(
@@ -386,9 +394,9 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                     labelStyle: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: selected ? Colors.white : AppColors.textDark,
+                      color: selected ? Colors.white : AppColors.textOf(context),
                     ),
-                    backgroundColor: const Color(0xFFF2F6F7),
+                    backgroundColor: AppColors.softOf(context),
                     side: BorderSide(color: selected ? AppColors.primary : Colors.transparent),
                     onSelected: (_) => setState(() {
                       _category = c;
@@ -401,7 +409,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                 const SizedBox(height: 12),
                 Text(
                   AppLocalizations.of(context)!.subCategoryLabel,
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textMuted),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.mutedOf(context)),
                 ),
                 const SizedBox(height: 6),
                 Wrap(
@@ -416,9 +424,9 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                       labelStyle: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: selected ? Colors.white : AppColors.textDark,
+                        color: selected ? Colors.white : AppColors.textOf(context),
                       ),
-                      backgroundColor: const Color(0xFFF2F6F7),
+                      backgroundColor: AppColors.softOf(context),
                       side: BorderSide(color: selected ? AppColors.primary : Colors.transparent),
                       onSelected: (v) =>
                           setState(() => _subcategory = v ? s : ''),
@@ -444,14 +452,14 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                                   .capacityOfferLabel
                               : AppLocalizations.of(context)!
                                   .capacityNeedLabel,
-                          style: const TextStyle(
-                              color: AppColors.textDark,
+                                      style: TextStyle(
+                              color: AppColors.textOf(context),
                               fontWeight: FontWeight.w600),
                         ),
                         Text(
                           AppLocalizations.of(context)!.capacityHint,
-                          style: const TextStyle(
-                              fontSize: 11.5, color: Color(0xFF5F6F6A)),
+                                      style: TextStyle(
+                              fontSize: 11.5, color: AppColors.mutedOf(context)),
                         ),
                       ],
                     ),
@@ -464,10 +472,10 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                         color: AppColors.primary),
                   ),
                   Text('$_capacity',
-                      style: const TextStyle(
+                                  style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.textDark)),
+                          color: AppColors.textOf(context))),
                   IconButton(
                     onPressed: _capacity < 20
                         ? () => setState(() => _capacity++)
@@ -478,9 +486,9 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                 ],
               ),
               if (_capacity > 1) ...[
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: OutlinedButton.icon(
+                Row(
+                  children: [
+                    OutlinedButton.icon(
                     onPressed: () async {
                       final now = DateTime.now();
                       final date = await showDatePicker(
@@ -503,7 +511,15 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                     label: Text(_eventAt == null
                         ? AppLocalizations.of(context)!.pickDateTime
                         : '${_eventAt!.day}.${_eventAt!.month}.${_eventAt!.year} ${_eventAt!.hour.toString().padLeft(2, '0')}:${_eventAt!.minute.toString().padLeft(2, '0')}'),
-                  ),
+                    ),
+                    if (_eventAt != null)
+                      TextButton.icon(
+                        onPressed: () => setState(() => _eventAt = null),
+                        icon: const Icon(Icons.clear_rounded, size: 16),
+                        label: Text(
+                            AppLocalizations.of(context)!.clearDate),
+                      ),
+                  ],
                 ),
                 const SizedBox(height: 4),
               ],

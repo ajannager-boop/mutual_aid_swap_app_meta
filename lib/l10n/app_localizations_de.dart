@@ -1495,4 +1495,57 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportDismissedSnack =>
       'Meldung geschlossen. Alle Meldungen werden angezeigt.';
+
+  @override
+  String get withdrawInterest => 'Zurückziehen';
+
+  @override
+  String get giveUpSpot => 'Meinen Platz aufgeben';
+
+  @override
+  String get withdrawConfirmTitle => 'Von dieser Anzeige zurückziehen?';
+
+  @override
+  String get withdrawConfirmBody =>
+      'Der Besitzer wird benachrichtigt. Hattest du einen Platz, wird er für die Warteliste frei.';
+
+  @override
+  String get statusWithdrawn => 'Zurückgezogen';
+
+  @override
+  String get withdrawnSnack =>
+      'Du hast dich zurückgezogen. Der Besitzer wurde benachrichtigt.';
+
+  @override
+  String get notifApplicantWithdrawnTitle => 'Jemand hat sich zurückgezogen';
+
+  @override
+  String notifApplicantWithdrawnBody(String title) {
+    return 'Für \"$title\" hat sich eine interessierte Person zurückgezogen.';
+  }
+
+  @override
+  String get notifListingClosedTitle => 'Anzeige geschlossen';
+
+  @override
+  String notifListingClosedBody(String title) {
+    return '\"$title\" wurde geschlossen oder ist abgelaufen, dein Interesse endete. Danke für dein Angebot!';
+  }
+
+  @override
+  String get reportReasonPhoto => 'Unangemessenes Foto';
+
+  @override
+  String get photoReportChip => 'Fotomeldung';
+
+  @override
+  String get rateLimitReached =>
+      'Du machst das zu oft. Bitte warte kurz und versuch es erneut.';
+
+  @override
+  String get blockedChatNote =>
+      'Du hast diese Person blockiert, dieser Chat ist geschlossen. Entsperre sie in den Einstellungen, um wieder zu schreiben.';
+
+  @override
+  String get clearDate => 'Datum löschen';
 }
