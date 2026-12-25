@@ -10,5 +10,6 @@
 /// keeps working; enforcement must only be turned on after tokens are
 /// verified in the App Check metrics for both apps.
 abstract final class AppCheckConfig {
-  static const String recaptchaEnterpriseSiteKey = '';
+  static const String recaptchaEnterpriseSiteKey =
+      '6LfBvlAuAAAAACng_tVaJtgkhQ3DzyNV3VrJnXkr';
 }
