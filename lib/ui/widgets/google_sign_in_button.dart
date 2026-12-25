@@ -68,7 +68,10 @@ class _GoogleSignInButtonState extends ConsumerState<GoogleSignInButton> {
       child: OutlinedButton(
         onPressed: _busy ? null : _tap,
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.textOf(context),
+          // Google's button is white with dark text in both themes;
+          // theme text on the white login card was invisible in dark.
+          backgroundColor: Colors.white,
+          foregroundColor: const Color(0xFF1F2A2E),
           side: BorderSide(color: AppColors.borderOf(context)),
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
