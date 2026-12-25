@@ -46,9 +46,15 @@ kurallar (`firestore.rules`), indeksler (`firestore.indexes.json`),
 - Android uygulaması kayıtlı; `google-services.json` ve Gradle eklentisi bağlı
 - Web uygulaması kayıtlı; config `lib/core/firebase_options.dart` içine işlendi
 - Firestore konumu olarak Netherlands (`europe-west4`) seçildi
-- Teyit/deploy bekleyenler: Authentication'da Email/Password'un açık olduğu,
-  Firestore'un Production mode'da oluşturulduğu, PC'de `firebase login`,
-  kurallar/indeksler ve Hosting deploy'u
+- Authentication'da Email/Password açık; Firestore Netherlands konumunda
+  Production mode ile oluşturuldu (Ercan teyit etti)
+- PC'de `firebase login` tamamlandı
+- Firestore kuralları ve 3 bileşik indeks deploy edildi; indeksler CLI ile doğrulandı
+- PWA Firebase Hosting'e deploy edildi: https://paylas-yardimlasma.web.app
+  (canlı sayfa HTTP 200 döndü; Flutter canvas olduğu için metin çıkarımı yok)
+- Kalan doğrulama: iki gerçek hesapla kayıt → ilan → başvuru → kabul →
+  sohbet → tamamla/puanla ve kuralların üçüncü/ilgizsiz kullanıcıyı engellediği testi
+- Kalan sertleştirme: API key kısıtlamaları ve kapalı test öncesi App Check
 
 ## Sonra Muse'un yapacakları (PC üzerinden)
 
