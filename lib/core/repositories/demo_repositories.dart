@@ -181,6 +181,11 @@ class DemoRatingRepository implements RatingRepository {
   }
 
   @override
+  Future<bool> hasRated(String applicationId, String fromUid) async =>
+      _store.ratings
+          .any((r) => r.applicationId == applicationId && r.fromUid == fromUid);
+
+  @override
   Stream<List<RewardModel>> watchRatingsFor(String uid) async* {
     List<RewardModel> current() =>
         _store.ratings.where((r) => r.toUid == uid).toList();

@@ -444,10 +444,18 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Text(
-                                      a.status == 'waitlisted'
-                                          ? AppLocalizations.of(context)!
-                                              .waitlisted
-                                          : a.status,
+                                      switch (a.status) {
+                                        'waitlisted' =>
+                                          AppLocalizations.of(context)!
+                                              .waitlisted,
+                                        'active' =>
+                                          AppLocalizations.of(context)!
+                                              .statusActive,
+                                        'completed' =>
+                                          AppLocalizations.of(context)!
+                                              .completed,
+                                        _ => a.status,
+                                      },
                                       style: TextStyle(fontSize: 11, color: muted),
                                     ),
                                   ),
@@ -457,8 +465,8 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                         ),
                       ],
                       const SizedBox(height: 8),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
+                      Wrap(
+                        alignment: WrapAlignment.end,
                         children: [
                           if (_isExpiredListing(r) ||
                               r.status == 'closed')

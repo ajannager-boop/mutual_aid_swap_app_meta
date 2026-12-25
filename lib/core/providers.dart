@@ -8,6 +8,7 @@ import 'repositories/auth_repository_impl.dart';
 import 'repositories/demo_repositories.dart';
 import 'repositories/message_repository.dart';
 import 'repositories/message_repository_impl.dart';
+import 'repositories/moderation_repository.dart';
 import 'repositories/notification_repository.dart';
 import 'repositories/photo_repository.dart';
 import 'repositories/request_repository.dart';
@@ -47,6 +48,12 @@ final notificationRepositoryProvider =
     Provider<NotificationRepository>((ref) {
   ref.watch(demoModeProvider);
   return NotificationRepository.create();
+});
+
+final moderationRepositoryProvider =
+    Provider<ModerationRepository>((ref) {
+  ref.watch(demoModeProvider);
+  return ModerationRepository();
 });
 
 final photoRepositoryProvider = Provider<PhotoRepository>((ref) {

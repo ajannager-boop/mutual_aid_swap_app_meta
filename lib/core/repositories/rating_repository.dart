@@ -22,4 +22,8 @@ abstract class RatingRepository {
   });
 
   Stream<List<RewardModel>> watchRatingsFor(String uid);
+
+  /// Whether [fromUid] already rated this connection (one rating
+  /// per connection per rater), so rate buttons can hide.
+  Future<bool> hasRated(String applicationId, String fromUid);
 }

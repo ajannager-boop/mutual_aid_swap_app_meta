@@ -1300,4 +1300,106 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get signInNetworkError =>
       'Netwerkfout. Controleer je verbinding en probeer opnieuw.';
+
+  @override
+  String get moderation => 'Moderatie';
+
+  @override
+  String get moderationSubtitle =>
+      'Beoordeel meldingen, verwijder advertenties, ban gebruikers';
+
+  @override
+  String get noReports => 'Geen meldingen hier.';
+
+  @override
+  String get reportsOpen => 'Open';
+
+  @override
+  String get reportsAll => 'Alles';
+
+  @override
+  String get markReviewed => 'Markeer als beoordeeld';
+
+  @override
+  String get dismissReport => 'Afwijzen';
+
+  @override
+  String get deleteListing => 'Advertentie verwijderen';
+
+  @override
+  String get deleteListingBody =>
+      'Deze advertentie en de foto worden permanent verwijderd.';
+
+  @override
+  String get banUser => 'Gebruiker bannen';
+
+  @override
+  String banUserBody(String name) {
+    return '$name kan geen advertenties meer maken, reageren of berichten sturen.';
+  }
+
+  @override
+  String get unbanUser => 'Ban opheffen';
+
+  @override
+  String get userBanned => 'Gebruiker geband.';
+
+  @override
+  String get userUnbanned => 'Ban opgeheven.';
+
+  @override
+  String get listingDeleted => 'Advertentie verwijderd.';
+
+  @override
+  String reportedBy(String name) {
+    return 'Gemeld door $name';
+  }
+
+  @override
+  String reportOwner(String name) {
+    return 'Eigenaar: $name';
+  }
+
+  @override
+  String get statusReviewed => 'Beoordeeld';
+
+  @override
+  String get statusDismissed => 'Afgewezen';
+
+  @override
+  String get completeEvent => 'Evenement afronden';
+
+  @override
+  String get completeEventBody =>
+      'Dit evenement als afgerond markeren? Deelnemers kunnen elkaar daarna beoordelen.';
+
+  @override
+  String get rateParticipants => 'Deelnemers beoordelen';
+
+  @override
+  String get rateOrganizer => 'Organisator beoordelen';
+
+  @override
+  String get submitRatings => 'Beoordelingen versturen';
+
+  @override
+  String get ratingsSent => 'Bedankt, je beoordelingen zijn opgeslagen.';
+
+  @override
+  String get eventCompletedSnack =>
+      'Evenement afgerond. Je kunt deelnemers nu beoordelen.';
+
+  @override
+  String get notifEventCompletedTitle => 'Evenement afgerond';
+
+  @override
+  String notifEventCompletedBody(String title) {
+    return '\"$title\" is afgerond. Je kunt de organisator beoordelen in de groepschat.';
+  }
+
+  @override
+  String get tapStarsHint => 'Tik op de sterren per persoon en verstuur.';
+
+  @override
+  String get viewListing => 'Advertentie bekijken';
 }

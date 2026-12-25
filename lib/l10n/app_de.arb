@@ -553,5 +553,63 @@
   "photoTooLarge": "Foto ist selbst nach Komprimierung zu groß. Versuche ein anderes.",
   "signInWrongCredentials": "E-Mail oder Passwort ist falsch.",
   "signInTooManyAttempts": "Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.",
-  "signInNetworkError": "Netzwerkfehler. Prüfe deine Verbindung und versuche es erneut."
+  "signInNetworkError": "Netzwerkfehler. Prüfe deine Verbindung und versuche es erneut.",
+  "moderation": "Moderation",
+  "moderationSubtitle": "Meldungen prüfen, Anzeigen löschen, Nutzer sperren",
+  "noReports": "Keine Meldungen hier.",
+  "reportsOpen": "Offen",
+  "reportsAll": "Alle",
+  "markReviewed": "Als geprüft markieren",
+  "dismissReport": "Verwerfen",
+  "deleteListing": "Anzeige löschen",
+  "deleteListingBody": "Diese Anzeige und ihr Foto werden dauerhaft gelöscht.",
+  "banUser": "Nutzer sperren",
+  "banUserBody": "{name} kann keine Anzeigen mehr erstellen, sich bewerben oder Nachrichten senden.",
+  "@banUserBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unbanUser": "Sperre aufheben",
+  "userBanned": "Nutzer gesperrt.",
+  "userUnbanned": "Sperre aufgehoben.",
+  "listingDeleted": "Anzeige gelöscht.",
+  "reportedBy": "Gemeldet von {name}",
+  "@reportedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportOwner": "Anzeigenbesitzer: {name}",
+  "@reportOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statusReviewed": "Geprüft",
+  "statusDismissed": "Verworfen",
+  "completeEvent": "Veranstaltung abschließen",
+  "completeEventBody": "Diese Veranstaltung als abgeschlossen markieren? Teilnehmende können sich danach bewerten.",
+  "rateParticipants": "Teilnehmende bewerten",
+  "rateOrganizer": "Organisator bewerten",
+  "submitRatings": "Bewertungen senden",
+  "ratingsSent": "Danke, deine Bewertungen wurden gespeichert.",
+  "eventCompletedSnack": "Veranstaltung abgeschlossen. Du kannst Teilnehmende jetzt bewerten.",
+  "notifEventCompletedTitle": "Veranstaltung abgeschlossen",
+  "notifEventCompletedBody": "\"{title}\" ist abgeschlossen. Du kannst den Organisator im Gruppenchat bewerten.",
+  "@notifEventCompletedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "tapStarsHint": "Tippe für jede Person auf die Sterne und sende dann.",
+  "viewListing": "Anzeige ansehen"
 }

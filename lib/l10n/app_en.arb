@@ -669,5 +669,63 @@
   "photoTooLarge": "Photo is too large even after compression. Try another one.",
   "signInWrongCredentials": "Email or password is incorrect.",
   "signInTooManyAttempts": "Too many attempts. Wait a few minutes and try again.",
-  "signInNetworkError": "Network error. Check your connection and try again."
+  "signInNetworkError": "Network error. Check your connection and try again.",
+  "moderation": "Moderation",
+  "moderationSubtitle": "Review reports, remove listings, ban users",
+  "noReports": "No reports here.",
+  "reportsOpen": "Open",
+  "reportsAll": "All",
+  "markReviewed": "Mark reviewed",
+  "dismissReport": "Dismiss",
+  "deleteListing": "Delete listing",
+  "deleteListingBody": "This listing and its photo will be permanently deleted.",
+  "banUser": "Ban user",
+  "banUserBody": "{name} will no longer be able to create listings, apply or send messages.",
+  "@banUserBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unbanUser": "Unban user",
+  "userBanned": "User banned.",
+  "userUnbanned": "User unbanned.",
+  "listingDeleted": "Listing deleted.",
+  "reportedBy": "Reported by {name}",
+  "@reportedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportOwner": "Listing owner: {name}",
+  "@reportOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statusReviewed": "Reviewed",
+  "statusDismissed": "Dismissed",
+  "completeEvent": "Complete event",
+  "completeEventBody": "Mark this event as completed? Participants can then rate each other.",
+  "rateParticipants": "Rate participants",
+  "rateOrganizer": "Rate the organizer",
+  "submitRatings": "Submit ratings",
+  "ratingsSent": "Thanks, your ratings were saved.",
+  "eventCompletedSnack": "Event completed. You can rate participants now.",
+  "notifEventCompletedTitle": "Event completed",
+  "notifEventCompletedBody": "\"{title}\" is completed. You can rate the organizer in the group chat.",
+  "@notifEventCompletedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "tapStarsHint": "Tap the stars for each person, then submit.",
+  "viewListing": "View listing"
 }

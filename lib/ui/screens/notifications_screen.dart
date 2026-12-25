@@ -116,6 +116,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           body: l10n.notifParticipantRemovedBody(_titleOf(n)),
           icon: Icons.person_remove_rounded,
         ),
+      NotificationType.eventCompleted => (
+          title: l10n.notifEventCompletedTitle,
+          body: l10n.notifEventCompletedBody(_titleOf(n)),
+          icon: Icons.celebration_rounded,
+        ),
       _ => (
           title: n.title,
           body: n.body,
@@ -137,7 +142,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         n.type == NotificationType.messageReceived ||
         n.type == NotificationType.groupMessage ||
         n.type == NotificationType.eventReminder ||
-        n.type == NotificationType.helpCompleted) {
+        n.type == NotificationType.helpCompleted ||
+        n.type == NotificationType.eventCompleted) {
       Navigator.of(context).pop();
       widget.onOpenConnections?.call();
     } else if (n.listingId.isNotEmpty) {

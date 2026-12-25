@@ -553,5 +553,63 @@
   "photoTooLarge": "Fotoğraf sıkıştırmadan sonra bile çok büyük. Başka bir tane dene.",
   "signInWrongCredentials": "E-posta veya şifre hatalı.",
   "signInTooManyAttempts": "Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar dene.",
-  "signInNetworkError": "Ağ hatası. Bağlantını kontrol edip tekrar dene."
+  "signInNetworkError": "Ağ hatası. Bağlantını kontrol edip tekrar dene.",
+  "moderation": "Moderasyon",
+  "moderationSubtitle": "Şikâyetleri incele, ilan sil, kullanıcı yasakla",
+  "noReports": "Burada şikâyet yok.",
+  "reportsOpen": "Açık",
+  "reportsAll": "Tümü",
+  "markReviewed": "İncelendi işaretle",
+  "dismissReport": "Reddet",
+  "deleteListing": "İlanı sil",
+  "deleteListingBody": "Bu ilan ve fotoğrafı kalıcı olarak silinecek.",
+  "banUser": "Kullanıcıyı yasakla",
+  "banUserBody": "{name} artık ilan oluşturamayacak, başvuramayacak ve mesaj gönderemeyecek.",
+  "@banUserBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unbanUser": "Yasağı kaldır",
+  "userBanned": "Kullanıcı yasaklandı.",
+  "userUnbanned": "Yasak kaldırıldı.",
+  "listingDeleted": "İlan silindi.",
+  "reportedBy": "Şikâyet eden: {name}",
+  "@reportedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportOwner": "İlan sahibi: {name}",
+  "@reportOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statusReviewed": "İncelendi",
+  "statusDismissed": "Reddedildi",
+  "completeEvent": "Etkinliği tamamla",
+  "completeEventBody": "Bu etkinlik tamamlandı olarak işaretlensin mi? Katılımcılar birbirini puanlayabilecek.",
+  "rateParticipants": "Katılımcıları puanla",
+  "rateOrganizer": "Organizatörü puanla",
+  "submitRatings": "Puanları gönder",
+  "ratingsSent": "Teşekkürler, puanların kaydedildi.",
+  "eventCompletedSnack": "Etkinlik tamamlandı. Artık katılımcıları puanlayabilirsin.",
+  "notifEventCompletedTitle": "Etkinlik tamamlandı",
+  "notifEventCompletedBody": "\"{title}\" tamamlandı. Grup sohbetinden organizatörü puanlayabilirsin.",
+  "@notifEventCompletedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "tapStarsHint": "Her kişi için yıldızlara dokun, sonra gönder.",
+  "viewListing": "İlanı gör"
 }

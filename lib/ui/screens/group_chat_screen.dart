@@ -32,6 +32,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
   late RequestModel _req;
   List<ApplicationModel> _apps = const [];
   final Map<String, String> _names = {};
+  final Set<String> _ratedApps = {};
   StreamSubscription<List<RequestModel>>? _reqSub;
   StreamSubscription<List<ApplicationModel>>? _appSub;
 
@@ -60,6 +61,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
         .watchApplications(_uid)
         .listen((list) {
       if (mounted) setState(() => _apps = list);
+      _loadRated(list);
     }, onError: (_) {});
   }
 
@@ -243,6 +245,202 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
     });
   }
 
+  Future<void> _loadRated(List<ApplicationModel> apps) async {
+    for (final app in apps) {
+      if (app.requestId != _req.id || app.status != 'completed') continue;
+      if (_ratedApps.contains(app.id)) continue;
+      final rated =
+          await ref.read(ratingRepositoryProvider).hasRated(app.id, _uid);
+      if (rated && mounted) setState(() => _ratedApps.add(app.id));
+    }
+  }
+
+  List<ApplicationModel> get _listingApps =>
+      _apps.where((a) => a.requestId == _req.id).toList();
+
+  bool get _isOrganizer => _uid == _req.ownerId;
+
+  Future<void> _completeEvent() async {
+    final l10n = AppLocalizations.of(context)!;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.completeEvent),
+        content: Text(l10n.completeEventBody),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(l10n.commonCancel)),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(l10n.completeEvent)),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final active =
+        _listingApps.where((a) => a.status == 'active').toList();
+    for (final app in active) {
+      await ref
+          .read(applicationRepositoryProvider)
+          .setStatus(app.id, 'completed');
+      ref.read(notificationRepositoryProvider).notify(
+            recipientId: app.applicantId,
+            type: NotificationType.eventCompleted,
+            actorId: _uid,
+            actorName: _myName,
+            listingId: _req.id,
+            listingTitle: _req.title,
+            applicationId: app.id,
+          );
+    }
+    await ref.read(requestRepositoryProvider).setStatus(_req.id, 'closed');
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.eventCompletedSnack)));
+    _showRatingSheet(active);
+  }
+
+  Future<void> _showRatingSheet(List<ApplicationModel> apps) async {
+    final l10n = AppLocalizations.of(context)!;
+    final targets = <(ApplicationModel, String, String)>[];
+    for (final app in apps) {
+      if (_ratedApps.contains(app.id)) continue;
+      final toUid = _isOrganizer ? app.applicantId : _req.ownerId;
+      targets.add((app, toUid, await _nameOf(toUid)));
+    }
+    if (!mounted || targets.isEmpty) return;
+    final stars = <String, int>{};
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                    _isOrganizer
+                        ? l10n.rateParticipants
+                        : l10n.rateOrganizer,
+                    style: const TextStyle(
+                        fontSize: 17, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 4),
+                Text(l10n.tapStarsHint,
+                    style: TextStyle(
+                        fontSize: 12.5,
+                        color: AppColors.mutedOf(context))),
+                const SizedBox(height: 12),
+                for (final (app, _, name) in targets)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                            child: Text(name.isNotEmpty ? name[0] : '?')),
+                        const SizedBox(width: 12),
+                        Expanded(
+                            child: Text(name,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w700))),
+                        for (var i = 1; i <= 5; i++)
+                          IconButton(
+                            visualDensity: VisualDensity.compact,
+                            icon: Icon(
+                              (stars[app.id] ?? 0) >= i
+                                  ? Icons.star_rounded
+                                  : Icons.star_border_rounded,
+                              color: const Color(0xFFF9A825),
+                            ),
+                            onPressed: () =>
+                                setSheetState(() => stars[app.id] = i),
+                          ),
+                      ],
+                    ),
+                  ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: stars.isEmpty
+                        ? null
+                        : () async {
+                            for (final (app, toUid, _) in targets) {
+                              final value = stars[app.id] ?? 0;
+                              if (value == 0) continue;
+                              try {
+                                await ref
+                                    .read(ratingRepositoryProvider)
+                                    .addRating(
+                                      applicationId: app.id,
+                                      requestId: _req.id,
+                                      fromUid: _uid,
+                                      toUid: toUid,
+                                      stars: value,
+                                    );
+                              } catch (_) {
+                                // Already rated: one rating per
+                                // connection per rater, by design.
+                              }
+                              _ratedApps.add(app.id);
+                            }
+                            if (!ctx.mounted) return;
+                            Navigator.of(ctx).pop();
+                            if (!mounted) return;
+                            setState(() {});
+                            ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                    content: Text(l10n.ratingsSent)));
+                          },
+                    child: Text(l10n.submitRatings),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _eventActionBanner() {
+    final l10n = AppLocalizations.of(context)!;
+    final active = _listingApps.where((a) => a.status == 'active').length;
+    final completed =
+        _listingApps.where((a) => a.status == 'completed').toList();
+    Widget? action;
+    if (_isOrganizer && active > 0) {
+      action = FilledButton.icon(
+        onPressed: _completeEvent,
+        icon: const Icon(Icons.celebration_rounded, size: 18),
+        label: Text(l10n.completeEvent),
+      );
+    } else if (_isOrganizer &&
+        completed.any((a) => !_ratedApps.contains(a.id))) {
+      action = FilledButton.icon(
+        onPressed: () => _showRatingSheet(completed),
+        icon: const Icon(Icons.star_rounded, size: 18),
+        label: Text(l10n.rateParticipants),
+      );
+    } else if (_myApp?.status == 'completed' &&
+        !_ratedApps.contains(_myApp!.id)) {
+      action = FilledButton.icon(
+        onPressed: () => _showRatingSheet([_myApp!]),
+        icon: const Icon(Icons.star_rounded, size: 18),
+        label: Text(l10n.rateOrganizer),
+      );
+    }
+    if (action == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: SizedBox(width: double.infinity, child: action),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -368,6 +566,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
               },
             ),
           ),
+          _eventActionBanner(),
           if (_myApp?.status == 'active' && req.eventAt != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),

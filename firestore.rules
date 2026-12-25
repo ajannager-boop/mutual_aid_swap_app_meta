@@ -10,6 +10,18 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == uid;
     }
 
+    // Moderators are allowlisted by creating admins/{uid} in the
+    // Firebase console (client writes to admins/ are denied).
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isBanned() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/banned/$(request.auth.uid));
+    }
+
     // Approximate-location privacy, enforced server-side: stored
     // coordinates must be rounded to 2 decimals (~1 km grid).
     function isApproxCoord(v, limit) {
@@ -89,7 +101,8 @@ service cloud.firestore {
                     'application_received', 'application_accepted',
                     'application_rejected', 'message_received',
                     'help_completed', 'group_message',
-                    'event_cancelled', 'participant_removed'])
+                    'event_cancelled', 'participant_removed',
+                    'event_completed'])
               // Self-generated notices: own listing expiry and own
               // upcoming-event reminder (no server scheduler).
               || (userId == request.auth.uid
@@ -117,7 +130,7 @@ service cloud.firestore {
     // the chat subcollection below.
     match /requests/{requestId} {
       allow read: if isSignedIn();
-      allow create: if isSignedIn()
+      allow create: if isSignedIn() && !isBanned()
         && request.resource.data.ownerId == request.auth.uid
         && request.resource.data.kind in ['request', 'offer']
         && isValidCategory(request.resource.data.offerCategory)
@@ -164,7 +177,7 @@ service cloud.firestore {
           && request.resource.data.status in ['completed', 'closed'])
       );
       allow delete: if isSignedIn()
-        && resource.data.ownerId == request.auth.uid;
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
 
       // Legacy listing-level chat is closed: threads now live under
       // applications/{applicationId}/messages, one per connection.
@@ -182,7 +195,7 @@ service cloud.firestore {
                  .data.get('participants', []);
         }
         allow read: if isParticipant();
-        allow create: if isParticipant()
+        allow create: if isParticipant() && !isBanned()
           && request.resource.data.senderId == request.auth.uid
           && request.resource.data.text is string
           && request.resource.data.text.size() > 0
@@ -214,7 +227,8 @@ service cloud.firestore {
       // (account deletion batches every own listing) must not fail.
       allow delete: if isSignedIn()
         && (resource == null
-            || resource.data.ownerId == request.auth.uid);
+            || resource.data.ownerId == request.auth.uid
+            || isAdmin());
     }
 
     // Connection applications: only the two parties can see them.
@@ -229,7 +243,7 @@ service cloud.firestore {
         return get(/databases/$(database)/documents/requests/$(request.resource.data.requestId)).data;
       }
       allow read: if isParty();
-      allow create: if isSignedIn()
+      allow create: if isSignedIn() && !isBanned()
         && applicationId == request.resource.data.requestId + '_' + request.auth.uid
         && request.resource.data.applicantId == request.auth.uid
         && request.resource.data.ownerId != request.auth.uid
@@ -279,7 +293,7 @@ service cloud.firestore {
           );
       }
       allow read: if isChatParty();
-      allow create: if isChatParty()
+      allow create: if isChatParty() && !isBanned()
         && request.resource.data.senderId == request.auth.uid
         && request.resource.data.applicationId == applicationId
         && request.resource.data.text is string
@@ -320,15 +334,40 @@ service cloud.firestore {
         && resource.data.fromUid == request.auth.uid;
     }
 
-    // Reports are write-only from the app; moderation reads them with
-    // admin tooling outside client rules.
+    // Reports: anyone signed in can file one; only allowlisted
+    // moderators (admins/{uid}, created in the console) can read,
+    // resolve or delete them.
     match /reports/{reportId} {
-      allow create: if isSignedIn()
+      allow create: if isSignedIn() && !isBanned()
         && request.resource.data.reporterId == request.auth.uid
         && request.resource.data.reason
              in ['spam', 'inappropriate', 'safety', 'other']
         && request.resource.data.status == 'open';
-      allow read, update, delete: if false;
+      allow read: if isAdmin();
+      // Reporter may withdraw their own still-open report.
+      allow delete: if isAdmin()
+        || (resource.data.reporterId == request.auth.uid
+            && resource.data.status == 'open');
+      allow update: if isAdmin()
+        && request.resource.data.status
+             in ['open', 'reviewed', 'dismissed'];
+    }
+
+    // Moderator allowlist: readable by the moderator themselves
+    // (so the app can show the moderation screen), writable only
+    // from the Firebase console.
+    match /admins/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow list, write: if false;
+    }
+
+    // Banned users cannot create listings, applications or messages
+    // (enforced above). They may read their own ban doc; only
+    // moderators write bans.
+    match /banned/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
     }
   }
 }

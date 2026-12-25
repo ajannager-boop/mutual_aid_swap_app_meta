@@ -1304,4 +1304,107 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get signInNetworkError =>
       'Netzwerkfehler. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get moderation => 'Moderation';
+
+  @override
+  String get moderationSubtitle =>
+      'Meldungen prüfen, Anzeigen löschen, Nutzer sperren';
+
+  @override
+  String get noReports => 'Keine Meldungen hier.';
+
+  @override
+  String get reportsOpen => 'Offen';
+
+  @override
+  String get reportsAll => 'Alle';
+
+  @override
+  String get markReviewed => 'Als geprüft markieren';
+
+  @override
+  String get dismissReport => 'Verwerfen';
+
+  @override
+  String get deleteListing => 'Anzeige löschen';
+
+  @override
+  String get deleteListingBody =>
+      'Diese Anzeige und ihr Foto werden dauerhaft gelöscht.';
+
+  @override
+  String get banUser => 'Nutzer sperren';
+
+  @override
+  String banUserBody(String name) {
+    return '$name kann keine Anzeigen mehr erstellen, sich bewerben oder Nachrichten senden.';
+  }
+
+  @override
+  String get unbanUser => 'Sperre aufheben';
+
+  @override
+  String get userBanned => 'Nutzer gesperrt.';
+
+  @override
+  String get userUnbanned => 'Sperre aufgehoben.';
+
+  @override
+  String get listingDeleted => 'Anzeige gelöscht.';
+
+  @override
+  String reportedBy(String name) {
+    return 'Gemeldet von $name';
+  }
+
+  @override
+  String reportOwner(String name) {
+    return 'Anzeigenbesitzer: $name';
+  }
+
+  @override
+  String get statusReviewed => 'Geprüft';
+
+  @override
+  String get statusDismissed => 'Verworfen';
+
+  @override
+  String get completeEvent => 'Veranstaltung abschließen';
+
+  @override
+  String get completeEventBody =>
+      'Diese Veranstaltung als abgeschlossen markieren? Teilnehmende können sich danach bewerten.';
+
+  @override
+  String get rateParticipants => 'Teilnehmende bewerten';
+
+  @override
+  String get rateOrganizer => 'Organisator bewerten';
+
+  @override
+  String get submitRatings => 'Bewertungen senden';
+
+  @override
+  String get ratingsSent => 'Danke, deine Bewertungen wurden gespeichert.';
+
+  @override
+  String get eventCompletedSnack =>
+      'Veranstaltung abgeschlossen. Du kannst Teilnehmende jetzt bewerten.';
+
+  @override
+  String get notifEventCompletedTitle => 'Veranstaltung abgeschlossen';
+
+  @override
+  String notifEventCompletedBody(String title) {
+    return '\"$title\" ist abgeschlossen. Du kannst den Organisator im Gruppenchat bewerten.';
+  }
+
+  @override
+  String get tapStarsHint =>
+      'Tippe für jede Person auf die Sterne und sende dann.';
+
+  @override
+  String get viewListing => 'Anzeige ansehen';
 }

@@ -1293,4 +1293,105 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get signInNetworkError =>
       'Network error. Check your connection and try again.';
+
+  @override
+  String get moderation => 'Moderation';
+
+  @override
+  String get moderationSubtitle => 'Review reports, remove listings, ban users';
+
+  @override
+  String get noReports => 'No reports here.';
+
+  @override
+  String get reportsOpen => 'Open';
+
+  @override
+  String get reportsAll => 'All';
+
+  @override
+  String get markReviewed => 'Mark reviewed';
+
+  @override
+  String get dismissReport => 'Dismiss';
+
+  @override
+  String get deleteListing => 'Delete listing';
+
+  @override
+  String get deleteListingBody =>
+      'This listing and its photo will be permanently deleted.';
+
+  @override
+  String get banUser => 'Ban user';
+
+  @override
+  String banUserBody(String name) {
+    return '$name will no longer be able to create listings, apply or send messages.';
+  }
+
+  @override
+  String get unbanUser => 'Unban user';
+
+  @override
+  String get userBanned => 'User banned.';
+
+  @override
+  String get userUnbanned => 'User unbanned.';
+
+  @override
+  String get listingDeleted => 'Listing deleted.';
+
+  @override
+  String reportedBy(String name) {
+    return 'Reported by $name';
+  }
+
+  @override
+  String reportOwner(String name) {
+    return 'Listing owner: $name';
+  }
+
+  @override
+  String get statusReviewed => 'Reviewed';
+
+  @override
+  String get statusDismissed => 'Dismissed';
+
+  @override
+  String get completeEvent => 'Complete event';
+
+  @override
+  String get completeEventBody =>
+      'Mark this event as completed? Participants can then rate each other.';
+
+  @override
+  String get rateParticipants => 'Rate participants';
+
+  @override
+  String get rateOrganizer => 'Rate the organizer';
+
+  @override
+  String get submitRatings => 'Submit ratings';
+
+  @override
+  String get ratingsSent => 'Thanks, your ratings were saved.';
+
+  @override
+  String get eventCompletedSnack =>
+      'Event completed. You can rate participants now.';
+
+  @override
+  String get notifEventCompletedTitle => 'Event completed';
+
+  @override
+  String notifEventCompletedBody(String title) {
+    return '\"$title\" is completed. You can rate the organizer in the group chat.';
+  }
+
+  @override
+  String get tapStarsHint => 'Tap the stars for each person, then submit.';
+
+  @override
+  String get viewListing => 'View listing';
 }

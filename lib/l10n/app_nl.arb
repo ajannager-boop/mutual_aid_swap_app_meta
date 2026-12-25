@@ -553,5 +553,63 @@
   "photoTooLarge": "Foto is zelfs na compressie te groot. Probeer een andere.",
   "signInWrongCredentials": "E-mail of wachtwoord is onjuist.",
   "signInTooManyAttempts": "Te veel pogingen. Wacht een paar minuten en probeer opnieuw.",
-  "signInNetworkError": "Netwerkfout. Controleer je verbinding en probeer opnieuw."
+  "signInNetworkError": "Netwerkfout. Controleer je verbinding en probeer opnieuw.",
+  "moderation": "Moderatie",
+  "moderationSubtitle": "Beoordeel meldingen, verwijder advertenties, ban gebruikers",
+  "noReports": "Geen meldingen hier.",
+  "reportsOpen": "Open",
+  "reportsAll": "Alles",
+  "markReviewed": "Markeer als beoordeeld",
+  "dismissReport": "Afwijzen",
+  "deleteListing": "Advertentie verwijderen",
+  "deleteListingBody": "Deze advertentie en de foto worden permanent verwijderd.",
+  "banUser": "Gebruiker bannen",
+  "banUserBody": "{name} kan geen advertenties meer maken, reageren of berichten sturen.",
+  "@banUserBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unbanUser": "Ban opheffen",
+  "userBanned": "Gebruiker geband.",
+  "userUnbanned": "Ban opgeheven.",
+  "listingDeleted": "Advertentie verwijderd.",
+  "reportedBy": "Gemeld door {name}",
+  "@reportedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportOwner": "Eigenaar: {name}",
+  "@reportOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statusReviewed": "Beoordeeld",
+  "statusDismissed": "Afgewezen",
+  "completeEvent": "Evenement afronden",
+  "completeEventBody": "Dit evenement als afgerond markeren? Deelnemers kunnen elkaar daarna beoordelen.",
+  "rateParticipants": "Deelnemers beoordelen",
+  "rateOrganizer": "Organisator beoordelen",
+  "submitRatings": "Beoordelingen versturen",
+  "ratingsSent": "Bedankt, je beoordelingen zijn opgeslagen.",
+  "eventCompletedSnack": "Evenement afgerond. Je kunt deelnemers nu beoordelen.",
+  "notifEventCompletedTitle": "Evenement afgerond",
+  "notifEventCompletedBody": "\"{title}\" is afgerond. Je kunt de organisator beoordelen in de groepschat.",
+  "@notifEventCompletedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "tapStarsHint": "Tik op de sterren per persoon en verstuur.",
+  "viewListing": "Advertentie bekijken"
 }

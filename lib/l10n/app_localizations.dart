@@ -2420,6 +2420,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Network error. Check your connection and try again.'**
   String get signInNetworkError;
+
+  /// No description provided for @moderation.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation'**
+  String get moderation;
+
+  /// No description provided for @moderationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review reports, remove listings, ban users'**
+  String get moderationSubtitle;
+
+  /// No description provided for @noReports.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports here.'**
+  String get noReports;
+
+  /// No description provided for @reportsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get reportsOpen;
+
+  /// No description provided for @reportsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get reportsAll;
+
+  /// No description provided for @markReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark reviewed'**
+  String get markReviewed;
+
+  /// No description provided for @dismissReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get dismissReport;
+
+  /// No description provided for @deleteListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete listing'**
+  String get deleteListing;
+
+  /// No description provided for @deleteListingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This listing and its photo will be permanently deleted.'**
+  String get deleteListingBody;
+
+  /// No description provided for @banUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Ban user'**
+  String get banUser;
+
+  /// No description provided for @banUserBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will no longer be able to create listings, apply or send messages.'**
+  String banUserBody(String name);
+
+  /// No description provided for @unbanUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Unban user'**
+  String get unbanUser;
+
+  /// No description provided for @userBanned.
+  ///
+  /// In en, this message translates to:
+  /// **'User banned.'**
+  String get userBanned;
+
+  /// No description provided for @userUnbanned.
+  ///
+  /// In en, this message translates to:
+  /// **'User unbanned.'**
+  String get userUnbanned;
+
+  /// No description provided for @listingDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing deleted.'**
+  String get listingDeleted;
+
+  /// No description provided for @reportedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by {name}'**
+  String reportedBy(String name);
+
+  /// No description provided for @reportOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing owner: {name}'**
+  String reportOwner(String name);
+
+  /// No description provided for @statusReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed'**
+  String get statusReviewed;
+
+  /// No description provided for @statusDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed'**
+  String get statusDismissed;
+
+  /// No description provided for @completeEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete event'**
+  String get completeEvent;
+
+  /// No description provided for @completeEventBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark this event as completed? Participants can then rate each other.'**
+  String get completeEventBody;
+
+  /// No description provided for @rateParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate participants'**
+  String get rateParticipants;
+
+  /// No description provided for @rateOrganizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the organizer'**
+  String get rateOrganizer;
+
+  /// No description provided for @submitRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit ratings'**
+  String get submitRatings;
+
+  /// No description provided for @ratingsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks, your ratings were saved.'**
+  String get ratingsSent;
+
+  /// No description provided for @eventCompletedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Event completed. You can rate participants now.'**
+  String get eventCompletedSnack;
+
+  /// No description provided for @notifEventCompletedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Event completed'**
+  String get notifEventCompletedTitle;
+
+  /// No description provided for @notifEventCompletedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" is completed. You can rate the organizer in the group chat.'**
+  String notifEventCompletedBody(String title);
+
+  /// No description provided for @tapStarsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the stars for each person, then submit.'**
+  String get tapStarsHint;
+
+  /// No description provided for @viewListing.
+  ///
+  /// In en, this message translates to:
+  /// **'View listing'**
+  String get viewListing;
 }
 
 class _AppLocalizationsDelegate

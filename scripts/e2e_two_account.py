@@ -335,6 +335,32 @@ try:
         'stars': 0, 'read': False})
     if st == 200: created.append(('C', f"users/{users['C']['uid']}/notifications/e2e{ts}ncancel"))
     check('event_cancelled notification', st == 200, f'http {st}')
+    st = notify('A', users['C']['uid'], f'e2e{ts}ndone', {
+        'type': 'event_completed', 'actorId': users['A']['uid'], 'actorName': 'E2E Owner',
+        'listingId': req3, 'listingTitle': 'E2E small group', 'applicationId': appC,
+        'stars': 0, 'read': False})
+    if st == 200: created.append(('C', f"users/{users['C']['uid']}/notifications/e2e{ts}ndone"))
+    check('event_completed notification', st == 200, f'http {st}')
+
+    # Moderation: reports are admin-only, nobody can self-grant admin
+    # or ban others. (Admin happy path needs a console-created
+    # admins/{uid} doc, so only the denials are provable here.)
+    rep = f'e2e{ts}report'
+    st = set_doc('C', f'reports/{rep}', {
+        'listingId': req3, 'ownerId': users['A']['uid'],
+        'reporterId': users['C']['uid'], 'reason': 'spam',
+        'status': 'open', 'createdAt': now_iso()})
+    check('C files a report', st == 200, f'http {st}')
+    st, _ = get_doc('A', f'reports/{rep}')
+    check('non-admin cannot read reports', st == 403, f'http {st}')
+    st = update_doc('A', f'reports/{rep}', {'status': 'dismissed'})
+    check('non-admin cannot resolve reports', st == 403, f'http {st}')
+    st = set_doc('A', f"admins/{users['A']['uid']}", {'note': 'me'}, track=False)
+    check('cannot self-grant admin', st == 403, f'http {st}')
+    st = set_doc('A', f"banned/{users['B']['uid']}", {'name': 'x'}, track=False)
+    check('non-admin cannot ban', st == 403, f'http {st}')
+    st, _ = get_doc('B', f"banned/{users['B']['uid']}")
+    check('own ban doc readable (absent=404)', st == 404, f'http {st}')
 
 finally:
     residue = []

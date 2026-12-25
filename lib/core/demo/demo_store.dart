@@ -55,6 +55,9 @@ class DemoStore {
   final Map<String, String> blockedUsers = {};
   final List<Map<String, dynamic>> reports = [];
 
+  /// Moderation bans (demo mirror of Firestore banned/{uid}).
+  final Map<String, String> bannedUsers = {};
+
   final StreamController<void> _changes = StreamController<void>.broadcast();
   Stream<void> get changes => _changes.stream;
 
@@ -131,6 +134,13 @@ class DemoStore {
       try {
         (jsonDecode(blockedRaw) as Map<String, dynamic>)
             .forEach((k, v) => blockedUsers[k] = v.toString());
+      } catch (_) {}
+    }
+    final bannedRaw = _prefs!.getString('banned_users');
+    if (bannedRaw != null) {
+      try {
+        (jsonDecode(bannedRaw) as Map<String, dynamic>)
+            .forEach((k, v) => bannedUsers[k] = v.toString());
       } catch (_) {}
     }
     final reportsRaw = _prefs!.getString('demo_reports');
@@ -335,6 +345,125 @@ class DemoStore {
         createdAt: now.subtract(const Duration(hours: 3, minutes: -12)),
       ),
     ]);
+    // Completed group so post-event rating is reachable in demo.
+    if (!requests.any((r) => r.id == 'demo-group-done')) {
+      requests.add(RequestModel(
+        id: 'demo-group-done',
+        ownerId: 'seed-demo-8',
+        ownerName: 'Marta V.',
+        ownerVerified: true,
+        title: 'Neighbourhood cleanup at the canal',
+        description:
+            'We cleaned the canal banks together. Thanks everyone who joined!',
+        offerCategory: 'social',
+        subcategory: '',
+        kind: 'offer',
+        status: 'closed',
+        locationLabel: eindhoven.city,
+        countryCode: eindhoven.countryCode,
+        city: eindhoven.city,
+        latitude: eindhoven.latitude,
+        longitude: eindhoven.longitude,
+        createdAt: now.subtract(const Duration(days: 3)),
+        expiresAt: now.add(const Duration(days: 4)),
+        capacity: 6,
+        eventAt: now.subtract(const Duration(days: 1)),
+        participants: const ['seed-demo-8', demoUid, 'seed-demo-5'],
+      ));
+      _persistRequests();
+    }
+    if (!applications.any((a) => a.id == 'demo-app-group-done')) {
+      applications.add(ApplicationModel(
+        id: 'demo-app-group-done',
+        requestId: 'demo-group-done',
+        ownerId: 'seed-demo-8',
+        applicantId: demoUid,
+        status: 'completed',
+        rsvp: 'yes',
+        createdAt: now.subtract(const Duration(days: 2)),
+      ));
+    }
+    groupMessages.putIfAbsent('demo-group-done', () => [
+          MessageModel(
+            id: 'demo-gm-done-1',
+            applicationId: 'demo-group-done',
+            senderId: 'seed-demo-8',
+            senderName: 'Marta V.',
+            text: 'Gracias a todos! Great work today, see you next month.',
+            createdAt: now.subtract(const Duration(days: 1)),
+          ),
+        ]);
+    // Own group with an accepted participant: organizer complete +
+    // rate flow is reachable in demo from My listings / Connections.
+    if (!requests.any((r) => r.id == 'demo-own-group')) {
+      requests.add(RequestModel(
+        id: 'demo-own-group',
+        ownerId: demoUid,
+        ownerName: profileName,
+        title: 'Soup distribution at the community centre',
+        description:
+            'We serve soup for neighbours on Saturday. Helpers welcome for serving and washing up.',
+        offerCategory: 'food',
+        subcategory: 'home_cooking',
+        kind: 'offer',
+        locationLabel: eindhoven.city,
+        countryCode: eindhoven.countryCode,
+        city: eindhoven.city,
+        latitude: eindhoven.latitude,
+        longitude: eindhoven.longitude,
+        createdAt: now.subtract(const Duration(days: 1)),
+        expiresAt: now.add(const Duration(days: 5)),
+        capacity: 6,
+        eventAt: now.subtract(const Duration(hours: 3)),
+        participants: const [demoUid, 'seed-demo-5'],
+      ));
+      _persistRequests();
+    }
+    if (!applications.any((a) => a.id == 'demo-app-own-group')) {
+      applications.add(ApplicationModel(
+        id: 'demo-app-own-group',
+        requestId: 'demo-own-group',
+        ownerId: demoUid,
+        applicantId: 'seed-demo-5',
+        status: 'active',
+        rsvp: 'yes',
+        createdAt: now.subtract(const Duration(hours: 20)),
+      ));
+    }
+    groupMessages.putIfAbsent('demo-own-group', () => [
+          MessageModel(
+            id: 'demo-gm-own-1',
+            applicationId: 'demo-own-group',
+            senderId: 'seed-demo-5',
+            senderName: 'Jonas B.',
+            text: 'I can bring extra bread rolls!',
+            createdAt: now.subtract(const Duration(hours: 5)),
+          ),
+        ]);
+    // Seeded moderation queue (demo only).
+    if (!reports.any((r) => r['id'] == 'demo-report-1')) {
+      reports.addAll([
+        {
+          'id': 'demo-report-1',
+          'listingId': 'demo-2',
+          'ownerId': 'seed-demo-2',
+          'reporterId': 'seed-demo-5',
+          'reason': 'spam',
+          'status': 'open',
+          'createdAt': now.subtract(const Duration(hours: 5)).toIso8601String(),
+        },
+        {
+          'id': 'demo-report-2',
+          'listingId': 'demo-5',
+          'ownerId': 'seed-demo-5',
+          'reporterId': 'seed-demo-7',
+          'reason': 'inappropriate',
+          'status': 'reviewed',
+          'createdAt': now.subtract(const Duration(days: 1)).toIso8601String(),
+        },
+      ]);
+      _saveString('demo_reports', jsonEncode(reports));
+    }
     if (notifications.isEmpty) {
       notifications.addAll([
         AppNotification(
@@ -423,12 +552,37 @@ class DemoStore {
     required String reason,
   }) {
     reports.add({
+      'id': 'report-${DateTime.now().microsecondsSinceEpoch}',
       'listingId': listingId,
       'ownerId': ownerId,
+      'reporterId': demoUid,
       'reason': reason,
+      'status': 'open',
       'createdAt': DateTime.now().toIso8601String(),
     });
     _saveString('demo_reports', jsonEncode(reports));
+    _notify();
+  }
+
+  void updateReportStatus(String id, String status) {
+    for (final r in reports) {
+      if (r['id'] == id) r['status'] = status;
+    }
+    _saveString('demo_reports', jsonEncode(reports));
+    _notify();
+  }
+
+  bool isBannedUser(String userId) => bannedUsers.containsKey(userId);
+
+  void banUser(String userId, String name) {
+    bannedUsers[userId] = name;
+    _saveString('banned_users', jsonEncode(bannedUsers));
+    _notify();
+  }
+
+  void unbanUser(String userId) {
+    bannedUsers.remove(userId);
+    _saveString('banned_users', jsonEncode(bannedUsers));
     _notify();
   }
 
@@ -979,6 +1133,7 @@ class DemoStore {
     ratings.clear();
     blockedUsers.clear();
     reports.clear();
+    bannedUsers.clear();
     listingPhotos.clear();
     profileName = 'Demo Kullanıcı';
     profileEmail = 'demo@paylas.app';

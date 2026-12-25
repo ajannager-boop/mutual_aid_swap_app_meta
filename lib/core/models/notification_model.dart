@@ -99,4 +99,5 @@ abstract final class NotificationType {
   static const eventReminder = 'event_reminder';
   static const eventCancelled = 'event_cancelled';
   static const participantRemoved = 'participant_removed';
+  static const eventCompleted = 'event_completed';
 }

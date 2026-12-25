@@ -1292,4 +1292,106 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get signInNetworkError =>
       'Ağ hatası. Bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get moderation => 'Moderasyon';
+
+  @override
+  String get moderationSubtitle =>
+      'Şikâyetleri incele, ilan sil, kullanıcı yasakla';
+
+  @override
+  String get noReports => 'Burada şikâyet yok.';
+
+  @override
+  String get reportsOpen => 'Açık';
+
+  @override
+  String get reportsAll => 'Tümü';
+
+  @override
+  String get markReviewed => 'İncelendi işaretle';
+
+  @override
+  String get dismissReport => 'Reddet';
+
+  @override
+  String get deleteListing => 'İlanı sil';
+
+  @override
+  String get deleteListingBody =>
+      'Bu ilan ve fotoğrafı kalıcı olarak silinecek.';
+
+  @override
+  String get banUser => 'Kullanıcıyı yasakla';
+
+  @override
+  String banUserBody(String name) {
+    return '$name artık ilan oluşturamayacak, başvuramayacak ve mesaj gönderemeyecek.';
+  }
+
+  @override
+  String get unbanUser => 'Yasağı kaldır';
+
+  @override
+  String get userBanned => 'Kullanıcı yasaklandı.';
+
+  @override
+  String get userUnbanned => 'Yasak kaldırıldı.';
+
+  @override
+  String get listingDeleted => 'İlan silindi.';
+
+  @override
+  String reportedBy(String name) {
+    return 'Şikâyet eden: $name';
+  }
+
+  @override
+  String reportOwner(String name) {
+    return 'İlan sahibi: $name';
+  }
+
+  @override
+  String get statusReviewed => 'İncelendi';
+
+  @override
+  String get statusDismissed => 'Reddedildi';
+
+  @override
+  String get completeEvent => 'Etkinliği tamamla';
+
+  @override
+  String get completeEventBody =>
+      'Bu etkinlik tamamlandı olarak işaretlensin mi? Katılımcılar birbirini puanlayabilecek.';
+
+  @override
+  String get rateParticipants => 'Katılımcıları puanla';
+
+  @override
+  String get rateOrganizer => 'Organizatörü puanla';
+
+  @override
+  String get submitRatings => 'Puanları gönder';
+
+  @override
+  String get ratingsSent => 'Teşekkürler, puanların kaydedildi.';
+
+  @override
+  String get eventCompletedSnack =>
+      'Etkinlik tamamlandı. Artık katılımcıları puanlayabilirsin.';
+
+  @override
+  String get notifEventCompletedTitle => 'Etkinlik tamamlandı';
+
+  @override
+  String notifEventCompletedBody(String title) {
+    return '\"$title\" tamamlandı. Grup sohbetinden organizatörü puanlayabilirsin.';
+  }
+
+  @override
+  String get tapStarsHint => 'Her kişi için yıldızlara dokun, sonra gönder.';
+
+  @override
+  String get viewListing => 'İlanı gör';
 }

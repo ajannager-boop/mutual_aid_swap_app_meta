@@ -9,6 +9,7 @@ import '../../core/theme/theme_provider.dart';
 import '../../core/repositories/safety_repository.dart';
 import '../../l10n/app_localizations.dart';
 import 'login_screen.dart';
+import 'moderation_screen.dart';
 import 'profile_edit_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -190,6 +191,24 @@ class SettingsScreen extends ConsumerWidget {
                 ? AppLocalizations.of(context)!.noBlockedUsers
                 : '${DemoStore.instance.blockedUsers.length}',
             () => _showBlockedUsers(context, ref),
+          ),
+          FutureBuilder<bool>(
+            future: ref
+                .read(moderationRepositoryProvider)
+                .isAdmin(currentFirebaseUid()),
+            builder: (context, snap) {
+              if (snap.data != true) return const SizedBox.shrink();
+              return _tile(
+                context,
+                Icons.admin_panel_settings_rounded,
+                AppLocalizations.of(context)!.moderation,
+                AppLocalizations.of(context)!.moderationSubtitle,
+                () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                      builder: (_) => const ModerationScreen()),
+                ),
+              );
+            },
           ),
           _tile(context, Icons.privacy_tip_rounded, AppLocalizations.of(context)!.privacyPolicy,
               AppLocalizations.of(context)!.privacySubtitle, () {
