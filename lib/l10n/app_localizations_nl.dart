@@ -530,7 +530,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Alle lokale gegevens en je demoprofiel worden verwijderd. Dit kan niet ongedaan worden gemaakt.';
+      'Je account, profiel, advertenties, aanmeldingen en je verzonden berichten worden permanent verwijderd. Beoordelingen die anderen je gaven kunnen zonder je profiel blijven bestaan. Dit kan niet ongedaan worden gemaakt.';
 
   @override
   String get deleteMyAccount => 'Mijn account verwijderen';
@@ -831,4 +831,12 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get accountExistsDifferent =>
       'Er bestaat al een account met dit e-mailadres via een andere inlogmethode. Log eerst in met je wachtwoord.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Account kon niet worden verwijderd. Probeer het opnieuw.';
+
+  @override
+  String get deleteNeedsRelogin =>
+      'Log voor de veiligheid uit en opnieuw in, en verwijder daarna meteen je account.';
 }

@@ -10,4 +10,8 @@ abstract class AuthRepository {
   Future<UserModel?> getCurrentUser();
   Future<void> sendEmailVerification();
   Future<bool> reloadEmailVerified();
+  /// Permanently deletes the account and the user's own data.
+  /// Throws FirebaseAuthException 'requires-recent-login' when the
+  /// session is too old, before deleting anything.
+  Future<void> deleteAccount();
 }

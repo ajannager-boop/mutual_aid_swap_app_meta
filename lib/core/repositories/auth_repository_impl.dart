@@ -91,6 +91,72 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<void> deleteAccount() async {
+    final user = _auth.currentUser;
+    if (user == null) return;
+    final uid = user.uid;
+    // Firebase only deletes accounts with a recent sign-in. Check
+    // first so we never erase the data and then fail on the account.
+    final lastSignIn = user.metadata.lastSignInTime;
+    if (lastSignIn == null ||
+        DateTime.now().difference(lastSignIn) >
+            const Duration(minutes: 5)) {
+      throw FirebaseAuthException(code: 'requires-recent-login');
+    }
+
+    Future<void> deleteDocs(
+        Iterable<DocumentReference<Map<String, dynamic>>> refs) async {
+      var batch = _db.batch();
+      var count = 0;
+      for (final ref in refs) {
+        batch.delete(ref);
+        if (++count == 400) {
+          await batch.commit();
+          batch = _db.batch();
+          count = 0;
+        }
+      }
+      if (count > 0) await batch.commit();
+    }
+
+    Future<void> deleteQuery(Query<Map<String, dynamic>> query) async {
+      final snap = await query.get();
+      await deleteDocs(snap.docs.map((d) => d.reference));
+    }
+
+    // Own listings.
+    await deleteQuery(
+        _db.collection('requests').where('ownerId', isEqualTo: uid));
+    // Applications on both sides, with own sent messages first.
+    for (final field in ['applicantId', 'ownerId']) {
+      final apps = await _db
+          .collection('applications')
+          .where(field, isEqualTo: uid)
+          .get();
+      for (final app in apps.docs) {
+        await deleteQuery(app.reference
+            .collection('messages')
+            .where('senderId', isEqualTo: uid));
+      }
+      await deleteDocs(apps.docs.map((d) => d.reference));
+    }
+    // Ratings given, then profile subcollections and the profile.
+    await deleteQuery(
+        _db.collection('ratings').where('fromUid', isEqualTo: uid));
+    final userDoc = _db.collection('users').doc(uid);
+    for (final sub in ['private', 'blocks', 'notifications']) {
+      await deleteQuery(userDoc.collection(sub));
+    }
+    await userDoc.delete();
+    if (!kIsWeb) {
+      try {
+        await GoogleSignIn().signOut();
+      } catch (_) {}
+    }
+    await user.delete();
+  }
+
+  @override
   Future<void> resetPassword(String email) async {
     await _auth.sendPasswordResetEmail(email: email.trim());
   }

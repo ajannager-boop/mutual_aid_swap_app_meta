@@ -263,7 +263,7 @@
   "statRating": "Puan",
   "logOut": "Çıkış Yap",
   "deleteAccountTitle": "Hesabı sil?",
-  "deleteAccountBody": "Tüm yerel veriler ve demo profili silinecek. Bu işlem geri alınamaz.",
+  "deleteAccountBody": "Hesabın, profilin, ilanların, başvuruların ve gönderdiğin mesajlar kalıcı olarak silinecek. Başkalarının sana verdiği puanlar profilin olmadan kalabilir. Bu geri alınamaz.",
   "deleteMyAccount": "Hesabımı Sil",
   "cannotBeUndone": "Bu işlem geri alınamaz",
   "privacyPolicy": "Gizlilik Politikası",
@@ -363,5 +363,7 @@
   "settingsTranslateSubtitle": "Cihazında uygulama diline çevrilir. Yazılanı görmek için mesajdaki “Orijinal”e dokun.",
   "continueWithGoogle": "Google ile devam et",
   "googleNotEnabled": "Google ile giriş henüz etkin değil. Şimdilik e-posta ile gir.",
-  "accountExistsDifferent": "Bu e-posta ile farklı giriş yöntemiyle açılmış bir hesap var. Önce şifrenle giriş yap."
+  "accountExistsDifferent": "Bu e-posta ile farklı giriş yöntemiyle açılmış bir hesap var. Önce şifrenle giriş yap.",
+  "deleteAccountFailed": "Hesap silinemedi. Lütfen tekrar dene.",
+  "deleteNeedsRelogin": "Güvenlik için çıkış yapıp tekrar giriş yap, ardından hesabını hemen sil."
 }

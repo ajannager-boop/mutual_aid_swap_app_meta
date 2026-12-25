@@ -533,7 +533,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Alle lokalen Daten und dein Demoprofil werden gelöscht. Das kann nicht rückgängig gemacht werden.';
+      'Dein Konto, Profil, deine Inserate, Bewerbungen und gesendeten Nachrichten werden dauerhaft gelöscht. Bewertungen, die andere dir gegeben haben, können ohne dein Profil bestehen bleiben. Dies kann nicht rückgängig gemacht werden.';
 
   @override
   String get deleteMyAccount => 'Mein Konto löschen';
@@ -835,4 +835,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get accountExistsDifferent =>
       'Es gibt bereits ein Konto mit dieser E-Mail über eine andere Anmeldemethode. Melde dich zuerst mit deinem Passwort an.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Konto konnte nicht gelöscht werden. Bitte versuche es erneut.';
+
+  @override
+  String get deleteNeedsRelogin =>
+      'Melde dich aus Sicherheitsgründen ab und wieder an und lösche dein Konto dann sofort.';
 }

@@ -1032,7 +1032,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountBody.
   ///
   /// In en, this message translates to:
-  /// **'All local data and your demo profile will be deleted. This cannot be undone.'**
+  /// **'Your account, profile, listings, applications and your sent messages will be permanently deleted. Ratings other people gave you may remain without your profile. This cannot be undone.'**
   String get deleteAccountBody;
 
   /// No description provided for @deleteMyAccount.
@@ -1550,6 +1550,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An account with this email already exists with a different sign-in method. Sign in with your password first.'**
   String get accountExistsDifferent;
+
+  /// No description provided for @deleteAccountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Account could not be deleted. Please try again.'**
+  String get deleteAccountFailed;
+
+  /// No description provided for @deleteNeedsRelogin.
+  ///
+  /// In en, this message translates to:
+  /// **'For security, sign out and sign in again, then delete your account right away.'**
+  String get deleteNeedsRelogin;
 }
 
 class _AppLocalizationsDelegate

@@ -263,7 +263,7 @@
   "statRating": "Score",
   "logOut": "Uitloggen",
   "deleteAccountTitle": "Account verwijderen?",
-  "deleteAccountBody": "Alle lokale gegevens en je demoprofiel worden verwijderd. Dit kan niet ongedaan worden gemaakt.",
+  "deleteAccountBody": "Je account, profiel, advertenties, aanmeldingen en je verzonden berichten worden permanent verwijderd. Beoordelingen die anderen je gaven kunnen zonder je profiel blijven bestaan. Dit kan niet ongedaan worden gemaakt.",
   "deleteMyAccount": "Mijn account verwijderen",
   "cannotBeUndone": "Dit kan niet ongedaan worden gemaakt",
   "privacyPolicy": "Privacybeleid",
@@ -363,5 +363,7 @@
   "settingsTranslateSubtitle": "Wordt op je apparaat vertaald naar de app-taal. Tik op “Origineel” bij een bericht om de oorspronkelijke tekst te zien.",
   "continueWithGoogle": "Doorgaan met Google",
   "googleNotEnabled": "Inloggen met Google is nog niet ingeschakeld. Gebruik voorlopig e-mail.",
-  "accountExistsDifferent": "Er bestaat al een account met dit e-mailadres via een andere inlogmethode. Log eerst in met je wachtwoord."
+  "accountExistsDifferent": "Er bestaat al een account met dit e-mailadres via een andere inlogmethode. Log eerst in met je wachtwoord.",
+  "deleteAccountFailed": "Account kon niet worden verwijderd. Probeer het opnieuw.",
+  "deleteNeedsRelogin": "Log voor de veiligheid uit en opnieuw in, en verwijder daarna meteen je account."
 }

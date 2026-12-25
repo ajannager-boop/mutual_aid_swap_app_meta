@@ -174,7 +174,10 @@ service cloud.firestore {
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0
         && request.resource.data.text.size() <= 2000;
-      allow update, delete: if false;
+      allow update: if false;
+      // A sender may delete their own messages (account deletion).
+      allow delete: if isSignedIn()
+        && resource.data.senderId == request.auth.uid;
     }
 
     // Ratings: public reputation, written once per completed
@@ -199,7 +202,11 @@ service cloud.firestore {
           || (ratedApplication().applicantId == request.auth.uid
             && ratedApplication().ownerId == request.resource.data.toUid)
         );
-      allow update, delete: if false;
+      allow update: if false;
+      // Ratings you gave can be removed with your account; ratings
+      // about you are the other party's record and stay profile-less.
+      allow delete: if isSignedIn()
+        && resource.data.fromUid == request.auth.uid;
     }
 
     // Reports are write-only from the app; moderation reads them with

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/providers.dart';
@@ -48,8 +49,24 @@ class SettingsScreen extends ConsumerWidget {
     final store = DemoStore.instance;
     if (!store.demoMode) {
       try {
-        await ref.read(authRepositoryProvider).logout();
-      } catch (_) {}
+        await ref.read(authRepositoryProvider).deleteAccount();
+      } on FirebaseAuthException catch (e) {
+        if (!context.mounted) return;
+        final l10n = AppLocalizations.of(context)!;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(e.code == 'requires-recent-login'
+              ? l10n.deleteNeedsRelogin
+              : l10n.deleteAccountFailed),
+        ));
+        return;
+      } catch (_) {
+        if (!context.mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content:
+              Text(AppLocalizations.of(context)!.deleteAccountFailed),
+        ));
+        return;
+      }
     }
     await store.clearAll();
     ref.read(demoModeProvider.notifier).state = false;

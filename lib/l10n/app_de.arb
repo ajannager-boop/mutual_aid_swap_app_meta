@@ -263,7 +263,7 @@
   "statRating": "Bewertung",
   "logOut": "Abmelden",
   "deleteAccountTitle": "Konto löschen?",
-  "deleteAccountBody": "Alle lokalen Daten und dein Demoprofil werden gelöscht. Das kann nicht rückgängig gemacht werden.",
+  "deleteAccountBody": "Dein Konto, Profil, deine Inserate, Bewerbungen und gesendeten Nachrichten werden dauerhaft gelöscht. Bewertungen, die andere dir gegeben haben, können ohne dein Profil bestehen bleiben. Dies kann nicht rückgängig gemacht werden.",
   "deleteMyAccount": "Mein Konto löschen",
   "cannotBeUndone": "Das kann nicht rückgängig gemacht werden",
   "privacyPolicy": "Datenschutz",
@@ -363,5 +363,7 @@
   "settingsTranslateSubtitle": "Wird auf deinem Gerät in die App-Sprache übersetzt. Tippe bei einer Nachricht auf „Original“, um den geschriebenen Text zu sehen.",
   "continueWithGoogle": "Mit Google fortfahren",
   "googleNotEnabled": "Google-Anmeldung ist noch nicht aktiviert. Bitte nutze vorerst E-Mail.",
-  "accountExistsDifferent": "Es gibt bereits ein Konto mit dieser E-Mail über eine andere Anmeldemethode. Melde dich zuerst mit deinem Passwort an."
+  "accountExistsDifferent": "Es gibt bereits ein Konto mit dieser E-Mail über eine andere Anmeldemethode. Melde dich zuerst mit deinem Passwort an.",
+  "deleteAccountFailed": "Konto konnte nicht gelöscht werden. Bitte versuche es erneut.",
+  "deleteNeedsRelogin": "Melde dich aus Sicherheitsgründen ab und wieder an und lösche dein Konto dann sofort."
 }

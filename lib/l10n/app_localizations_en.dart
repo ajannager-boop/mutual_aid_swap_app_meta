@@ -528,7 +528,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'All local data and your demo profile will be deleted. This cannot be undone.';
+      'Your account, profile, listings, applications and your sent messages will be permanently deleted. Ratings other people gave you may remain without your profile. This cannot be undone.';
 
   @override
   String get deleteMyAccount => 'Delete my account';
@@ -826,4 +826,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountExistsDifferent =>
       'An account with this email already exists with a different sign-in method. Sign in with your password first.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Account could not be deleted. Please try again.';
+
+  @override
+  String get deleteNeedsRelogin =>
+      'For security, sign out and sign in again, then delete your account right away.';
 }

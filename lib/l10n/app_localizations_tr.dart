@@ -526,7 +526,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Tüm yerel veriler ve demo profili silinecek. Bu işlem geri alınamaz.';
+      'Hesabın, profilin, ilanların, başvuruların ve gönderdiğin mesajlar kalıcı olarak silinecek. Başkalarının sana verdiği puanlar profilin olmadan kalabilir. Bu geri alınamaz.';
 
   @override
   String get deleteMyAccount => 'Hesabımı Sil';
@@ -825,4 +825,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get accountExistsDifferent =>
       'Bu e-posta ile farklı giriş yöntemiyle açılmış bir hesap var. Önce şifrenle giriş yap.';
+
+  @override
+  String get deleteAccountFailed => 'Hesap silinemedi. Lütfen tekrar dene.';
+
+  @override
+  String get deleteNeedsRelogin =>
+      'Güvenlik için çıkış yapıp tekrar giriş yap, ardından hesabını hemen sil.';
 }
