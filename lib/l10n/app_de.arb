@@ -655,5 +655,7 @@
       }
     }
   },
-  "removeSelected": "Auswahl entfernen"
+  "removeSelected": "Auswahl entfernen",
+  "reportReviewedSnack": "Als geprüft markiert. Alle Meldungen werden angezeigt.",
+  "reportDismissedSnack": "Meldung geschlossen. Alle Meldungen werden angezeigt."
 }

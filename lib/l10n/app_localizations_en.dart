@@ -1472,4 +1472,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removeSelected => 'Remove selection';
+
+  @override
+  String get reportReviewedSnack => 'Marked as reviewed. Showing all reports.';
+
+  @override
+  String get reportDismissedSnack => 'Report dismissed. Showing all reports.';
 }

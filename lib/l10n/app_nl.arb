@@ -655,5 +655,7 @@
       }
     }
   },
-  "removeSelected": "Selectie verwijderen"
+  "removeSelected": "Selectie verwijderen",
+  "reportReviewedSnack": "Gemarkeerd als beoordeeld. Alle meldingen worden getoond.",
+  "reportDismissedSnack": "Melding gesloten. Alle meldingen worden getoond."
 }

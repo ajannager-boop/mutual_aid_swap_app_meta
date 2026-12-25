@@ -1487,4 +1487,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get removeSelected => 'Auswahl entfernen';
+
+  @override
+  String get reportReviewedSnack =>
+      'Als geprüft markiert. Alle Meldungen werden angezeigt.';
+
+  @override
+  String get reportDismissedSnack =>
+      'Meldung geschlossen. Alle Meldungen werden angezeigt.';
 }

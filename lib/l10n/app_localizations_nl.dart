@@ -1481,4 +1481,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get removeSelected => 'Selectie verwijderen';
+
+  @override
+  String get reportReviewedSnack =>
+      'Gemarkeerd als beoordeeld. Alle meldingen worden getoond.';
+
+  @override
+  String get reportDismissedSnack =>
+      'Melding gesloten. Alle meldingen worden getoond.';
 }

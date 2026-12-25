@@ -1473,4 +1473,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get removeSelected => 'Seçimi kaldır';
+
+  @override
+  String get reportReviewedSnack =>
+      'İncelendi işaretlendi. Tüm şikâyetler gösteriliyor.';
+
+  @override
+  String get reportDismissedSnack =>
+      'Şikâyet kapatıldı. Tüm şikâyetler gösteriliyor.';
 }

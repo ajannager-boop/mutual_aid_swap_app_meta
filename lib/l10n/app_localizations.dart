@@ -2738,6 +2738,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove selection'**
   String get removeSelected;
+
+  /// No description provided for @reportReviewedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as reviewed. Showing all reports.'**
+  String get reportReviewedSnack;
+
+  /// No description provided for @reportDismissedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Report dismissed. Showing all reports.'**
+  String get reportDismissedSnack;
 }
 
 class _AppLocalizationsDelegate

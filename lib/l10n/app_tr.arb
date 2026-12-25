@@ -655,5 +655,7 @@
       }
     }
   },
-  "removeSelected": "Seçimi kaldır"
+  "removeSelected": "Seçimi kaldır",
+  "reportReviewedSnack": "İncelendi işaretlendi. Tüm şikâyetler gösteriliyor.",
+  "reportDismissedSnack": "Şikâyet kapatıldı. Tüm şikâyetler gösteriliyor."
 }

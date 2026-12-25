@@ -89,6 +89,21 @@ class _ModerationScreenState extends ConsumerState<ModerationScreen> {
     return ok == true;
   }
 
+  /// Resolving a report removes it from the Open filter, which
+  /// looked like the card vanished. Switch to All and confirm, so
+  /// the moderator sees the new status and can still ban/unban.
+  Future<void> _resolve(ReportEntry report, String status) async {
+    final l10n = AppLocalizations.of(context)!;
+    await ref
+        .read(moderationRepositoryProvider)
+        .setReportStatus(report.id, status);
+    if (!mounted) return;
+    setState(() => _openOnly = false);
+    _snack(status == 'dismissed'
+        ? l10n.reportDismissedSnack
+        : l10n.reportReviewedSnack);
+  }
+
   void _snack(String text) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
@@ -245,17 +260,13 @@ class _ModerationScreenState extends ConsumerState<ModerationScreen> {
                                   ),
                                   if (report.status == 'open') ...[
                                     FilledButton.tonal(
-                                      onPressed: () => ref
-                                          .read(moderationRepositoryProvider)
-                                          .setReportStatus(
-                                              report.id, 'reviewed'),
+                                      onPressed: () =>
+                                          _resolve(report, 'reviewed'),
                                       child: Text(l10n.markReviewed),
                                     ),
                                     TextButton(
-                                      onPressed: () => ref
-                                          .read(moderationRepositoryProvider)
-                                          .setReportStatus(
-                                              report.id, 'dismissed'),
+                                      onPressed: () =>
+                                          _resolve(report, 'dismissed'),
                                       child: Text(l10n.dismissReport),
                                     ),
                                   ],
@@ -281,6 +292,8 @@ class _ModerationScreenState extends ConsumerState<ModerationScreen> {
                                           .read(moderationRepositoryProvider)
                                           .setReportStatus(
                                               report.id, 'reviewed');
+                                      if (!mounted) return;
+                                      setState(() => _openOnly = false);
                                       _snack(l10n.listingDeleted);
                                     },
                                   ),

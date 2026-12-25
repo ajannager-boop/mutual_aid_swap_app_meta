@@ -771,5 +771,7 @@
       }
     }
   },
-  "removeSelected": "Remove selection"
+  "removeSelected": "Remove selection",
+  "reportReviewedSnack": "Marked as reviewed. Showing all reports.",
+  "reportDismissedSnack": "Report dismissed. Showing all reports."
 }
