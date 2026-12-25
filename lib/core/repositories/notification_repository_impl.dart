@@ -55,7 +55,11 @@ class NotificationRepositoryImpl implements NotificationRepository {
     if (recipientId.isEmpty) return;
     // Self-notifications are blocked except the system-style
     // listing-expiry notice the owner generates for themselves.
-    if (recipientId == actorId && type != 'listing_expired') return;
+    if (recipientId == actorId &&
+        type != 'listing_expired' &&
+        type != 'event_reminder') {
+      return;
+    }
     final data = <String, dynamic>{
       'type': type,
       'actorId': actorId,

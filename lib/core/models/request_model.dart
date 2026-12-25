@@ -21,6 +21,7 @@ class RequestModel {
   final DateTime expiresAt;
   final int capacity; // 1 = one-to-one, >1 = group activity
   final DateTime? eventAt;
+  final List<String> participants; // owner + accepted applicants
 
   RequestModel({
     required this.id,
@@ -43,15 +44,19 @@ class RequestModel {
     required this.expiresAt,
     this.capacity = 1,
     this.eventAt,
+    List<String>? participants,
   })  : offerCategory = categoryCode(offerCategory),
         subcategory = kSkillCategory[subcategory] == categoryCode(offerCategory)
             ? subcategory
             : '',
+        participants = participants ?? const [],
         createdAt = createdAt ?? DateTime.now();
 
   bool get isOpen => status == 'open';
   bool get isOffer => kind == 'offer';
   bool get isGroup => capacity > 1;
+  int get acceptedCount => participants.where((p) => p != ownerId).length;
+  bool get isFull => isGroup && acceptedCount >= capacity;
   bool get isExpired => expiresAt.isBefore(DateTime.now());
   int get daysLeft => expiresAt.difference(DateTime.now()).inDays;
 
@@ -76,6 +81,7 @@ class RequestModel {
     DateTime? expiresAt,
     int? capacity,
     DateTime? eventAt,
+    List<String>? participants,
   }) {
     return RequestModel(
       id: id ?? this.id,
@@ -98,6 +104,7 @@ class RequestModel {
       expiresAt: expiresAt ?? this.expiresAt,
       capacity: capacity ?? this.capacity,
       eventAt: eventAt ?? this.eventAt,
+      participants: participants ?? this.participants,
     );
   }
 
@@ -122,6 +129,7 @@ class RequestModel {
         'expiresAt': expiresAt.toIso8601String(),
         'capacity': capacity,
         'eventAt': eventAt?.toIso8601String(),
+        'participants': participants,
       };
 
   factory RequestModel.fromJson(Map<String, dynamic> json, {String? id}) {
@@ -150,6 +158,9 @@ class RequestModel {
           ? (json['capacity'] as num).toInt().clamp(1, 50)
           : 1,
       eventAt: DateTime.tryParse((json['eventAt'] ?? '').toString()),
+      participants: (json['participants'] as List<dynamic>? ?? const [])
+          .map((e) => e.toString())
+          .toList(),
     );
   }
 

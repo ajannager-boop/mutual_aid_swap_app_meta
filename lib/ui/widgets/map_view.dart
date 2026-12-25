@@ -7,6 +7,8 @@ import '../../core/places.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import 'category_style.dart';
+import 'translatable_text.dart';
+import '../../core/demo/demo_store.dart';
 
 /// Real OpenStreetMap view of open listings.
 ///
@@ -444,16 +446,29 @@ class _SelectedCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      request.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.textOf(context),
+                    if (DemoStore.instance.translateMessages)
+                      TranslatableText(
+                        original: request.title,
+                        maxLines: 1,
+                        showLoading: false,
+                        mutedColor: AppColors.mutedOf(context),
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textOf(context),
+                        ),
+                      )
+                    else
+                      Text(
+                        request.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textOf(context),
+                        ),
                       ),
-                    ),
                     const SizedBox(height: 3),
                     Text(
                       '${request.isOffer ? l10n.filterOffers : l10n.filterRequests} · '

@@ -60,6 +60,7 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
     required String requestId,
     required String ownerId,
     required String applicantId,
+    bool waitlist = false,
   }) async {
     // Deterministic id (also enforced by Firestore rules) prevents
     // duplicate applications for the same listing + applicant.
@@ -71,6 +72,7 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
       requestId: requestId,
       ownerId: ownerId,
       applicantId: applicantId,
+      status: waitlist ? 'waitlisted' : 'pending',
     );
     await doc.set(application.toJson()..remove('id'));
   }
@@ -90,5 +92,19 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
         });
       }
     }
+    if (status == 'removed' || status == 'rejected') {
+      final snap = await ref.get();
+      final data = snap.data();
+      if (data != null) {
+        await _db.collection('requests').doc(data['requestId'] as String).update({
+          'participants': FieldValue.arrayRemove([data['applicantId']]),
+        });
+      }
+    }
+  }
+
+  @override
+  Future<void> setRsvp(String applicationId, String rsvp) async {
+    await _db.collection('applications').doc(applicationId).update({'rsvp': rsvp});
   }
 }

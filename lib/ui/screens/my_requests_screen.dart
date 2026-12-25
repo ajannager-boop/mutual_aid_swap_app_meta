@@ -23,6 +23,7 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
   final List<RequestModel> _all = [];
   final List<ApplicationModel> _apps = [];
   String _kind = 'all'; // all | request | offer
+  final Map<String, String> _names = {};
   String _bucket = 'active'; // active | expired | all
   late final StreamSubscription<List<RequestModel>> _reqSub;
   late final StreamSubscription<List<ApplicationModel>> _appSub;
@@ -85,6 +86,68 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
 
   Future<void> _close(RequestModel r) async {
     await ref.read(requestRepositoryProvider).setStatus(r.id, 'closed');
+  }
+
+  Future<String> _nameOf(String uid) async {
+    final cached = _names[uid];
+    if (cached != null) return cached;
+    var name = '';
+    if (!DemoStore.instance.demoMode) {
+      try {
+        name = (await ref.read(userRepositoryProvider).getUser(uid))?.name ?? '';
+      } catch (_) {}
+    }
+    if (name.isEmpty) {
+      name = switch (uid) {
+        'seed-demo-7' => 'Ayşe K.',
+        'seed-demo-5' => 'Jonas B.',
+        _ => uid.length > 8 ? uid.substring(0, 8) : uid,
+      };
+    }
+    _names[uid] = name;
+    return name;
+  }
+
+  /// Cancelling a group event closes the listing and notifies every
+  /// accepted participant (in-app; no push backend).
+  Future<void> _cancelEvent(RequestModel r) async {
+    final l10n = AppLocalizations.of(context)!;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.cancelEvent),
+        content: Text(l10n.cancelEventBody),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(l10n.commonCancel)),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(l10n.cancelEvent)),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await ref.read(requestRepositoryProvider).setStatus(r.id, 'closed');
+    final recipients = <String>{
+      ...r.participants,
+      ..._apps
+          .where((a) => a.requestId == r.id && a.status == 'active')
+          .map((a) => a.applicantId),
+    }..remove(_uid);
+    for (final uid in recipients) {
+      await ref.read(notificationRepositoryProvider).notify(
+            recipientId: uid,
+            type: NotificationType.eventCancelled,
+            actorId: _uid,
+            actorName: r.ownerName,
+            listingId: r.id,
+            listingTitle: r.title,
+          );
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(l10n.eventCancelledSnack)));
   }
 
   bool _isExpiredListing(RequestModel r) =>
@@ -313,12 +376,18 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                             Icon(Icons.groups_rounded, size: 16, color: muted),
                             const SizedBox(width: 6),
                             Text(
-                              AppLocalizations.of(context)!.participantsOf(
+                              '${AppLocalizations.of(context)!.participantsOf(
                                 incoming
                                     .where((a) => a.status == 'active')
                                     .length,
                                 r.capacity,
-                              ),
+                              )} · ${AppLocalizations.of(context)!.comingCount(
+                                incoming
+                                    .where((a) =>
+                                        a.status == 'active' &&
+                                        a.rsvp == 'yes')
+                                    .length,
+                              )}',
                               style: TextStyle(fontSize: 12, color: muted),
                             ),
                             const Spacer(),
@@ -348,12 +417,17 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                                 Icon(Icons.person_rounded, size: 16, color: muted),
                                 const SizedBox(width: 6),
                                 Expanded(
-                                  child: Text(
-                                    a.applicantId,
-                                    style: TextStyle(fontSize: 12, color: muted),
+                                  child: FutureBuilder<String>(
+                                    future: _nameOf(a.applicantId),
+                                    builder: (ctx, snap) => Text(
+                                      snap.data ?? '…',
+                                      style:
+                                          TextStyle(fontSize: 12, color: muted),
+                                    ),
                                   ),
                                 ),
-                                if (a.status == 'pending') ...[
+                                if (a.status == 'pending' ||
+                                    a.status == 'waitlisted') ...[
                                   TextButton(
                                     onPressed: () => _accept(a, false),
                                     child: Text(AppLocalizations.of(context)!.commonReject),
@@ -370,7 +444,10 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Text(
-                                      a.status,
+                                      a.status == 'waitlisted'
+                                          ? AppLocalizations.of(context)!
+                                              .waitlisted
+                                          : a.status,
                                       style: TextStyle(fontSize: 11, color: muted),
                                     ),
                                   ),
@@ -393,6 +470,17 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                                   AppLocalizations.of(context)!.republish),
                             ),
                           if (r.status == 'open' && !r.isExpired) ...[
+                            if (r.isGroup)
+                              TextButton.icon(
+                                onPressed: () => _cancelEvent(r),
+                                icon: const Icon(Icons.event_busy_rounded,
+                                    size: 16),
+                                label: Text(
+                                    AppLocalizations.of(context)!.cancelEvent),
+                                style: TextButton.styleFrom(
+                                  foregroundColor: const Color(0xFFC62828),
+                                ),
+                              ),
                             TextButton.icon(
                               onPressed: () => _close(r),
                               icon: const Icon(Icons.lock_outline_rounded, size: 16),

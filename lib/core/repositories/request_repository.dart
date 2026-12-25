@@ -26,4 +26,5 @@ abstract class RequestRepository {
   Future<void> updateRequest(RequestModel request);
   Future<void> deleteRequest(String id);
   Future<void> setStatus(String id, String status);
+  Future<void> setParticipants(String id, List<String> participants);
 }

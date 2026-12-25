@@ -3,7 +3,8 @@ class ApplicationModel {
   final String requestId;
   final String ownerId;
   final String applicantId;
-  final String status; // pending | active | rejected | completed
+  final String status; // pending | waitlisted | active | rejected | removed | completed
+  final String rsvp; // '' | yes | no — group attendance confirmation
   final DateTime createdAt;
 
   ApplicationModel({
@@ -12,15 +13,17 @@ class ApplicationModel {
     required this.ownerId,
     required this.applicantId,
     this.status = 'pending',
+    this.rsvp = '',
     DateTime? createdAt,
   }) : createdAt = createdAt ?? DateTime.now();
 
-  ApplicationModel copyWith({String? status}) => ApplicationModel(
+  ApplicationModel copyWith({String? status, String? rsvp}) => ApplicationModel(
         id: id,
         requestId: requestId,
         ownerId: ownerId,
         applicantId: applicantId,
         status: status ?? this.status,
+        rsvp: rsvp ?? this.rsvp,
         createdAt: createdAt,
       );
 
@@ -30,6 +33,7 @@ class ApplicationModel {
         'ownerId': ownerId,
         'applicantId': applicantId,
         'status': status,
+        'rsvp': rsvp,
         'createdAt': createdAt.toIso8601String(),
       };
 
@@ -40,6 +44,7 @@ class ApplicationModel {
       ownerId: (json['ownerId'] ?? '').toString(),
       applicantId: (json['applicantId'] ?? '').toString(),
       status: (json['status'] ?? 'pending').toString(),
+      rsvp: (json['rsvp'] ?? '').toString(),
       createdAt: DateTime.tryParse((json['createdAt'] ?? '').toString()) ?? DateTime.now(),
     );
   }

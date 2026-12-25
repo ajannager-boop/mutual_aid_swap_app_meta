@@ -184,6 +184,13 @@ class DemoStore {
     // activity) also reaches installs with persisted demo data.
     final now = DateTime.now();
     final eindhoven = placeById('nl-eindhoven')!;
+    // Persisted demo-group from before participants existed.
+    final gi = requests.indexWhere((r) => r.id == 'demo-group');
+    if (gi != -1 && requests[gi].participants.isEmpty) {
+      requests[gi] = requests[gi].copyWith(
+          participants: const ['seed-demo-group', demoUid, 'seed-demo-5']);
+      _persistRequests();
+    }
     if (!requests.any((r) => r.id == 'demo-own')) {
       requests.add(RequestModel(
         id: 'demo-own',
@@ -226,6 +233,7 @@ class DemoStore {
         expiresAt: now.add(const Duration(days: 6)),
         capacity: 8,
         eventAt: now.add(const Duration(days: 2, hours: 3)),
+        participants: const ['seed-demo-group', demoUid, 'seed-demo-5'],
       ));
       _persistRequests();
     }
@@ -522,6 +530,7 @@ class DemoStore {
       expiresAt: now.add(Duration(days: validDays)),
       capacity: capacity,
       eventAt: eventAt,
+      participants: [ownerId],
     );
     requests.insert(0, req);
     _persistRequests();
@@ -544,6 +553,14 @@ class DemoStore {
     _persistRequests();
     _persistApplications();
     _persistMessages();
+    _notify();
+  }
+
+  void setParticipants(String id, List<String> participants) {
+    final i = requests.indexWhere((r) => r.id == id);
+    if (i == -1) return;
+    requests[i] = requests[i].copyWith(participants: participants);
+    _persistRequests();
     _notify();
   }
 
@@ -716,6 +733,7 @@ class DemoStore {
     required String requestId,
     required String ownerId,
     required String applicantId,
+    bool waitlist = false,
   }) {
     if (applications.any(
         (a) => a.requestId == requestId && a.applicantId == applicantId)) {
@@ -728,6 +746,7 @@ class DemoStore {
         requestId: requestId,
         ownerId: ownerId,
         applicantId: applicantId,
+        status: waitlist ? 'waitlisted' : 'pending',
       ),
     );
     // Karşı tarafın ilk selamı (demo simülasyonu)
@@ -750,6 +769,29 @@ class DemoStore {
     final i = applications.indexWhere((a) => a.id == id);
     if (i == -1) return;
     applications[i] = applications[i].copyWith(status: status);
+    // Keep the listing's participants in sync, like the Firestore
+    // repository's arrayUnion/arrayRemove on accept/remove.
+    final app = applications[i];
+    final ri = requests.indexWhere((r) => r.id == app.requestId);
+    if (ri != -1) {
+      final parts = List<String>.from(requests[ri].participants);
+      if (status == 'active' && !parts.contains(app.applicantId)) {
+        parts.add(app.applicantId);
+      }
+      if (status == 'removed' || status == 'rejected') {
+        parts.remove(app.applicantId);
+      }
+      requests[ri] = requests[ri].copyWith(participants: parts);
+      _persistRequests();
+    }
+    _persistApplications();
+    _notify();
+  }
+
+  void setApplicationRsvp(String id, String rsvp) {
+    final i = applications.indexWhere((a) => a.id == id);
+    if (i == -1) return;
+    applications[i] = applications[i].copyWith(rsvp: rsvp);
     _persistApplications();
     _notify();
   }

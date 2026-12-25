@@ -326,7 +326,13 @@ class RequestDetailScreen extends StatelessWidget {
                     child: FilledButton.icon(
                       onPressed: () => Navigator.of(context).pop(true),
                       icon: const Icon(Icons.favorite_rounded),
-                      label: Text(request.isGroup ? l10n.joinGroup : (request.isOffer ? l10n.iAmInterested : l10n.iCanHelp)),
+                      label: Text(request.isFull
+                          ? l10n.joinWaitlist
+                          : request.isGroup
+                              ? l10n.joinGroup
+                              : (request.isOffer
+                                  ? l10n.iAmInterested
+                                  : l10n.iCanHelp)),
                       style: FilledButton.styleFrom(
                         backgroundColor: style.color,
                         foregroundColor: Colors.white,

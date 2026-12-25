@@ -72,6 +72,10 @@ class DemoRequestRepository implements RequestRepository {
   @override
   Future<void> setStatus(String id, String status) async =>
       _store.setRequestStatus(id, status);
+
+  @override
+  Future<void> setParticipants(String id, List<String> participants) async =>
+      _store.setParticipants(id, participants);
 }
 
 class DemoApplicationRepository implements ApplicationRepository {
@@ -93,17 +97,24 @@ class DemoApplicationRepository implements ApplicationRepository {
     required String requestId,
     required String ownerId,
     required String applicantId,
+    bool waitlist = false,
   }) async {
     _store.applyToRequest(
       requestId: requestId,
       ownerId: ownerId,
       applicantId: applicantId,
+      waitlist: waitlist,
     );
   }
 
   @override
   Future<void> setStatus(String applicationId, String status) async {
     _store.setApplicationStatus(applicationId, status);
+  }
+
+  @override
+  Future<void> setRsvp(String applicationId, String rsvp) async {
+    _store.setApplicationRsvp(applicationId, rsvp);
   }
 }
 

@@ -235,6 +235,70 @@ try:
     st, _ = get_doc('B', f"users/{users['A']['uid']}/notifications/{exp_id}")
     check('other user cannot read A notifications', st == 403, f'http {st}')
 
+    # --- group phase 2: waitlist, rsvp, removal, new notification types ---
+    # Group is full (capacity 2, B+C accepted). A second group with
+    # capacity 1: B accepted, C waitlists, B removed, C promoted.
+    req3 = f'e2e{ts}grp2'
+    st = set_doc('A', f'requests/{req3}', {
+        'ownerId': users['A']['uid'], 'ownerName': 'E2E Owner', 'ownerVerified': False,
+        'title': 'E2E small group', 'description': 'waitlist e2e', 'offerCategory': 'social',
+        'subcategory': 'walking_buddy', 'kind': 'offer', 'status': 'open',
+        'locationLabel': 'Eindhoven', 'countryCode': 'NL', 'city': 'Eindhoven',
+        'latitude': 51.44, 'longitude': 5.48, 'rewardNote': '', 'createdAt': now_iso(),
+        'expiresAt': now_iso(30), 'capacity': 2, 'eventAt': now_iso(1),
+        'participants': [users['A']['uid']]})
+    check('A creates small group', st == 200, f'http {st}')
+    appB = f"{req3}_{users['B']['uid']}"
+    set_doc('B', f'applications/{appB}', {
+        'requestId': req3, 'ownerId': users['A']['uid'], 'applicantId': users['B']['uid'],
+        'status': 'pending', 'rsvp': '', 'createdAt': now_iso()})
+    st = update_doc('A', f'applications/{appB}', {'status': 'active'})
+    check('A accepts B into small group', st == 200, f'http {st}')
+    update_doc('A', f'requests/{req3}', {'participants': [users['A']['uid'], users['B']['uid']]})
+    st = update_doc('B', f'applications/{appB}', {'rsvp': 'yes'})
+    check('B RSVPs yes', st == 200, f'http {st}')
+    st = update_doc('A', f'applications/{appB}', {'rsvp': 'no'})
+    check('owner cannot change B RSVP', st == 403, f'http {st}')
+    appC = f"{req3}_{users['C']['uid']}"
+    st = set_doc('C', f'applications/{appC}', {
+        'requestId': req3, 'ownerId': users['A']['uid'], 'applicantId': users['C']['uid'],
+        'status': 'waitlisted', 'rsvp': '', 'createdAt': now_iso()})
+    check('C joins waitlist', st == 200, f'http {st}')
+    st = update_doc('C', f'applications/{appC}', {'status': 'active'})
+    check('waitlisted C cannot self-promote', st == 403, f'http {st}')
+    st = update_doc('A', f'applications/{appB}', {'status': 'removed'})
+    check('A removes B from group', st == 200, f'http {st}')
+    update_doc('A', f'requests/{req3}', {'participants': [users['A']['uid']]})
+    st = notify('A', users['B']['uid'], f'e2e{ts}nrem', {
+        'type': 'participant_removed', 'actorId': users['A']['uid'], 'actorName': 'E2E Owner',
+        'listingId': req3, 'listingTitle': 'E2E small group', 'applicationId': appB,
+        'stars': 0, 'read': False})
+    if st == 200: created.append(('B', f"users/{users['B']['uid']}/notifications/e2e{ts}nrem"))
+    check('participant_removed notification', st == 200, f'http {st}')
+    st = update_doc('A', f'applications/{appC}', {'status': 'active'})
+    check('A promotes waitlisted C', st == 200, f'http {st}')
+    update_doc('A', f'requests/{req3}', {'participants': [users['A']['uid'], users['C']['uid']]})
+    st = notify('C', users['A']['uid'], f'e2e{ts}ngm', {
+        'type': 'group_message', 'actorId': users['C']['uid'], 'actorName': 'E2E Outsider',
+        'listingId': req3, 'listingTitle': 'E2E small group', 'applicationId': '',
+        'stars': 0, 'read': False})
+    if st == 200: created.append(('A', f"users/{users['A']['uid']}/notifications/e2e{ts}ngm"))
+    check('group_message notification', st == 200, f'http {st}')
+    st = notify('A', users['A']['uid'], f'rem_{req3}_1', {
+        'type': 'event_reminder', 'actorId': users['A']['uid'], 'actorName': 'E2E Owner',
+        'listingId': req3, 'listingTitle': 'E2E small group', 'applicationId': '',
+        'stars': 0, 'read': False})
+    if st == 200: created.append(('A', f"users/{users['A']['uid']}/notifications/rem_{req3}_1"))
+    check('event_reminder self-notification', st == 200, f'http {st}')
+    st = update_doc('A', f'requests/{req3}', {'status': 'closed'})
+    check('A cancels event (close listing)', st == 200, f'http {st}')
+    st = notify('A', users['C']['uid'], f'e2e{ts}ncancel', {
+        'type': 'event_cancelled', 'actorId': users['A']['uid'], 'actorName': 'E2E Owner',
+        'listingId': req3, 'listingTitle': 'E2E small group', 'applicationId': '',
+        'stars': 0, 'read': False})
+    if st == 200: created.append(('C', f"users/{users['C']['uid']}/notifications/e2e{ts}ncancel"))
+    check('event_cancelled notification', st == 200, f'http {st}')
+
 finally:
     residue = []
     for actor, path in reversed(created):

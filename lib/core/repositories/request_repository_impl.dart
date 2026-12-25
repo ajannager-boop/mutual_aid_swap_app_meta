@@ -68,7 +68,11 @@ class RequestRepositoryImpl implements RequestRepository {
 
   @override
   Future<void> updateRequest(RequestModel request) async {
-    final data = request.toJson()..remove('id');
+    // participants is managed by accept/remove flows; never let a
+    // stale edit-form copy overwrite the live list.
+    final data = request.toJson()
+      ..remove('id')
+      ..remove('participants');
     data['latitude'] = approximateCoordinateOrNull(request.latitude);
     data['longitude'] = approximateCoordinateOrNull(request.longitude);
     await _db
@@ -85,5 +89,10 @@ class RequestRepositoryImpl implements RequestRepository {
   @override
   Future<void> setStatus(String id, String status) async {
     await _db.collection('requests').doc(id).update({'status': status});
+  }
+
+  @override
+  Future<void> setParticipants(String id, List<String> participants) async {
+    await _db.collection('requests').doc(id).update({'participants': participants});
   }
 }

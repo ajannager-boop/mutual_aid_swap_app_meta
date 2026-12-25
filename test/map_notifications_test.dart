@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mutual_aid_swap_app/core/geo.dart';
+import 'package:mutual_aid_swap_app/core/models/application_model.dart';
 import 'package:mutual_aid_swap_app/core/models/notification_model.dart';
 import 'package:mutual_aid_swap_app/core/models/request_model.dart';
 import 'package:mutual_aid_swap_app/core/models/user_model.dart';
@@ -51,6 +52,45 @@ void main() {
     expect(legacy.type, '');
     expect(legacy.title, 'Interest sent');
     expect(legacy.read, isTrue);
+  });
+
+  test('group fullness counts accepted participants, not the owner', () {
+    RequestModel group(List<String> participants) => RequestModel(
+          id: 'g1',
+          ownerId: 'owner',
+          title: 'Walk',
+          description: 'd',
+          offerCategory: 'social',
+          expiresAt: DateTime.now().add(const Duration(days: 7)),
+          capacity: 2,
+          participants: participants,
+        );
+    expect(group(['owner']).isFull, isFalse);
+    expect(group(['owner', 'a']).acceptedCount, 1);
+    expect(group(['owner', 'a']).isFull, isFalse);
+    expect(group(['owner', 'a', 'b']).isFull, isTrue);
+    final back = RequestModel.fromJson(
+        group(['owner', 'a']).toJson(), id: 'g1');
+    expect(back.participants, ['owner', 'a']);
+  });
+
+  test('application rsvp and waitlist status roundtrip', () {
+    final a = ApplicationModel(
+      id: 'a1',
+      requestId: 'g1',
+      ownerId: 'o',
+      applicantId: 'u',
+      status: 'waitlisted',
+    );
+    expect(ApplicationModel.fromJson(a.toJson(), id: 'a1').status,
+        'waitlisted');
+    final yes = a.copyWith(status: 'active', rsvp: 'yes');
+    expect(ApplicationModel.fromJson(yes.toJson(), id: 'a1').rsvp, 'yes');
+    // Legacy docs without rsvp load as empty.
+    final legacy = ApplicationModel.fromJson(
+        {'requestId': 'g1', 'ownerId': 'o', 'applicantId': 'u'},
+        id: 'a2');
+    expect(legacy.rsvp, '');
   });
 }
 

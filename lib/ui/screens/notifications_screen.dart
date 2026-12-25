@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/providers.dart';
+import '../../core/translation_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import 'my_requests_screen.dart';
@@ -23,6 +24,30 @@ class NotificationsScreen extends ConsumerStatefulWidget {
 
 class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   bool _markedRead = false;
+  final Map<String, String> _translatedTitles = {};
+  final Set<String> _translating = {};
+
+  /// Listing titles inside notification bodies are other people's
+  /// text, so they translate like listing cards do (reader's
+  /// language, original kept in storage).
+  void _ensureTitlesTranslated(List<AppNotification> list) {
+    if (!DemoStore.instance.translateMessages) return;
+    final locale = Localizations.localeOf(context).languageCode;
+    for (final n in list) {
+      if (n.listingTitle.isEmpty || n.actorId == _uid) continue;
+      if (_translatedTitles.containsKey(n.id) || !_translating.add(n.id)) {
+        continue;
+      }
+      TranslationService.translateTo(_titleOf(n), locale).then((r) {
+        if (r != null && mounted) {
+          setState(() => _translatedTitles[n.id] = r.text);
+        }
+      });
+    }
+  }
+
+  String _titleOf(AppNotification n) =>
+      _translatedTitles[n.id] ?? n.listingTitle;
 
   String get _uid => DemoStore.instance.demoMode
       ? DemoStore.demoUid
@@ -43,33 +68,53 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     return switch (n.type) {
       NotificationType.applicationReceived => (
           title: l10n.notifApplicationReceivedTitle,
-          body: l10n.notifApplicationReceivedBody(actor, n.listingTitle),
+          body: l10n.notifApplicationReceivedBody(actor, _titleOf(n)),
           icon: Icons.favorite_rounded,
         ),
       NotificationType.applicationAccepted => (
           title: l10n.notifApplicationAcceptedTitle,
-          body: l10n.notifApplicationAcceptedBody(n.listingTitle),
+          body: l10n.notifApplicationAcceptedBody(_titleOf(n)),
           icon: Icons.handshake_rounded,
         ),
       NotificationType.applicationRejected => (
           title: l10n.notifApplicationRejectedTitle,
-          body: l10n.notifApplicationRejectedBody(n.listingTitle),
+          body: l10n.notifApplicationRejectedBody(_titleOf(n)),
           icon: Icons.heart_broken_outlined,
         ),
       NotificationType.messageReceived => (
           title: l10n.notifMessageReceivedTitle,
-          body: l10n.notifMessageReceivedBody(actor, n.listingTitle),
+          body: l10n.notifMessageReceivedBody(actor, _titleOf(n)),
           icon: Icons.chat_bubble_rounded,
         ),
       NotificationType.helpCompleted => (
           title: l10n.notifHelpCompletedTitle,
-          body: l10n.notifHelpCompletedBody(actor, n.listingTitle, n.stars),
+          body: l10n.notifHelpCompletedBody(actor, _titleOf(n), n.stars),
           icon: Icons.celebration_rounded,
         ),
       NotificationType.listingExpired => (
           title: l10n.notifListingExpiredTitle,
-          body: l10n.notifListingExpiredBody(n.listingTitle),
+          body: l10n.notifListingExpiredBody(_titleOf(n)),
           icon: Icons.schedule_rounded,
+        ),
+      NotificationType.groupMessage => (
+          title: l10n.notifGroupMessageTitle,
+          body: l10n.notifGroupMessageBody(actor, _titleOf(n)),
+          icon: Icons.groups_rounded,
+        ),
+      NotificationType.eventReminder => (
+          title: l10n.notifEventReminderTitle,
+          body: l10n.notifEventReminderBody(_titleOf(n)),
+          icon: Icons.event_rounded,
+        ),
+      NotificationType.eventCancelled => (
+          title: l10n.notifEventCancelledTitle,
+          body: l10n.notifEventCancelledBody(_titleOf(n)),
+          icon: Icons.event_busy_rounded,
+        ),
+      NotificationType.participantRemoved => (
+          title: l10n.notifParticipantRemovedTitle,
+          body: l10n.notifParticipantRemovedBody(_titleOf(n)),
+          icon: Icons.person_remove_rounded,
         ),
       _ => (
           title: n.title,
@@ -90,6 +135,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     // opens the listing so the owner can review applicants from there.
     if (n.type == NotificationType.applicationAccepted ||
         n.type == NotificationType.messageReceived ||
+        n.type == NotificationType.groupMessage ||
+        n.type == NotificationType.eventReminder ||
         n.type == NotificationType.helpCompleted) {
       Navigator.of(context).pop();
       widget.onOpenConnections?.call();
@@ -111,6 +158,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             ref.read(notificationRepositoryProvider).watchNotifications(_uid),
         builder: (context, snap) {
           final list = snap.data ?? const <AppNotification>[];
+          if (snap.hasData) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) _ensureTitlesTranslated(list);
+            });
+          }
           if (snap.hasData && !_markedRead) {
             _markedRead = true;
             WidgetsBinding.instance.addPostFrameCallback((_) {

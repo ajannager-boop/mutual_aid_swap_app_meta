@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/geo.dart';
+import '../../core/local_notifications.dart';
 import '../../core/models/application_model.dart';
 import '../../core/models/request_model.dart';
 import '../../core/models/user_model.dart';
@@ -16,6 +17,7 @@ import '../widgets/category_style.dart';
 import '../widgets/decorative_pattern.dart';
 import '../widgets/map_view.dart';
 import '../widgets/request_card.dart';
+import '../widgets/translatable_text.dart';
 import '../widgets/shimmer_card.dart';
 import 'chat_screen.dart';
 import 'group_chat_screen.dart';
@@ -77,6 +79,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         _loading = false;
       });
       _notifyExpiredOwnListings(list);
+      _notifyUpcomingEvents(list);
+      if (mounted) {
+        final l10n = AppLocalizations.of(context);
+        if (l10n != null) {
+          LocalNotifications.sync(
+            requests: list,
+            uid: _uid,
+            expiryTitle: l10n.notifListingExpiredTitle,
+            expiryBody: l10n.notifListingExpiredBody,
+            reminderTitle: l10n.notifEventReminderTitle,
+            reminderBody: l10n.notifEventReminderBody,
+          );
+        }
+      }
     }, onError: (_) {
       if (mounted) setState(() => _loading = false);
     });
@@ -126,6 +142,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ref.read(notificationRepositoryProvider).notify(
             recipientId: _uid,
             type: NotificationType.listingExpired,
+            actorId: _uid,
+            listingId: r.id,
+            listingTitle: r.title,
+            dedupeKey: key,
+          );
+    }
+  }
+
+  /// Same client-side pattern as expiry: when the app opens within
+  /// 24h before a group event the user organizes or joined, drop a
+  /// deduped in-app reminder into their own inbox.
+  void _notifyUpcomingEvents(List<RequestModel> list) {
+    final now = DateTime.now();
+    for (final r in list) {
+      final eventAt = r.eventAt;
+      if (!r.isGroup || !r.isOpen || eventAt == null) continue;
+      if (r.ownerId != _uid && !r.participants.contains(_uid)) continue;
+      final until = eventAt.difference(now);
+      if (until.isNegative || until > const Duration(hours: 24)) continue;
+      final key = 'rem_${r.id}_${eventAt.millisecondsSinceEpoch}';
+      if (!_expiryNotified.add(key)) continue;
+      ref.read(notificationRepositoryProvider).notify(
+            recipientId: _uid,
+            type: NotificationType.eventReminder,
             actorId: _uid,
             listingId: r.id,
             listingTitle: r.title,
@@ -225,11 +265,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Future<void> _interest(RequestModel request) async {
+    final waitlist = request.isFull;
     try {
       await ref.read(applicationRepositoryProvider).apply(
             requestId: request.id,
             ownerId: request.ownerId,
             applicantId: _uid,
+            waitlist: waitlist,
           );
       await ref.read(notificationRepositoryProvider).notify(
             recipientId: request.ownerId,
@@ -244,7 +286,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.interestSavedSnack)),
+        SnackBar(
+            content: Text(waitlist
+                ? AppLocalizations.of(context)!.waitlistSnack
+                : AppLocalizations.of(context)!.interestSavedSnack)),
       );
     } catch (_) {
       if (!mounted) return;
@@ -1107,6 +1152,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         statusLabel = AppLocalizations.of(context)!.statusRejected;
         statusColor = const Color(0xFFC62828);
         break;
+      case 'waitlisted':
+        statusLabel = AppLocalizations.of(context)!.waitlisted;
+        statusColor = const Color(0xFF6A1B9A);
+        break;
+      case 'removed':
+        statusLabel = AppLocalizations.of(context)!.notifParticipantRemovedTitle;
+        statusColor = const Color(0xFFC62828);
+        break;
       default:
         statusLabel = app.status;
         statusColor = muted;
@@ -1138,12 +1191,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  req?.title ?? AppLocalizations.of(context)!.requestFallback,
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: text),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                if (req != null &&
+                    req.ownerId != _uid &&
+                    DemoStore.instance.translateMessages)
+                  TranslatableText(
+                    original: req.title,
+                    style: TextStyle(
+                        fontSize: 15, fontWeight: FontWeight.w700, color: text),
+                    mutedColor: muted,
+                    maxLines: 1,
+                    showLoading: false,
+                  )
+                else
+                  Text(
+                    req?.title ?? AppLocalizations.of(context)!.requestFallback,
+                    style: TextStyle(
+                        fontSize: 15, fontWeight: FontWeight.w700, color: text),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 const SizedBox(height: 4),
                 Row(
                   children: [

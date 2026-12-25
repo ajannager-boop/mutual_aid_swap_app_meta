@@ -65,10 +65,13 @@ service cloud.firestore {
                && request.resource.data.type in [
                     'application_received', 'application_accepted',
                     'application_rejected', 'message_received',
-                    'help_completed'])
-              // Owner-generated expiry notice for their own listing.
+                    'help_completed', 'group_message',
+                    'event_cancelled', 'participant_removed'])
+              // Self-generated notices: own listing expiry and own
+              // upcoming-event reminder (no server scheduler).
               || (userId == request.auth.uid
-                  && request.resource.data.type == 'listing_expired'))
+                  && request.resource.data.type
+                     in ['listing_expired', 'event_reminder']))
           && request.resource.data.read == false
           && request.resource.data.createdAt == request.time
           && request.resource.data.actorName is string
@@ -181,21 +184,34 @@ service cloud.firestore {
         && applicationId == request.resource.data.requestId + '_' + request.auth.uid
         && request.resource.data.applicantId == request.auth.uid
         && request.resource.data.ownerId != request.auth.uid
-        && request.resource.data.status == 'pending'
+        && request.resource.data.status in ['pending', 'waitlisted']
         && referencedListing().ownerId == request.resource.data.ownerId
         && referencedListing().status == 'open';
       // Only the listing owner can accept/reject a pending application;
       // either party can complete an active connection. This prevents an
       // applicant from self-accepting through a direct API call.
-      allow update: if isParty()
-        && request.resource.data.diff(resource.data)
-             .affectedKeys().hasOnly(['status'])
-        && (
-          (resource.data.ownerId == request.auth.uid
-            && resource.data.status == 'pending'
-            && request.resource.data.status in ['active', 'rejected'])
-          || (resource.data.status == 'active'
-            && request.resource.data.status == 'completed')
+      allow update: if isParty() && (
+          // Status transitions: owner accepts/rejects pending or
+          // waitlisted, owner removes an active participant, either
+          // party completes an active connection.
+          (request.resource.data.diff(resource.data)
+               .affectedKeys().hasOnly(['status'])
+            && (
+              (resource.data.ownerId == request.auth.uid
+                && resource.data.status in ['pending', 'waitlisted']
+                && request.resource.data.status in ['active', 'rejected'])
+              || (resource.data.ownerId == request.auth.uid
+                && resource.data.status == 'active'
+                && request.resource.data.status == 'removed')
+              || (resource.data.status == 'active'
+                && request.resource.data.status == 'completed')
+            ))
+          // RSVP: only the applicant, only the rsvp field.
+          || (resource.data.applicantId == request.auth.uid
+            && resource.data.status == 'active'
+            && request.resource.data.diff(resource.data)
+                 .affectedKeys().hasOnly(['rsvp'])
+            && request.resource.data.rsvp in ['', 'yes', 'no'])
         );
       allow delete: if isParty();
     }
