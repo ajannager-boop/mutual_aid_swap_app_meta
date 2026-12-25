@@ -876,4 +876,280 @@ class AppLocalizationsDe extends AppLocalizations {
   String notifListingExpiredBody(String listing) {
     return '„$listing“ ist abgelaufen und jetzt inaktiv. Tippen, um erneut zu veröffentlichen.';
   }
+
+  @override
+  String get cat_home_repair => 'Haus & Reparaturen';
+
+  @override
+  String get cat_cleaning => 'Reinigung & Haushalt';
+
+  @override
+  String get cat_food => 'Essen';
+
+  @override
+  String get cat_care => 'Betreuung & Begleitung';
+
+  @override
+  String get cat_education => 'Bildung & Sprache';
+
+  @override
+  String get cat_tech => 'Technik';
+
+  @override
+  String get cat_transport => 'Transport & Umzug';
+
+  @override
+  String get cat_vehicle => 'Auto & Fahrrad';
+
+  @override
+  String get cat_official => 'Behörden & Dolmetschen';
+
+  @override
+  String get cat_crafts => 'Handarbeit & Herstellung';
+
+  @override
+  String get cat_social => 'Sport & Geselligkeit';
+
+  @override
+  String get cat_other => 'Sonstiges';
+
+  @override
+  String get skill_electrical => 'Elektrik';
+
+  @override
+  String get skill_plumbing => 'Sanitär';
+
+  @override
+  String get skill_painting => 'Streichen';
+
+  @override
+  String get skill_furniture_assembly => 'Möbelmontage';
+
+  @override
+  String get skill_carpentry => 'Schreinerei';
+
+  @override
+  String get skill_locks => 'Schlösser & Schlüssel';
+
+  @override
+  String get skill_garden => 'Gartenarbeit';
+
+  @override
+  String get skill_small_repairs => 'Kleine Reparaturen';
+
+  @override
+  String get skill_home_cleaning => 'Wohnungsreinigung';
+
+  @override
+  String get skill_ironing => 'Bügeln';
+
+  @override
+  String get skill_windows => 'Fenster putzen';
+
+  @override
+  String get skill_moving_help => 'Umzugshilfe';
+
+  @override
+  String get skill_organizing => 'Zuhause ordnen';
+
+  @override
+  String get skill_laundry => 'Wäsche';
+
+  @override
+  String get skill_home_cooking => 'Hausmannskost';
+
+  @override
+  String get skill_baking => 'Backen & Gebäck';
+
+  @override
+  String get skill_grocery_shopping => 'Einkaufen';
+
+  @override
+  String get skill_meal_delivery => 'Essenslieferung';
+
+  @override
+  String get skill_special_diet => 'Diätgerichte';
+
+  @override
+  String get skill_childcare => 'Kinderbetreuung';
+
+  @override
+  String get skill_elderly_companion => 'Seniorenbegleitung';
+
+  @override
+  String get skill_patient_visit => 'Krankenbesuch';
+
+  @override
+  String get skill_pet_care => 'Tierbetreuung';
+
+  @override
+  String get skill_plant_watering => 'Pflanzen gießen';
+
+  @override
+  String get skill_house_sitting => 'Haussitting';
+
+  @override
+  String get skill_math => 'Mathematik';
+
+  @override
+  String get skill_science => 'Naturwissenschaften';
+
+  @override
+  String get skill_homework => 'Hausaufgabenhilfe';
+
+  @override
+  String get skill_exam_prep => 'Prüfungsvorbereitung';
+
+  @override
+  String get skill_english => 'Englisch';
+
+  @override
+  String get skill_turkish => 'Türkisch';
+
+  @override
+  String get skill_dutch => 'Niederländisch';
+
+  @override
+  String get skill_german => 'Deutsch';
+
+  @override
+  String get skill_conversation_practice => 'Konversationsübung';
+
+  @override
+  String get skill_music => 'Musikinstrument';
+
+  @override
+  String get skill_phone_computer_help => 'Handy- / Computerhilfe';
+
+  @override
+  String get skill_internet_setup => 'Internet einrichten';
+
+  @override
+  String get skill_software => 'Software';
+
+  @override
+  String get skill_website => 'Webseite';
+
+  @override
+  String get skill_photo_video => 'Foto / Video';
+
+  @override
+  String get skill_cv_documents => 'Lebenslauf & Dokumente';
+
+  @override
+  String get skill_car_transport => 'Transport mit Auto';
+
+  @override
+  String get skill_airport_ride => 'Flughafenfahrt';
+
+  @override
+  String get skill_heavy_lifting => 'Tragehilfe';
+
+  @override
+  String get skill_moving_transport => 'Umzugstransport';
+
+  @override
+  String get skill_bike_delivery => 'Fahrradlieferung';
+
+  @override
+  String get skill_bike_repair => 'Fahrradreparatur';
+
+  @override
+  String get skill_tire_change => 'Reifenwechsel';
+
+  @override
+  String get skill_jump_start => 'Starthilfe';
+
+  @override
+  String get skill_car_maintenance => 'Kleine Autowartung';
+
+  @override
+  String get skill_form_filling => 'Formulare ausfüllen';
+
+  @override
+  String get skill_letter_reading => 'Briefe lesen/erklären';
+
+  @override
+  String get skill_interpreting => 'Dolmetschen';
+
+  @override
+  String get skill_appointment_companion => 'Begleitung zu Terminen';
+
+  @override
+  String get skill_application_help => 'Antragshilfe';
+
+  @override
+  String get skill_sewing => 'Nähen';
+
+  @override
+  String get skill_clothing_repair => 'Kleidung reparieren';
+
+  @override
+  String get skill_knitting => 'Stricken';
+
+  @override
+  String get skill_woodwork => 'Holzarbeiten';
+
+  @override
+  String get skill_handmade_gifts => 'Handgemachte Geschenke';
+
+  @override
+  String get skill_walking_buddy => 'Spazierpartner';
+
+  @override
+  String get skill_running => 'Laufen';
+
+  @override
+  String get skill_cycling_tour => 'Radtour';
+
+  @override
+  String get skill_yoga => 'Yoga';
+
+  @override
+  String get skill_board_games => 'Brett- / Kartenspiele';
+
+  @override
+  String get skill_chat_companion => 'Gesprächspartner';
+
+  @override
+  String get bioLabel => 'Über mich';
+
+  @override
+  String get bioHint => 'Ein bis zwei Sätze über dich (optional)';
+
+  @override
+  String get languagesLabel => 'Sprachen, die ich spreche';
+
+  @override
+  String memberSince(String date) {
+    return 'Mitglied seit $date';
+  }
+
+  @override
+  String get reviewsLabel => 'Bewertungen';
+
+  @override
+  String get noReviewsYet => 'Noch keine Bewertungen';
+
+  @override
+  String get activeListingsLabel => 'Aktive Anzeigen';
+
+  @override
+  String get completedHelpsLabel => 'Abgeschlossene Hilfen';
+
+  @override
+  String get subCategoryLabel => 'Genauer (optional)';
+
+  @override
+  String get skillsHint =>
+      'Bis zu 12 auswählen. Sichtbar auf deinem öffentlichen Profil.';
+
+  @override
+  String get ratingCommentHint => 'Kurzen Kommentar hinzufügen (optional)';
+
+  @override
+  String get viewProfile => 'Profil ansehen';
+
+  @override
+  String get noActiveListings => 'Keine aktiven Anzeigen';
 }

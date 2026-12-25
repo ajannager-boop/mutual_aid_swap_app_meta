@@ -2,7 +2,9 @@ import 'categories.dart';
 
 /// Skill options share the category codes: what you can offer uses the
 /// same vocabulary as what people request, so matching stays trivial.
-const List<String> kSkillOptions = kCategoryCodes;
+final List<String> kSkillOptions = [
+  for (final skills in kSubSkills.values) ...skills,
+];
 
 /// Listing lifetime options. Requests are short-lived; offers
 /// (skills/services) stay relevant much longer. On expiry a listing

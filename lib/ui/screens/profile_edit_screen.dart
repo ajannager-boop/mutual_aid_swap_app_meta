@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../core/constants.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/models/user_model.dart';
 import '../../core/places.dart';
 import '../../core/providers.dart';
+import '../../core/taxonomy.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/category_style.dart';
 import '../widgets/place_picker.dart';
@@ -18,6 +18,8 @@ class ProfileEditScreen extends ConsumerStatefulWidget {
 class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
   final _name = TextEditingController();
   final _email = TextEditingController();
+  final _bio = TextEditingController();
+  final Set<String> _languages = {};
   Place _place = placeOrDefault(null);
   final Set<String> _skills = {};
   bool _busy = false;
@@ -50,9 +52,13 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
         longitude: user?.longitude,
         label: user?.locationLabel,
       );
+      _bio.text = user?.bio ?? '';
+      _languages
+        ..clear()
+        ..addAll(user?.languages ?? const []);
       _skills
         ..clear()
-        ..addAll(user?.skills ?? const []);
+        ..addAll((user?.skills ?? const []).where(isSubSkill));
       _loaded = true;
     });
   }
@@ -76,6 +82,8 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
           latitude: _place.latitude,
           longitude: _place.longitude,
           skills: _skills.toList(),
+          bio: _bio.text.trim(),
+          languages: _languages.toList(),
         );
       } else {
         final uid = currentFirebaseUid();
@@ -91,6 +99,8 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
               latitude: _place.latitude,
               longitude: _place.longitude,
               skills: _skills.toList(),
+              bio: _bio.text.trim(),
+              languages: _languages.toList(),
             ));
       }
       if (!mounted) return;
@@ -109,6 +119,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
   void dispose() {
     _name.dispose();
     _email.dispose();
+    _bio.dispose();
     super.dispose();
   }
 
@@ -139,6 +150,47 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                       prefixIcon: Icon(Icons.alternate_email_rounded),
                     ),
                   ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _bio,
+                    maxLength: 240,
+                    maxLines: 2,
+                    decoration: InputDecoration(
+                      labelText: AppLocalizations.of(context)!.bioLabel,
+                      hintText: AppLocalizations.of(context)!.bioHint,
+                      counterText: '',
+                      prefixIcon: Icon(Icons.notes_rounded),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    AppLocalizations.of(context)!.languagesLabel,
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final lang in const [
+                        ('en', 'English'),
+                        ('tr', 'Türkçe'),
+                        ('nl', 'Nederlands'),
+                        ('de', 'Deutsch'),
+                      ])
+                        FilterChip(
+                          label: Text(lang.$2),
+                          selected: _languages.contains(lang.$1),
+                          onSelected: (v) => setState(() {
+                            if (v) {
+                              _languages.add(lang.$1);
+                            } else {
+                              _languages.remove(lang.$1);
+                            }
+                          }),
+                        ),
+                    ],
+                  ),
                   const SizedBox(height: 16),
                   Text(
                     AppLocalizations.of(context)!.location,
@@ -157,24 +209,55 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                     style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: kSkillOptions.map((s) {
-                      final selected = _skills.contains(s);
-                      return FilterChip(
-                        label: Text(localizedCategory(context, s)),
-                        selected: selected,
-                        onSelected: (v) => setState(() {
-                          if (v) {
-                            _skills.add(s);
-                          } else {
-                            _skills.remove(s);
-                          }
-                        }),
-                      );
-                    }).toList(),
+                  Text(
+                    AppLocalizations.of(context)!.skillsHint,
+                    style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor),
                   ),
+                  const SizedBox(height: 6),
+                  for (final cat in kCategoryCodes)
+                    if ((kSubSkills[cat] ?? const []).isNotEmpty)
+                      ExpansionTile(
+                        tilePadding: EdgeInsets.zero,
+                        leading: Icon(categoryStyle(cat).icon,
+                            color: categoryStyle(cat).color, size: 20),
+                        title: Text(localizedCategory(context, cat),
+                            style: const TextStyle(
+                                fontSize: 14, fontWeight: FontWeight.w600)),
+                        subtitle: _skills
+                                .where((s) => kSkillCategory[s] == cat)
+                                .isEmpty
+                            ? null
+                            : Text(_skills
+                                .where((s) => kSkillCategory[s] == cat)
+                                .map((s) => localizedSkill(context, s))
+                                .join(', ')),
+                        children: [
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: Wrap(
+                              spacing: 6,
+                              runSpacing: 6,
+                              children: kSubSkills[cat]!.map((s) {
+                                final selected = _skills.contains(s);
+                                return FilterChip(
+                                  label: Text(localizedSkill(context, s)),
+                                  selected: selected,
+                                  onSelected: (v) => setState(() {
+                                    if (v) {
+                                      if (_skills.length < 12) {
+                                        _skills.add(s);
+                                      }
+                                    } else {
+                                      _skills.remove(s);
+                                    }
+                                  }),
+                                );
+                              }).toList(),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                        ],
+                      ),
                   const SizedBox(height: 24),
                   SizedBox(
                     width: double.infinity,

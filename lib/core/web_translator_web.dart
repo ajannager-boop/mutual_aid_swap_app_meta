@@ -103,7 +103,71 @@ Future<JSObject?> _createTranslator(
   return null;
 }
 
+
+bool _diagDone = false;
+
+/// Hidden support diagnostic: open the PWA with ?tdiag=1 to see which
+/// Chrome Translator language pairs this browser actually supports
+/// (nl/de cards stayed untranslated while tr worked, 2026-12-25,
+/// and DevTools was unreachable in the automated session).
+Future<void> _maybeRunDiag() async {
+  if (_diagDone) return;
+  _diagDone = true;
+  try {
+    // Uri.base follows the <base href="/"> tag and drops the query;
+    // read window.location.search directly.
+    final flag = globalContext.getProperty('__tdiag'.toJS);
+    if (flag is! JSBoolean || !flag.toDart) return;
+    final lines = <String>['Translator diag'];
+    final factory = globalContext.getProperty('Translator'.toJS);
+    lines.add('Translator: ${factory == null || factory.isUndefinedOrNull ? 'missing' : 'present'}');
+    if (factory is JSObject) {
+      for (final pair in [
+        ('nl', 'en'), ('de', 'en'), ('tr', 'en'),
+        ('en', 'tr'), ('en', 'nl'), ('en', 'de'),
+      ]) {
+        try {
+          final a = _string(await _await(factory.callMethod(
+              'availability'.toJS,
+              _options({
+                'sourceLanguage': pair.$1,
+                'targetLanguage': pair.$2
+              }))));
+          lines.add('${pair.$1}>${pair.$2}: $a');
+        } catch (e) {
+          lines.add('${pair.$1}>${pair.$2}: ERROR $e');
+        }
+      }
+    }
+    final doc = globalContext.getProperty('document'.toJS) as JSObject;
+    final div = doc.callMethod('createElement'.toJS, 'pre'.toJS) as JSObject;
+    div.setProperty('textContent'.toJS, lines.join('\n').toJS);
+    div.setProperty(
+        'style'.toJS,
+        ('position:fixed;inset:auto 8px 8px 8px;z-index:99999;'
+                'background:#111;color:#0f0;padding:12px;'
+                'font:13px monospace;white-space:pre-wrap;'
+                'border-radius:8px;max-height:60vh;overflow:auto')
+            .toJS);
+    (doc.getProperty('body'.toJS) as JSObject)
+        .callMethod('appendChild'.toJS, div);
+    for (final sample in [
+      'Boodschappen voor mijn moeder',
+      'Hilfe beim Streichen angeboten',
+      'Ev yemekleri paylaşıyorum',
+    ]) {
+      try {
+        lines.add('detect "$sample" -> ${await _detectLanguage(sample)}');
+      } catch (e) {
+        lines.add('detect "$sample" -> ERROR $e');
+      }
+      div.setProperty('textContent'.toJS, lines.join('\n').toJS);
+    }
+  } catch (_) {}
+}
+
 Future<(String, String)?> webTranslate(String text, String targetCode) async {
+  unawaited(_maybeRunDiag());
   try {
     final factory = globalContext.getProperty('Translator'.toJS);
     if (factory == null || factory.isUndefinedOrNull) return null;

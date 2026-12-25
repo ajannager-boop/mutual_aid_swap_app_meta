@@ -865,4 +865,279 @@ class AppLocalizationsTr extends AppLocalizations {
   String notifListingExpiredBody(String listing) {
     return '“$listing” süresi doldu ve pasife alındı. Tekrar yayınlamak için dokun.';
   }
+
+  @override
+  String get cat_home_repair => 'Ev ve tamirat';
+
+  @override
+  String get cat_cleaning => 'Temizlik ve ev işleri';
+
+  @override
+  String get cat_food => 'Yemek';
+
+  @override
+  String get cat_care => 'Bakım ve refakat';
+
+  @override
+  String get cat_education => 'Eğitim ve dil';
+
+  @override
+  String get cat_tech => 'Teknoloji';
+
+  @override
+  String get cat_transport => 'Ulaşım ve taşıma';
+
+  @override
+  String get cat_vehicle => 'Araç ve bisiklet';
+
+  @override
+  String get cat_official => 'Resmi işler ve çeviri';
+
+  @override
+  String get cat_crafts => 'El işi ve üretim';
+
+  @override
+  String get cat_social => 'Spor ve sosyalleşme';
+
+  @override
+  String get cat_other => 'Diğer';
+
+  @override
+  String get skill_electrical => 'Elektrik';
+
+  @override
+  String get skill_plumbing => 'Su tesisatı';
+
+  @override
+  String get skill_painting => 'Boyama';
+
+  @override
+  String get skill_furniture_assembly => 'Mobilya montajı';
+
+  @override
+  String get skill_carpentry => 'Marangozluk';
+
+  @override
+  String get skill_locks => 'Kilit / anahtar';
+
+  @override
+  String get skill_garden => 'Bahçe işleri';
+
+  @override
+  String get skill_small_repairs => 'Küçük tamiratlar';
+
+  @override
+  String get skill_home_cleaning => 'Ev temizliği';
+
+  @override
+  String get skill_ironing => 'Ütü';
+
+  @override
+  String get skill_windows => 'Cam silme';
+
+  @override
+  String get skill_moving_help => 'Taşınma yardımı';
+
+  @override
+  String get skill_organizing => 'Ev düzenleme';
+
+  @override
+  String get skill_laundry => 'Çamaşır';
+
+  @override
+  String get skill_home_cooking => 'Ev yemeği';
+
+  @override
+  String get skill_baking => 'Pasta / börek';
+
+  @override
+  String get skill_grocery_shopping => 'Market alışverişi';
+
+  @override
+  String get skill_meal_delivery => 'Yemek teslimi';
+
+  @override
+  String get skill_special_diet => 'Özel diyet yemekleri';
+
+  @override
+  String get skill_childcare => 'Çocuk bakımı';
+
+  @override
+  String get skill_elderly_companion => 'Yaşlı refakat';
+
+  @override
+  String get skill_patient_visit => 'Hasta ziyareti';
+
+  @override
+  String get skill_pet_care => 'Evcil hayvan bakımı';
+
+  @override
+  String get skill_plant_watering => 'Bitki sulama';
+
+  @override
+  String get skill_house_sitting => 'Evde yokken göz kulak olma';
+
+  @override
+  String get skill_math => 'Matematik';
+
+  @override
+  String get skill_science => 'Fen bilimleri';
+
+  @override
+  String get skill_homework => 'Ödev yardımı';
+
+  @override
+  String get skill_exam_prep => 'Sınav hazırlık';
+
+  @override
+  String get skill_english => 'İngilizce';
+
+  @override
+  String get skill_turkish => 'Türkçe';
+
+  @override
+  String get skill_dutch => 'Hollandaca';
+
+  @override
+  String get skill_german => 'Almanca';
+
+  @override
+  String get skill_conversation_practice => 'Konuşma pratiği';
+
+  @override
+  String get skill_music => 'Müzik aleti';
+
+  @override
+  String get skill_phone_computer_help => 'Telefon / bilgisayar yardımı';
+
+  @override
+  String get skill_internet_setup => 'İnternet kurulumu';
+
+  @override
+  String get skill_software => 'Yazılım';
+
+  @override
+  String get skill_website => 'Web sitesi';
+
+  @override
+  String get skill_photo_video => 'Fotoğraf / video';
+
+  @override
+  String get skill_cv_documents => 'CV ve belge hazırlama';
+
+  @override
+  String get skill_car_transport => 'Arabayla taşıma';
+
+  @override
+  String get skill_airport_ride => 'Havaalanı götürme/getirme';
+
+  @override
+  String get skill_heavy_lifting => 'Eşya taşıma yardımı';
+
+  @override
+  String get skill_moving_transport => 'Nakliye';
+
+  @override
+  String get skill_bike_delivery => 'Bisikletle teslimat';
+
+  @override
+  String get skill_bike_repair => 'Bisiklet tamiri';
+
+  @override
+  String get skill_tire_change => 'Lastik değişimi';
+
+  @override
+  String get skill_jump_start => 'Akü takviye';
+
+  @override
+  String get skill_car_maintenance => 'Küçük araç bakımı';
+
+  @override
+  String get skill_form_filling => 'Form doldurma';
+
+  @override
+  String get skill_letter_reading => 'Mektup okuma/açıklama';
+
+  @override
+  String get skill_interpreting => 'Tercümanlık';
+
+  @override
+  String get skill_appointment_companion => 'Randevuya refakat';
+
+  @override
+  String get skill_application_help => 'Başvuru yardımı';
+
+  @override
+  String get skill_sewing => 'Dikiş';
+
+  @override
+  String get skill_clothing_repair => 'Kıyafet tamiri';
+
+  @override
+  String get skill_knitting => 'Örgü';
+
+  @override
+  String get skill_woodwork => 'Ahşap işleri';
+
+  @override
+  String get skill_handmade_gifts => 'Hediyelik yapımı';
+
+  @override
+  String get skill_walking_buddy => 'Yürüyüş arkadaşı';
+
+  @override
+  String get skill_running => 'Koşu';
+
+  @override
+  String get skill_cycling_tour => 'Bisiklet turu';
+
+  @override
+  String get skill_yoga => 'Yoga';
+
+  @override
+  String get skill_board_games => 'Oyun / kağıt oyunu';
+
+  @override
+  String get skill_chat_companion => 'Sohbet arkadaşı';
+
+  @override
+  String get bioLabel => 'Hakkımda';
+
+  @override
+  String get bioHint => 'Kendin hakkında bir iki cümle (isteğe bağlı)';
+
+  @override
+  String get languagesLabel => 'Konuştuğum diller';
+
+  @override
+  String memberSince(String date) {
+    return 'Üyelik: $date';
+  }
+
+  @override
+  String get reviewsLabel => 'Yorumlar';
+
+  @override
+  String get noReviewsYet => 'Henüz yorum yok';
+
+  @override
+  String get activeListingsLabel => 'Aktif ilanlar';
+
+  @override
+  String get completedHelpsLabel => 'Tamamlanan yardım';
+
+  @override
+  String get subCategoryLabel => 'Daha spesifik (isteğe bağlı)';
+
+  @override
+  String get skillsHint => 'En fazla 12 seç. Herkese açık profilinde görünür.';
+
+  @override
+  String get ratingCommentHint => 'Kısa bir yorum ekle (isteğe bağlı)';
+
+  @override
+  String get viewProfile => 'Profili gör';
+
+  @override
+  String get noActiveListings => 'Aktif ilan yok';
 }

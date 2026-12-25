@@ -5,7 +5,9 @@ class UserModel {
   final String name;
   final String email;
   final String photoUrl;
-  final List<String> skills; // category codes
+  final List<String> skills; // sub-skill codes (legacy: category codes)
+  final String bio;
+  final List<String> languages; // spoken language codes en/tr/nl/de
   final String locationLabel; // display city name
   final String countryCode;
   final String city;
@@ -23,6 +25,8 @@ class UserModel {
     this.email = '',
     this.photoUrl = '',
     List<String>? skills,
+    this.bio = '',
+    List<String>? languages,
     this.locationLabel = '',
     this.countryCode = '',
     this.city = '',
@@ -33,7 +37,12 @@ class UserModel {
     this.helpReceived = 0,
     this.emailVerified = false,
     DateTime? createdAt,
-  })  : skills = (skills ?? const []).map(categoryCode).toSet().toList(),
+  })  : skills = (skills ?? const []).map(skillCode).toSet().toList(),
+        languages = (languages ?? const [])
+            .map((e) => e.trim().toLowerCase())
+            .where((e) => e.isNotEmpty)
+            .toSet()
+            .toList(),
         createdAt = createdAt ?? DateTime.now();
 
   UserModel copyWith({
@@ -42,6 +51,8 @@ class UserModel {
     String? email,
     String? photoUrl,
     List<String>? skills,
+    String? bio,
+    List<String>? languages,
     String? locationLabel,
     String? countryCode,
     String? city,
@@ -59,6 +70,8 @@ class UserModel {
       email: email ?? this.email,
       photoUrl: photoUrl ?? this.photoUrl,
       skills: skills ?? this.skills,
+      bio: bio ?? this.bio,
+      languages: languages ?? this.languages,
       locationLabel: locationLabel ?? this.locationLabel,
       countryCode: countryCode ?? this.countryCode,
       city: city ?? this.city,
@@ -78,6 +91,8 @@ class UserModel {
         'email': email,
         'photoUrl': photoUrl,
         'skills': skills,
+        'bio': bio,
+        'languages': languages,
         'locationLabel': locationLabel,
         'countryCode': countryCode,
         'city': city,
@@ -97,6 +112,10 @@ class UserModel {
       email: (json['email'] ?? '').toString(),
       photoUrl: (json['photoUrl'] ?? '').toString(),
       skills: (json['skills'] as List<dynamic>? ?? const [])
+          .map((e) => e.toString())
+          .toList(),
+      bio: (json['bio'] ?? '').toString(),
+      languages: (json['languages'] as List<dynamic>? ?? const [])
           .map((e) => e.toString())
           .toList(),
       locationLabel: (json['locationLabel'] ?? '').toString(),

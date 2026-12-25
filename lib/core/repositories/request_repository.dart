@@ -9,6 +9,7 @@ abstract class RequestRepository {
     required String title,
     required String description,
     required String offerCategory,
+    String subcategory = '',
     String kind = 'request',
     required int validDays,
     String locationLabel = '',

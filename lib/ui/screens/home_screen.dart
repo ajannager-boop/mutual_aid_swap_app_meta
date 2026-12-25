@@ -8,6 +8,7 @@ import '../../core/models/application_model.dart';
 import '../../core/models/request_model.dart';
 import '../../core/models/user_model.dart';
 import '../../core/providers.dart';
+import '../../core/taxonomy.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/theme_provider.dart';
 import '../../l10n/app_localizations.dart';
@@ -211,7 +212,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   String? _matchLabel(RequestModel r) {
     if (r.ownerId == _uid) return null;
     final l10n = AppLocalizations.of(context)!;
-    if (!r.isOffer && _profile.skills.contains(r.offerCategory)) {
+    if (!r.isOffer && skillsCoverCategory(_profile.skills, r.offerCategory)) {
       return l10n.matchesYourSkills;
     }
     if (r.isOffer &&

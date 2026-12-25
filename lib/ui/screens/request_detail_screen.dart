@@ -11,6 +11,7 @@ import '../widgets/decorative_pattern.dart';
 import '../widgets/safety_menu.dart';
 import '../widgets/translatable_text.dart';
 import '../widgets/map_view.dart';
+import 'public_profile_screen.dart';
 import '../../core/providers.dart';
 
 class RequestDetailScreen extends StatelessWidget {
@@ -186,7 +187,28 @@ class RequestDetailScreen extends StatelessWidget {
                     decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(18)),
                     child: Column(
                       children: [
-                        _infoRow(Icons.person_rounded, request.isOffer ? l10n.offeredBy : l10n.requestedBy, request.ownerVerified ? '${request.ownerName} · ${l10n.verifiedBadge}' : request.ownerName, text, muted),
+                        InkWell(
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => PublicProfileScreen(
+                                uid: request.ownerId,
+                                fallbackName: request.ownerName,
+                              ),
+                            ),
+                          ),
+                          borderRadius: BorderRadius.circular(12),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 4),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: _infoRow(Icons.person_rounded, request.isOffer ? l10n.offeredBy : l10n.requestedBy, request.ownerVerified ? '${request.ownerName} · ${l10n.verifiedBadge}' : request.ownerName, text, muted),
+                                ),
+                                Icon(Icons.chevron_right_rounded, size: 18, color: muted),
+                              ],
+                            ),
+                          ),
+                        ),
                         StreamBuilder(
                           stream: RatingRepository.create()
                               .watchRatingsFor(request.ownerId),
@@ -215,7 +237,7 @@ class RequestDetailScreen extends StatelessWidget {
                           },
                         ),
                         Divider(height: 26, color: AppColors.borderOf(context)),
-                        _infoRow(Icons.category_rounded, l10n.category, localizedCategory(context, request.offerCategory), text, muted),
+                        _infoRow(Icons.category_rounded, l10n.category, request.subcategory.isEmpty ? localizedCategory(context, request.offerCategory) : '${localizedCategory(context, request.offerCategory)} · ${localizedSkill(context, request.subcategory)}', text, muted),
                         if (request.locationLabel.isNotEmpty) ...[
                           Divider(height: 26, color: AppColors.borderOf(context)),
                           InkWell(

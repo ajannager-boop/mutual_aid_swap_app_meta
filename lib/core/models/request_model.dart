@@ -8,6 +8,7 @@ class RequestModel {
   final String title;
   final String description;
   final String offerCategory;
+  final String subcategory; // sub-skill code, '' if unspecified
   final String kind; // request | offer
   final String status; // open | accepted | completed | expired
   final String locationLabel; // display city name
@@ -27,6 +28,7 @@ class RequestModel {
     required this.title,
     required this.description,
     required String offerCategory,
+    String subcategory = '',
     this.kind = 'request',
     this.status = 'open',
     this.locationLabel = '',
@@ -38,6 +40,9 @@ class RequestModel {
     DateTime? createdAt,
     required this.expiresAt,
   })  : offerCategory = categoryCode(offerCategory),
+        subcategory = kSkillCategory[subcategory] == categoryCode(offerCategory)
+            ? subcategory
+            : '',
         createdAt = createdAt ?? DateTime.now();
 
   bool get isOpen => status == 'open';
@@ -53,6 +58,7 @@ class RequestModel {
     String? title,
     String? description,
     String? offerCategory,
+    String? subcategory,
     String? kind,
     String? status,
     String? locationLabel,
@@ -72,6 +78,7 @@ class RequestModel {
       title: title ?? this.title,
       description: description ?? this.description,
       offerCategory: offerCategory ?? this.offerCategory,
+      subcategory: subcategory ?? this.subcategory,
       kind: kind ?? this.kind,
       status: status ?? this.status,
       locationLabel: locationLabel ?? this.locationLabel,
@@ -93,6 +100,7 @@ class RequestModel {
         'title': title,
         'description': description,
         'offerCategory': offerCategory,
+        'subcategory': subcategory,
         'kind': kind,
         'status': status,
         'locationLabel': locationLabel,
@@ -114,6 +122,7 @@ class RequestModel {
       title: (json['title'] ?? '').toString(),
       description: (json['description'] ?? '').toString(),
       offerCategory: (json['offerCategory'] ?? 'other').toString(),
+      subcategory: (json['subcategory'] ?? '').toString(),
       kind: (json['kind'] ?? 'request').toString() == 'offer'
           ? 'offer'
           : 'request',

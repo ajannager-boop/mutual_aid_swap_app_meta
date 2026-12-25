@@ -82,6 +82,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 
   Future<void> _complete() async {
+    final commentController = TextEditingController();
     final stars = await showDialog<int>(
       context: context,
       builder: (ctx) {
@@ -107,6 +108,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       onPressed: () => setSt(() => selected = i + 1),
                     );
                   }),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: commentController,
+                  maxLength: 300,
+                  maxLines: 2,
+                  decoration: InputDecoration(
+                    hintText: AppLocalizations.of(ctx)!.ratingCommentHint,
+                    counterText: '',
+                  ),
                 ),
               ],
             ),
@@ -135,6 +146,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           fromUid: _uid,
           toUid: otherUid,
           stars: stars,
+          comment: commentController.text.trim(),
         );
     await ref.read(notificationRepositoryProvider).notify(
           recipientId: otherUid,

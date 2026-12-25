@@ -1616,6 +1616,552 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'“{listing}” has expired and is now inactive. Tap to republish it.'**
   String notifListingExpiredBody(String listing);
+
+  /// No description provided for @cat_home_repair.
+  ///
+  /// In en, this message translates to:
+  /// **'Home & repairs'**
+  String get cat_home_repair;
+
+  /// No description provided for @cat_cleaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning & housework'**
+  String get cat_cleaning;
+
+  /// No description provided for @cat_food.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get cat_food;
+
+  /// No description provided for @cat_care.
+  ///
+  /// In en, this message translates to:
+  /// **'Care & companionship'**
+  String get cat_care;
+
+  /// No description provided for @cat_education.
+  ///
+  /// In en, this message translates to:
+  /// **'Education & language'**
+  String get cat_education;
+
+  /// No description provided for @cat_tech.
+  ///
+  /// In en, this message translates to:
+  /// **'Technology'**
+  String get cat_tech;
+
+  /// No description provided for @cat_transport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport & moving'**
+  String get cat_transport;
+
+  /// No description provided for @cat_vehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Car & bicycle'**
+  String get cat_vehicle;
+
+  /// No description provided for @cat_official.
+  ///
+  /// In en, this message translates to:
+  /// **'Official matters & interpreting'**
+  String get cat_official;
+
+  /// No description provided for @cat_crafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Crafts & making'**
+  String get cat_crafts;
+
+  /// No description provided for @cat_social.
+  ///
+  /// In en, this message translates to:
+  /// **'Sport & socialising'**
+  String get cat_social;
+
+  /// No description provided for @cat_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get cat_other;
+
+  /// No description provided for @skill_electrical.
+  ///
+  /// In en, this message translates to:
+  /// **'Electrical'**
+  String get skill_electrical;
+
+  /// No description provided for @skill_plumbing.
+  ///
+  /// In en, this message translates to:
+  /// **'Plumbing'**
+  String get skill_plumbing;
+
+  /// No description provided for @skill_painting.
+  ///
+  /// In en, this message translates to:
+  /// **'Painting'**
+  String get skill_painting;
+
+  /// No description provided for @skill_furniture_assembly.
+  ///
+  /// In en, this message translates to:
+  /// **'Furniture assembly'**
+  String get skill_furniture_assembly;
+
+  /// No description provided for @skill_carpentry.
+  ///
+  /// In en, this message translates to:
+  /// **'Carpentry'**
+  String get skill_carpentry;
+
+  /// No description provided for @skill_locks.
+  ///
+  /// In en, this message translates to:
+  /// **'Locks & keys'**
+  String get skill_locks;
+
+  /// No description provided for @skill_garden.
+  ///
+  /// In en, this message translates to:
+  /// **'Garden work'**
+  String get skill_garden;
+
+  /// No description provided for @skill_small_repairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Small repairs'**
+  String get skill_small_repairs;
+
+  /// No description provided for @skill_home_cleaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Home cleaning'**
+  String get skill_home_cleaning;
+
+  /// No description provided for @skill_ironing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ironing'**
+  String get skill_ironing;
+
+  /// No description provided for @skill_windows.
+  ///
+  /// In en, this message translates to:
+  /// **'Window cleaning'**
+  String get skill_windows;
+
+  /// No description provided for @skill_moving_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving help'**
+  String get skill_moving_help;
+
+  /// No description provided for @skill_organizing.
+  ///
+  /// In en, this message translates to:
+  /// **'Home organising'**
+  String get skill_organizing;
+
+  /// No description provided for @skill_laundry.
+  ///
+  /// In en, this message translates to:
+  /// **'Laundry'**
+  String get skill_laundry;
+
+  /// No description provided for @skill_home_cooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Home cooking'**
+  String get skill_home_cooking;
+
+  /// No description provided for @skill_baking.
+  ///
+  /// In en, this message translates to:
+  /// **'Baking & pastries'**
+  String get skill_baking;
+
+  /// No description provided for @skill_grocery_shopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Grocery shopping'**
+  String get skill_grocery_shopping;
+
+  /// No description provided for @skill_meal_delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal delivery'**
+  String get skill_meal_delivery;
+
+  /// No description provided for @skill_special_diet.
+  ///
+  /// In en, this message translates to:
+  /// **'Special-diet meals'**
+  String get skill_special_diet;
+
+  /// No description provided for @skill_childcare.
+  ///
+  /// In en, this message translates to:
+  /// **'Childcare'**
+  String get skill_childcare;
+
+  /// No description provided for @skill_elderly_companion.
+  ///
+  /// In en, this message translates to:
+  /// **'Elderly companionship'**
+  String get skill_elderly_companion;
+
+  /// No description provided for @skill_patient_visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient visits'**
+  String get skill_patient_visit;
+
+  /// No description provided for @skill_pet_care.
+  ///
+  /// In en, this message translates to:
+  /// **'Pet care'**
+  String get skill_pet_care;
+
+  /// No description provided for @skill_plant_watering.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant watering'**
+  String get skill_plant_watering;
+
+  /// No description provided for @skill_house_sitting.
+  ///
+  /// In en, this message translates to:
+  /// **'House sitting'**
+  String get skill_house_sitting;
+
+  /// No description provided for @skill_math.
+  ///
+  /// In en, this message translates to:
+  /// **'Mathematics'**
+  String get skill_math;
+
+  /// No description provided for @skill_science.
+  ///
+  /// In en, this message translates to:
+  /// **'Science'**
+  String get skill_science;
+
+  /// No description provided for @skill_homework.
+  ///
+  /// In en, this message translates to:
+  /// **'Homework help'**
+  String get skill_homework;
+
+  /// No description provided for @skill_exam_prep.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam preparation'**
+  String get skill_exam_prep;
+
+  /// No description provided for @skill_english.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get skill_english;
+
+  /// No description provided for @skill_turkish.
+  ///
+  /// In en, this message translates to:
+  /// **'Turkish'**
+  String get skill_turkish;
+
+  /// No description provided for @skill_dutch.
+  ///
+  /// In en, this message translates to:
+  /// **'Dutch'**
+  String get skill_dutch;
+
+  /// No description provided for @skill_german.
+  ///
+  /// In en, this message translates to:
+  /// **'German'**
+  String get skill_german;
+
+  /// No description provided for @skill_conversation_practice.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation practice'**
+  String get skill_conversation_practice;
+
+  /// No description provided for @skill_music.
+  ///
+  /// In en, this message translates to:
+  /// **'Music instrument'**
+  String get skill_music;
+
+  /// No description provided for @skill_phone_computer_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone / computer help'**
+  String get skill_phone_computer_help;
+
+  /// No description provided for @skill_internet_setup.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet setup'**
+  String get skill_internet_setup;
+
+  /// No description provided for @skill_software.
+  ///
+  /// In en, this message translates to:
+  /// **'Software'**
+  String get skill_software;
+
+  /// No description provided for @skill_website.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get skill_website;
+
+  /// No description provided for @skill_photo_video.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo / video'**
+  String get skill_photo_video;
+
+  /// No description provided for @skill_cv_documents.
+  ///
+  /// In en, this message translates to:
+  /// **'CV & documents'**
+  String get skill_cv_documents;
+
+  /// No description provided for @skill_car_transport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport by car'**
+  String get skill_car_transport;
+
+  /// No description provided for @skill_airport_ride.
+  ///
+  /// In en, this message translates to:
+  /// **'Airport ride'**
+  String get skill_airport_ride;
+
+  /// No description provided for @skill_heavy_lifting.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy lifting help'**
+  String get skill_heavy_lifting;
+
+  /// No description provided for @skill_moving_transport.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving transport'**
+  String get skill_moving_transport;
+
+  /// No description provided for @skill_bike_delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Bike delivery'**
+  String get skill_bike_delivery;
+
+  /// No description provided for @skill_bike_repair.
+  ///
+  /// In en, this message translates to:
+  /// **'Bicycle repair'**
+  String get skill_bike_repair;
+
+  /// No description provided for @skill_tire_change.
+  ///
+  /// In en, this message translates to:
+  /// **'Tire change'**
+  String get skill_tire_change;
+
+  /// No description provided for @skill_jump_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump start'**
+  String get skill_jump_start;
+
+  /// No description provided for @skill_car_maintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor car maintenance'**
+  String get skill_car_maintenance;
+
+  /// No description provided for @skill_form_filling.
+  ///
+  /// In en, this message translates to:
+  /// **'Form filling'**
+  String get skill_form_filling;
+
+  /// No description provided for @skill_letter_reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading letters'**
+  String get skill_letter_reading;
+
+  /// No description provided for @skill_interpreting.
+  ///
+  /// In en, this message translates to:
+  /// **'Interpreting'**
+  String get skill_interpreting;
+
+  /// No description provided for @skill_appointment_companion.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment companion'**
+  String get skill_appointment_companion;
+
+  /// No description provided for @skill_application_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Application help'**
+  String get skill_application_help;
+
+  /// No description provided for @skill_sewing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sewing'**
+  String get skill_sewing;
+
+  /// No description provided for @skill_clothing_repair.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothing repair'**
+  String get skill_clothing_repair;
+
+  /// No description provided for @skill_knitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Knitting'**
+  String get skill_knitting;
+
+  /// No description provided for @skill_woodwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Woodwork'**
+  String get skill_woodwork;
+
+  /// No description provided for @skill_handmade_gifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Handmade gifts'**
+  String get skill_handmade_gifts;
+
+  /// No description provided for @skill_walking_buddy.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking buddy'**
+  String get skill_walking_buddy;
+
+  /// No description provided for @skill_running.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get skill_running;
+
+  /// No description provided for @skill_cycling_tour.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycling tour'**
+  String get skill_cycling_tour;
+
+  /// No description provided for @skill_yoga.
+  ///
+  /// In en, this message translates to:
+  /// **'Yoga'**
+  String get skill_yoga;
+
+  /// No description provided for @skill_board_games.
+  ///
+  /// In en, this message translates to:
+  /// **'Board / card games'**
+  String get skill_board_games;
+
+  /// No description provided for @skill_chat_companion.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat companion'**
+  String get skill_chat_companion;
+
+  /// No description provided for @bioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'About me'**
+  String get bioLabel;
+
+  /// No description provided for @bioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A sentence or two about yourself (optional)'**
+  String get bioHint;
+
+  /// No description provided for @languagesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages I speak'**
+  String get languagesLabel;
+
+  /// No description provided for @memberSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since {date}'**
+  String memberSince(String date);
+
+  /// No description provided for @reviewsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviewsLabel;
+
+  /// No description provided for @noReviewsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get noReviewsYet;
+
+  /// No description provided for @activeListingsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Active listings'**
+  String get activeListingsLabel;
+
+  /// No description provided for @completedHelpsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed helps'**
+  String get completedHelpsLabel;
+
+  /// No description provided for @subCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'More specific (optional)'**
+  String get subCategoryLabel;
+
+  /// No description provided for @skillsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up to 12. Shown on your public profile.'**
+  String get skillsHint;
+
+  /// No description provided for @ratingCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a short comment (optional)'**
+  String get ratingCommentHint;
+
+  /// No description provided for @viewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile'**
+  String get viewProfile;
+
+  /// No description provided for @noActiveListings.
+  ///
+  /// In en, this message translates to:
+  /// **'No active listings'**
+  String get noActiveListings;
 }
 
 class _AppLocalizationsDelegate

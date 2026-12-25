@@ -11,8 +11,11 @@ service cloud.firestore {
     }
 
     function isValidCategory(c) {
-      return c in ['food', 'cleaning', 'handcraft', 'repair',
-                   'lessons', 'shopping', 'care', 'other'];
+      return c in ['home_repair', 'cleaning', 'food', 'care',
+                   'education', 'tech', 'transport', 'vehicle',
+                   'official', 'crafts', 'social', 'other',
+                   // legacy codes on pre-taxonomy listings
+                   'handcraft', 'repair', 'lessons', 'shopping'];
     }
 
     // Public profiles: signed-in members can read the public doc, which
@@ -92,6 +95,8 @@ service cloud.firestore {
         && request.resource.data.ownerId == request.auth.uid
         && request.resource.data.kind in ['request', 'offer']
         && isValidCategory(request.resource.data.offerCategory)
+        && request.resource.data.get('subcategory', '') is string
+        && request.resource.data.get('subcategory', '').size() <= 40
         && request.resource.data.status == 'open'
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mutual_aid_swap_app/core/categories.dart';
+import 'package:mutual_aid_swap_app/core/taxonomy.dart';
 import 'package:mutual_aid_swap_app/core/models/request_model.dart';
 import 'package:mutual_aid_swap_app/core/models/user_model.dart';
 import 'package:mutual_aid_swap_app/core/places.dart';
@@ -7,10 +8,13 @@ import 'package:mutual_aid_swap_app/core/places.dart';
 void main() {
   test('legacy Turkish category names normalize to codes', () {
     expect(categoryCode('Yemek'), 'food');
-    expect(categoryCode('El İşi'), 'handcraft');
+    expect(categoryCode('El İşi'), 'crafts');
+    expect(categoryCode('handcraft'), 'crafts');
+    expect(categoryCode('repair'), 'home_repair');
+    expect(categoryCode('lessons'), 'education');
+    expect(categoryCode('shopping'), 'food');
     expect(categoryCode('Diğer'), 'other');
     expect(categoryCode('Tümü'), 'all');
-    expect(categoryCode('repair'), 'repair');
     expect(categoryCode('bilinmeyen'), 'other');
     expect(categoryCode(null), 'other');
   });
@@ -54,7 +58,7 @@ void main() {
 
   test('user skills normalize to unique codes', () {
     final u = UserModel(uid: 'u', name: 'n', skills: ['Yemek', 'food', 'Ders']);
-    expect(u.skills, ['food', 'lessons']);
+    expect(u.skills, ['food', 'education']);
   });
 
   test('listing kind defaults to request and roundtrips offer', () {
@@ -87,5 +91,30 @@ void main() {
     expect(placeByLabel('Beşiktaş')?.city, 'Istanbul');
     expect(placeByLabel('Nowhere'), isNull);
     expect(placeOrDefault(null).city, 'Eindhoven');
+  });
+
+  test('taxonomy has 12 categories and sub-skills cover categories', () {
+    expect(kCategoryCodes.length, 12);
+    expect(kSubSkills.values.fold<int>(0, (s, l) => s + l.length), 66);
+    expect(skillsCoverCategory(['bike_repair'], 'vehicle'), isTrue);
+    expect(skillsCoverCategory(['vehicle'], 'vehicle'), isTrue);
+    expect(skillsCoverCategory(['bike_repair'], 'food'), isFalse);
+    expect(skillCode('bike_repair'), 'bike_repair');
+    expect(skillCode('repair'), 'home_repair');
+  });
+
+  test('subcategory only kept when it belongs to the category', () {
+    final ok = RequestModel(
+      id: 'a', ownerId: 'u', title: 't', description: 'd',
+      offerCategory: 'vehicle', subcategory: 'bike_repair',
+      expiresAt: DateTime(2027),
+    );
+    expect(ok.subcategory, 'bike_repair');
+    final bad = RequestModel(
+      id: 'b', ownerId: 'u', title: 't', description: 'd',
+      offerCategory: 'food', subcategory: 'bike_repair',
+      expiresAt: DateTime(2027),
+    );
+    expect(bad.subcategory, '');
   });
 }

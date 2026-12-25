@@ -867,4 +867,279 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifListingExpiredBody(String listing) {
     return '“$listing” has expired and is now inactive. Tap to republish it.';
   }
+
+  @override
+  String get cat_home_repair => 'Home & repairs';
+
+  @override
+  String get cat_cleaning => 'Cleaning & housework';
+
+  @override
+  String get cat_food => 'Food';
+
+  @override
+  String get cat_care => 'Care & companionship';
+
+  @override
+  String get cat_education => 'Education & language';
+
+  @override
+  String get cat_tech => 'Technology';
+
+  @override
+  String get cat_transport => 'Transport & moving';
+
+  @override
+  String get cat_vehicle => 'Car & bicycle';
+
+  @override
+  String get cat_official => 'Official matters & interpreting';
+
+  @override
+  String get cat_crafts => 'Crafts & making';
+
+  @override
+  String get cat_social => 'Sport & socialising';
+
+  @override
+  String get cat_other => 'Other';
+
+  @override
+  String get skill_electrical => 'Electrical';
+
+  @override
+  String get skill_plumbing => 'Plumbing';
+
+  @override
+  String get skill_painting => 'Painting';
+
+  @override
+  String get skill_furniture_assembly => 'Furniture assembly';
+
+  @override
+  String get skill_carpentry => 'Carpentry';
+
+  @override
+  String get skill_locks => 'Locks & keys';
+
+  @override
+  String get skill_garden => 'Garden work';
+
+  @override
+  String get skill_small_repairs => 'Small repairs';
+
+  @override
+  String get skill_home_cleaning => 'Home cleaning';
+
+  @override
+  String get skill_ironing => 'Ironing';
+
+  @override
+  String get skill_windows => 'Window cleaning';
+
+  @override
+  String get skill_moving_help => 'Moving help';
+
+  @override
+  String get skill_organizing => 'Home organising';
+
+  @override
+  String get skill_laundry => 'Laundry';
+
+  @override
+  String get skill_home_cooking => 'Home cooking';
+
+  @override
+  String get skill_baking => 'Baking & pastries';
+
+  @override
+  String get skill_grocery_shopping => 'Grocery shopping';
+
+  @override
+  String get skill_meal_delivery => 'Meal delivery';
+
+  @override
+  String get skill_special_diet => 'Special-diet meals';
+
+  @override
+  String get skill_childcare => 'Childcare';
+
+  @override
+  String get skill_elderly_companion => 'Elderly companionship';
+
+  @override
+  String get skill_patient_visit => 'Patient visits';
+
+  @override
+  String get skill_pet_care => 'Pet care';
+
+  @override
+  String get skill_plant_watering => 'Plant watering';
+
+  @override
+  String get skill_house_sitting => 'House sitting';
+
+  @override
+  String get skill_math => 'Mathematics';
+
+  @override
+  String get skill_science => 'Science';
+
+  @override
+  String get skill_homework => 'Homework help';
+
+  @override
+  String get skill_exam_prep => 'Exam preparation';
+
+  @override
+  String get skill_english => 'English';
+
+  @override
+  String get skill_turkish => 'Turkish';
+
+  @override
+  String get skill_dutch => 'Dutch';
+
+  @override
+  String get skill_german => 'German';
+
+  @override
+  String get skill_conversation_practice => 'Conversation practice';
+
+  @override
+  String get skill_music => 'Music instrument';
+
+  @override
+  String get skill_phone_computer_help => 'Phone / computer help';
+
+  @override
+  String get skill_internet_setup => 'Internet setup';
+
+  @override
+  String get skill_software => 'Software';
+
+  @override
+  String get skill_website => 'Website';
+
+  @override
+  String get skill_photo_video => 'Photo / video';
+
+  @override
+  String get skill_cv_documents => 'CV & documents';
+
+  @override
+  String get skill_car_transport => 'Transport by car';
+
+  @override
+  String get skill_airport_ride => 'Airport ride';
+
+  @override
+  String get skill_heavy_lifting => 'Heavy lifting help';
+
+  @override
+  String get skill_moving_transport => 'Moving transport';
+
+  @override
+  String get skill_bike_delivery => 'Bike delivery';
+
+  @override
+  String get skill_bike_repair => 'Bicycle repair';
+
+  @override
+  String get skill_tire_change => 'Tire change';
+
+  @override
+  String get skill_jump_start => 'Jump start';
+
+  @override
+  String get skill_car_maintenance => 'Minor car maintenance';
+
+  @override
+  String get skill_form_filling => 'Form filling';
+
+  @override
+  String get skill_letter_reading => 'Reading letters';
+
+  @override
+  String get skill_interpreting => 'Interpreting';
+
+  @override
+  String get skill_appointment_companion => 'Appointment companion';
+
+  @override
+  String get skill_application_help => 'Application help';
+
+  @override
+  String get skill_sewing => 'Sewing';
+
+  @override
+  String get skill_clothing_repair => 'Clothing repair';
+
+  @override
+  String get skill_knitting => 'Knitting';
+
+  @override
+  String get skill_woodwork => 'Woodwork';
+
+  @override
+  String get skill_handmade_gifts => 'Handmade gifts';
+
+  @override
+  String get skill_walking_buddy => 'Walking buddy';
+
+  @override
+  String get skill_running => 'Running';
+
+  @override
+  String get skill_cycling_tour => 'Cycling tour';
+
+  @override
+  String get skill_yoga => 'Yoga';
+
+  @override
+  String get skill_board_games => 'Board / card games';
+
+  @override
+  String get skill_chat_companion => 'Chat companion';
+
+  @override
+  String get bioLabel => 'About me';
+
+  @override
+  String get bioHint => 'A sentence or two about yourself (optional)';
+
+  @override
+  String get languagesLabel => 'Languages I speak';
+
+  @override
+  String memberSince(String date) {
+    return 'Member since $date';
+  }
+
+  @override
+  String get reviewsLabel => 'Reviews';
+
+  @override
+  String get noReviewsYet => 'No reviews yet';
+
+  @override
+  String get activeListingsLabel => 'Active listings';
+
+  @override
+  String get completedHelpsLabel => 'Completed helps';
+
+  @override
+  String get subCategoryLabel => 'More specific (optional)';
+
+  @override
+  String get skillsHint => 'Pick up to 12. Shown on your public profile.';
+
+  @override
+  String get ratingCommentHint => 'Add a short comment (optional)';
+
+  @override
+  String get viewProfile => 'View profile';
+
+  @override
+  String get noActiveListings => 'No active listings';
 }

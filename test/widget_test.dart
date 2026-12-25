@@ -55,7 +55,7 @@ void main() {
       );
       final parsed = UserModel.fromJson(u.toJson(), uid: 'u1');
       expect(parsed.name, 'Ali');
-      expect(parsed.skills, ['repair']); // legacy skill name normalized to code
+      expect(parsed.skills, ['home_repair']); // legacy skill normalized to new category
       final updated = parsed.copyWith(rating: 4.5);
       expect(updated.rating, 4.5);
     });

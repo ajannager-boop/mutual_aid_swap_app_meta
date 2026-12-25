@@ -38,7 +38,9 @@ class DemoStore {
   String profileCity = 'Eindhoven';
   double? profileLatitude = 51.4416;
   double? profileLongitude = 5.4697;
-  List<String> profileSkills = ['repair', 'lessons'];
+  List<String> profileSkills = ['bike_repair', 'math', 'home_cooking'];
+  String profileBio = '';
+  List<String> profileLanguages = ['tr', 'en'];
 
   final List<RequestModel> requests = [];
   final List<ApplicationModel> applications = [];
@@ -88,8 +90,12 @@ class DemoStore {
           profileLongitude = legacyPlace.longitude;
         }
         profileSkills = (map['skills'] as List<dynamic>? ?? const [])
-            .map((e) => categoryCode(e.toString()))
+            .map((e) => skillCode(e.toString()))
             .toSet()
+            .toList();
+        profileBio = (map['bio'] ?? '').toString();
+        profileLanguages = (map['languages'] as List<dynamic>? ?? const [])
+            .map((e) => e.toString())
             .toList();
       } catch (_) {}
     }
@@ -327,6 +333,8 @@ class DemoStore {
         'latitude': profileLatitude,
         'longitude': profileLongitude,
         'skills': profileSkills,
+        'bio': profileBio,
+        'languages': profileLanguages,
       }));
 
   // ---- Flags ----
@@ -363,6 +371,8 @@ class DemoStore {
       name: profileName,
       email: profileEmail,
       skills: List<String>.from(profileSkills),
+      bio: profileBio,
+      languages: List<String>.from(profileLanguages),
       locationLabel: profileLocation,
       countryCode: profileCountryCode,
       city: profileCity,
@@ -387,6 +397,8 @@ class DemoStore {
     double? latitude,
     double? longitude,
     required List<String> skills,
+    String bio = '',
+    List<String> languages = const [],
   }) {
     profileName = name;
     profileEmail = email;
@@ -395,7 +407,9 @@ class DemoStore {
     profileCity = city;
     profileLatitude = approximateCoordinateOrNull(latitude);
     profileLongitude = approximateCoordinateOrNull(longitude);
-    profileSkills = skills.map(categoryCode).toSet().toList();
+    profileSkills = skills.map(skillCode).toSet().toList();
+    profileBio = bio;
+    profileLanguages = List<String>.from(languages);
     _persistProfile();
     _notify();
   }
@@ -410,6 +424,7 @@ class DemoStore {
     required String title,
     required String description,
     required String offerCategory,
+    String subcategory = '',
     String kind = 'request',
     required int validDays,
     String locationLabel = '',
@@ -429,6 +444,7 @@ class DemoStore {
       title: title,
       description: description,
       offerCategory: offerCategory,
+      subcategory: subcategory,
       kind: kind,
       locationLabel: locationLabel,
       countryCode: countryCode,
@@ -479,6 +495,7 @@ class DemoStore {
       required String title,
       required String description,
       required String category,
+      String subcategory = '',
       required String kind,
       required Place place,
       String reward = '',
@@ -493,6 +510,7 @@ class DemoStore {
         title: title,
         description: description,
         offerCategory: category,
+        subcategory: subcategory,
         kind: kind,
         locationLabel: place.city,
         countryCode: place.countryCode,
@@ -518,7 +536,8 @@ class DemoStore {
         title: 'Help carrying a sofa upstairs',
         description:
             'Moving a two-seat sofa to the second floor on Saturday morning. Coffee and lunch are on me.',
-        category: 'other',
+        category: 'transport',
+        subcategory: 'heavy_lifting',
         kind: 'request',
         place: eindhoven,
         reward: 'Lunch + homemade cake',
@@ -531,7 +550,8 @@ class DemoStore {
         title: 'Bisiklet tamiri yapabilirim',
         description:
             'Lastik, fren ve vites ayarı yapıyorum. Parçayı sen getir, işçilik benden. Hafta sonları müsaitim.',
-        category: 'repair',
+        category: 'vehicle',
+        subcategory: 'bike_repair',
         kind: 'offer',
         place: eindhoven,
         reward: 'Bir kahve yeterli',
@@ -544,7 +564,8 @@ class DemoStore {
         title: 'Boodschappen voor mijn moeder',
         description:
             'Mijn moeder (78) heeft hulp nodig met de wekelijkse boodschappen op donderdagmiddag.',
-        category: 'shopping',
+        category: 'food',
+        subcategory: 'grocery_shopping',
         kind: 'request',
         place: eindhoven,
         reward: 'Reiskosten worden vergoed',
@@ -558,6 +579,7 @@ class DemoStore {
         description:
             'Her cuma fazla pişiriyorum; bir porsiyon sıcak yemek isteyen komşulara ücretsiz verebilirim.',
         category: 'food',
+        subcategory: 'home_cooking',
         kind: 'offer',
         place: eindhoven,
         hoursAgo: 12,
@@ -569,7 +591,8 @@ class DemoStore {
         title: 'Dutch conversation practice',
         description:
             'I am learning Dutch (A2) and looking for a conversation partner for one hour a week. I can teach German in return.',
-        category: 'lessons',
+        category: 'education',
+        subcategory: 'conversation_practice',
         kind: 'request',
         place: amsterdam,
         reward: 'German lessons in return',
@@ -582,7 +605,8 @@ class DemoStore {
         title: 'Çocuklara matematik dersi',
         description:
             'İlkokul ve ortaokul öğrencilerine hafta içi akşamları matematik ve Türkçe desteği verebilirim.',
-        category: 'lessons',
+        category: 'education',
+        subcategory: 'math',
         kind: 'offer',
         place: utrecht,
         hoursAgo: 26,
@@ -595,6 +619,7 @@ class DemoStore {
         description:
             'Akşam yemeği için sıcak çorba yapabilecek biri arıyorum. Hastayım, dışarı çıkamıyorum.',
         category: 'food',
+        subcategory: 'home_cooking',
         kind: 'request',
         place: istanbul,
         reward: 'Karşılığında ev yapımı kurabiye',
@@ -607,7 +632,8 @@ class DemoStore {
         title: 'Hilfe beim Streichen angeboten',
         description:
             'Ich streiche gerne und habe am Wochenende Zeit für ein Zimmer. Farbe und Material bitte bereitstellen.',
-        category: 'handcraft',
+        category: 'home_repair',
+        subcategory: 'painting',
         kind: 'offer',
         place: berlin,
         reward: 'Ein gemeinsames Abendessen',

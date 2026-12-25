@@ -5,6 +5,7 @@ import '../../core/demo/demo_store.dart';
 import '../../core/models/request_model.dart';
 import '../../core/places.dart';
 import '../../core/providers.dart';
+import '../../core/taxonomy.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/category_style.dart';
@@ -22,6 +23,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
   late final TextEditingController _desc;
   late final TextEditingController _reward;
   late String _category;
+  String _subcategory = '';
   late String _kind;
   late Place _place;
   late int _validDays;
@@ -35,6 +37,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
     _desc = TextEditingController(text: e?.description ?? '');
     _reward = TextEditingController(text: e?.rewardNote ?? '');
     _category = e?.offerCategory ?? kCategories.first;
+    _subcategory = e?.subcategory ?? '';
     _kind = e?.kind ?? 'request';
     _place = e != null
         ? placeFromStored(
@@ -99,6 +102,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           title: _title.text.trim(),
           description: _desc.text.trim(),
           offerCategory: _category,
+          subcategory: _subcategory,
           kind: _kind,
           locationLabel: _place.city,
           countryCode: _place.countryCode,
@@ -115,6 +119,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           title: _title.text.trim(),
           description: _desc.text.trim(),
           offerCategory: _category,
+          subcategory: _subcategory,
           kind: _kind,
           validDays: _validDays,
           locationLabel: _place.city,
@@ -298,10 +303,42 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                     ),
                     backgroundColor: const Color(0xFFF2F6F7),
                     side: BorderSide(color: selected ? AppColors.primary : Colors.transparent),
-                    onSelected: (_) => setState(() => _category = c),
+                    onSelected: (_) => setState(() {
+                      _category = c;
+                      _subcategory = '';
+                    }),
                   );
                 }).toList(),
               ),
+              if ((kSubSkills[_category] ?? const []).isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(
+                  AppLocalizations.of(context)!.subCategoryLabel,
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textMuted),
+                ),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: kSubSkills[_category]!.map((s) {
+                    final selected = _subcategory == s;
+                    return ChoiceChip(
+                      label: Text(localizedSkill(context, s)),
+                      selected: selected,
+                      selectedColor: AppColors.primary,
+                      labelStyle: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: selected ? Colors.white : AppColors.textDark,
+                      ),
+                      backgroundColor: const Color(0xFFF2F6F7),
+                      side: BorderSide(color: selected ? AppColors.primary : Colors.transparent),
+                      onSelected: (v) =>
+                          setState(() => _subcategory = v ? s : ''),
+                    );
+                  }).toList(),
+                ),
+              ],
               const SizedBox(height: 12),
               PlacePicker(
                 initialPlace: _place,

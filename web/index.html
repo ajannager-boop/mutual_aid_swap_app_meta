@@ -24,6 +24,11 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <script>
+    // Capture the translation-diagnostic flag before the Flutter
+    // router rewrites the URL and strips query/fragment.
+    window.__tdiag = location.href.includes('tdiag');
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

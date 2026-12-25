@@ -872,4 +872,280 @@ class AppLocalizationsNl extends AppLocalizations {
   String notifListingExpiredBody(String listing) {
     return '“$listing” is verlopen en staat nu inactief. Tik om opnieuw te plaatsen.';
   }
+
+  @override
+  String get cat_home_repair => 'Huis & reparaties';
+
+  @override
+  String get cat_cleaning => 'Schoonmaak & huishouden';
+
+  @override
+  String get cat_food => 'Eten';
+
+  @override
+  String get cat_care => 'Zorg & gezelschap';
+
+  @override
+  String get cat_education => 'Onderwijs & taal';
+
+  @override
+  String get cat_tech => 'Technologie';
+
+  @override
+  String get cat_transport => 'Vervoer & verhuizen';
+
+  @override
+  String get cat_vehicle => 'Auto & fiets';
+
+  @override
+  String get cat_official => 'Officiële zaken & tolken';
+
+  @override
+  String get cat_crafts => 'Handwerk & maken';
+
+  @override
+  String get cat_social => 'Sport & gezelligheid';
+
+  @override
+  String get cat_other => 'Overig';
+
+  @override
+  String get skill_electrical => 'Elektriciteit';
+
+  @override
+  String get skill_plumbing => 'Loodgieterswerk';
+
+  @override
+  String get skill_painting => 'Schilderen';
+
+  @override
+  String get skill_furniture_assembly => 'Meubels monteren';
+
+  @override
+  String get skill_carpentry => 'Timmerwerk';
+
+  @override
+  String get skill_locks => 'Sloten & sleutels';
+
+  @override
+  String get skill_garden => 'Tuinwerk';
+
+  @override
+  String get skill_small_repairs => 'Kleine reparaties';
+
+  @override
+  String get skill_home_cleaning => 'Huisschoonmaak';
+
+  @override
+  String get skill_ironing => 'Strijken';
+
+  @override
+  String get skill_windows => 'Ramen wassen';
+
+  @override
+  String get skill_moving_help => 'Verhuishulp';
+
+  @override
+  String get skill_organizing => 'Huis organiseren';
+
+  @override
+  String get skill_laundry => 'Was';
+
+  @override
+  String get skill_home_cooking => 'Thuiskoken';
+
+  @override
+  String get skill_baking => 'Bakken & gebak';
+
+  @override
+  String get skill_grocery_shopping => 'Boodschappen doen';
+
+  @override
+  String get skill_meal_delivery => 'Maaltijd bezorgen';
+
+  @override
+  String get skill_special_diet => 'Dieetmaaltijden';
+
+  @override
+  String get skill_childcare => 'Kinderopvang';
+
+  @override
+  String get skill_elderly_companion => 'Gezelschap voor ouderen';
+
+  @override
+  String get skill_patient_visit => 'Ziekenbezoek';
+
+  @override
+  String get skill_pet_care => 'Huisdierverzorging';
+
+  @override
+  String get skill_plant_watering => 'Planten water geven';
+
+  @override
+  String get skill_house_sitting => 'Huisoppas';
+
+  @override
+  String get skill_math => 'Wiskunde';
+
+  @override
+  String get skill_science => 'Natuurwetenschappen';
+
+  @override
+  String get skill_homework => 'Huiswerkbegeleiding';
+
+  @override
+  String get skill_exam_prep => 'Examenvoorbereiding';
+
+  @override
+  String get skill_english => 'Engels';
+
+  @override
+  String get skill_turkish => 'Turks';
+
+  @override
+  String get skill_dutch => 'Nederlands';
+
+  @override
+  String get skill_german => 'Duits';
+
+  @override
+  String get skill_conversation_practice => 'Gespreksoefening';
+
+  @override
+  String get skill_music => 'Muziekinstrument';
+
+  @override
+  String get skill_phone_computer_help => 'Telefoon- / computerhulp';
+
+  @override
+  String get skill_internet_setup => 'Internet installeren';
+
+  @override
+  String get skill_software => 'Software';
+
+  @override
+  String get skill_website => 'Website';
+
+  @override
+  String get skill_photo_video => 'Foto / video';
+
+  @override
+  String get skill_cv_documents => 'CV & documenten';
+
+  @override
+  String get skill_car_transport => 'Vervoer met auto';
+
+  @override
+  String get skill_airport_ride => 'Luchthavenrit';
+
+  @override
+  String get skill_heavy_lifting => 'Tilwerk hulp';
+
+  @override
+  String get skill_moving_transport => 'Verhuisvervoer';
+
+  @override
+  String get skill_bike_delivery => 'Fietsbezorging';
+
+  @override
+  String get skill_bike_repair => 'Fietsreparatie';
+
+  @override
+  String get skill_tire_change => 'Band wisselen';
+
+  @override
+  String get skill_jump_start => 'Startkabels';
+
+  @override
+  String get skill_car_maintenance => 'Klein auto-onderhoud';
+
+  @override
+  String get skill_form_filling => 'Formulieren invullen';
+
+  @override
+  String get skill_letter_reading => 'Brieven lezen/uitleggen';
+
+  @override
+  String get skill_interpreting => 'Tolken';
+
+  @override
+  String get skill_appointment_companion => 'Begeleiding naar afspraak';
+
+  @override
+  String get skill_application_help => 'Aanvraag hulp';
+
+  @override
+  String get skill_sewing => 'Naaien';
+
+  @override
+  String get skill_clothing_repair => 'Kleding repareren';
+
+  @override
+  String get skill_knitting => 'Breien';
+
+  @override
+  String get skill_woodwork => 'Houtwerk';
+
+  @override
+  String get skill_handmade_gifts => 'Handgemaakte cadeaus';
+
+  @override
+  String get skill_walking_buddy => 'Wandelmaatje';
+
+  @override
+  String get skill_running => 'Hardlopen';
+
+  @override
+  String get skill_cycling_tour => 'Fietstocht';
+
+  @override
+  String get skill_yoga => 'Yoga';
+
+  @override
+  String get skill_board_games => 'Bord- / kaartspellen';
+
+  @override
+  String get skill_chat_companion => 'Praatmaatje';
+
+  @override
+  String get bioLabel => 'Over mij';
+
+  @override
+  String get bioHint => 'Een zin of twee over jezelf (optioneel)';
+
+  @override
+  String get languagesLabel => 'Talen die ik spreek';
+
+  @override
+  String memberSince(String date) {
+    return 'Lid sinds $date';
+  }
+
+  @override
+  String get reviewsLabel => 'Beoordelingen';
+
+  @override
+  String get noReviewsYet => 'Nog geen beoordelingen';
+
+  @override
+  String get activeListingsLabel => 'Actieve advertenties';
+
+  @override
+  String get completedHelpsLabel => 'Voltooide hulp';
+
+  @override
+  String get subCategoryLabel => 'Specifieker (optioneel)';
+
+  @override
+  String get skillsHint =>
+      'Kies er maximaal 12. Zichtbaar op je openbare profiel.';
+
+  @override
+  String get ratingCommentHint => 'Voeg een korte opmerking toe (optioneel)';
+
+  @override
+  String get viewProfile => 'Profiel bekijken';
+
+  @override
+  String get noActiveListings => 'Geen actieve advertenties';
 }
