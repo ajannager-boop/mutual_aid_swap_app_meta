@@ -21,8 +21,19 @@ service cloud.firestore {
     match /users/{userId} {
       allow get: if isSignedIn();
       allow list: if isOwner(userId);
-      allow create, update: if isOwner(userId)
-        && !('email' in request.resource.data);
+      allow create: if isOwner(userId)
+        && !('email' in request.resource.data)
+        && request.resource.data.get('rating', 0) == 0
+        && request.resource.data.get('helpGiven', 0) == 0
+        && request.resource.data.get('helpReceived', 0) == 0;
+      allow update: if isOwner(userId)
+        && !('email' in request.resource.data)
+        && request.resource.data.get('rating', 0)
+             == resource.data.get('rating', 0)
+        && request.resource.data.get('helpGiven', 0)
+             == resource.data.get('helpGiven', 0)
+        && request.resource.data.get('helpReceived', 0)
+             == resource.data.get('helpReceived', 0);
       allow delete: if isOwner(userId);
 
       match /private/{docId} {
@@ -49,7 +60,8 @@ service cloud.firestore {
         && request.resource.data.title.size() > 0
         && request.resource.data.title.size() <= 120
         && request.resource.data.description is string
-        && request.resource.data.description.size() <= 2000;
+        && request.resource.data.description.size() <= 2000
+        && request.resource.data.participants == [request.auth.uid];
       // Owner edits their listing; an accepted applicant may only be
       // added to participants (done by the owner's client on accept)
       // and status may move to completed by a participant.
@@ -79,17 +91,30 @@ service cloud.firestore {
           || resource.data.applicantId == request.auth.uid
         );
       }
+      function referencedListing() {
+        return get(/databases/$(database)/documents/requests/$(request.resource.data.requestId)).data;
+      }
       allow read: if isParty();
       allow create: if isSignedIn()
+        && applicationId == request.resource.data.requestId + '_' + request.auth.uid
         && request.resource.data.applicantId == request.auth.uid
         && request.resource.data.ownerId != request.auth.uid
-        && request.resource.data.status == 'pending';
+        && request.resource.data.status == 'pending'
+        && referencedListing().ownerId == request.resource.data.ownerId
+        && referencedListing().status == 'open';
+      // Only the listing owner can accept/reject a pending application;
+      // either party can complete an active connection. This prevents an
+      // applicant from self-accepting through a direct API call.
       allow update: if isParty()
-        && request.resource.data.ownerId == resource.data.ownerId
-        && request.resource.data.applicantId == resource.data.applicantId
-        && request.resource.data.requestId == resource.data.requestId
-        && request.resource.data.status
-             in ['pending', 'active', 'rejected', 'completed'];
+        && request.resource.data.diff(resource.data)
+             .affectedKeys().hasOnly(['status'])
+        && (
+          (resource.data.ownerId == request.auth.uid
+            && resource.data.status == 'pending'
+            && request.resource.data.status in ['active', 'rejected'])
+          || (resource.data.status == 'active'
+            && request.resource.data.status == 'completed')
+        );
       allow delete: if isParty();
     }
 
@@ -99,10 +124,12 @@ service cloud.firestore {
         return get(/databases/$(database)/documents/applications/$(applicationId)).data;
       }
       function isChatParty() {
-        return isSignedIn() && (
-          parentApplication().ownerId == request.auth.uid
-          || parentApplication().applicantId == request.auth.uid
-        );
+        return isSignedIn()
+          && parentApplication().status in ['active', 'completed']
+          && (
+            parentApplication().ownerId == request.auth.uid
+            || parentApplication().applicantId == request.auth.uid
+          );
       }
       allow read: if isChatParty();
       allow create: if isChatParty()

@@ -60,14 +60,11 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
     required String ownerId,
     required String applicantId,
   }) async {
-    final existing = await _db
-        .collection('applications')
-        .where('requestId', isEqualTo: requestId)
-        .where('applicantId', isEqualTo: applicantId)
-        .limit(1)
-        .get();
-    if (existing.docs.isNotEmpty) return;
-    final doc = _db.collection('applications').doc();
+    // Deterministic id (also enforced by Firestore rules) prevents
+    // duplicate applications for the same listing + applicant.
+    final doc = _db.collection('applications').doc('${requestId}_$applicantId');
+    final existing = await doc.get();
+    if (existing.exists) return;
     final application = ApplicationModel(
       id: doc.id,
       requestId: requestId,
@@ -82,8 +79,8 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
     final ref = _db.collection('applications').doc(applicationId);
     await ref.update({'status': status});
     if (status == 'active') {
-      // Grant the accepted applicant chat access: Firestore rules gate
-      // messages on the listing's participants array.
+      // Keep the accepted applicant in participants so they may mark
+      // the listing completed; chat itself is gated by the application.
       final snap = await ref.get();
       final data = snap.data();
       if (data != null) {

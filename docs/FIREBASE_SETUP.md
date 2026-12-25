@@ -52,8 +52,19 @@ kurallar (`firestore.rules`), indeksler (`firestore.indexes.json`),
 - Firestore kuralları ve 3 bileşik indeks deploy edildi; indeksler CLI ile doğrulandı
 - PWA Firebase Hosting'e deploy edildi: https://paylas-yardimlasma.web.app
   (canlı sayfa HTTP 200 döndü; Flutter canvas olduğu için metin çıkarımı yok)
-- Kalan doğrulama: iki gerçek hesapla kayıt → ilan → başvuru → kabul →
-  sohbet → tamamla/puanla ve kuralların üçüncü/ilgizsiz kullanıcıyı engellediği testi
+- Canlı E2E doğrulama tamamlandı (2026-12-25): 3 geçici gerçek hesapla
+  kayıt/giriş, profil gizliliği, ilan, başvuru, kabul öncesi sohbet engeli,
+  başvuranın kendini kabul edememesi, kabul sonrası iki yönlü sohbet,
+  üçüncü kullanıcının başvuru/sohbet/puan erişiminin engellenmesi,
+  tamamlama ve çift yönlü tek seferlik puan test edildi. 44 kontrolün
+  tamamı beklenen sonucu verdi (yinelenen başvuru 409 ile engellendi).
+  Test ilan/bağlantı/profil/hesapları silindi; kurallar gereği silinemeyen
+  2 test mesajı bağlantısız, 2 test puanı silinmiş test kullanıcılarına ait
+  ve uygulama arayüzünde görünmüyor.
+- E2E öncesi kurallar sertleştirildi: yalnızca ilan sahibi kabul/red,
+  sohbet yalnızca kabul sonrası, başvuru gerçek/açık ilana ve yinelenemez
+  deterministik kimliğe bağlı, profil puanı/sayaçları kullanıcı tarafından
+  değiştirilemez
 - Kalan sertleştirme: API key kısıtlamaları ve kapalı test öncesi App Check
 
 ## Sonra Muse'un yapacakları (PC üzerinden)
