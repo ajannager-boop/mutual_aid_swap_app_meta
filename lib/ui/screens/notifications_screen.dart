@@ -4,6 +4,7 @@ import '../../core/demo/demo_store.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
+import 'my_requests_screen.dart';
 
 class NotificationsScreen extends ConsumerStatefulWidget {
   final ValueChanged<String>? onOpenListing;
@@ -65,6 +66,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           body: l10n.notifHelpCompletedBody(actor, n.listingTitle, n.stars),
           icon: Icons.celebration_rounded,
         ),
+      NotificationType.listingExpired => (
+          title: l10n.notifListingExpiredTitle,
+          body: l10n.notifListingExpiredBody(n.listingTitle),
+          icon: Icons.schedule_rounded,
+        ),
       _ => (
           title: n.title,
           body: n.body,
@@ -74,6 +80,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   }
 
   void _open(AppNotification n) {
+    if (n.type == NotificationType.listingExpired) {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const MyRequestsScreen()),
+      );
+      return;
+    }
     // Connection events land on the Connections tab; a fresh interest
     // opens the listing so the owner can review applicants from there.
     if (n.type == NotificationType.applicationAccepted ||

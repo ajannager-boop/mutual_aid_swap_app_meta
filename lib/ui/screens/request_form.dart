@@ -51,7 +51,13 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
             longitude: DemoStore.instance.profileLongitude,
             label: DemoStore.instance.profileLocation,
           );
-    _validDays = 7;
+    _validDays = defaultValidDaysFor(_kind);
+    if (e != null) {
+      final remaining = e.expiresAt.difference(DateTime.now()).inDays + 1;
+      final options = validDayOptionsFor(_kind);
+      _validDays = options.firstWhere((d) => d >= remaining,
+          orElse: () => options.last);
+    }
   }
 
   @override
@@ -191,7 +197,13 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                     ])
                       Expanded(
                         child: GestureDetector(
-                          onTap: () => setState(() => _kind = option.$1),
+                          onTap: () => setState(() {
+                            _kind = option.$1;
+                            if (!validDayOptionsFor(_kind)
+                                .contains(_validDays)) {
+                              _validDays = defaultValidDaysFor(_kind);
+                            }
+                          }),
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 200),
                             padding: const EdgeInsets.symmetric(vertical: 11),
@@ -306,7 +318,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                     decoration: InputDecoration(
                         labelText:
                             AppLocalizations.of(context)!.durationLabel),
-                    items: kValidDayOptions
+                    items: validDayOptionsFor(_kind)
                         .map((d) => DropdownMenuItem(
                             value: d,
                             child: Text(AppLocalizations.of(context)!

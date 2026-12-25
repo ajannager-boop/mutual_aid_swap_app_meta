@@ -1562,6 +1562,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For security, sign out and sign in again, then delete your account right away.'**
   String get deleteNeedsRelogin;
+
+  /// No description provided for @listingsWithinKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} listings within {km} km'**
+  String listingsWithinKm(int count, int km);
+
+  /// No description provided for @republish.
+  ///
+  /// In en, this message translates to:
+  /// **'Republish'**
+  String get republish;
+
+  /// No description provided for @incomingInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming interests ({count})'**
+  String incomingInterests(int count);
+
+  /// No description provided for @myOffersTab.
+  ///
+  /// In en, this message translates to:
+  /// **'My offers'**
+  String get myOffersTab;
+
+  /// No description provided for @myRequestsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get myRequestsTab;
+
+  /// No description provided for @activeTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get activeTab;
+
+  /// No description provided for @viewListingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to view listing'**
+  String get viewListingHint;
+
+  /// No description provided for @notifListingExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing expired'**
+  String get notifListingExpiredTitle;
+
+  /// No description provided for @notifListingExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{listing}” has expired and is now inactive. Tap to republish it.'**
+  String notifListingExpiredBody(String listing);
 }
 
 class _AppLocalizationsDelegate

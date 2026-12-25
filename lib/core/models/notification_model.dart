@@ -94,4 +94,5 @@ abstract final class NotificationType {
   static const applicationRejected = 'application_rejected';
   static const messageReceived = 'message_received';
   static const helpCompleted = 'help_completed';
+  static const listingExpired = 'listing_expired';
 }

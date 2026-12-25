@@ -834,4 +834,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteNeedsRelogin =>
       'For security, sign out and sign in again, then delete your account right away.';
+
+  @override
+  String listingsWithinKm(int count, int km) {
+    return '$count listings within $km km';
+  }
+
+  @override
+  String get republish => 'Republish';
+
+  @override
+  String incomingInterests(int count) {
+    return 'Incoming interests ($count)';
+  }
+
+  @override
+  String get myOffersTab => 'My offers';
+
+  @override
+  String get myRequestsTab => 'My requests';
+
+  @override
+  String get activeTab => 'Active';
+
+  @override
+  String get viewListingHint => 'Tap to view listing';
+
+  @override
+  String get notifListingExpiredTitle => 'Listing expired';
+
+  @override
+  String notifListingExpiredBody(String listing) {
+    return '“$listing” has expired and is now inactive. Tap to republish it.';
+  }
 }

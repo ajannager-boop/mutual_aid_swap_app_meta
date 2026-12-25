@@ -10,6 +10,7 @@ import '../widgets/category_style.dart';
 import '../widgets/decorative_pattern.dart';
 import '../widgets/safety_menu.dart';
 import '../widgets/translatable_text.dart';
+import '../widgets/map_view.dart';
 import '../../core/providers.dart';
 
 class RequestDetailScreen extends StatelessWidget {
@@ -217,14 +218,29 @@ class RequestDetailScreen extends StatelessWidget {
                         _infoRow(Icons.category_rounded, l10n.category, localizedCategory(context, request.offerCategory), text, muted),
                         if (request.locationLabel.isNotEmpty) ...[
                           Divider(height: 26, color: AppColors.borderOf(context)),
-                          _infoRow(
-                            Icons.location_on_outlined,
-                            l10n.location,
-                            request.countryCode.isEmpty
-                                ? request.locationLabel
-                                : '${request.locationLabel}, ${request.countryCode}',
-                            text,
-                            muted,
+                          InkWell(
+                            onTap: () => _showApproximateMap(context),
+                            borderRadius: BorderRadius.circular(12),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 4),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: _infoRow(
+                                      Icons.location_on_outlined,
+                                      l10n.location,
+                                      request.countryCode.isEmpty
+                                          ? request.locationLabel
+                                          : '${request.locationLabel}, ${request.countryCode}',
+                                      text,
+                                      muted,
+                                    ),
+                                  ),
+                                  Icon(Icons.map_outlined,
+                                      size: 18, color: muted),
+                                ],
+                              ),
+                            ),
                           ),
                         ],
                         if (request.rewardNote.isNotEmpty) ...[
@@ -287,6 +303,45 @@ class RequestDetailScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  void _showApproximateMap(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${request.locationLabel} · ${l10n.mapApproximateArea}',
+                style:
+                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 4),
+              Text(l10n.locationPrivacyNote,
+                  style: TextStyle(
+                      fontSize: 12, color: AppColors.mutedOf(ctx))),
+              const SizedBox(height: 12),
+              SizedBox(
+                height: 380,
+                child: ListingMap(
+                  requests: [request],
+                  onTapRequest: (_) {},
+                  centerLat: request.latitude ?? 0,
+                  centerLng: request.longitude ?? 0,
+                  centerLabel: request.locationLabel,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

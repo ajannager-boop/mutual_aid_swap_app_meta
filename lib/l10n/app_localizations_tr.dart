@@ -832,4 +832,37 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get deleteNeedsRelogin =>
       'Güvenlik için çıkış yapıp tekrar giriş yap, ardından hesabını hemen sil.';
+
+  @override
+  String listingsWithinKm(int count, int km) {
+    return '$km km içinde $count ilan';
+  }
+
+  @override
+  String get republish => 'Tekrar yayınla';
+
+  @override
+  String incomingInterests(int count) {
+    return 'Gelen ilgiler ($count)';
+  }
+
+  @override
+  String get myOffersTab => 'Sunduklarım';
+
+  @override
+  String get myRequestsTab => 'Taleplerim';
+
+  @override
+  String get activeTab => 'Aktif';
+
+  @override
+  String get viewListingHint => 'İlanı görmek için dokun';
+
+  @override
+  String get notifListingExpiredTitle => 'İlanın süresi doldu';
+
+  @override
+  String notifListingExpiredBody(String listing) {
+    return '“$listing” süresi doldu ve pasife alındı. Tekrar yayınlamak için dokun.';
+  }
 }

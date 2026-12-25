@@ -9,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../widgets/translatable_text.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/safety_menu.dart';
+import 'request_detail_screen.dart';
 
 class ChatScreen extends ConsumerStatefulWidget {
   final RequestModel request;
@@ -164,11 +165,29 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final isCompleted = widget.application.status == 'completed';
     return Scaffold(
       appBar: AppBar(
-        title: Column(
+        title: GestureDetector(
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => RequestDetailScreen(request: widget.request),
+            ),
+          ),
+          child: Column(
           children: [
-            Text(
-              widget.request.title,
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: Text(
+                    widget.request.title,
+                    style: const TextStyle(
+                        fontSize: 15, fontWeight: FontWeight.w700),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                const Icon(Icons.open_in_new_rounded, size: 13),
+              ],
             ),
             Text(
               isCompleted ? AppLocalizations.of(context)!.completed : AppLocalizations.of(context)!.online,
@@ -178,6 +197,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               ),
             ),
           ],
+          ),
         ),
         actions: [
           if (!isCompleted)

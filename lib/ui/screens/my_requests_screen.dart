@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/models/application_model.dart';
 import '../../core/models/request_model.dart';
+import '../../core/constants.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -20,6 +21,8 @@ class MyRequestsScreen extends ConsumerStatefulWidget {
 class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
   final List<RequestModel> _all = [];
   final List<ApplicationModel> _apps = [];
+  String _kind = 'all'; // all | request | offer
+  String _bucket = 'active'; // active | expired | all
   late final StreamSubscription<List<RequestModel>> _reqSub;
   late final StreamSubscription<List<ApplicationModel>> _appSub;
 
@@ -83,6 +86,22 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
     await ref.read(requestRepositoryProvider).setStatus(r.id, 'closed');
   }
 
+  bool _isExpiredListing(RequestModel r) =>
+      r.status == 'expired' || (r.isOpen && r.isExpired);
+
+  /// Expired/closed listings are never deleted automatically; one tap
+  /// republishes with a fresh lifetime for its kind.
+  Future<void> _republish(RequestModel r) async {
+    final now = DateTime.now();
+    await ref.read(requestRepositoryProvider).updateRequest(r.copyWith(
+          status: 'open',
+          createdAt: now,
+          expiresAt: now.add(Duration(days: defaultValidDaysFor(r.kind))),
+        ));
+    if (!mounted) return;
+    setState(() => _bucket = 'active');
+  }
+
   Future<void> _accept(ApplicationModel a, bool accept) async {
     final l10n = AppLocalizations.of(context)!;
     await ref
@@ -142,14 +161,56 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final mine = _all.where((r) => r.ownerId == _uid).toList()
+    final mineAll = _all.where((r) => r.ownerId == _uid).toList()
       ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    final mine = mineAll.where((r) {
+      final kindOk = _kind == 'all' || r.kind == _kind;
+      final bucketOk = switch (_bucket) {
+        'active' => r.isOpen && !r.isExpired,
+        'expired' => _isExpiredListing(r) || r.status == 'closed',
+        _ => true,
+      };
+      return kindOk && bucketOk;
+    }).toList();
     final text = AppColors.textOf(context);
     final muted = AppColors.mutedOf(context);
     final surface = AppColors.surfaceOf(context);
     return Scaffold(
       appBar: AppBar(title: Text(AppLocalizations.of(context)!.myRequests)),
-      body: mine.isEmpty
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final o in [
+                  ('active', AppLocalizations.of(context)!.activeTab),
+                  ('expired', AppLocalizations.of(context)!.expired),
+                  ('all', AppLocalizations.of(context)!.categoryAll),
+                ])
+                  ChoiceChip(
+                    label: Text(o.$2),
+                    selected: _bucket == o.$1,
+                    onSelected: (_) => setState(() => _bucket = o.$1),
+                  ),
+                const SizedBox(width: 8),
+                for (final o in [
+                  ('all', AppLocalizations.of(context)!.categoryAll),
+                  ('request', AppLocalizations.of(context)!.myRequestsTab),
+                  ('offer', AppLocalizations.of(context)!.myOffersTab),
+                ])
+                  ChoiceChip(
+                    label: Text(o.$2),
+                    selected: _kind == o.$1,
+                    onSelected: (_) => setState(() => _kind = o.$1),
+                  ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: mine.isEmpty
           ? Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -177,7 +238,9 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                 final incoming = _apps
                     .where((a) => a.requestId == r.id && a.ownerId == _uid)
                     .toList();
-                final color = _statusColor(r.status);
+                final effectiveStatus =
+                    _isExpiredListing(r) ? 'expired' : r.status;
+                final color = _statusColor(effectiveStatus);
                 return Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.all(14),
@@ -215,7 +278,7 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
-                              _statusLabel(r.status),
+                              _statusLabel(effectiveStatus),
                               style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color),
                             ),
                           ),
@@ -231,7 +294,7 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                       if (incoming.isNotEmpty) ...[
                         const SizedBox(height: 10),
                         Text(
-                          'Gelen ilgiler (${incoming.length})',
+                          AppLocalizations.of(context)!.incomingInterests(incoming.length),
                           style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: text),
                         ),
                         ...incoming.map(
@@ -277,7 +340,16 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          if (r.status == 'open') ...[
+                          if (_isExpiredListing(r) ||
+                              r.status == 'closed')
+                            FilledButton.icon(
+                              onPressed: () => _republish(r),
+                              icon: const Icon(Icons.refresh_rounded,
+                                  size: 16),
+                              label: Text(
+                                  AppLocalizations.of(context)!.republish),
+                            ),
+                          if (r.status == 'open' && !r.isExpired) ...[
                             TextButton.icon(
                               onPressed: () => _close(r),
                               icon: const Icon(Icons.lock_outline_rounded, size: 16),
@@ -307,6 +379,9 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                 );
               },
             ),
+          ),
+        ],
+      ),
     );
   }
 }

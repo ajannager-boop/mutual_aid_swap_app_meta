@@ -51,6 +51,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   bool _verifyBannerDismissed = false;
   bool _verifyBusy = false;
   UserModel _profile = UserModel(uid: '', name: '');
+  final Set<String> _expiryNotified = {};
   int _unread = 0;
 
   String get _uid {
@@ -73,6 +74,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ..addAll(list);
         _loading = false;
       });
+      _notifyExpiredOwnListings(list);
     }, onError: (_) {
       if (mounted) setState(() => _loading = false);
     });
@@ -107,6 +109,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       });
     });
     _loadProfile();
+  }
+
+  /// No server scheduler on the free plan, so expiry notices are
+  /// generated client-side when the owner next opens the app. The
+  /// deterministic dedupe id makes repeats harmless (rules deny the
+  /// second write, which notify() swallows). Push delivery can hook
+  /// into the same event once a sender backend exists.
+  void _notifyExpiredOwnListings(List<RequestModel> list) {
+    for (final r in list) {
+      if (r.ownerId != _uid || !r.isOpen || !r.isExpired) continue;
+      final key = 'exp_${r.id}_${r.expiresAt.millisecondsSinceEpoch}';
+      if (!_expiryNotified.add(key)) continue;
+      ref.read(notificationRepositoryProvider).notify(
+            recipientId: _uid,
+            type: NotificationType.listingExpired,
+            actorId: _uid,
+            listingId: r.id,
+            listingTitle: r.title,
+            dedupeKey: key,
+          );
+    }
   }
 
   Future<void> _loadProfile() async {
@@ -492,7 +515,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ),
                       const SizedBox(width: 10),
-                      Container(
+                      GestureDetector(
+                        onTap: () => setState(() => _tab = 3),
+                        child: Container(
                         width: 46,
                         height: 46,
                         alignment: Alignment.center,
@@ -504,15 +529,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           _profile.name.isNotEmpty ? _profile.name.substring(0, 1) : 'P',
                           style: const TextStyle(color: AppColors.primary, fontSize: 18, fontWeight: FontWeight.w800),
                         ),
+                        ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 18),
                   Row(
                     children: [
-                      _statPill(Icons.volunteer_activism_rounded, AppLocalizations.of(context)!.openRequestsCount(_openRequests.length)),
+                      _statPill(
+                        Icons.volunteer_activism_rounded,
+                        _radiusKm == null
+                            ? AppLocalizations.of(context)!
+                                .openRequestsCount(_filteredRequests().length)
+                            : AppLocalizations.of(context)!
+                                .listingsWithinKm(
+                                    _filteredRequests().length, _radiusKm!),
+                      ),
                       const SizedBox(width: 10),
-                      _statPill(Icons.favorite_rounded, '${_myApplications.length} ${AppLocalizations.of(context)!.statInterests}'),
+                      GestureDetector(
+                        onTap: () => setState(() => _tab = 2),
+                        child: _statPill(Icons.favorite_rounded,
+                            '${_myApplications.length} ${AppLocalizations.of(context)!.statInterests}'),
+                      ),
                     ],
                   ),
                 ],

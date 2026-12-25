@@ -365,5 +365,14 @@
   "googleNotEnabled": "Google ile giriş henüz etkin değil. Şimdilik e-posta ile gir.",
   "accountExistsDifferent": "Bu e-posta ile farklı giriş yöntemiyle açılmış bir hesap var. Önce şifrenle giriş yap.",
   "deleteAccountFailed": "Hesap silinemedi. Lütfen tekrar dene.",
-  "deleteNeedsRelogin": "Güvenlik için çıkış yapıp tekrar giriş yap, ardından hesabını hemen sil."
+  "deleteNeedsRelogin": "Güvenlik için çıkış yapıp tekrar giriş yap, ardından hesabını hemen sil.",
+  "listingsWithinKm": "{km} km içinde {count} ilan",
+  "republish": "Tekrar yayınla",
+  "incomingInterests": "Gelen ilgiler ({count})",
+  "myOffersTab": "Sunduklarım",
+  "myRequestsTab": "Taleplerim",
+  "activeTab": "Aktif",
+  "viewListingHint": "İlanı görmek için dokun",
+  "notifListingExpiredTitle": "İlanın süresi doldu",
+  "notifListingExpiredBody": "“{listing}” süresi doldu ve pasife alındı. Tekrar yayınlamak için dokun."
 }

@@ -365,5 +365,14 @@
   "googleNotEnabled": "Google-Anmeldung ist noch nicht aktiviert. Bitte nutze vorerst E-Mail.",
   "accountExistsDifferent": "Es gibt bereits ein Konto mit dieser E-Mail über eine andere Anmeldemethode. Melde dich zuerst mit deinem Passwort an.",
   "deleteAccountFailed": "Konto konnte nicht gelöscht werden. Bitte versuche es erneut.",
-  "deleteNeedsRelogin": "Melde dich aus Sicherheitsgründen ab und wieder an und lösche dein Konto dann sofort."
+  "deleteNeedsRelogin": "Melde dich aus Sicherheitsgründen ab und wieder an und lösche dein Konto dann sofort.",
+  "listingsWithinKm": "{count} Anzeigen innerhalb von {km} km",
+  "republish": "Erneut veröffentlichen",
+  "incomingInterests": "Eingegangene Interessen ({count})",
+  "myOffersTab": "Meine Angebote",
+  "myRequestsTab": "Meine Gesuche",
+  "activeTab": "Aktiv",
+  "viewListingHint": "Tippen, um Anzeige zu sehen",
+  "notifListingExpiredTitle": "Anzeige abgelaufen",
+  "notifListingExpiredBody": "„{listing}“ ist abgelaufen und jetzt inaktiv. Tippen, um erneut zu veröffentlichen."
 }

@@ -433,5 +433,38 @@
   "googleNotEnabled": "Google sign-in is not enabled yet. Please use email for now.",
   "accountExistsDifferent": "An account with this email already exists with a different sign-in method. Sign in with your password first.",
   "deleteAccountFailed": "Account could not be deleted. Please try again.",
-  "deleteNeedsRelogin": "For security, sign out and sign in again, then delete your account right away."
+  "deleteNeedsRelogin": "For security, sign out and sign in again, then delete your account right away.",
+  "listingsWithinKm": "{count} listings within {km} km",
+  "@listingsWithinKm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "republish": "Republish",
+  "incomingInterests": "Incoming interests ({count})",
+  "@incomingInterests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "myOffersTab": "My offers",
+  "myRequestsTab": "My requests",
+  "activeTab": "Active",
+  "viewListingHint": "Tap to view listing",
+  "notifListingExpiredTitle": "Listing expired",
+  "notifListingExpiredBody": "“{listing}” has expired and is now inactive. Tap to republish it.",
+  "@notifListingExpiredBody": {
+    "placeholders": {
+      "listing": {
+        "type": "String"
+      }
+    }
+  }
 }

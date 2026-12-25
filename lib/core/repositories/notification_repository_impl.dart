@@ -52,7 +52,10 @@ class NotificationRepositoryImpl implements NotificationRepository {
     int stars = 0,
     String? dedupeKey,
   }) async {
-    if (recipientId.isEmpty || recipientId == actorId) return;
+    if (recipientId.isEmpty) return;
+    // Self-notifications are blocked except the system-style
+    // listing-expiry notice the owner generates for themselves.
+    if (recipientId == actorId && type != 'listing_expired') return;
     final data = <String, dynamic>{
       'type': type,
       'actorId': actorId,

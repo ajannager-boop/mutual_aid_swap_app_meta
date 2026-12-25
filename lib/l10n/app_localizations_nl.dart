@@ -839,4 +839,37 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get deleteNeedsRelogin =>
       'Log voor de veiligheid uit en opnieuw in, en verwijder daarna meteen je account.';
+
+  @override
+  String listingsWithinKm(int count, int km) {
+    return '$count advertenties binnen $km km';
+  }
+
+  @override
+  String get republish => 'Opnieuw plaatsen';
+
+  @override
+  String incomingInterests(int count) {
+    return 'Ontvangen interesses ($count)';
+  }
+
+  @override
+  String get myOffersTab => 'Mijn aanbod';
+
+  @override
+  String get myRequestsTab => 'Mijn aanvragen';
+
+  @override
+  String get activeTab => 'Actief';
+
+  @override
+  String get viewListingHint => 'Tik om advertentie te bekijken';
+
+  @override
+  String get notifListingExpiredTitle => 'Advertentie verlopen';
+
+  @override
+  String notifListingExpiredBody(String listing) {
+    return '“$listing” is verlopen en staat nu inactief. Tik om opnieuw te plaatsen.';
+  }
 }

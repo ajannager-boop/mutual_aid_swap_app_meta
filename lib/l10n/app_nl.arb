@@ -365,5 +365,14 @@
   "googleNotEnabled": "Inloggen met Google is nog niet ingeschakeld. Gebruik voorlopig e-mail.",
   "accountExistsDifferent": "Er bestaat al een account met dit e-mailadres via een andere inlogmethode. Log eerst in met je wachtwoord.",
   "deleteAccountFailed": "Account kon niet worden verwijderd. Probeer het opnieuw.",
-  "deleteNeedsRelogin": "Log voor de veiligheid uit en opnieuw in, en verwijder daarna meteen je account."
+  "deleteNeedsRelogin": "Log voor de veiligheid uit en opnieuw in, en verwijder daarna meteen je account.",
+  "listingsWithinKm": "{count} advertenties binnen {km} km",
+  "republish": "Opnieuw plaatsen",
+  "incomingInterests": "Ontvangen interesses ({count})",
+  "myOffersTab": "Mijn aanbod",
+  "myRequestsTab": "Mijn aanvragen",
+  "activeTab": "Actief",
+  "viewListingHint": "Tik om advertentie te bekijken",
+  "notifListingExpiredTitle": "Advertentie verlopen",
+  "notifListingExpiredBody": "“{listing}” is verlopen en staat nu inactief. Tik om opnieuw te plaatsen."
 }
