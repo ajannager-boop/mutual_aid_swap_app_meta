@@ -266,12 +266,39 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   Future<void> _interest(RequestModel request) async {
     final waitlist = request.isFull;
+    final l10n = AppLocalizations.of(context)!;
+    final introController = TextEditingController();
+    final send = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.introTitle),
+        content: TextField(
+          controller: introController,
+          maxLength: 280,
+          maxLines: 3,
+          decoration: InputDecoration(
+            hintText: l10n.introHint,
+            counterText: '',
+          ),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(l10n.commonCancel)),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(l10n.sendInterest)),
+        ],
+      ),
+    );
+    if (send != true || !mounted) return;
     try {
       await ref.read(applicationRepositoryProvider).apply(
             requestId: request.id,
             ownerId: request.ownerId,
             applicantId: _uid,
             waitlist: waitlist,
+            intro: introController.text,
           );
       await ref.read(notificationRepositoryProvider).notify(
             recipientId: request.ownerId,
@@ -1158,6 +1185,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         statusLabel = AppLocalizations.of(context)!.waitlisted;
         statusColor = const Color(0xFF6A1B9A);
         break;
+      case 'chatting':
+        statusLabel = AppLocalizations.of(context)!.statusChatting;
+        statusColor = const Color(0xFF00838F);
+        break;
+      case 'not_selected':
+        statusLabel = AppLocalizations.of(context)!.statusNotSelected;
+        statusColor = muted;
+        break;
       case 'removed':
         statusLabel = AppLocalizations.of(context)!.notifParticipantRemovedTitle;
         statusColor = const Color(0xFFC62828);
@@ -1241,19 +1276,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
           ),
           const SizedBox(width: 8),
-          if (app.status == 'active' || app.status == 'completed')
+          if (app.status == 'chatting' ||
+              app.status == 'active' ||
+              app.status == 'completed')
             FilledButton.tonal(
               onPressed: req == null
                   ? null
-                  : () => req.isGroup
+                  : () => (req.isGroup && app.status != 'chatting')
                       ? Navigator.of(context).push(MaterialPageRoute(
                           builder: (_) => GroupChatScreen(request: req)))
                       : _openChat(app),
-              child: Text(req?.isGroup == true
+              child: Text((req?.isGroup == true && app.status != 'chatting')
                   ? AppLocalizations.of(context)!.groupChat
                   : AppLocalizations.of(context)!.chat),
             )
-          else
+          else if (app.status == 'pending' || app.status == 'waitlisted')
             Chip(
               avatar: const Icon(Icons.hourglass_top_rounded, size: 15),
               label: Text(

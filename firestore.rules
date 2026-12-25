@@ -102,7 +102,8 @@ service cloud.firestore {
                     'application_rejected', 'message_received',
                     'help_completed', 'group_message',
                     'event_cancelled', 'participant_removed',
-                    'event_completed'])
+                    'event_completed', 'chat_started', 'not_selected',
+                    'spot_opened'])
               // Self-generated notices: own listing expiry and own
               // upcoming-event reminder (no server scheduler).
               || (userId == request.auth.uid
@@ -248,21 +249,32 @@ service cloud.firestore {
         && request.resource.data.applicantId == request.auth.uid
         && request.resource.data.ownerId != request.auth.uid
         && request.resource.data.status in ['pending', 'waitlisted']
+        && request.resource.data.get('intro', '') is string
+        && request.resource.data.get('intro', '').size() <= 280
         && referencedListing().ownerId == request.resource.data.ownerId
         && referencedListing().status == 'open';
       // Only the listing owner can accept/reject a pending application;
       // either party can complete an active connection. This prevents an
       // applicant from self-accepting through a direct API call.
       allow update: if isParty() && (
-          // Status transitions: owner accepts/rejects pending or
-          // waitlisted, owner removes an active participant, either
-          // party completes an active connection.
+          // Selection flow: owner chats with several interested
+          // people first (pending/waitlisted -> chatting), then
+          // selects up to capacity ( -> active). When spots fill,
+          // the rest move to the waitlist; when the listing closes,
+          // they become not_selected. Either party completes active.
           (request.resource.data.diff(resource.data)
                .affectedKeys().hasOnly(['status'])
             && (
               (resource.data.ownerId == request.auth.uid
                 && resource.data.status in ['pending', 'waitlisted']
-                && request.resource.data.status in ['active', 'rejected'])
+                && request.resource.data.status
+                     in ['chatting', 'active', 'rejected', 'waitlisted',
+                         'not_selected'])
+              || (resource.data.ownerId == request.auth.uid
+                && resource.data.status == 'chatting'
+                && request.resource.data.status
+                     in ['active', 'rejected', 'waitlisted',
+                         'not_selected'])
               || (resource.data.ownerId == request.auth.uid
                 && resource.data.status == 'active'
                 && request.resource.data.status == 'removed')
@@ -286,7 +298,8 @@ service cloud.firestore {
       }
       function isChatParty() {
         return isSignedIn()
-          && parentApplication().status in ['active', 'completed']
+          && parentApplication().status
+               in ['chatting', 'active', 'completed']
           && (
             parentApplication().ownerId == request.auth.uid
             || parentApplication().applicantId == request.auth.uid

@@ -10,6 +10,7 @@ abstract class ApplicationRepository {
     required String ownerId,
     required String applicantId,
     bool waitlist = false,
+    String intro = '',
   });
   Future<void> setStatus(String applicationId, String status);
   Future<void> setRsvp(String applicationId, String rsvp);

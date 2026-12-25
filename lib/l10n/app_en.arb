@@ -727,5 +727,49 @@
     }
   },
   "tapStarsHint": "Tap the stars for each person, then submit.",
-  "viewListing": "View listing"
+  "viewListing": "View listing",
+  "introTitle": "Introduce yourself",
+  "introHint": "Optional: when are you available, what can you bring?",
+  "sendInterest": "Send interest",
+  "startChat": "Start chat",
+  "selectPerson": "Select",
+  "selectedSnack": "Selected. Others were moved to the waitlist.",
+  "statusChatting": "Chatting",
+  "statusNotSelected": "Not selected",
+  "capacityNeedLabel": "How many people do you need?",
+  "capacityOfferLabel": "How many people can join / can you help?",
+  "capacityHint": "When the spots fill, new interest goes to the waitlist. You can chat with several people first, then select.",
+  "fullBadge": "Full",
+  "chatLimitReached": "You already have 5 open chats for this listing. Select or close one first.",
+  "chatClosedNote": "This conversation is closed.",
+  "whoCameTitle": "Who actually came?",
+  "whoCameHint": "Only people who came can rate and be rated.",
+  "notifChatStartedTitle": "The owner started a chat",
+  "notifChatStartedBody": "For \"{title}\" — say hello and agree on the details.",
+  "@notifChatStartedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNotSelectedTitle": "Another person was selected",
+  "notifNotSelectedBody": "For \"{title}\" the owner agreed with someone else. You are on the waitlist; we will let you know if a spot opens. Thanks for your interest!",
+  "@notifNotSelectedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSpotOpenedTitle": "A spot opened up",
+  "notifSpotOpenedBody": "For \"{title}\" a spot opened. The owner may contact you from the waitlist.",
+  "@notifSpotOpenedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "removeSelected": "Remove selection"
 }

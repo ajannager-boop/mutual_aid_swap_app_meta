@@ -10,6 +10,7 @@ import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/category_style.dart';
+import 'chat_screen.dart';
 import 'group_chat_screen.dart';
 import 'request_form.dart';
 
@@ -166,45 +167,119 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
     setState(() => _bucket = 'active');
   }
 
-  Future<void> _accept(ApplicationModel a, bool accept) async {
-    final l10n = AppLocalizations.of(context)!;
-    if (accept) {
-      final listing = _all.where((r) => r.id == a.requestId).firstOrNull;
-      if (listing != null && listing.isGroup) {
-        final active = _apps
-            .where((x) => x.requestId == listing.id && x.status == 'active')
-            .length;
-        if (active >= listing.capacity) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.groupFull)),
-          );
-          return;
-        }
-      }
-    }
-    await ref
-        .read(applicationRepositoryProvider)
-        .setStatus(a.id, accept ? 'active' : 'rejected');
-    final listing = _all.where((r) => r.id == a.requestId).firstOrNull;
+  RequestModel? _listingOf(ApplicationModel a) =>
+      _all.where((r) => r.id == a.requestId).firstOrNull;
+
+  Future<void> _notifyApp(ApplicationModel a, String type) async {
+    final listing = _listingOf(a);
     await ref.read(notificationRepositoryProvider).notify(
           recipientId: a.applicantId,
-          type: accept
-              ? NotificationType.applicationAccepted
-              : NotificationType.applicationRejected,
+          type: type,
           actorId: a.ownerId,
           actorName: listing?.ownerName ?? '',
           listingId: a.requestId,
           listingTitle: listing?.title ?? '',
           applicationId: a.id,
         );
+  }
+
+  void _snack(String text) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(accept
-            ? l10n.connectionAcceptedTitle
-            : l10n.connectionRejectedTitle),
-      ),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  /// Owner starts a 1:1 chat with an interested person before
+  /// selecting. Capped at 5 open chats per listing.
+  Future<void> _startChat(ApplicationModel a) async {
+    final l10n = AppLocalizations.of(context)!;
+    final chatting = _apps
+        .where((x) => x.requestId == a.requestId && x.status == 'chatting')
+        .length;
+    if (chatting >= 5) {
+      _snack(l10n.chatLimitReached);
+      return;
+    }
+    await ref
+        .read(applicationRepositoryProvider)
+        .setStatus(a.id, 'chatting');
+    await _notifyApp(a, NotificationType.chatStarted);
+    final listing = _listingOf(a);
+    if (!mounted || listing == null) return;
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => ChatScreen(
+          request: listing, application: a.copyWith(status: 'chatting')),
+    ));
+  }
+
+  void _openAppChat(ApplicationModel a) {
+    final listing = _listingOf(a);
+    if (listing == null) return;
+    if (listing.isGroup && a.status != 'chatting') {
+      Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => GroupChatScreen(request: listing)));
+    } else {
+      Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => ChatScreen(request: listing, application: a)));
+    }
+  }
+
+  /// Selects an applicant into a spot. When the last spot fills,
+  /// everyone still pending/chatting moves to the waitlist with a
+  /// kind notification instead of silent ghosting.
+  Future<void> _select(ApplicationModel a) async {
+    final l10n = AppLocalizations.of(context)!;
+    final listing = _listingOf(a);
+    if (listing == null) return;
+    final active = _apps
+        .where((x) => x.requestId == listing.id && x.status == 'active')
+        .length;
+    if (active >= listing.capacity) {
+      _snack(l10n.groupFull);
+      return;
+    }
+    await ref
+        .read(applicationRepositoryProvider)
+        .setStatus(a.id, 'active');
+    await _notifyApp(a, NotificationType.applicationAccepted);
+    if (active + 1 >= listing.capacity) {
+      final others = _apps.where((x) =>
+          x.requestId == listing.id &&
+          x.id != a.id &&
+          (x.status == 'pending' || x.status == 'chatting'));
+      for (final other in others) {
+        await ref
+            .read(applicationRepositoryProvider)
+            .setStatus(other.id, 'waitlisted');
+        await _notifyApp(other, NotificationType.notSelected);
+      }
+      _snack(l10n.selectedSnack);
+    } else {
+      _snack(l10n.connectionAcceptedTitle);
+    }
+  }
+
+  Future<void> _reject(ApplicationModel a) async {
+    final l10n = AppLocalizations.of(context)!;
+    await ref
+        .read(applicationRepositoryProvider)
+        .setStatus(a.id, 'rejected');
+    await _notifyApp(a, NotificationType.applicationRejected);
+    _snack(l10n.connectionRejectedTitle);
+  }
+
+  /// Removing a selected person frees a spot: waitlisted people
+  /// get a heads-up so the owner can pick from them.
+  Future<void> _removeSelected(ApplicationModel a) async {
+    await ref
+        .read(applicationRepositoryProvider)
+        .setStatus(a.id, 'removed');
+    await _notifyApp(a, NotificationType.participantRemoved);
+    final waitlisted = _apps.where(
+        (x) => x.requestId == a.requestId && x.status == 'waitlisted');
+    for (final w in waitlisted) {
+      await _notifyApp(w, NotificationType.spotOpened);
+    }
   }
 
   String _statusLabel(String s) {
@@ -409,60 +484,111 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                           AppLocalizations.of(context)!.incomingInterests(incoming.length),
                           style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: text),
                         ),
-                        ...incoming.map(
-                          (a) => Padding(
-                            padding: const EdgeInsets.only(top: 6),
-                            child: Row(
+                        ...incoming.map((a) {
+                          final l10n = AppLocalizations.of(context)!;
+                          final statusText = switch (a.status) {
+                            'pending' => l10n.statusPending,
+                            'chatting' => l10n.statusChatting,
+                            'waitlisted' => l10n.waitlisted,
+                            'active' => l10n.statusActive,
+                            'completed' => l10n.completed,
+                            'not_selected' => l10n.statusNotSelected,
+                            'rejected' => l10n.statusRejected,
+                            'removed' => l10n.notifParticipantRemovedTitle,
+                            _ => a.status,
+                          };
+                          return Padding(
+                            padding: const EdgeInsets.only(top: 10),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Icon(Icons.person_rounded, size: 16, color: muted),
-                                const SizedBox(width: 6),
-                                Expanded(
-                                  child: FutureBuilder<String>(
-                                    future: _nameOf(a.applicantId),
-                                    builder: (ctx, snap) => Text(
-                                      snap.data ?? '…',
-                                      style:
-                                          TextStyle(fontSize: 12, color: muted),
+                                Row(
+                                  children: [
+                                    Icon(Icons.person_rounded,
+                                        size: 16, color: muted),
+                                    const SizedBox(width: 6),
+                                    Expanded(
+                                      child: FutureBuilder<String>(
+                                        future: _nameOf(a.applicantId),
+                                        builder: (ctx, snap) => Text(
+                                          snap.data ?? '…',
+                                          style: TextStyle(
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.w700,
+                                              color: text),
+                                        ),
+                                      ),
                                     ),
-                                  ),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 8, vertical: 3),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.softOf(context),
+                                        borderRadius:
+                                            BorderRadius.circular(8),
+                                      ),
+                                      child: Text(statusText,
+                                          style: TextStyle(
+                                              fontSize: 11, color: muted)),
+                                    ),
+                                  ],
                                 ),
-                                if (a.status == 'pending' ||
-                                    a.status == 'waitlisted') ...[
-                                  TextButton(
-                                    onPressed: () => _accept(a, false),
-                                    child: Text(AppLocalizations.of(context)!.commonReject),
+                                if (a.intro.isNotEmpty)
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.only(top: 3, left: 22),
+                                    child: Text(a.intro,
+                                        style: TextStyle(
+                                            fontSize: 12.5,
+                                            color: muted,
+                                            height: 1.35)),
                                   ),
-                                  FilledButton(
-                                    onPressed: () => _accept(a, true),
-                                    child: Text(AppLocalizations.of(context)!.commonAccept),
-                                  ),
-                                ] else
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.softOf(context),
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    child: Text(
-                                      switch (a.status) {
-                                        'waitlisted' =>
-                                          AppLocalizations.of(context)!
-                                              .waitlisted,
-                                        'active' =>
-                                          AppLocalizations.of(context)!
-                                              .statusActive,
-                                        'completed' =>
-                                          AppLocalizations.of(context)!
-                                              .completed,
-                                        _ => a.status,
-                                      },
-                                      style: TextStyle(fontSize: 11, color: muted),
-                                    ),
-                                  ),
+                                Wrap(
+                                  spacing: 4,
+                                  children: [
+                                    if (a.status == 'pending' ||
+                                        a.status == 'waitlisted')
+                                      TextButton.icon(
+                                        onPressed: () => _startChat(a),
+                                        icon: const Icon(
+                                            Icons.chat_bubble_outline_rounded,
+                                            size: 16),
+                                        label: Text(l10n.startChat),
+                                      ),
+                                    if (a.status == 'chatting' ||
+                                        a.status == 'active')
+                                      TextButton.icon(
+                                        onPressed: () => _openAppChat(a),
+                                        icon: const Icon(
+                                            Icons.chat_bubble_rounded,
+                                            size: 16),
+                                        label: Text(l10n.chat),
+                                      ),
+                                    if (a.status == 'pending' ||
+                                        a.status == 'chatting' ||
+                                        a.status == 'waitlisted')
+                                      FilledButton(
+                                        onPressed: () => _select(a),
+                                        child: Text(l10n.selectPerson),
+                                      ),
+                                    if (a.status == 'pending' ||
+                                        a.status == 'chatting' ||
+                                        a.status == 'waitlisted')
+                                      TextButton(
+                                        onPressed: () => _reject(a),
+                                        child: Text(l10n.commonReject),
+                                      ),
+                                    if (a.status == 'active')
+                                      TextButton(
+                                        onPressed: () => _removeSelected(a),
+                                        child: Text(l10n.removeSelected),
+                                      ),
+                                  ],
+                                ),
                               ],
                             ),
-                          ),
-                        ),
+                          );
+                        }),
                       ],
                       const SizedBox(height: 8),
                       Wrap(

@@ -3,8 +3,11 @@ class ApplicationModel {
   final String requestId;
   final String ownerId;
   final String applicantId;
-  final String status; // pending | waitlisted | active | rejected | removed | completed
+  // pending | chatting | waitlisted | active | not_selected |
+  // rejected | removed | completed
+  final String status;
   final String rsvp; // '' | yes | no — group attendance confirmation
+  final String intro; // optional short introduction from the applicant
   final DateTime createdAt;
 
   ApplicationModel({
@@ -14,6 +17,7 @@ class ApplicationModel {
     required this.applicantId,
     this.status = 'pending',
     this.rsvp = '',
+    this.intro = '',
     DateTime? createdAt,
   }) : createdAt = createdAt ?? DateTime.now();
 
@@ -24,6 +28,7 @@ class ApplicationModel {
         applicantId: applicantId,
         status: status ?? this.status,
         rsvp: rsvp ?? this.rsvp,
+        intro: intro,
         createdAt: createdAt,
       );
 
@@ -34,6 +39,7 @@ class ApplicationModel {
         'applicantId': applicantId,
         'status': status,
         'rsvp': rsvp,
+        'intro': intro,
         'createdAt': createdAt.toIso8601String(),
       };
 
@@ -45,6 +51,7 @@ class ApplicationModel {
       applicantId: (json['applicantId'] ?? '').toString(),
       status: (json['status'] ?? 'pending').toString(),
       rsvp: (json['rsvp'] ?? '').toString(),
+      intro: (json['intro'] ?? '').toString(),
       createdAt: DateTime.tryParse((json['createdAt'] ?? '').toString()) ?? DateTime.now(),
     );
   }

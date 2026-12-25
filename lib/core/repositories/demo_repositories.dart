@@ -98,12 +98,14 @@ class DemoApplicationRepository implements ApplicationRepository {
     required String ownerId,
     required String applicantId,
     bool waitlist = false,
+    String intro = '',
   }) async {
     _store.applyToRequest(
       requestId: requestId,
       ownerId: ownerId,
       applicantId: applicantId,
       waitlist: waitlist,
+      intro: intro,
     );
   }
 

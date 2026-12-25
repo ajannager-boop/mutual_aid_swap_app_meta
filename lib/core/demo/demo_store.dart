@@ -308,9 +308,31 @@ class DemoStore {
         ownerId: demoUid,
         applicantId: 'seed-demo-7',
         status: 'pending',
+        intro: 'Merdivenim var, cumartesi öğleden sonra getirebilirim.',
         createdAt: now.subtract(const Duration(hours: 1)),
       ),
     ]);
+    if (!applications.any((a) => a.id == 'demo-app-chatting')) {
+      applications.add(ApplicationModel(
+        id: 'demo-app-chatting',
+        requestId: 'demo-own',
+        ownerId: demoUid,
+        applicantId: 'seed-demo-5',
+        status: 'chatting',
+        intro: 'I have a tall ladder and a car, Saturday morning works.',
+        createdAt: now.subtract(const Duration(minutes: 40)),
+      ));
+    }
+    messages.putIfAbsent('demo-app-chatting', () => [
+          MessageModel(
+            id: 'demo-msg-chat-1',
+            applicationId: 'demo-app-chatting',
+            senderId: 'seed-demo-5',
+            senderName: 'Jonas B.',
+            text: 'Hi! How high are the gutters, roughly?',
+            createdAt: now.subtract(const Duration(minutes: 35)),
+          ),
+        ]);
     groupMessages.putIfAbsent('demo-group', () => [
       MessageModel(
         id: 'demo-gm-1',
@@ -938,6 +960,7 @@ class DemoStore {
     required String ownerId,
     required String applicantId,
     bool waitlist = false,
+    String intro = '',
   }) {
     if (applications.any(
         (a) => a.requestId == requestId && a.applicantId == applicantId)) {
@@ -951,6 +974,7 @@ class DemoStore {
         ownerId: ownerId,
         applicantId: applicantId,
         status: waitlist ? 'waitlisted' : 'pending',
+        intro: intro.trim(),
       ),
     );
     // Karşı tarafın ilk selamı (demo simülasyonu)

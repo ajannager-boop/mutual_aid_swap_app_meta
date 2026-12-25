@@ -31,11 +31,10 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
   late Place _place;
   late int _validDays;
   bool _busy = false;
-  bool _isGroup = false;
   Uint8List? _photoBytes;
   bool _photoRemoved = false;
   bool _photoLoaded = false;
-  int _capacity = 6;
+  int _capacity = 1;
   DateTime? _eventAt;
 
   @override
@@ -47,8 +46,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
     _reward = TextEditingController(text: e?.rewardNote ?? '');
     _category = e?.offerCategory ?? kCategories.first;
     _subcategory = e?.subcategory ?? '';
-    _isGroup = (e?.capacity ?? 1) > 1;
-    _capacity = _isGroup ? e!.capacity : 6;
+    _capacity = e?.capacity ?? 1;
     _eventAt = e?.eventAt;
     _kind = e?.kind ?? 'request';
     _place = e != null
@@ -153,8 +151,8 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           offerCategory: _category,
           subcategory: _subcategory,
           kind: _kind,
-          capacity: _isGroup ? _capacity : 1,
-          eventAt: _isGroup ? _eventAt : null,
+          capacity: _capacity,
+          eventAt: _capacity > 1 ? _eventAt : null,
           locationLabel: _place.city,
           countryCode: _place.countryCode,
           city: _place.city,
@@ -172,8 +170,8 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           offerCategory: _category,
           subcategory: _subcategory,
           kind: _kind,
-          capacity: _isGroup ? _capacity : 1,
-          eventAt: _isGroup ? _eventAt : null,
+          capacity: _capacity,
+          eventAt: _capacity > 1 ? _eventAt : null,
           validDays: _validDays,
           locationLabel: _place.city,
           countryCode: _place.countryCode,
@@ -434,38 +432,52 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                 onChanged: (p) => setState(() => _place = p),
               ),
               const SizedBox(height: 12),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(AppLocalizations.of(context)!.groupActivity),
-                subtitle:
-                    Text(AppLocalizations.of(context)!.groupActivityHint),
-                value: _isGroup,
-                onChanged: (v) => setState(() => _isGroup = v),
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _kind == 'offer'
+                              ? AppLocalizations.of(context)!
+                                  .capacityOfferLabel
+                              : AppLocalizations.of(context)!
+                                  .capacityNeedLabel,
+                          style: const TextStyle(
+                              color: AppColors.textDark,
+                              fontWeight: FontWeight.w600),
+                        ),
+                        Text(
+                          AppLocalizations.of(context)!.capacityHint,
+                          style: const TextStyle(
+                              fontSize: 11.5, color: Color(0xFF5F6F6A)),
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: _capacity > 1
+                        ? () => setState(() => _capacity--)
+                        : null,
+                    icon: const Icon(Icons.remove_circle_outline_rounded,
+                        color: AppColors.primary),
+                  ),
+                  Text('$_capacity',
+                      style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textDark)),
+                  IconButton(
+                    onPressed: _capacity < 20
+                        ? () => setState(() => _capacity++)
+                        : null,
+                    icon: const Icon(Icons.add_circle_outline_rounded,
+                        color: AppColors.primary),
+                  ),
+                ],
               ),
-              if (_isGroup) ...[
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                          AppLocalizations.of(context)!.capacityLabel),
-                    ),
-                    IconButton(
-                      onPressed: _capacity > 2
-                          ? () => setState(() => _capacity--)
-                          : null,
-                      icon: const Icon(Icons.remove_circle_outline_rounded),
-                    ),
-                    Text('$_capacity',
-                        style: const TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w700)),
-                    IconButton(
-                      onPressed: _capacity < 20
-                          ? () => setState(() => _capacity++)
-                          : null,
-                      icon: const Icon(Icons.add_circle_outline_rounded),
-                    ),
-                  ],
-                ),
+              if (_capacity > 1) ...[
                 Align(
                   alignment: Alignment.centerLeft,
                   child: OutlinedButton.icon(

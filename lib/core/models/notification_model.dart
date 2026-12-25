@@ -100,4 +100,7 @@ abstract final class NotificationType {
   static const eventCancelled = 'event_cancelled';
   static const participantRemoved = 'participant_removed';
   static const eventCompleted = 'event_completed';
+  static const chatStarted = 'chat_started';
+  static const notSelected = 'not_selected';
+  static const spotOpened = 'spot_opened';
 }

@@ -262,43 +262,110 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
 
   Future<void> _completeEvent() async {
     final l10n = AppLocalizations.of(context)!;
+    final active =
+        _listingApps.where((a) => a.status == 'active').toList();
+    final names = <String, String>{};
+    for (final app in active) {
+      names[app.id] = await _nameOf(app.applicantId);
+    }
+    if (!mounted) return;
+    final came = active.map((a) => a.id).toSet();
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.completeEvent),
-        content: Text(l10n.completeEventBody),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(l10n.commonCancel)),
-          FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(l10n.completeEvent)),
-        ],
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: Text(l10n.whoCameTitle),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.whoCameHint,
+                  style: TextStyle(
+                      fontSize: 12.5, color: AppColors.mutedOf(context))),
+              const SizedBox(height: 8),
+              for (final app in active)
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  title: Text(names[app.id] ?? ''),
+                  value: came.contains(app.id),
+                  onChanged: (v) => setDialogState(() {
+                    if (v == true) {
+                      came.add(app.id);
+                    } else {
+                      came.remove(app.id);
+                    }
+                  }),
+                ),
+            ],
+          ),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: Text(l10n.commonCancel)),
+            FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(l10n.completeEvent)),
+          ],
+        ),
       ),
     );
     if (ok != true || !mounted) return;
-    final active =
-        _listingApps.where((a) => a.status == 'active').toList();
+    final attended = <ApplicationModel>[];
     for (final app in active) {
+      if (came.contains(app.id)) {
+        attended.add(app);
+        await ref
+            .read(applicationRepositoryProvider)
+            .setStatus(app.id, 'completed');
+        ref.read(notificationRepositoryProvider).notify(
+              recipientId: app.applicantId,
+              type: NotificationType.eventCompleted,
+              actorId: _uid,
+              actorName: _myName,
+              listingId: _req.id,
+              listingTitle: _req.title,
+              applicationId: app.id,
+            );
+      } else {
+        // No-show: no rating either way.
+        await ref
+            .read(applicationRepositoryProvider)
+            .setStatus(app.id, 'removed');
+        ref.read(notificationRepositoryProvider).notify(
+              recipientId: app.applicantId,
+              type: NotificationType.participantRemoved,
+              actorId: _uid,
+              actorName: _myName,
+              listingId: _req.id,
+              listingTitle: _req.title,
+              applicationId: app.id,
+            );
+      }
+    }
+    // Everyone not selected gets a kind closing note.
+    for (final other in _listingApps.where((a) =>
+        a.status == 'pending' ||
+        a.status == 'chatting' ||
+        a.status == 'waitlisted')) {
       await ref
           .read(applicationRepositoryProvider)
-          .setStatus(app.id, 'completed');
+          .setStatus(other.id, 'not_selected');
       ref.read(notificationRepositoryProvider).notify(
-            recipientId: app.applicantId,
-            type: NotificationType.eventCompleted,
+            recipientId: other.applicantId,
+            type: NotificationType.notSelected,
             actorId: _uid,
             actorName: _myName,
             listingId: _req.id,
             listingTitle: _req.title,
-            applicationId: app.id,
+            applicationId: other.id,
           );
     }
     await ref.read(requestRepositoryProvider).setStatus(_req.id, 'closed');
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.eventCompletedSnack)));
-    _showRatingSheet(active);
+    _showRatingSheet(attended);
   }
 
   Future<void> _showRatingSheet(List<ApplicationModel> apps) async {

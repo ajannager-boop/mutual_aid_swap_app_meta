@@ -340,7 +340,9 @@ class RequestCard extends StatelessWidget {
                             size: 13, color: AppColors.primary),
                         const SizedBox(width: 5),
                         Text(
-                          '${request.capacity}',
+                          request.isFull
+                              ? l10n.fullBadge
+                              : '${request.acceptedCount}/${request.capacity}',
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
@@ -361,8 +363,11 @@ class RequestCard extends StatelessWidget {
                           : Icons.favorite_rounded,
                       size: 18,
                     ),
-                    label:
-                        Text(request.isOffer ? l10n.iAmInterested : l10n.iCanHelp),
+                    label: Text(request.isFull
+                        ? l10n.joinWaitlist
+                        : request.isOffer
+                            ? l10n.iAmInterested
+                            : l10n.iCanHelp),
                   ),
               ],
             ),

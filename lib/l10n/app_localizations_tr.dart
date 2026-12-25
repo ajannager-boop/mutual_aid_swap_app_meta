@@ -1394,4 +1394,83 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get viewListing => 'İlanı gör';
+
+  @override
+  String get introTitle => 'Kendini tanıt';
+
+  @override
+  String get introHint =>
+      'İsteğe bağlı: ne zaman müsaitsin, ne getirebilirsin?';
+
+  @override
+  String get sendInterest => 'İlgimi gönder';
+
+  @override
+  String get startChat => 'Sohbet başlat';
+
+  @override
+  String get selectPerson => 'Seç';
+
+  @override
+  String get selectedSnack => 'Seçildi. Diğerleri bekleme listesine alındı.';
+
+  @override
+  String get statusChatting => 'Görüşülüyor';
+
+  @override
+  String get statusNotSelected => 'Seçilmedi';
+
+  @override
+  String get capacityNeedLabel => 'Kaç kişi lazım?';
+
+  @override
+  String get capacityOfferLabel =>
+      'Kaç kişi katılabilir / kaç kişiye yardım edebilirsin?';
+
+  @override
+  String get capacityHint =>
+      'Yerler dolunca yeni ilgilenenler bekleme listesine girer. Önce birkaç kişiyle konuşup sonra seçebilirsin.';
+
+  @override
+  String get fullBadge => 'Doldu';
+
+  @override
+  String get chatLimitReached =>
+      'Bu ilan için zaten 5 açık sohbetin var. Önce birini seç veya kapat.';
+
+  @override
+  String get chatClosedNote => 'Bu görüşme kapandı.';
+
+  @override
+  String get whoCameTitle => 'Gerçekten kimler geldi?';
+
+  @override
+  String get whoCameHint => 'Sadece gelenler puanlayabilir ve puanlanabilir.';
+
+  @override
+  String get notifChatStartedTitle => 'İlan sahibi sohbet başlattı';
+
+  @override
+  String notifChatStartedBody(String title) {
+    return '\"$title\" için — merhaba de ve detayları konuşun.';
+  }
+
+  @override
+  String get notifNotSelectedTitle => 'Başka biri seçildi';
+
+  @override
+  String notifNotSelectedBody(String title) {
+    return '\"$title\" için sahibi başka biriyle anlaştı. Bekleme listesindesin; yer açılırsa haber vereceğiz. İlgin için teşekkürler!';
+  }
+
+  @override
+  String get notifSpotOpenedTitle => 'Bir yer açıldı';
+
+  @override
+  String notifSpotOpenedBody(String title) {
+    return '\"$title\" için bir yer açıldı. Sahibi bekleme listesinden seninle iletişime geçebilir.';
+  }
+
+  @override
+  String get removeSelected => 'Seçimi kaldır';
 }

@@ -1394,4 +1394,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewListing => 'View listing';
+
+  @override
+  String get introTitle => 'Introduce yourself';
+
+  @override
+  String get introHint =>
+      'Optional: when are you available, what can you bring?';
+
+  @override
+  String get sendInterest => 'Send interest';
+
+  @override
+  String get startChat => 'Start chat';
+
+  @override
+  String get selectPerson => 'Select';
+
+  @override
+  String get selectedSnack => 'Selected. Others were moved to the waitlist.';
+
+  @override
+  String get statusChatting => 'Chatting';
+
+  @override
+  String get statusNotSelected => 'Not selected';
+
+  @override
+  String get capacityNeedLabel => 'How many people do you need?';
+
+  @override
+  String get capacityOfferLabel => 'How many people can join / can you help?';
+
+  @override
+  String get capacityHint =>
+      'When the spots fill, new interest goes to the waitlist. You can chat with several people first, then select.';
+
+  @override
+  String get fullBadge => 'Full';
+
+  @override
+  String get chatLimitReached =>
+      'You already have 5 open chats for this listing. Select or close one first.';
+
+  @override
+  String get chatClosedNote => 'This conversation is closed.';
+
+  @override
+  String get whoCameTitle => 'Who actually came?';
+
+  @override
+  String get whoCameHint => 'Only people who came can rate and be rated.';
+
+  @override
+  String get notifChatStartedTitle => 'The owner started a chat';
+
+  @override
+  String notifChatStartedBody(String title) {
+    return 'For \"$title\" — say hello and agree on the details.';
+  }
+
+  @override
+  String get notifNotSelectedTitle => 'Another person was selected';
+
+  @override
+  String notifNotSelectedBody(String title) {
+    return 'For \"$title\" the owner agreed with someone else. You are on the waitlist; we will let you know if a spot opens. Thanks for your interest!';
+  }
+
+  @override
+  String get notifSpotOpenedTitle => 'A spot opened up';
+
+  @override
+  String notifSpotOpenedBody(String title) {
+    return 'For \"$title\" a spot opened. The owner may contact you from the waitlist.';
+  }
+
+  @override
+  String get removeSelected => 'Remove selection';
 }

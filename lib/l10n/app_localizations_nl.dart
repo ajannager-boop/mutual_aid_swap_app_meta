@@ -1402,4 +1402,83 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get viewListing => 'Advertentie bekijken';
+
+  @override
+  String get introTitle => 'Stel jezelf voor';
+
+  @override
+  String get introHint => 'Optioneel: wanneer kun je, wat kun je meebrengen?';
+
+  @override
+  String get sendInterest => 'Interesse sturen';
+
+  @override
+  String get startChat => 'Chat starten';
+
+  @override
+  String get selectPerson => 'Selecteren';
+
+  @override
+  String get selectedSnack => 'Geselecteerd. Anderen staan op de wachtlijst.';
+
+  @override
+  String get statusChatting => 'In gesprek';
+
+  @override
+  String get statusNotSelected => 'Niet geselecteerd';
+
+  @override
+  String get capacityNeedLabel => 'Hoeveel mensen heb je nodig?';
+
+  @override
+  String get capacityOfferLabel =>
+      'Hoeveel mensen kunnen meedoen / kun je helpen?';
+
+  @override
+  String get capacityHint =>
+      'Als de plekken vol zijn, gaat nieuwe interesse naar de wachtlijst. Je kunt eerst met meerdere mensen chatten en dan selecteren.';
+
+  @override
+  String get fullBadge => 'Vol';
+
+  @override
+  String get chatLimitReached =>
+      'Je hebt al 5 open chats voor deze advertentie. Selecteer of sluit er eerst een.';
+
+  @override
+  String get chatClosedNote => 'Dit gesprek is gesloten.';
+
+  @override
+  String get whoCameTitle => 'Wie kwamen er echt?';
+
+  @override
+  String get whoCameHint =>
+      'Alleen wie kwam kan beoordelen en beoordeeld worden.';
+
+  @override
+  String get notifChatStartedTitle => 'De eigenaar startte een chat';
+
+  @override
+  String notifChatStartedBody(String title) {
+    return 'Voor \"$title\" — zeg hallo en spreek de details af.';
+  }
+
+  @override
+  String get notifNotSelectedTitle => 'Iemand anders is geselecteerd';
+
+  @override
+  String notifNotSelectedBody(String title) {
+    return 'Voor \"$title\" heeft de eigenaar met iemand anders afgesproken. Je staat op de wachtlijst; we laten het weten als er plek vrijkomt. Bedankt voor je interesse!';
+  }
+
+  @override
+  String get notifSpotOpenedTitle => 'Er is een plek vrijgekomen';
+
+  @override
+  String notifSpotOpenedBody(String title) {
+    return 'Voor \"$title\" is een plek vrijgekomen. De eigenaar kan je vanaf de wachtlijst benaderen.';
+  }
+
+  @override
+  String get removeSelected => 'Selectie verwijderen';
 }

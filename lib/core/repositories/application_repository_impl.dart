@@ -61,6 +61,7 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
     required String ownerId,
     required String applicantId,
     bool waitlist = false,
+    String intro = '',
   }) async {
     // Deterministic id (also enforced by Firestore rules) prevents
     // duplicate applications for the same listing + applicant.
@@ -73,6 +74,7 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
       ownerId: ownerId,
       applicantId: applicantId,
       status: waitlist ? 'waitlisted' : 'pending',
+      intro: intro.trim(),
     );
     await doc.set(application.toJson()..remove('id'));
   }

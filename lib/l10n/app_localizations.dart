@@ -2600,6 +2600,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View listing'**
   String get viewListing;
+
+  /// No description provided for @introTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduce yourself'**
+  String get introTitle;
+
+  /// No description provided for @introHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: when are you available, what can you bring?'**
+  String get introHint;
+
+  /// No description provided for @sendInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send interest'**
+  String get sendInterest;
+
+  /// No description provided for @startChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Start chat'**
+  String get startChat;
+
+  /// No description provided for @selectPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get selectPerson;
+
+  /// No description provided for @selectedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected. Others were moved to the waitlist.'**
+  String get selectedSnack;
+
+  /// No description provided for @statusChatting.
+  ///
+  /// In en, this message translates to:
+  /// **'Chatting'**
+  String get statusChatting;
+
+  /// No description provided for @statusNotSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not selected'**
+  String get statusNotSelected;
+
+  /// No description provided for @capacityNeedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How many people do you need?'**
+  String get capacityNeedLabel;
+
+  /// No description provided for @capacityOfferLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How many people can join / can you help?'**
+  String get capacityOfferLabel;
+
+  /// No description provided for @capacityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When the spots fill, new interest goes to the waitlist. You can chat with several people first, then select.'**
+  String get capacityHint;
+
+  /// No description provided for @fullBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get fullBadge;
+
+  /// No description provided for @chatLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have 5 open chats for this listing. Select or close one first.'**
+  String get chatLimitReached;
+
+  /// No description provided for @chatClosedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation is closed.'**
+  String get chatClosedNote;
+
+  /// No description provided for @whoCameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who actually came?'**
+  String get whoCameTitle;
+
+  /// No description provided for @whoCameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only people who came can rate and be rated.'**
+  String get whoCameHint;
+
+  /// No description provided for @notifChatStartedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner started a chat'**
+  String get notifChatStartedTitle;
+
+  /// No description provided for @notifChatStartedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For \"{title}\" — say hello and agree on the details.'**
+  String notifChatStartedBody(String title);
+
+  /// No description provided for @notifNotSelectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Another person was selected'**
+  String get notifNotSelectedTitle;
+
+  /// No description provided for @notifNotSelectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For \"{title}\" the owner agreed with someone else. You are on the waitlist; we will let you know if a spot opens. Thanks for your interest!'**
+  String notifNotSelectedBody(String title);
+
+  /// No description provided for @notifSpotOpenedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A spot opened up'**
+  String get notifSpotOpenedTitle;
+
+  /// No description provided for @notifSpotOpenedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For \"{title}\" a spot opened. The owner may contact you from the waitlist.'**
+  String notifSpotOpenedBody(String title);
+
+  /// No description provided for @removeSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove selection'**
+  String get removeSelected;
 }
 
 class _AppLocalizationsDelegate

@@ -121,6 +121,21 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           body: l10n.notifEventCompletedBody(_titleOf(n)),
           icon: Icons.celebration_rounded,
         ),
+      NotificationType.chatStarted => (
+          title: l10n.notifChatStartedTitle,
+          body: l10n.notifChatStartedBody(_titleOf(n)),
+          icon: Icons.chat_bubble_rounded,
+        ),
+      NotificationType.notSelected => (
+          title: l10n.notifNotSelectedTitle,
+          body: l10n.notifNotSelectedBody(_titleOf(n)),
+          icon: Icons.hourglass_top_rounded,
+        ),
+      NotificationType.spotOpened => (
+          title: l10n.notifSpotOpenedTitle,
+          body: l10n.notifSpotOpenedBody(_titleOf(n)),
+          icon: Icons.event_available_rounded,
+        ),
       _ => (
           title: n.title,
           body: n.body,
@@ -143,7 +158,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         n.type == NotificationType.groupMessage ||
         n.type == NotificationType.eventReminder ||
         n.type == NotificationType.helpCompleted ||
-        n.type == NotificationType.eventCompleted) {
+        n.type == NotificationType.eventCompleted ||
+        n.type == NotificationType.chatStarted ||
+        n.type == NotificationType.notSelected ||
+        n.type == NotificationType.spotOpened) {
       Navigator.of(context).pop();
       widget.onOpenConnections?.call();
     } else if (n.listingId.isNotEmpty) {

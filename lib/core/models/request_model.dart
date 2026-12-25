@@ -58,7 +58,7 @@ class RequestModel {
   bool get isOffer => kind == 'offer';
   bool get isGroup => capacity > 1;
   int get acceptedCount => participants.where((p) => p != ownerId).length;
-  bool get isFull => isGroup && acceptedCount >= capacity;
+  bool get isFull => acceptedCount >= capacity;
   bool get isExpired => expiresAt.isBefore(DateTime.now());
   int get daysLeft => expiresAt.difference(DateTime.now()).inDays;
 

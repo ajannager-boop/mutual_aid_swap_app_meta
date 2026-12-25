@@ -1407,4 +1407,84 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get viewListing => 'Anzeige ansehen';
+
+  @override
+  String get introTitle => 'Stell dich vor';
+
+  @override
+  String get introHint =>
+      'Optional: Wann hast du Zeit, was kannst du mitbringen?';
+
+  @override
+  String get sendInterest => 'Interesse senden';
+
+  @override
+  String get startChat => 'Chat starten';
+
+  @override
+  String get selectPerson => 'Auswählen';
+
+  @override
+  String get selectedSnack => 'Ausgewählt. Andere stehen auf der Warteliste.';
+
+  @override
+  String get statusChatting => 'Im Gespräch';
+
+  @override
+  String get statusNotSelected => 'Nicht ausgewählt';
+
+  @override
+  String get capacityNeedLabel => 'Wie viele Personen brauchst du?';
+
+  @override
+  String get capacityOfferLabel =>
+      'Wie viele können teilnehmen / kannst du helfen?';
+
+  @override
+  String get capacityHint =>
+      'Wenn die Plätze voll sind, kommt neues Interesse auf die Warteliste. Du kannst erst mit mehreren chatten und dann auswählen.';
+
+  @override
+  String get fullBadge => 'Voll';
+
+  @override
+  String get chatLimitReached =>
+      'Du hast bereits 5 offene Chats für diese Anzeige. Wähle oder schließe zuerst einen.';
+
+  @override
+  String get chatClosedNote => 'Dieses Gespräch ist geschlossen.';
+
+  @override
+  String get whoCameTitle => 'Wer war wirklich da?';
+
+  @override
+  String get whoCameHint =>
+      'Nur wer da war, kann bewerten und bewertet werden.';
+
+  @override
+  String get notifChatStartedTitle => 'Der Besitzer hat einen Chat gestartet';
+
+  @override
+  String notifChatStartedBody(String title) {
+    return 'Für \"$title\" — sag Hallo und besprecht die Details.';
+  }
+
+  @override
+  String get notifNotSelectedTitle => 'Eine andere Person wurde ausgewählt';
+
+  @override
+  String notifNotSelectedBody(String title) {
+    return 'Für \"$title\" hat sich der Besitzer mit jemand anderem geeinigt. Du stehst auf der Warteliste; wir melden uns, wenn ein Platz frei wird. Danke für dein Interesse!';
+  }
+
+  @override
+  String get notifSpotOpenedTitle => 'Ein Platz ist frei geworden';
+
+  @override
+  String notifSpotOpenedBody(String title) {
+    return 'Für \"$title\" ist ein Platz frei geworden. Der Besitzer kann dich von der Warteliste kontaktieren.';
+  }
+
+  @override
+  String get removeSelected => 'Auswahl entfernen';
 }

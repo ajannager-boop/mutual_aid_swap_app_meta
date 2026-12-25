@@ -611,5 +611,49 @@
     }
   },
   "tapStarsHint": "Her kişi için yıldızlara dokun, sonra gönder.",
-  "viewListing": "İlanı gör"
+  "viewListing": "İlanı gör",
+  "introTitle": "Kendini tanıt",
+  "introHint": "İsteğe bağlı: ne zaman müsaitsin, ne getirebilirsin?",
+  "sendInterest": "İlgimi gönder",
+  "startChat": "Sohbet başlat",
+  "selectPerson": "Seç",
+  "selectedSnack": "Seçildi. Diğerleri bekleme listesine alındı.",
+  "statusChatting": "Görüşülüyor",
+  "statusNotSelected": "Seçilmedi",
+  "capacityNeedLabel": "Kaç kişi lazım?",
+  "capacityOfferLabel": "Kaç kişi katılabilir / kaç kişiye yardım edebilirsin?",
+  "capacityHint": "Yerler dolunca yeni ilgilenenler bekleme listesine girer. Önce birkaç kişiyle konuşup sonra seçebilirsin.",
+  "fullBadge": "Doldu",
+  "chatLimitReached": "Bu ilan için zaten 5 açık sohbetin var. Önce birini seç veya kapat.",
+  "chatClosedNote": "Bu görüşme kapandı.",
+  "whoCameTitle": "Gerçekten kimler geldi?",
+  "whoCameHint": "Sadece gelenler puanlayabilir ve puanlanabilir.",
+  "notifChatStartedTitle": "İlan sahibi sohbet başlattı",
+  "notifChatStartedBody": "\"{title}\" için — merhaba de ve detayları konuşun.",
+  "@notifChatStartedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNotSelectedTitle": "Başka biri seçildi",
+  "notifNotSelectedBody": "\"{title}\" için sahibi başka biriyle anlaştı. Bekleme listesindesin; yer açılırsa haber vereceğiz. İlgin için teşekkürler!",
+  "@notifNotSelectedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSpotOpenedTitle": "Bir yer açıldı",
+  "notifSpotOpenedBody": "\"{title}\" için bir yer açıldı. Sahibi bekleme listesinden seninle iletişime geçebilir.",
+  "@notifSpotOpenedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "removeSelected": "Seçimi kaldır"
 }

@@ -26,6 +26,7 @@ class ChatScreen extends ConsumerStatefulWidget {
 }
 
 class _ChatScreenState extends ConsumerState<ChatScreen> {
+  late String _status = widget.application.status;
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
 
@@ -34,8 +35,61 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     return currentFirebaseUid();
   }
 
-  // A pending application must be accepted by the listing owner
-  // (My listings) before chat opens; opening chat never self-accepts.
+  bool get _isOwner => _uid == widget.application.ownerId;
+  bool get _canWrite =>
+      _status == 'chatting' || _status == 'active' || _status == 'completed';
+
+  /// Owner selects this person from the chat. Filling the last
+  /// spot moves everyone else to the waitlist with a notification.
+  Future<void> _select() async {
+    final l10n = AppLocalizations.of(context)!;
+    final apps = await ref
+        .read(applicationRepositoryProvider)
+        .watchApplications(_uid)
+        .first;
+    final mine = apps.where((a) => a.requestId == widget.request.id);
+    final active = mine.where((a) => a.status == 'active').length;
+    if (active >= widget.request.capacity) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.groupFull)));
+      return;
+    }
+    await ref
+        .read(applicationRepositoryProvider)
+        .setStatus(widget.application.id, 'active');
+    await ref.read(notificationRepositoryProvider).notify(
+          recipientId: widget.application.applicantId,
+          type: NotificationType.applicationAccepted,
+          actorId: _uid,
+          actorName: widget.request.ownerName,
+          listingId: widget.request.id,
+          listingTitle: widget.request.title,
+          applicationId: widget.application.id,
+        );
+    if (active + 1 >= widget.request.capacity) {
+      for (final other in mine.where((a) =>
+          a.id != widget.application.id &&
+          (a.status == 'pending' || a.status == 'chatting'))) {
+        await ref
+            .read(applicationRepositoryProvider)
+            .setStatus(other.id, 'waitlisted');
+        await ref.read(notificationRepositoryProvider).notify(
+              recipientId: other.applicantId,
+              type: NotificationType.notSelected,
+              actorId: _uid,
+              actorName: widget.request.ownerName,
+              listingId: widget.request.id,
+              listingTitle: widget.request.title,
+              applicationId: other.id,
+            );
+      }
+    }
+    if (!mounted) return;
+    setState(() => _status = 'active');
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(l10n.selectedSnack)));
+  }
 
   @override
   void dispose() {
@@ -133,9 +187,37 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     await ref
         .read(applicationRepositoryProvider)
         .setStatus(widget.application.id, 'completed');
-    await ref
-        .read(requestRepositoryProvider)
-        .setStatus(widget.request.id, 'completed');
+    if (widget.request.capacity <= 1) {
+      await ref
+          .read(requestRepositoryProvider)
+          .setStatus(widget.request.id, 'completed');
+      // Everyone else gets a kind closing note, not silence.
+      try {
+        final apps = await ref
+            .read(applicationRepositoryProvider)
+            .watchApplications(_uid)
+            .first;
+        for (final other in apps.where((a) =>
+            a.requestId == widget.request.id &&
+            a.id != widget.application.id &&
+            (a.status == 'pending' ||
+                a.status == 'chatting' ||
+                a.status == 'waitlisted'))) {
+          await ref
+              .read(applicationRepositoryProvider)
+              .setStatus(other.id, 'not_selected');
+          await ref.read(notificationRepositoryProvider).notify(
+                recipientId: other.applicantId,
+                type: NotificationType.notSelected,
+                actorId: widget.application.ownerId,
+                actorName: widget.request.ownerName,
+                listingId: widget.request.id,
+                listingTitle: widget.request.title,
+                applicationId: other.id,
+              );
+        }
+      } catch (_) {}
+    }
     // Rate the other party, never yourself.
     final otherUid = _uid == widget.application.ownerId
         ? widget.application.applicantId
@@ -174,7 +256,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final surface = AppColors.surfaceOf(context);
     final text = AppColors.textOf(context);
     final muted = AppColors.mutedOf(context);
-    final isCompleted = widget.application.status == 'completed';
+    final isCompleted = _status == 'completed';
     return Scaffold(
       appBar: AppBar(
         title: GestureDetector(
@@ -212,7 +294,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           ),
         ),
         actions: [
-          if (!isCompleted)
+          if (_status == 'active')
             IconButton(
               tooltip: AppLocalizations.of(context)!.completeAndRateTooltip,
               onPressed: _complete,
@@ -313,6 +395,24 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               },
             ),
           ),
+          if (_isOwner && _status == 'chatting')
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: _select,
+                  icon: const Icon(Icons.handshake_rounded, size: 18),
+                  label: Text(AppLocalizations.of(context)!.selectPerson),
+                ),
+              ),
+            ),
+          if (!_canWrite)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Text(AppLocalizations.of(context)!.chatClosedNote,
+                  style: TextStyle(fontSize: 12.5, color: muted)),
+            ),
           SafeArea(
             top: false,
             child: Padding(
@@ -321,6 +421,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 children: [
                   Expanded(
                     child: TextField(
+                      enabled: _canWrite,
                       controller: _controller,
                       textInputAction: TextInputAction.send,
                       onSubmitted: (_) => _send(),
@@ -344,7 +445,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     ),
                     child: IconButton(
                       icon: const Icon(Icons.send_rounded, color: Colors.white, size: 20),
-                      onPressed: _send,
+                      onPressed: _canWrite ? _send : null,
                     ),
                   ),
                 ],

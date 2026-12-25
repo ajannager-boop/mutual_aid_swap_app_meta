@@ -611,5 +611,49 @@
     }
   },
   "tapStarsHint": "Tippe für jede Person auf die Sterne und sende dann.",
-  "viewListing": "Anzeige ansehen"
+  "viewListing": "Anzeige ansehen",
+  "introTitle": "Stell dich vor",
+  "introHint": "Optional: Wann hast du Zeit, was kannst du mitbringen?",
+  "sendInterest": "Interesse senden",
+  "startChat": "Chat starten",
+  "selectPerson": "Auswählen",
+  "selectedSnack": "Ausgewählt. Andere stehen auf der Warteliste.",
+  "statusChatting": "Im Gespräch",
+  "statusNotSelected": "Nicht ausgewählt",
+  "capacityNeedLabel": "Wie viele Personen brauchst du?",
+  "capacityOfferLabel": "Wie viele können teilnehmen / kannst du helfen?",
+  "capacityHint": "Wenn die Plätze voll sind, kommt neues Interesse auf die Warteliste. Du kannst erst mit mehreren chatten und dann auswählen.",
+  "fullBadge": "Voll",
+  "chatLimitReached": "Du hast bereits 5 offene Chats für diese Anzeige. Wähle oder schließe zuerst einen.",
+  "chatClosedNote": "Dieses Gespräch ist geschlossen.",
+  "whoCameTitle": "Wer war wirklich da?",
+  "whoCameHint": "Nur wer da war, kann bewerten und bewertet werden.",
+  "notifChatStartedTitle": "Der Besitzer hat einen Chat gestartet",
+  "notifChatStartedBody": "Für \"{title}\" — sag Hallo und besprecht die Details.",
+  "@notifChatStartedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNotSelectedTitle": "Eine andere Person wurde ausgewählt",
+  "notifNotSelectedBody": "Für \"{title}\" hat sich der Besitzer mit jemand anderem geeinigt. Du stehst auf der Warteliste; wir melden uns, wenn ein Platz frei wird. Danke für dein Interesse!",
+  "@notifNotSelectedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSpotOpenedTitle": "Ein Platz ist frei geworden",
+  "notifSpotOpenedBody": "Für \"{title}\" ist ein Platz frei geworden. Der Besitzer kann dich von der Warteliste kontaktieren.",
+  "@notifSpotOpenedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "removeSelected": "Auswahl entfernen"
 }

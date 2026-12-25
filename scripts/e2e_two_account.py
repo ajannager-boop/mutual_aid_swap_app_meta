@@ -342,6 +342,72 @@ try:
     if st == 200: created.append(('C', f"users/{users['C']['uid']}/notifications/e2e{ts}ndone"))
     check('event_completed notification', st == 200, f'http {st}')
 
+    # --- selection flow: chat with several, then select ---
+    req4 = f'e2e{ts}sel'
+    st = set_doc('A', f'requests/{req4}', {
+        'ownerId': users['A']['uid'], 'ownerName': 'E2E Owner', 'ownerVerified': False,
+        'title': 'E2E selection listing', 'description': 'selection e2e',
+        'offerCategory': 'food', 'subcategory': 'home_cooking', 'kind': 'offer',
+        'status': 'open', 'locationLabel': 'Eindhoven', 'countryCode': 'NL', 'city': 'Eindhoven',
+        'latitude': 51.44, 'longitude': 5.48, 'rewardNote': '', 'createdAt': now_iso(),
+        'expiresAt': now_iso(14), 'capacity': 1, 'eventAt': None,
+        'participants': [users['A']['uid']]})
+    check('A creates selection listing', st == 200, f'http {st}')
+    appB4 = f"{req4}_{users['B']['uid']}"
+    st = set_doc('B', f'applications/{appB4}', {
+        'requestId': req4, 'ownerId': users['A']['uid'], 'applicantId': users['B']['uid'],
+        'status': 'pending', 'intro': 'Saturday works for me', 'createdAt': now_iso()})
+    check('B applies with intro', st == 200, f'http {st}')
+    appC4 = f"{req4}_{users['C']['uid']}"
+    st = set_doc('C', f'applications/{appC4}', {
+        'requestId': req4, 'ownerId': users['A']['uid'], 'applicantId': users['C']['uid'],
+        'status': 'pending', 'intro': 'x' * 281, 'createdAt': now_iso()}, track=False)
+    check('oversize intro denied', st == 403, f'http {st}')
+    st = set_doc('C', f'applications/{appC4}', {
+        'requestId': req4, 'ownerId': users['A']['uid'], 'applicantId': users['C']['uid'],
+        'status': 'pending', 'intro': 'I can help too', 'createdAt': now_iso()})
+    check('C applies with intro', st == 200, f'http {st}')
+    st = set_doc('C', f'applications/{appC4}/messages/e2e{ts}mp', {
+        'applicationId': appC4, 'senderId': users['C']['uid'], 'senderName': '',
+        'text': 'too early', 'createdAt': now_iso(), 'read': False}, track=False)
+    check('pending applicant cannot chat yet', st == 403, f'http {st}')
+    st = update_doc('B', f'applications/{appB4}', {'status': 'chatting'})
+    check('applicant cannot start own chat', st == 403, f'http {st}')
+    st = update_doc('A', f'applications/{appB4}', {'status': 'chatting'})
+    check('owner starts chat with B', st == 200, f'http {st}')
+    st = notify('A', users['B']['uid'], f'e2e{ts}nchat', {
+        'type': 'chat_started', 'actorId': users['A']['uid'], 'actorName': 'E2E Owner',
+        'listingId': req4, 'listingTitle': 'E2E selection listing', 'applicationId': appB4,
+        'stars': 0, 'read': False})
+    if st == 200: created.append(('B', f"users/{users['B']['uid']}/notifications/e2e{ts}nchat"))
+    check('chat_started notification', st == 200, f'http {st}')
+    st = set_doc('B', f'applications/{appB4}/messages/e2e{ts}mc', {
+        'applicationId': appB4, 'senderId': users['B']['uid'], 'senderName': '',
+        'text': 'Hello, Saturday 10:00?', 'createdAt': now_iso(), 'read': False})
+    check('B chats while chatting', st == 200, f'http {st}')
+    st = update_doc('A', f'applications/{appB4}', {'status': 'active'})
+    check('owner selects B', st == 200, f'http {st}')
+    update_doc('A', f'requests/{req4}', {'participants': [users['A']['uid'], users['B']['uid']]})
+    st = update_doc('A', f'applications/{appC4}', {'status': 'waitlisted'})
+    check('owner moves C to waitlist when full', st == 200, f'http {st}')
+    st = notify('A', users['C']['uid'], f'e2e{ts}nns', {
+        'type': 'not_selected', 'actorId': users['A']['uid'], 'actorName': 'E2E Owner',
+        'listingId': req4, 'listingTitle': 'E2E selection listing', 'applicationId': appC4,
+        'stars': 0, 'read': False})
+    if st == 200: created.append(('C', f"users/{users['C']['uid']}/notifications/e2e{ts}nns"))
+    check('not_selected notification', st == 200, f'http {st}')
+    st = update_doc('A', f'applications/{appB4}', {'status': 'removed'})
+    check('owner removes selected B (spot opens)', st == 200, f'http {st}')
+    update_doc('A', f'requests/{req4}', {'participants': [users['A']['uid']]})
+    st = notify('A', users['C']['uid'], f'e2e{ts}nspot', {
+        'type': 'spot_opened', 'actorId': users['A']['uid'], 'actorName': 'E2E Owner',
+        'listingId': req4, 'listingTitle': 'E2E selection listing', 'applicationId': appC4,
+        'stars': 0, 'read': False})
+    if st == 200: created.append(('C', f"users/{users['C']['uid']}/notifications/e2e{ts}nspot"))
+    check('spot_opened notification', st == 200, f'http {st}')
+    st = update_doc('A', f'applications/{appC4}', {'status': 'chatting'})
+    check('owner chats with waitlisted C after spot opens', st == 200, f'http {st}')
+
     # Moderation: reports are admin-only, nobody can self-grant admin
     # or ban others. (Admin happy path needs a console-created
     # admins/{uid} doc, so only the denials are provable here.)

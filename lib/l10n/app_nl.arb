@@ -611,5 +611,49 @@
     }
   },
   "tapStarsHint": "Tik op de sterren per persoon en verstuur.",
-  "viewListing": "Advertentie bekijken"
+  "viewListing": "Advertentie bekijken",
+  "introTitle": "Stel jezelf voor",
+  "introHint": "Optioneel: wanneer kun je, wat kun je meebrengen?",
+  "sendInterest": "Interesse sturen",
+  "startChat": "Chat starten",
+  "selectPerson": "Selecteren",
+  "selectedSnack": "Geselecteerd. Anderen staan op de wachtlijst.",
+  "statusChatting": "In gesprek",
+  "statusNotSelected": "Niet geselecteerd",
+  "capacityNeedLabel": "Hoeveel mensen heb je nodig?",
+  "capacityOfferLabel": "Hoeveel mensen kunnen meedoen / kun je helpen?",
+  "capacityHint": "Als de plekken vol zijn, gaat nieuwe interesse naar de wachtlijst. Je kunt eerst met meerdere mensen chatten en dan selecteren.",
+  "fullBadge": "Vol",
+  "chatLimitReached": "Je hebt al 5 open chats voor deze advertentie. Selecteer of sluit er eerst een.",
+  "chatClosedNote": "Dit gesprek is gesloten.",
+  "whoCameTitle": "Wie kwamen er echt?",
+  "whoCameHint": "Alleen wie kwam kan beoordelen en beoordeeld worden.",
+  "notifChatStartedTitle": "De eigenaar startte een chat",
+  "notifChatStartedBody": "Voor \"{title}\" — zeg hallo en spreek de details af.",
+  "@notifChatStartedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNotSelectedTitle": "Iemand anders is geselecteerd",
+  "notifNotSelectedBody": "Voor \"{title}\" heeft de eigenaar met iemand anders afgesproken. Je staat op de wachtlijst; we laten het weten als er plek vrijkomt. Bedankt voor je interesse!",
+  "@notifNotSelectedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSpotOpenedTitle": "Er is een plek vrijgekomen",
+  "notifSpotOpenedBody": "Voor \"{title}\" is een plek vrijgekomen. De eigenaar kan je vanaf de wachtlijst benaderen.",
+  "@notifSpotOpenedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "removeSelected": "Selectie verwijderen"
 }
