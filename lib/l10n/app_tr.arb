@@ -355,5 +355,13 @@
   "placeSearchHint": "Şehrini ara (dünya geneli)",
   "placeSearchEmpty": "Şehir bulunamadı. Farklı yazmayı dene.",
   "placeSearchFailed": "Şehir araması kullanılamıyor. Bağlantını kontrol et.",
-  "locationPrivacyNote": "Herkese yalnızca tahmini bölgen (şehir) gösterilir. Tam adresini istersen sohbette kendin paylaşırsın."
+  "locationPrivacyNote": "Herkese yalnızca tahmini bölgen (şehir) gösterilir. Tam adresini istersen sohbette kendin paylaşırsın.",
+  "showOriginal": "Orijinal",
+  "showTranslation": "Çeviri",
+  "translating": "Çevriliyor…",
+  "settingsTranslateMessages": "Gelen mesajları çevir",
+  "settingsTranslateSubtitle": "Cihazında uygulama diline çevrilir. Yazılanı görmek için mesajdaki “Orijinal”e dokun.",
+  "continueWithGoogle": "Google ile devam et",
+  "googleNotEnabled": "Google ile giriş henüz etkin değil. Şimdilik e-posta ile gir.",
+  "accountExistsDifferent": "Bu e-posta ile farklı giriş yöntemiyle açılmış bir hesap var. Önce şifrenle giriş yap."
 }

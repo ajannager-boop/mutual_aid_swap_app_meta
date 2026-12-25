@@ -799,4 +799,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get locationPrivacyNote =>
       'Only your approximate area (city) is shown publicly. Share your exact address in chat only if you choose to.';
+
+  @override
+  String get showOriginal => 'Original';
+
+  @override
+  String get showTranslation => 'Translation';
+
+  @override
+  String get translating => 'Translating…';
+
+  @override
+  String get settingsTranslateMessages => 'Translate incoming messages';
+
+  @override
+  String get settingsTranslateSubtitle =>
+      'Translated on your device into the app language. Tap “Original” on any message to see what was written.';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get googleNotEnabled =>
+      'Google sign-in is not enabled yet. Please use email for now.';
+
+  @override
+  String get accountExistsDifferent =>
+      'An account with this email already exists with a different sign-in method. Sign in with your password first.';
 }

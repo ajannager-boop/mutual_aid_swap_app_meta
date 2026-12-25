@@ -798,4 +798,31 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get locationPrivacyNote =>
       'Herkese yalnızca tahmini bölgen (şehir) gösterilir. Tam adresini istersen sohbette kendin paylaşırsın.';
+
+  @override
+  String get showOriginal => 'Orijinal';
+
+  @override
+  String get showTranslation => 'Çeviri';
+
+  @override
+  String get translating => 'Çevriliyor…';
+
+  @override
+  String get settingsTranslateMessages => 'Gelen mesajları çevir';
+
+  @override
+  String get settingsTranslateSubtitle =>
+      'Cihazında uygulama diline çevrilir. Yazılanı görmek için mesajdaki “Orijinal”e dokun.';
+
+  @override
+  String get continueWithGoogle => 'Google ile devam et';
+
+  @override
+  String get googleNotEnabled =>
+      'Google ile giriş henüz etkin değil. Şimdilik e-posta ile gir.';
+
+  @override
+  String get accountExistsDifferent =>
+      'Bu e-posta ile farklı giriş yöntemiyle açılmış bir hesap var. Önce şifrenle giriş yap.';
 }

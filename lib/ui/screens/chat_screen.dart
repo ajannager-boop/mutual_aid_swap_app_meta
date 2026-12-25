@@ -6,6 +6,7 @@ import '../../core/models/message_model.dart';
 import '../../core/models/request_model.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
+import '../widgets/translatable_text.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/safety_menu.dart';
 
@@ -242,14 +243,27 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            Text(
-                              m.text,
-                              style: TextStyle(
-                                fontSize: 14,
-                                height: 1.35,
-                                color: mine ? Colors.white : text,
+                            if (!mine &&
+                                DemoStore.instance.translateMessages)
+                              TranslatableText(
+                                key: ValueKey('tr-${m.id}'),
+                                original: m.text,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  height: 1.35,
+                                  color: text,
+                                ),
+                                mutedColor: muted,
+                              )
+                            else
+                              Text(
+                                m.text,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  height: 1.35,
+                                  color: mine ? Colors.white : text,
+                                ),
                               ),
-                            ),
                             const SizedBox(height: 2),
                             Text(
                               _timeLabel(m.createdAt),
@@ -310,3 +324,4 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     );
   }
 }
+

@@ -423,5 +423,13 @@
   "placeSearchHint": "Search your city (worldwide)",
   "placeSearchEmpty": "No city found. Try another spelling.",
   "placeSearchFailed": "City search unavailable. Check your connection.",
-  "locationPrivacyNote": "Only your approximate area (city) is shown publicly. Share your exact address in chat only if you choose to."
+  "locationPrivacyNote": "Only your approximate area (city) is shown publicly. Share your exact address in chat only if you choose to.",
+  "showOriginal": "Original",
+  "showTranslation": "Translation",
+  "translating": "Translating…",
+  "settingsTranslateMessages": "Translate incoming messages",
+  "settingsTranslateSubtitle": "Translated on your device into the app language. Tap “Original” on any message to see what was written.",
+  "continueWithGoogle": "Continue with Google",
+  "googleNotEnabled": "Google sign-in is not enabled yet. Please use email for now.",
+  "accountExistsDifferent": "An account with this email already exists with a different sign-in method. Sign in with your password first."
 }

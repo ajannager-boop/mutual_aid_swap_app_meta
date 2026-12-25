@@ -808,4 +808,31 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get locationPrivacyNote =>
       'Öffentlich wird nur deine ungefähre Gegend (Stadt) gezeigt. Deine genaue Adresse teilst du nur im Chat, wenn du es möchtest.';
+
+  @override
+  String get showOriginal => 'Original';
+
+  @override
+  String get showTranslation => 'Übersetzung';
+
+  @override
+  String get translating => 'Übersetzen…';
+
+  @override
+  String get settingsTranslateMessages => 'Eingehende Nachrichten übersetzen';
+
+  @override
+  String get settingsTranslateSubtitle =>
+      'Wird auf deinem Gerät in die App-Sprache übersetzt. Tippe bei einer Nachricht auf „Original“, um den geschriebenen Text zu sehen.';
+
+  @override
+  String get continueWithGoogle => 'Mit Google fortfahren';
+
+  @override
+  String get googleNotEnabled =>
+      'Google-Anmeldung ist noch nicht aktiviert. Bitte nutze vorerst E-Mail.';
+
+  @override
+  String get accountExistsDifferent =>
+      'Es gibt bereits ein Konto mit dieser E-Mail über eine andere Anmeldemethode. Melde dich zuerst mit deinem Passwort an.';
 }

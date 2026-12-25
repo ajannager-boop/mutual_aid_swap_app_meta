@@ -9,6 +9,8 @@ import '../../l10n/app_localizations.dart';
 import '../widgets/category_style.dart';
 import '../widgets/decorative_pattern.dart';
 import '../widgets/safety_menu.dart';
+import '../widgets/translatable_text.dart';
+import '../../core/providers.dart';
 
 class RequestDetailScreen extends StatelessWidget {
   final RequestModel request;
@@ -22,6 +24,10 @@ class RequestDetailScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final daysLabel = daysLeft < 0 ? l10n.expired : l10n.daysLeft(daysLeft + 1);
     final text = AppColors.textOf(context);
+    final myUid =
+        DemoStore.instance.demoMode ? DemoStore.demoUid : currentFirebaseUid();
+    final translateContent =
+        request.ownerId != myUid && DemoStore.instance.translateMessages;
     final muted = AppColors.mutedOf(context);
     final surface = AppColors.surfaceOf(context);
 
@@ -150,15 +156,29 @@ class RequestDetailScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 14),
-                  Text(
-                    request.title,
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: text, height: 1.25),
-                  ),
+                  if (translateContent)
+                    TranslatableText(
+                      original: request.title,
+                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: text, height: 1.25),
+                      mutedColor: muted,
+                    )
+                  else
+                    Text(
+                      request.title,
+                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: text, height: 1.25),
+                    ),
                   const SizedBox(height: 12),
-                  Text(
-                    request.description,
-                    style: TextStyle(fontSize: 15, height: 1.55, color: muted),
-                  ),
+                  if (translateContent)
+                    TranslatableText(
+                      original: request.description,
+                      style: TextStyle(fontSize: 15, height: 1.55, color: muted),
+                      mutedColor: muted,
+                    )
+                  else
+                    Text(
+                      request.description,
+                      style: TextStyle(fontSize: 15, height: 1.55, color: muted),
+                    ),
                   const SizedBox(height: 24),
                   Container(
                     padding: const EdgeInsets.all(16),

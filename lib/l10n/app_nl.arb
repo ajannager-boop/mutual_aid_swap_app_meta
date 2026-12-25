@@ -355,5 +355,13 @@
   "placeSearchHint": "Zoek je stad (wereldwijd)",
   "placeSearchEmpty": "Geen stad gevonden. Probeer een andere spelling.",
   "placeSearchFailed": "Stad zoeken niet beschikbaar. Controleer je verbinding.",
-  "locationPrivacyNote": "Alleen je globale omgeving (stad) is openbaar zichtbaar. Deel je exacte adres alleen in de chat als je dat zelf wilt."
+  "locationPrivacyNote": "Alleen je globale omgeving (stad) is openbaar zichtbaar. Deel je exacte adres alleen in de chat als je dat zelf wilt.",
+  "showOriginal": "Origineel",
+  "showTranslation": "Vertaling",
+  "translating": "Vertalen…",
+  "settingsTranslateMessages": "Inkomende berichten vertalen",
+  "settingsTranslateSubtitle": "Wordt op je apparaat vertaald naar de app-taal. Tik op “Origineel” bij een bericht om de oorspronkelijke tekst te zien.",
+  "continueWithGoogle": "Doorgaan met Google",
+  "googleNotEnabled": "Inloggen met Google is nog niet ingeschakeld. Gebruik voorlopig e-mail.",
+  "accountExistsDifferent": "Er bestaat al een account met dit e-mailadres via een andere inlogmethode. Log eerst in met je wachtwoord."
 }

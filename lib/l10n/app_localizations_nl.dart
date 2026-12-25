@@ -804,4 +804,31 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get locationPrivacyNote =>
       'Alleen je globale omgeving (stad) is openbaar zichtbaar. Deel je exacte adres alleen in de chat als je dat zelf wilt.';
+
+  @override
+  String get showOriginal => 'Origineel';
+
+  @override
+  String get showTranslation => 'Vertaling';
+
+  @override
+  String get translating => 'Vertalen…';
+
+  @override
+  String get settingsTranslateMessages => 'Inkomende berichten vertalen';
+
+  @override
+  String get settingsTranslateSubtitle =>
+      'Wordt op je apparaat vertaald naar de app-taal. Tik op “Origineel” bij een bericht om de oorspronkelijke tekst te zien.';
+
+  @override
+  String get continueWithGoogle => 'Doorgaan met Google';
+
+  @override
+  String get googleNotEnabled =>
+      'Inloggen met Google is nog niet ingeschakeld. Gebruik voorlopig e-mail.';
+
+  @override
+  String get accountExistsDifferent =>
+      'Er bestaat al een account met dit e-mailadres via een andere inlogmethode. Log eerst in met je wachtwoord.';
 }

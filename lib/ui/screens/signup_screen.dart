@@ -4,6 +4,7 @@ import '../../core/demo/demo_store.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../widgets/google_sign_in_button.dart';
 import 'home_screen.dart';
 
 class SignupScreen extends ConsumerStatefulWidget {
@@ -112,6 +113,16 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                               )
                             : Text(AppLocalizations.of(context)!.createAccount),
                       ),
+                    ),
+                    const SizedBox(height: 12),
+                    GoogleSignInButton(
+                      onSignedIn: () {
+                        Navigator.of(context).pushAndRemoveUntil(
+                          MaterialPageRoute(
+                              builder: (_) => const HomeScreen()),
+                          (route) => false,
+                        );
+                      },
                     ),
                     const SizedBox(height: 14),
                     Text(

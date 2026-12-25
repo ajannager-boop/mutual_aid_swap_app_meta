@@ -5,6 +5,7 @@ import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/app_logo.dart';
+import '../widgets/google_sign_in_button.dart';
 import 'home_screen.dart';
 import 'signup_screen.dart';
 
@@ -169,6 +170,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       )
                                     : Text(AppLocalizations.of(context)!.signIn),
                               ),
+                            ),
+                            const SizedBox(height: 12),
+                            GoogleSignInButton(
+                              onSignedIn: () {
+                                Navigator.of(context).pushReplacement(
+                                  MaterialPageRoute(
+                                      builder: (_) => const HomeScreen()),
+                                );
+                              },
                             ),
                             const SizedBox(height: 12),
                             Row(

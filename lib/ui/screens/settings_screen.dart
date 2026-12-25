@@ -105,6 +105,33 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 10),
+          Container(
+            decoration: BoxDecoration(
+              color: AppColors.surfaceOf(context),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: StatefulBuilder(
+              builder: (context, setLocalState) => SwitchListTile(
+                secondary: const Icon(Icons.translate_rounded,
+                    color: AppColors.primary),
+                title: Text(
+                  AppLocalizations.of(context)!.settingsTranslateMessages,
+                  style: TextStyle(
+                      fontSize: 14, fontWeight: FontWeight.w600, color: text),
+                ),
+                subtitle: Text(
+                  AppLocalizations.of(context)!.settingsTranslateSubtitle,
+                  style: const TextStyle(fontSize: 11.5, height: 1.3),
+                ),
+                value: DemoStore.instance.translateMessages,
+                onChanged: (v) {
+                  DemoStore.instance.setTranslateMessages(v);
+                  setLocalState(() {});
+                },
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
           _tile(
             context,
             Icons.language_rounded,

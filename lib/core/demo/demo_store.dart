@@ -28,6 +28,7 @@ class DemoStore {
   bool onboardingSeen = false;
   bool demoMode = false;
   String themeMode = 'light';
+  bool translateMessages = true;
   String languageCode = ''; // '' = system language
 
   String profileName = 'Demo Kullanıcı';
@@ -61,6 +62,7 @@ class DemoStore {
     onboardingSeen = _prefs!.getBool('onboarding_seen') ?? false;
     demoMode = _prefs!.getBool('demo_mode') ?? false;
     themeMode = _prefs!.getString('theme_mode') ?? 'light';
+    translateMessages = _prefs!.getBool('translate_messages') ?? true;
     languageCode = _prefs!.getString('language_code') ?? '';
 
     final profileRaw = _prefs!.getString('demo_profile');
@@ -341,6 +343,11 @@ class DemoStore {
   void setThemeMode(String value) {
     themeMode = value;
     _prefs?.setString('theme_mode', value);
+  }
+
+  void setTranslateMessages(bool value) {
+    translateMessages = value;
+    _prefs?.setBool('translate_messages', value);
   }
 
   void setLanguageCode(String value) {

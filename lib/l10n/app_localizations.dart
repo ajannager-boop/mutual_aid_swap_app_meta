@@ -1502,6 +1502,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only your approximate area (city) is shown publicly. Share your exact address in chat only if you choose to.'**
   String get locationPrivacyNote;
+
+  /// No description provided for @showOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get showOriginal;
+
+  /// No description provided for @showTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get showTranslation;
+
+  /// No description provided for @translating.
+  ///
+  /// In en, this message translates to:
+  /// **'Translating…'**
+  String get translating;
+
+  /// No description provided for @settingsTranslateMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate incoming messages'**
+  String get settingsTranslateMessages;
+
+  /// No description provided for @settingsTranslateSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated on your device into the app language. Tap “Original” on any message to see what was written.'**
+  String get settingsTranslateSubtitle;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @googleNotEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in is not enabled yet. Please use email for now.'**
+  String get googleNotEnabled;
+
+  /// No description provided for @accountExistsDifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists with a different sign-in method. Sign in with your password first.'**
+  String get accountExistsDifferent;
 }
 
 class _AppLocalizationsDelegate

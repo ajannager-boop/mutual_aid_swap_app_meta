@@ -1,5 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:google_sign_in/google_sign_in.dart';
+import '../google_sign_in_config.dart';
 import '../models/user_model.dart';
 import 'auth_repository.dart';
 
@@ -61,12 +64,44 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<UserModel?> signInWithGoogle() async {
+    if (kIsWeb) {
+      final provider = GoogleAuthProvider()
+        ..addScope('email')
+        ..addScope('profile');
+      final cred = await _auth.signInWithPopup(provider);
+      return _ensureUserDoc(cred.user!);
+    }
+    if (googleWebClientId.isEmpty) {
+      throw FirebaseAuthException(code: 'google-not-configured');
+    }
+    final google = GoogleSignIn(
+      scopes: const ['email', 'profile'],
+      serverClientId: googleWebClientId,
+    );
+    final account = await google.signIn();
+    if (account == null) return null;
+    final auth = await account.authentication;
+    final credential = GoogleAuthProvider.credential(
+      accessToken: auth.accessToken,
+      idToken: auth.idToken,
+    );
+    final cred = await _auth.signInWithCredential(credential);
+    return _ensureUserDoc(cred.user!);
+  }
+
+  @override
   Future<void> resetPassword(String email) async {
     await _auth.sendPasswordResetEmail(email: email.trim());
   }
 
   @override
   Future<void> logout() async {
+    if (!kIsWeb) {
+      try {
+        await GoogleSignIn().signOut();
+      } catch (_) {}
+    }
     await _auth.signOut();
   }
 
