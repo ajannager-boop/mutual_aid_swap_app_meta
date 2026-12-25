@@ -1,11 +1,13 @@
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mutual_aid_swap_app/core/demo/demo_store.dart';
 import 'package:mutual_aid_swap_app/core/locale_provider.dart';
 import 'package:mutual_aid_swap_app/l10n/app_localizations.dart';
+import 'package:mutual_aid_swap_app/core/app_check_config.dart';
 import 'package:mutual_aid_swap_app/core/firebase_options.dart';
 import 'package:mutual_aid_swap_app/core/providers.dart';
 import 'package:mutual_aid_swap_app/core/theme/app_theme.dart';
@@ -28,12 +30,41 @@ Future<void> main() async {
               : Firebase.initializeApp())
           .timeout(const Duration(seconds: 8));
       debugPrint('Firebase initialized for ${firebaseOptions.projectId}');
+      await _activateAppCheck();
     } catch (e) {
       debugPrint('Firebase init failed, demo fallback: $e');
     }
   }
   await DemoStore.instance.init();
   runApp(const ProviderScope(child: MyApp()));
+}
+
+/// App Check attests that requests come from our real app builds.
+/// Activation failures must never block startup (demo/offline use),
+/// and enforcement stays off in the console until token metrics are
+/// verified for Android (Play Integrity + debug allowlist) and web
+/// (reCAPTCHA v3 site key in [AppCheckConfig]).
+Future<void> _activateAppCheck() async {
+  try {
+    await FirebaseAppCheck.instance
+        .activate(
+          androidProvider:
+              kDebugMode ? AndroidProvider.debug : AndroidProvider.playIntegrity,
+          appleProvider:
+              kDebugMode ? AppleProvider.debug : AppleProvider.appAttest,
+          webProvider: AppCheckConfig.recaptchaV3SiteKey.isEmpty
+              ? null
+              : ReCaptchaV3Provider(AppCheckConfig.recaptchaV3SiteKey),
+        )
+        .timeout(const Duration(seconds: 8));
+    final token = await FirebaseAppCheck.instance
+        .getToken()
+        .timeout(const Duration(seconds: 8));
+    debugPrint(
+        'App Check active, token ${token == null ? 'missing' : 'received'}');
+  } catch (e) {
+    debugPrint('App Check activation failed (continuing): $e');
+  }
 }
 
 class MyApp extends ConsumerStatefulWidget {

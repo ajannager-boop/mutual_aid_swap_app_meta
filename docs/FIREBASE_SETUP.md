@@ -78,8 +78,18 @@ kurallar (`firestore.rules`), indeksler (`firestore.indexes.json`),
   HTTP 403 aldı.
 - Release keystore oluşunca release SHA-1 (ve Play App Signing SHA-1)
   Android anahtarı kısıtına eklenmeden yayın sürümü dağıtılmamalı.
-- Kalan sertleştirme: kapalı test öncesi App Check; Storage/Messaging/
-  Remote Config eklenirse ilgili API'ler anahtar kısıtlarına da eklenmeli
+- App Check istemci kodu eklendi (2026-12-25): Android debug build'de
+  debug provider, release'da Play Integrity; web reCAPTCHA v3 site key
+  `lib/core/app_check_config.dart` içine girilince aktif olur.
+  Emülatör ilk denemede beklenen 403'ü aldı: konsolda App Check kaydı,
+  debug token allowlist ve iki API anahtarına da "Firebase App Check
+  API" eklenmeden token verilmez. Enforcement, Android + web token
+  metrikleri konsolda doğrulandıktan ve release Play Integrity kapalı
+  testte görüldükten sonra açılmalı; erken enforcement gerçek
+  kullanıcıları kilitleyebilir.
+- Kalan sertleştirme: App Check konsol kaydı + enforcement kararı;
+  Storage/Messaging/Remote Config eklenirse ilgili API'ler anahtar
+  kısıtlarına da eklenmeli
 
 ## Sonra Muse'un yapacakları (PC üzerinden)
 
