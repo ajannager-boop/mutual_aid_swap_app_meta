@@ -9,6 +9,7 @@ import 'repositories/demo_repositories.dart';
 import 'repositories/message_repository.dart';
 import 'repositories/message_repository_impl.dart';
 import 'repositories/request_repository.dart';
+import 'repositories/rating_repository.dart';
 import 'repositories/request_repository_impl.dart';
 import 'repositories/user_repository.dart';
 import 'repositories/user_repository_impl.dart';
@@ -33,6 +34,11 @@ final applicationRepositoryProvider = Provider<ApplicationRepository>((ref) {
 final messageRepositoryProvider = Provider<MessageRepository>((ref) {
   final demo = ref.watch(demoModeProvider);
   return demo ? DemoMessageRepository() : MessageRepositoryImpl();
+});
+
+final ratingRepositoryProvider = Provider<RatingRepository>((ref) {
+  ref.watch(demoModeProvider);
+  return RatingRepository.create();
 });
 
 final userRepositoryProvider = Provider<UserRepository>((ref) {

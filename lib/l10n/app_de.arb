@@ -13,7 +13,7 @@
   "onboarding3Title": "Lass den Kreislauf der Freundlichkeit beginnen",
   "onboarding3Body": "Gewinne Vertrauen, indem du hilfst, und werde ein geschätzter Teil deiner Gemeinschaft.",
   "loginWelcome": "Willkommen zurück",
-  "loginSubtitle": "Melde dich an, um Hilfegesuche in deiner Nähe zu entdecken.",
+  "loginSubtitle": "Melde dich an, um Anfragen und Angebote in deiner Nähe zu entdecken.",
   "email": "E-Mail",
   "password": "Passwort",
   "forgotPassword": "Passwort vergessen",
@@ -319,5 +319,6 @@
   "blockConfirmBody": "Du siehst ihre Anzeigen nicht mehr. Du kannst die Blockierung später in den Einstellungen aufheben.",
   "userBlocked": "Nutzer blockiert. Seine Anzeigen sind ausgeblendet.",
   "safetyTipsTitle": "Bleib sicher",
-  "safetyTipsBody": "Triff dich zuerst an einem öffentlichen Ort, sag jemandem, wohin du gehst, und teile nie deine genaue Adresse oder Zahlungsdaten im Chat."
+  "safetyTipsBody": "Triff dich zuerst an einem öffentlichen Ort, sag jemandem, wohin du gehst, und teile nie deine genaue Adresse oder Zahlungsdaten im Chat.",
+  "waitingForAcceptance": "Warten"
 }

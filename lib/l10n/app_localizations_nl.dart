@@ -52,7 +52,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get loginSubtitle =>
-      'Log in om hulpverzoeken in je buurt te ontdekken.';
+      'Log in om verzoeken en aanbiedingen om je heen te ontdekken.';
 
   @override
   String get email => 'E-mail';
@@ -673,4 +673,7 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get safetyTipsBody =>
       'Spreek eerst af op een openbare plek, vertel iemand waar je heen gaat en deel nooit je exacte adres of betaalgegevens in de chat.';
+
+  @override
+  String get waitingForAcceptance => 'Wachten';
 }

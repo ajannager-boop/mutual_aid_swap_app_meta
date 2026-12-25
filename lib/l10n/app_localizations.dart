@@ -180,7 +180,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to discover help requests around you.'**
+  /// **'Sign in to discover requests and offers around you.'**
   String get loginSubtitle;
 
   /// No description provided for @email.
@@ -1286,6 +1286,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Meet in a public place first, tell someone where you are going, and never share your exact home address or payment details in chat.'**
   String get safetyTipsBody;
+
+  /// No description provided for @waitingForAcceptance.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get waitingForAcceptance;
 }
 
 class _AppLocalizationsDelegate

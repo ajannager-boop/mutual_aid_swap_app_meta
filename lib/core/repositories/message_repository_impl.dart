@@ -5,12 +5,12 @@ import 'message_repository.dart';
 class MessageRepositoryImpl implements MessageRepository {
   final _db = FirebaseFirestore.instance;
 
+  CollectionReference<Map<String, dynamic>> _messages(String applicationId) =>
+      _db.collection('applications').doc(applicationId).collection('messages');
+
   @override
-  Stream<List<MessageModel>> watchMessages(String requestId) {
-    return _db
-        .collection('requests')
-        .doc(requestId)
-        .collection('messages')
+  Stream<List<MessageModel>> watchMessages(String applicationId) {
+    return _messages(applicationId)
         .orderBy('createdAt')
         .snapshots()
         .map((snap) => snap.docs
@@ -20,16 +20,17 @@ class MessageRepositoryImpl implements MessageRepository {
 
   @override
   Future<void> sendMessage({
-    required String requestId,
+    required String applicationId,
     required String senderId,
     required String text,
   }) async {
-    final col = _db
-        .collection('requests')
-        .doc(requestId)
-        .collection('messages');
-    final doc = col.doc();
-    final message = MessageModel(id: doc.id, senderId: senderId, text: text);
+    final doc = _messages(applicationId).doc();
+    final message = MessageModel(
+      id: doc.id,
+      applicationId: applicationId,
+      senderId: senderId,
+      text: text,
+    );
     await doc.set(message.toJson()..remove('id'));
   }
 }

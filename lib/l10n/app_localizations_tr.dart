@@ -51,7 +51,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get loginWelcome => 'Tekrar hoş geldin';
 
   @override
-  String get loginSubtitle => 'Yardım isteklerini keşfetmek için giriş yap.';
+  String get loginSubtitle =>
+      'Çevrendeki istek ve teklifleri keşfetmek için giriş yap.';
 
   @override
   String get email => 'E-posta';
@@ -667,4 +668,7 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get safetyTipsBody =>
       'Önce kamusal bir yerde buluş, birine nereye gittiğini söyle ve kesin ev adresini ya da ödeme bilgilerini sohbette asla paylaşma.';
+
+  @override
+  String get waitingForAcceptance => 'Bekleniyor';
 }

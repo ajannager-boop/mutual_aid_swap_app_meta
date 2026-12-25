@@ -13,7 +13,7 @@
   "onboarding3Title": "Let the kindness cycle begin",
   "onboarding3Body": "Earn trust as you help and become a valued part of your community.",
   "loginWelcome": "Welcome back",
-  "loginSubtitle": "Sign in to discover help requests around you.",
+  "loginSubtitle": "Sign in to discover requests and offers around you.",
   "email": "Email",
   "password": "Password",
   "forgotPassword": "Forgot password",
@@ -319,5 +319,6 @@
   "blockConfirmBody": "You will no longer see their listings. You can unblock them later in Settings.",
   "userBlocked": "User blocked. Their listings are hidden.",
   "safetyTipsTitle": "Stay safe",
-  "safetyTipsBody": "Meet in a public place first, tell someone where you are going, and never share your exact home address or payment details in chat."
+  "safetyTipsBody": "Meet in a public place first, tell someone where you are going, and never share your exact home address or payment details in chat.",
+  "waitingForAcceptance": "Waiting"
 }

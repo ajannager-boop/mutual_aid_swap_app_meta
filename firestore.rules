@@ -64,24 +64,10 @@ service cloud.firestore {
       allow delete: if isSignedIn()
         && resource.data.ownerId == request.auth.uid;
 
-      // Chat: only the listing owner and accepted participants.
+      // Legacy listing-level chat is closed: threads now live under
+      // applications/{applicationId}/messages, one per connection.
       match /messages/{messageId} {
-        function parentRequest() {
-          return get(/databases/$(database)/documents/requests/$(requestId)).data;
-        }
-        function isParticipant() {
-          return isSignedIn() && (
-            parentRequest().ownerId == request.auth.uid
-            || request.auth.uid in parentRequest().get('participants', [])
-          );
-        }
-        allow read: if isParticipant();
-        allow create: if isParticipant()
-          && request.resource.data.senderId == request.auth.uid
-          && request.resource.data.text is string
-          && request.resource.data.text.size() > 0
-          && request.resource.data.text.size() <= 2000;
-        allow update, delete: if false;
+        allow read, write: if false;
       }
     }
 
@@ -105,6 +91,52 @@ service cloud.firestore {
         && request.resource.data.status
              in ['pending', 'active', 'rejected', 'completed'];
       allow delete: if isParty();
+    }
+
+    // Chat thread for one connection: only its two parties.
+    match /applications/{applicationId}/messages/{messageId} {
+      function parentApplication() {
+        return get(/databases/$(database)/documents/applications/$(applicationId)).data;
+      }
+      function isChatParty() {
+        return isSignedIn() && (
+          parentApplication().ownerId == request.auth.uid
+          || parentApplication().applicantId == request.auth.uid
+        );
+      }
+      allow read: if isChatParty();
+      allow create: if isChatParty()
+        && request.resource.data.senderId == request.auth.uid
+        && request.resource.data.applicationId == applicationId
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 2000;
+      allow update, delete: if false;
+    }
+
+    // Ratings: public reputation, written once per completed
+    // connection by one party about the other, never edited.
+    // Document id is applicationId_fromUid (enforced by the client;
+    // update denial makes a second write fail).
+    match /ratings/{ratingId} {
+      function ratedApplication() {
+        return get(/databases/$(database)/documents/applications/$(request.resource.data.applicationId)).data;
+      }
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid != request.auth.uid
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1
+        && request.resource.data.stars <= 5
+        && ratedApplication().status == 'completed'
+        && (
+          (ratedApplication().ownerId == request.auth.uid
+            && ratedApplication().applicantId == request.resource.data.toUid)
+          || (ratedApplication().applicantId == request.auth.uid
+            && ratedApplication().ownerId == request.resource.data.toUid)
+        );
+      allow update, delete: if false;
     }
 
     // Reports are write-only from the app; moderation reads them with

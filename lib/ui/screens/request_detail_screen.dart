@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../core/demo/demo_store.dart';
+import '../../core/repositories/rating_repository.dart';
 import '../../core/models/request_model.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -165,6 +166,33 @@ class RequestDetailScreen extends StatelessWidget {
                     child: Column(
                       children: [
                         _infoRow(Icons.person_rounded, request.isOffer ? l10n.offeredBy : l10n.requestedBy, request.ownerName, text, muted),
+                        StreamBuilder(
+                          stream: RatingRepository.create()
+                              .watchRatingsFor(request.ownerId),
+                          builder: (context, snap) {
+                            final list = snap.data ?? const [];
+                            if (list.isEmpty) {
+                              return const SizedBox.shrink();
+                            }
+                            final avg =
+                                list.fold<int>(0, (s, r) => s + r.stars) /
+                                    list.length;
+                            return Column(
+                              children: [
+                                Divider(
+                                    height: 26,
+                                    color: AppColors.borderOf(context)),
+                                _infoRow(
+                                  Icons.star_rounded,
+                                  l10n.statRating,
+                                  '${avg.toStringAsFixed(1)} / 5 (${list.length})',
+                                  text,
+                                  muted,
+                                ),
+                              ],
+                            );
+                          },
+                        ),
                         Divider(height: 26, color: AppColors.borderOf(context)),
                         _infoRow(Icons.category_rounded, l10n.category, localizedCategory(context, request.offerCategory), text, muted),
                         if (request.locationLabel.isNotEmpty) ...[

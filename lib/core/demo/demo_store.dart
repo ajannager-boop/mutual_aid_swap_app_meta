@@ -138,6 +138,73 @@ class DemoStore {
       _seed();
       _persistRequests();
     }
+    _seedDemoConnections();
+  }
+
+  /// One active connection (chat ready), one pending application to the
+  /// demo user's own listing (accept flow), so every core flow is
+  /// reachable in demo mode without a second device.
+  void _seedDemoConnections() {
+    if (applications.isNotEmpty) return;
+    final now = DateTime.now();
+    final eindhoven = placeById('nl-eindhoven')!;
+    if (!requests.any((r) => r.id == 'demo-own')) {
+      requests.add(RequestModel(
+        id: 'demo-own',
+        ownerId: demoUid,
+        ownerName: profileName,
+        title: 'Looking for a ladder this weekend',
+        description:
+            'Need a stable ladder for two hours to clean the gutters. Happy to return the favour with a home-cooked meal.',
+        offerCategory: 'other',
+        kind: 'request',
+        locationLabel: eindhoven.city,
+        countryCode: eindhoven.countryCode,
+        city: eindhoven.city,
+        latitude: eindhoven.latitude,
+        longitude: eindhoven.longitude,
+        rewardNote: 'Home-cooked meal',
+        createdAt: now.subtract(const Duration(hours: 6)),
+        expiresAt: now.add(const Duration(days: 5)),
+      ));
+      _persistRequests();
+    }
+    applications.addAll([
+      ApplicationModel(
+        id: 'demo-app-active',
+        requestId: 'demo-2',
+        ownerId: 'seed-demo-2',
+        applicantId: demoUid,
+        status: 'active',
+        createdAt: now.subtract(const Duration(hours: 4)),
+      ),
+      ApplicationModel(
+        id: 'demo-app-pending',
+        requestId: 'demo-own',
+        ownerId: demoUid,
+        applicantId: 'seed-demo-7',
+        status: 'pending',
+        createdAt: now.subtract(const Duration(hours: 1)),
+      ),
+    ]);
+    messages['demo-app-active'] = [
+      MessageModel(
+        id: 'demo-msg-1',
+        applicationId: 'demo-app-active',
+        senderId: 'seed-demo-2',
+        text: 'Merhaba! Bisikletin sorunu ne, lastik mi fren mi?',
+        createdAt: now.subtract(const Duration(hours: 3)),
+      ),
+      MessageModel(
+        id: 'demo-msg-2',
+        applicationId: 'demo-app-active',
+        senderId: demoUid,
+        text: 'Arka lastik patlak, iç lastiği aldım. Cumartesi uygun mu?',
+        createdAt: now.subtract(const Duration(hours: 3, minutes: -12)),
+      ),
+    ];
+    _persistApplications();
+    _persistMessages();
   }
 
   void _loadList<T>(
@@ -543,20 +610,22 @@ class DemoStore {
   }
 
   // ---- Messages ----
-  List<MessageModel> messagesOf(String requestId) =>
-      List<MessageModel>.from(messages[requestId] ?? const []);
+  /// Messages are keyed by application id (one thread per connection).
+  List<MessageModel> messagesOf(String applicationId) =>
+      List<MessageModel>.from(messages[applicationId] ?? const []);
 
   MessageModel addMessage(
-    String requestId, {
+    String applicationId, {
     required String senderId,
     required String text,
   }) {
     final msg = MessageModel(
       id: 'm-${DateTime.now().microsecondsSinceEpoch}',
+      applicationId: applicationId,
       senderId: senderId,
       text: text,
     );
-    messages.putIfAbsent(requestId, () => []).add(msg);
+    messages.putIfAbsent(applicationId, () => []).add(msg);
     _persistMessages();
     _notify();
     return msg;
@@ -588,19 +657,29 @@ class DemoStore {
 
   // ---- Ratings / Rewards ----
   void addRating({
+    String applicationId = '',
     required String requestId,
     required String fromUid,
     required String toUid,
     required int stars,
     String comment = '',
   }) {
+    // One rating per connection per rater, mirroring Firestore rules.
+    final exists = ratings.any((r) =>
+        r.applicationId == applicationId &&
+        r.fromUid == fromUid &&
+        applicationId.isNotEmpty);
+    if (exists || fromUid == toUid) return;
     ratings.add(
       RewardModel(
-        id: 'rw-${DateTime.now().microsecondsSinceEpoch}',
+        id: applicationId.isEmpty
+            ? 'rw-${DateTime.now().microsecondsSinceEpoch}'
+            : '${applicationId}_$fromUid',
+        applicationId: applicationId,
         requestId: requestId,
         fromUid: fromUid,
         toUid: toUid,
-        stars: stars,
+        stars: stars.clamp(1, 5),
         comment: comment,
       ),
     );

@@ -26,7 +26,6 @@ class ChatScreen extends ConsumerStatefulWidget {
 class _ChatScreenState extends ConsumerState<ChatScreen> {
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
-  bool _activated = false;
 
   String get _uid {
     if (DemoStore.instance.demoMode) return DemoStore.demoUid;
@@ -37,21 +36,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
   }
 
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _activate());
-  }
-
-  Future<void> _activate() async {
-    if (_activated) return;
-    _activated = true;
-    if (widget.application.status == 'pending') {
-      await ref
-          .read(applicationRepositoryProvider)
-          .setStatus(widget.application.id, 'active');
-    }
-  }
+  // A pending application must be accepted by the listing owner
+  // (My listings) before chat opens; opening chat never self-accepts.
 
   @override
   void dispose() {
@@ -66,7 +52,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     if (text.isEmpty) return;
     _controller.clear();
     await ref.read(messageRepositoryProvider).sendMessage(
-          requestId: widget.request.id,
+          applicationId: widget.application.id,
           senderId: _uid,
           text: text,
         );
@@ -130,12 +116,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     await ref
         .read(requestRepositoryProvider)
         .setStatus(widget.request.id, 'completed');
-    DemoStore.instance.addRating(
-      requestId: widget.request.id,
-      fromUid: _uid,
-      toUid: widget.application.ownerId,
-      stars: stars,
-    );
+    // Rate the other party, never yourself.
+    final otherUid = _uid == widget.application.ownerId
+        ? widget.application.applicantId
+        : widget.application.ownerId;
+    await ref.read(ratingRepositoryProvider).addRating(
+          applicationId: widget.application.id,
+          requestId: widget.request.id,
+          fromUid: _uid,
+          toUid: otherUid,
+          stars: stars,
+        );
     DemoStore.instance.addNotification(
       l10n.completed,
       l10n.completedWithStarsBody(widget.request.title, stars),
@@ -199,7 +190,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             child: StreamBuilder<List<MessageModel>>(
               stream: ref
                   .read(messageRepositoryProvider)
-                  .watchMessages(widget.request.id),
+                  .watchMessages(widget.application.id),
               builder: (context, snap) {
                 final list = snap.data ?? const <MessageModel>[];
                 if (list.isEmpty) {

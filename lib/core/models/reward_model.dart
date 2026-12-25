@@ -1,5 +1,6 @@
 class RewardModel {
   final String id;
+  final String applicationId;
   final String requestId;
   final String fromUid;
   final String toUid;
@@ -9,6 +10,7 @@ class RewardModel {
 
   RewardModel({
     required this.id,
+    this.applicationId = '',
     required this.requestId,
     required this.fromUid,
     required this.toUid,
@@ -19,6 +21,7 @@ class RewardModel {
 
   Map<String, dynamic> toJson() => {
         'id': id,
+        'applicationId': applicationId,
         'requestId': requestId,
         'fromUid': fromUid,
         'toUid': toUid,
@@ -30,6 +33,7 @@ class RewardModel {
   factory RewardModel.fromJson(Map<String, dynamic> json, {String? id}) {
     return RewardModel(
       id: id ?? (json['id'] ?? '').toString(),
+      applicationId: (json['applicationId'] ?? '').toString(),
       requestId: (json['requestId'] ?? '').toString(),
       fromUid: (json['fromUid'] ?? '').toString(),
       toUid: (json['toUid'] ?? '').toString(),

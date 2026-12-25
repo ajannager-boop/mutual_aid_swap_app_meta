@@ -750,6 +750,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       child: RequestCard(
         request: r,
         matchLabel: _matchLabel(r),
+        showInterestButton: r.ownerId != _uid,
         onInterest: () => _interest(r),
         onTap: () => _openDetail(r),
       ),
@@ -936,10 +937,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
           ),
           const SizedBox(width: 8),
-          FilledButton.tonal(
-            onPressed: req == null ? null : () => _openChat(app),
-            child: Text(AppLocalizations.of(context)!.chat),
-          ),
+          if (app.status == 'active' || app.status == 'completed')
+            FilledButton.tonal(
+              onPressed: req == null ? null : () => _openChat(app),
+              child: Text(AppLocalizations.of(context)!.chat),
+            )
+          else
+            Chip(
+              avatar: const Icon(Icons.hourglass_top_rounded, size: 15),
+              label: Text(
+                AppLocalizations.of(context)!.waitingForAcceptance,
+                style: const TextStyle(fontSize: 12),
+              ),
+              visualDensity: VisualDensity.compact,
+            ),
         ],
       ),
     );
@@ -1009,7 +1020,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               const SizedBox(width: 10),
               Expanded(child: _profileStat('${_profile.helpGiven}', AppLocalizations.of(context)!.statHelps)),
               const SizedBox(width: 10),
-              Expanded(child: _profileStat(rating > 0 ? rating.toStringAsFixed(1) : '—', AppLocalizations.of(context)!.statRating)),
+              Expanded(
+                child: StreamBuilder(
+                  stream: ref
+                      .read(ratingRepositoryProvider)
+                      .watchRatingsFor(_uid),
+                  builder: (context, snap) {
+                    final list = snap.data ?? const [];
+                    final avg = list.isEmpty
+                        ? rating
+                        : list.fold<int>(0, (s, r) => s + r.stars) /
+                            list.length;
+                    final label = avg > 0
+                        ? '${avg.toStringAsFixed(1)}${list.isEmpty ? '' : ' (${list.length})'}'
+                        : '—';
+                    return _profileStat(
+                        label, AppLocalizations.of(context)!.statRating);
+                  },
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 20),

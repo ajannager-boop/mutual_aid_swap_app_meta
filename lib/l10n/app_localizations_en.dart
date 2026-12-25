@@ -51,7 +51,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginWelcome => 'Welcome back';
 
   @override
-  String get loginSubtitle => 'Sign in to discover help requests around you.';
+  String get loginSubtitle =>
+      'Sign in to discover requests and offers around you.';
 
   @override
   String get email => 'Email';
@@ -669,4 +670,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get safetyTipsBody =>
       'Meet in a public place first, tell someone where you are going, and never share your exact home address or payment details in chat.';
+
+  @override
+  String get waitingForAcceptance => 'Waiting';
 }

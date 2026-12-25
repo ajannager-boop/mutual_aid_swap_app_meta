@@ -2,9 +2,11 @@ import '../demo/demo_store.dart';
 import '../models/application_model.dart';
 import '../models/message_model.dart';
 import '../models/request_model.dart';
+import '../models/reward_model.dart';
 import '../models/user_model.dart';
 import 'application_repository.dart';
 import 'message_repository.dart';
+import 'rating_repository.dart';
 import 'request_repository.dart';
 import 'user_repository.dart';
 
@@ -98,20 +100,53 @@ class DemoMessageRepository implements MessageRepository {
   final _store = DemoStore.instance;
 
   @override
-  Stream<List<MessageModel>> watchMessages(String requestId) async* {
-    yield _store.messagesOf(requestId);
+  Stream<List<MessageModel>> watchMessages(String applicationId) async* {
+    yield _store.messagesOf(applicationId);
     await for (final _ in _store.changes) {
-      yield _store.messagesOf(requestId);
+      yield _store.messagesOf(applicationId);
     }
   }
 
   @override
   Future<void> sendMessage({
-    required String requestId,
+    required String applicationId,
     required String senderId,
     required String text,
   }) async {
-    _store.addMessage(requestId, senderId: senderId, text: text);
+    _store.addMessage(applicationId, senderId: senderId, text: text);
+  }
+}
+
+class DemoRatingRepository implements RatingRepository {
+  final _store = DemoStore.instance;
+
+  @override
+  Future<void> addRating({
+    required String applicationId,
+    required String requestId,
+    required String fromUid,
+    required String toUid,
+    required int stars,
+    String comment = '',
+  }) async {
+    _store.addRating(
+      applicationId: applicationId,
+      requestId: requestId,
+      fromUid: fromUid,
+      toUid: toUid,
+      stars: stars,
+      comment: comment,
+    );
+  }
+
+  @override
+  Stream<List<RewardModel>> watchRatingsFor(String uid) async* {
+    List<RewardModel> current() =>
+        _store.ratings.where((r) => r.toUid == uid).toList();
+    yield current();
+    await for (final _ in _store.changes) {
+      yield current();
+    }
   }
 }
 

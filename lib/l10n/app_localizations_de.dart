@@ -53,7 +53,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get loginSubtitle =>
-      'Melde dich an, um Hilfegesuche in deiner Nähe zu entdecken.';
+      'Melde dich an, um Anfragen und Angebote in deiner Nähe zu entdecken.';
 
   @override
   String get email => 'E-Mail';
@@ -677,4 +677,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get safetyTipsBody =>
       'Triff dich zuerst an einem öffentlichen Ort, sag jemandem, wohin du gehst, und teile nie deine genaue Adresse oder Zahlungsdaten im Chat.';
+
+  @override
+  String get waitingForAcceptance => 'Warten';
 }

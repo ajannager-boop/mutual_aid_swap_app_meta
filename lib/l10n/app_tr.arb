@@ -13,7 +13,7 @@
   "onboarding3Title": "İyilik döngüsü başlasın",
   "onboarding3Body": "Yardım ettikçe güven kazan, topluluğun değerli bir parçası ol.",
   "loginWelcome": "Tekrar hoş geldin",
-  "loginSubtitle": "Yardım isteklerini keşfetmek için giriş yap.",
+  "loginSubtitle": "Çevrendeki istek ve teklifleri keşfetmek için giriş yap.",
   "email": "E-posta",
   "password": "Şifre",
   "forgotPassword": "Şifremi unuttum",
@@ -319,5 +319,6 @@
   "blockConfirmBody": "İlanlarını artık görmeyeceksin. Daha sonra Ayarlar’dan engeli kaldırabilirsin.",
   "userBlocked": "Kullanıcı engellendi. İlanları gizlendi.",
   "safetyTipsTitle": "Güvende kal",
-  "safetyTipsBody": "Önce kamusal bir yerde buluş, birine nereye gittiğini söyle ve kesin ev adresini ya da ödeme bilgilerini sohbette asla paylaşma."
+  "safetyTipsBody": "Önce kamusal bir yerde buluş, birine nereye gittiğini söyle ve kesin ev adresini ya da ödeme bilgilerini sohbette asla paylaşma.",
+  "waitingForAcceptance": "Bekleniyor"
 }

@@ -33,10 +33,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (!_formKey.currentState!.validate()) return;
     final email = _email.text.trim();
     final pass = _password.text;
-    if (email == 'admin' && pass == 'admin') {
-      _enterDemo();
-      return;
-    }
     setState(() => _busy = true);
     try {
       await ref.read(authRepositoryProvider).signIn(email, pass);
@@ -209,12 +205,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                           MaterialPageRoute(builder: (_) => const SignupScreen()),
                                         ),
                                 child: Text(AppLocalizations.of(context)!.noAccountSignUp),
-                              ),
-                            ),
-                            Center(
-                              child: Text(
-                                AppLocalizations.of(context)!.demoLoginHint,
-                                style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                               ),
                             ),
                           ],

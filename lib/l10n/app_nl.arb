@@ -13,7 +13,7 @@
   "onboarding3Title": "Laat de kring van vriendelijkheid beginnen",
   "onboarding3Body": "Verdien vertrouwen door te helpen en word een gewaardeerd deel van je gemeenschap.",
   "loginWelcome": "Welkom terug",
-  "loginSubtitle": "Log in om hulpverzoeken in je buurt te ontdekken.",
+  "loginSubtitle": "Log in om verzoeken en aanbiedingen om je heen te ontdekken.",
   "email": "E-mail",
   "password": "Wachtwoord",
   "forgotPassword": "Wachtwoord vergeten",
@@ -319,5 +319,6 @@
   "blockConfirmBody": "Je ziet hun advertenties niet meer. Je kunt dit later opheffen in Instellingen.",
   "userBlocked": "Gebruiker geblokkeerd. Hun advertenties zijn verborgen.",
   "safetyTipsTitle": "Blijf veilig",
-  "safetyTipsBody": "Spreek eerst af op een openbare plek, vertel iemand waar je heen gaat en deel nooit je exacte adres of betaalgegevens in de chat."
+  "safetyTipsBody": "Spreek eerst af op een openbare plek, vertel iemand waar je heen gaat en deel nooit je exacte adres of betaalgegevens in de chat.",
+  "waitingForAcceptance": "Wachten"
 }
