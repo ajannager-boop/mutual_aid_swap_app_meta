@@ -56,3 +56,6 @@ desktop.ini
 
 # Local logs
 *.log
+
+# Firebase CLI local cache
+.firebase/
