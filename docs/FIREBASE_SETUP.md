@@ -65,7 +65,21 @@ kurallar (`firestore.rules`), indeksler (`firestore.indexes.json`),
   sohbet yalnızca kabul sonrası, başvuru gerçek/açık ilana ve yinelenemez
   deterministik kimliğe bağlı, profil puanı/sayaçları kullanıcı tarafından
   değiştirilemez
-- Kalan sertleştirme: API key kısıtlamaları ve kapalı test öncesi App Check
+- API key kısıtlamaları tamamlandı ve canlı doğrulandı (2026-12-25):
+  web anahtarı (sonu `ci38`) yalnızca
+  `https://paylas-yardimlasma.web.app/*` ve
+  `https://paylas-yardimlasma.firebaseapp.com/*` referer'larına açık;
+  Android anahtarı (sonu `d2eQ`) yalnızca `com.nagerlabs.mutualaid`
+  paketi + debug SHA-1 `22:C7:79:DF:96:D4:A2:80:D7:65:1C:FF:79:74:9B:01:CF:A2:2B:A3`
+  ile çalışıyor. İki anahtar da yalnızca Cloud Firestore API,
+  Identity Toolkit API, Token Service API ve Firebase Installations API
+  ile sınırlı. Doğrulama: izinli web/Android kimliğiyle Auth isteği
+  `INVALID_LOGIN_CREDENTIALS` (servise ulaştı), yabancı referer/paket
+  HTTP 403 aldı.
+- Release keystore oluşunca release SHA-1 (ve Play App Signing SHA-1)
+  Android anahtarı kısıtına eklenmeden yayın sürümü dağıtılmamalı.
+- Kalan sertleştirme: kapalı test öncesi App Check; Storage/Messaging/
+  Remote Config eklenirse ilgili API'ler anahtar kısıtlarına da eklenmeli
 
 ## Sonra Muse'un yapacakları (PC üzerinden)
 
