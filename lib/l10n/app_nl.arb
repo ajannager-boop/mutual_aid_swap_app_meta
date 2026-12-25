@@ -337,5 +337,19 @@
   "mapNoListings": "Nog geen advertenties op de kaart",
   "mapListingsCount": "{count} advertenties",
   "mapDistanceKm": "{km} km verderop",
-  "mapYourArea": "Jouw gebied"
+  "mapYourArea": "Jouw gebied",
+  "sortDistance": "Dichtstbij eerst",
+  "radiusAll": "Elke afstand",
+  "radiusKm": "{km} km",
+  "verifyEmailTitle": "Bevestig je e-mail",
+  "verifyEmailBody": "Bevestig je e-mail om vertrouwen op te bouwen en een verificatiebadge op je advertenties te krijgen.",
+  "verifyEmailResend": "E-mail opnieuw sturen",
+  "verifyEmailCheck": "Ik heb bevestigd",
+  "verifyEmailSent": "Bevestigingsmail verstuurd. Controleer je inbox.",
+  "verifyEmailDone": "E-mail bevestigd. Bedankt!",
+  "verifyEmailPending": "Nog niet bevestigd. Open de link in je e-mail en probeer het opnieuw.",
+  "verifiedBadge": "Bevestigd e-mailadres",
+  "profileCompleteTitle": "Maak je profiel compleet",
+  "profileCompleteBody": "Voeg je stad en vaardigheden toe zodat buren je kunnen vinden en vertrouwen.",
+  "profileCompleteAction": "Profiel bewerken"
 }

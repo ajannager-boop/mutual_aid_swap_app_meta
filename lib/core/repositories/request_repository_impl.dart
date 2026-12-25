@@ -31,6 +31,7 @@ class RequestRepositoryImpl implements RequestRepository {
     double? latitude,
     double? longitude,
     String rewardNote = '',
+    bool ownerVerified = false,
   }) async {
     final doc = _db.collection('requests').doc();
     final now = DateTime.now();
@@ -38,6 +39,7 @@ class RequestRepositoryImpl implements RequestRepository {
       id: doc.id,
       ownerId: ownerId,
       ownerName: ownerName,
+      ownerVerified: ownerVerified,
       title: title,
       description: description,
       offerCategory: offerCategory,

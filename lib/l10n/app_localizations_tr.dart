@@ -736,4 +736,52 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mapYourArea => 'Bölgen';
+
+  @override
+  String get sortDistance => 'Önce en yakın';
+
+  @override
+  String get radiusAll => 'Mesafe fark etmez';
+
+  @override
+  String radiusKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get verifyEmailTitle => 'E-postanı doğrula';
+
+  @override
+  String get verifyEmailBody =>
+      'Güven oluşturmak ve ilanlarında doğrulanmış rozeti almak için e-postanı onayla.';
+
+  @override
+  String get verifyEmailResend => 'E-postayı tekrar gönder';
+
+  @override
+  String get verifyEmailCheck => 'Doğruladım';
+
+  @override
+  String get verifyEmailSent =>
+      'Doğrulama e-postası gönderildi. Gelen kutunu kontrol et.';
+
+  @override
+  String get verifyEmailDone => 'E-posta doğrulandı. Teşekkürler!';
+
+  @override
+  String get verifyEmailPending =>
+      'Henüz doğrulanmadı. E-postadaki bağlantıyı açıp tekrar dene.';
+
+  @override
+  String get verifiedBadge => 'Doğrulanmış e-posta';
+
+  @override
+  String get profileCompleteTitle => 'Profilini tamamla';
+
+  @override
+  String get profileCompleteBody =>
+      'Komşuların seni bulup güvenebilmesi için şehrini ve becerilerini ekle.';
+
+  @override
+  String get profileCompleteAction => 'Profili düzenle';
 }

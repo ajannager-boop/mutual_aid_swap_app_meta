@@ -337,5 +337,19 @@
   "mapNoListings": "Haritada henüz ilan yok",
   "mapListingsCount": "{count} ilan",
   "mapDistanceKm": "{km} km uzakta",
-  "mapYourArea": "Bölgen"
+  "mapYourArea": "Bölgen",
+  "sortDistance": "Önce en yakın",
+  "radiusAll": "Mesafe fark etmez",
+  "radiusKm": "{km} km",
+  "verifyEmailTitle": "E-postanı doğrula",
+  "verifyEmailBody": "Güven oluşturmak ve ilanlarında doğrulanmış rozeti almak için e-postanı onayla.",
+  "verifyEmailResend": "E-postayı tekrar gönder",
+  "verifyEmailCheck": "Doğruladım",
+  "verifyEmailSent": "Doğrulama e-postası gönderildi. Gelen kutunu kontrol et.",
+  "verifyEmailDone": "E-posta doğrulandı. Teşekkürler!",
+  "verifyEmailPending": "Henüz doğrulanmadı. E-postadaki bağlantıyı açıp tekrar dene.",
+  "verifiedBadge": "Doğrulanmış e-posta",
+  "profileCompleteTitle": "Profilini tamamla",
+  "profileCompleteBody": "Komşuların seni bulup güvenebilmesi için şehrini ve becerilerini ekle.",
+  "profileCompleteAction": "Profili düzenle"
 }

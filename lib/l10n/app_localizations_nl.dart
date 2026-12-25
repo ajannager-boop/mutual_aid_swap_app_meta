@@ -741,4 +741,52 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get mapYourArea => 'Jouw gebied';
+
+  @override
+  String get sortDistance => 'Dichtstbij eerst';
+
+  @override
+  String get radiusAll => 'Elke afstand';
+
+  @override
+  String radiusKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get verifyEmailTitle => 'Bevestig je e-mail';
+
+  @override
+  String get verifyEmailBody =>
+      'Bevestig je e-mail om vertrouwen op te bouwen en een verificatiebadge op je advertenties te krijgen.';
+
+  @override
+  String get verifyEmailResend => 'E-mail opnieuw sturen';
+
+  @override
+  String get verifyEmailCheck => 'Ik heb bevestigd';
+
+  @override
+  String get verifyEmailSent =>
+      'Bevestigingsmail verstuurd. Controleer je inbox.';
+
+  @override
+  String get verifyEmailDone => 'E-mail bevestigd. Bedankt!';
+
+  @override
+  String get verifyEmailPending =>
+      'Nog niet bevestigd. Open de link in je e-mail en probeer het opnieuw.';
+
+  @override
+  String get verifiedBadge => 'Bevestigd e-mailadres';
+
+  @override
+  String get profileCompleteTitle => 'Maak je profiel compleet';
+
+  @override
+  String get profileCompleteBody =>
+      'Voeg je stad en vaardigheden toe zodat buren je kunnen vinden en vertrouwen.';
+
+  @override
+  String get profileCompleteAction => 'Profiel bewerken';
 }

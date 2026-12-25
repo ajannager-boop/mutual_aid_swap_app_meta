@@ -14,6 +14,7 @@ class UserModel {
   final double rating;
   final int helpGiven;
   final int helpReceived;
+  final bool emailVerified;
   final DateTime createdAt;
 
   UserModel({
@@ -30,6 +31,7 @@ class UserModel {
     this.rating = 0,
     this.helpGiven = 0,
     this.helpReceived = 0,
+    this.emailVerified = false,
     DateTime? createdAt,
   })  : skills = (skills ?? const []).map(categoryCode).toSet().toList(),
         createdAt = createdAt ?? DateTime.now();
@@ -48,6 +50,7 @@ class UserModel {
     double? rating,
     int? helpGiven,
     int? helpReceived,
+    bool? emailVerified,
     DateTime? createdAt,
   }) {
     return UserModel(
@@ -64,6 +67,7 @@ class UserModel {
       rating: rating ?? this.rating,
       helpGiven: helpGiven ?? this.helpGiven,
       helpReceived: helpReceived ?? this.helpReceived,
+      emailVerified: emailVerified ?? this.emailVerified,
       createdAt: createdAt ?? this.createdAt,
     );
   }
@@ -82,6 +86,7 @@ class UserModel {
         'rating': rating,
         'helpGiven': helpGiven,
         'helpReceived': helpReceived,
+        'emailVerified': emailVerified,
         'createdAt': createdAt.toIso8601String(),
       };
 
@@ -102,6 +107,7 @@ class UserModel {
       rating: (json['rating'] is num) ? (json['rating'] as num).toDouble() : 0,
       helpGiven: (json['helpGiven'] is num) ? (json['helpGiven'] as num).toInt() : 0,
       helpReceived: (json['helpReceived'] is num) ? (json['helpReceived'] as num).toInt() : 0,
+      emailVerified: json['emailVerified'] == true,
       createdAt: DateTime.tryParse((json['createdAt'] ?? '').toString()) ?? DateTime.now(),
     );
   }

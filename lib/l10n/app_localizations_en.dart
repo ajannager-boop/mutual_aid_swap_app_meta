@@ -738,4 +738,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapYourArea => 'Your area';
+
+  @override
+  String get sortDistance => 'Nearest first';
+
+  @override
+  String get radiusAll => 'Any distance';
+
+  @override
+  String radiusKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get verifyEmailTitle => 'Verify your email';
+
+  @override
+  String get verifyEmailBody =>
+      'Confirm your email to build trust and get a verified badge on your listings.';
+
+  @override
+  String get verifyEmailResend => 'Resend email';
+
+  @override
+  String get verifyEmailCheck => 'I verified';
+
+  @override
+  String get verifyEmailSent => 'Verification email sent. Check your inbox.';
+
+  @override
+  String get verifyEmailDone => 'Email verified. Thank you!';
+
+  @override
+  String get verifyEmailPending =>
+      'Not verified yet. Open the link in your email, then try again.';
+
+  @override
+  String get verifiedBadge => 'Verified email';
+
+  @override
+  String get profileCompleteTitle => 'Complete your profile';
+
+  @override
+  String get profileCompleteBody =>
+      'Add your city and skills so neighbours can find and trust you.';
+
+  @override
+  String get profileCompleteAction => 'Edit profile';
 }

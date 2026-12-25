@@ -36,6 +36,7 @@ class DemoRequestRepository implements RequestRepository {
     double? latitude,
     double? longitude,
     String rewardNote = '',
+    bool ownerVerified = false,
   }) async {
     return _store.addRequest(
       ownerId: ownerId,
@@ -51,6 +52,7 @@ class DemoRequestRepository implements RequestRepository {
       latitude: latitude,
       longitude: longitude,
       rewardNote: rewardNote,
+      ownerVerified: ownerVerified,
     );
   }
 

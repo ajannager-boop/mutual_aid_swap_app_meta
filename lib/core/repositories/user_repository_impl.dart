@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../models/user_model.dart';
 import 'user_repository.dart';
 
@@ -29,7 +30,11 @@ class UserRepositoryImpl implements UserRepository {
   Future<void> saveUser(UserModel user) async {
     final publicData = user.toJson()
       ..remove('uid')
-      ..remove('email');
+      ..remove('email')
+      // Verified state comes from Auth, never from client input;
+      // rules also pin it to the ID-token claim.
+      ..['emailVerified'] =
+          FirebaseAuth.instance.currentUser?.emailVerified ?? false;
     await _db
         .collection('users')
         .doc(user.uid)

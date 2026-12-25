@@ -10,6 +10,7 @@ class RequestCard extends StatelessWidget {
   final VoidCallback? onTap;
   final bool showInterestButton;
   final String? matchLabel;
+  final String? distanceLabel;
 
   const RequestCard({
     super.key,
@@ -18,6 +19,7 @@ class RequestCard extends StatelessWidget {
     this.onTap,
     this.showInterestButton = true,
     this.matchLabel,
+    this.distanceLabel,
   });
 
   @override
@@ -103,28 +105,58 @@ class RequestCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 6),
-                      Row(
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 3,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Icon(Icons.person_rounded, size: 13, color: muted),
-                          const SizedBox(width: 4),
-                          Flexible(
-                            child: Text(
-                              request.ownerName,
-                              style: TextStyle(fontSize: 12, color: muted),
-                              overflow: TextOverflow.ellipsis,
-                            ),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.person_rounded, size: 13, color: muted),
+                              const SizedBox(width: 4),
+                              Text(
+                                request.ownerName,
+                                style: TextStyle(fontSize: 12, color: muted),
+                              ),
+                              if (request.ownerVerified) ...[
+                                const SizedBox(width: 3),
+                                Tooltip(
+                                  message: l10n.verifiedBadge,
+                                  child: const Icon(Icons.verified_rounded,
+                                      size: 14, color: AppColors.primary),
+                                ),
+                              ],
+                            ],
                           ),
-                          if (request.locationLabel.isNotEmpty) ...[
-                            const SizedBox(width: 10),
-                            Icon(Icons.location_on_outlined, size: 13, color: muted),
-                            const SizedBox(width: 2),
-                            Text(
-                              request.countryCode.isEmpty
-                                  ? request.locationLabel
-                                  : '${request.locationLabel}, ${request.countryCode}',
-                              style: TextStyle(fontSize: 12, color: muted),
+                          if (distanceLabel != null)
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.near_me_outlined,
+                                    size: 13, color: muted),
+                                const SizedBox(width: 2),
+                                Text(distanceLabel!,
+                                    style:
+                                        TextStyle(fontSize: 12, color: muted)),
+                              ],
                             ),
-                          ],
+                          if (request.locationLabel.isNotEmpty)
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.location_on_outlined,
+                                    size: 13, color: muted),
+                                const SizedBox(width: 2),
+                                Text(
+                                  request.countryCode.isEmpty
+                                      ? request.locationLabel
+                                      : '${request.locationLabel}, ${request.countryCode}',
+                                  style:
+                                      TextStyle(fontSize: 12, color: muted),
+                                ),
+                              ],
+                            ),
                         ],
                       ),
                     ],

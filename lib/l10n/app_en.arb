@@ -398,5 +398,26 @@
         "type": "String"
       }
     }
+  },
+  "sortDistance": "Nearest first",
+  "radiusAll": "Any distance",
+  "radiusKm": "{km} km",
+  "verifyEmailTitle": "Verify your email",
+  "verifyEmailBody": "Confirm your email to build trust and get a verified badge on your listings.",
+  "verifyEmailResend": "Resend email",
+  "verifyEmailCheck": "I verified",
+  "verifyEmailSent": "Verification email sent. Check your inbox.",
+  "verifyEmailDone": "Email verified. Thank you!",
+  "verifyEmailPending": "Not verified yet. Open the link in your email, then try again.",
+  "verifiedBadge": "Verified email",
+  "profileCompleteTitle": "Complete your profile",
+  "profileCompleteBody": "Add your city and skills so neighbours can find and trust you.",
+  "profileCompleteAction": "Edit profile",
+  "@radiusKm": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
   }
 }

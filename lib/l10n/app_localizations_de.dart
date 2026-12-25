@@ -745,4 +745,52 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mapYourArea => 'Dein Gebiet';
+
+  @override
+  String get sortDistance => 'Nächste zuerst';
+
+  @override
+  String get radiusAll => 'Beliebige Entfernung';
+
+  @override
+  String radiusKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get verifyEmailTitle => 'E-Mail bestätigen';
+
+  @override
+  String get verifyEmailBody =>
+      'Bestätige deine E-Mail, um Vertrauen aufzubauen und ein Verifizierungsabzeichen für deine Einträge zu erhalten.';
+
+  @override
+  String get verifyEmailResend => 'E-Mail erneut senden';
+
+  @override
+  String get verifyEmailCheck => 'Ich habe bestätigt';
+
+  @override
+  String get verifyEmailSent =>
+      'Bestätigungs-E-Mail gesendet. Prüfe dein Postfach.';
+
+  @override
+  String get verifyEmailDone => 'E-Mail bestätigt. Danke!';
+
+  @override
+  String get verifyEmailPending =>
+      'Noch nicht bestätigt. Öffne den Link in deiner E-Mail und versuche es erneut.';
+
+  @override
+  String get verifiedBadge => 'Bestätigte E-Mail';
+
+  @override
+  String get profileCompleteTitle => 'Profil vervollständigen';
+
+  @override
+  String get profileCompleteBody =>
+      'Füge deine Stadt und Fähigkeiten hinzu, damit Nachbarn dich finden und dir vertrauen können.';
+
+  @override
+  String get profileCompleteAction => 'Profil bearbeiten';
 }

@@ -1394,6 +1394,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your area'**
   String get mapYourArea;
+
+  /// No description provided for @sortDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest first'**
+  String get sortDistance;
+
+  /// No description provided for @radiusAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Any distance'**
+  String get radiusAll;
+
+  /// No description provided for @radiusKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String radiusKm(int km);
+
+  /// No description provided for @verifyEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email'**
+  String get verifyEmailTitle;
+
+  /// No description provided for @verifyEmailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your email to build trust and get a verified badge on your listings.'**
+  String get verifyEmailBody;
+
+  /// No description provided for @verifyEmailResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend email'**
+  String get verifyEmailResend;
+
+  /// No description provided for @verifyEmailCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'I verified'**
+  String get verifyEmailCheck;
+
+  /// No description provided for @verifyEmailSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification email sent. Check your inbox.'**
+  String get verifyEmailSent;
+
+  /// No description provided for @verifyEmailDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verified. Thank you!'**
+  String get verifyEmailDone;
+
+  /// No description provided for @verifyEmailPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not verified yet. Open the link in your email, then try again.'**
+  String get verifyEmailPending;
+
+  /// No description provided for @verifiedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified email'**
+  String get verifiedBadge;
+
+  /// No description provided for @profileCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile'**
+  String get profileCompleteTitle;
+
+  /// No description provided for @profileCompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your city and skills so neighbours can find and trust you.'**
+  String get profileCompleteBody;
+
+  /// No description provided for @profileCompleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get profileCompleteAction;
 }
 
 class _AppLocalizationsDelegate

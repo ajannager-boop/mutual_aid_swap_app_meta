@@ -1,8 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mutual_aid_swap_app/core/geo.dart';
 import 'package:mutual_aid_swap_app/core/models/notification_model.dart';
+import 'package:mutual_aid_swap_app/core/models/request_model.dart';
+import 'package:mutual_aid_swap_app/core/models/user_model.dart';
 
 void main() {
+  verifiedTests();
   test('haversine Eindhoven to Amsterdam is about 110 km', () {
     final km = haversineKm(51.4416, 5.4697, 52.3676, 4.9041);
     expect(km, greaterThan(100));
@@ -46,5 +49,24 @@ void main() {
     expect(legacy.type, '');
     expect(legacy.title, 'Interest sent');
     expect(legacy.read, isTrue);
+  });
+}
+
+void verifiedTests() {
+  test('emailVerified and ownerVerified roundtrip, legacy defaults false', () {
+    final user = UserModel(uid: 'u', name: 'A', emailVerified: true);
+    expect(UserModel.fromJson(user.toJson()).emailVerified, isTrue);
+    expect(UserModel.fromJson({'uid': 'u', 'name': 'A'}).emailVerified,
+        isFalse);
+    final listing = RequestModel(
+      id: 'r',
+      ownerId: 'u',
+      ownerVerified: true,
+      title: 'T',
+      description: 'D',
+      offerCategory: 'food',
+      expiresAt: DateTime(2027),
+    );
+    expect(RequestModel.fromJson(listing.toJson()).ownerVerified, isTrue);
   });
 }

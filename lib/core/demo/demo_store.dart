@@ -138,6 +138,21 @@ class DemoStore {
       _seed();
       _persistRequests();
     }
+    // Seed listings created before verified badges existed get the
+    // same verified mix as a fresh seed.
+    var patchedSeed = false;
+    for (var i = 0; i < requests.length; i++) {
+      final r = requests[i];
+      if (r.id.startsWith('demo-') &&
+          r.id != 'demo-3' &&
+          r.id != 'demo-7' &&
+          r.id != 'demo-own' &&
+          !r.ownerVerified) {
+        requests[i] = r.copyWith(ownerVerified: true);
+        patchedSeed = true;
+      }
+    }
+    if (patchedSeed) _persistRequests();
     _seedDemoConnections();
   }
 
@@ -395,12 +410,14 @@ class DemoStore {
     double? latitude,
     double? longitude,
     String rewardNote = '',
+    bool ownerVerified = false,
   }) {
     final now = DateTime.now();
     final req = RequestModel(
       id: 'r-${now.millisecondsSinceEpoch}',
       ownerId: ownerId,
       ownerName: ownerName,
+      ownerVerified: ownerVerified,
       title: title,
       description: description,
       offerCategory: offerCategory,
@@ -464,6 +481,7 @@ class DemoStore {
         id: id,
         ownerId: 'seed-$id',
         ownerName: owner,
+        ownerVerified: id != 'demo-3' && id != 'demo-7',
         title: title,
         description: description,
         offerCategory: category,

@@ -23,6 +23,9 @@ class AuthRepositoryImpl implements AuthRepository {
       password: password,
     );
     await cred.user!.updateDisplayName(name);
+    try {
+      await cred.user!.sendEmailVerification();
+    } catch (_) {}
     final user = UserModel(
       uid: cred.user!.uid,
       name: name,
@@ -32,6 +35,29 @@ class AuthRepositoryImpl implements AuthRepository {
       await _writeUserDoc(user);
     } catch (_) {}
     return user;
+  }
+
+  @override
+  @override
+  Future<void> sendEmailVerification() async {
+    await _auth.currentUser?.sendEmailVerification();
+  }
+
+  @override
+  Future<bool> reloadEmailVerified() async {
+    final user = _auth.currentUser;
+    if (user == null) return false;
+    await user.reload();
+    final verified = _auth.currentUser?.emailVerified ?? false;
+    if (verified) {
+      try {
+        await _db
+            .collection('users')
+            .doc(user.uid)
+            .set({'emailVerified': true}, SetOptions(merge: true));
+      } catch (_) {}
+    }
+    return verified;
   }
 
   @override
@@ -55,13 +81,23 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       final doc = await _db.collection('users').doc(user.uid).get();
       if (doc.exists) {
-        return UserModel.fromJson(doc.data() ?? {}, uid: user.uid);
+        final model = UserModel.fromJson(doc.data() ?? {}, uid: user.uid);
+        if (model.emailVerified != user.emailVerified) {
+          try {
+            await _db.collection('users').doc(user.uid).set(
+                {'emailVerified': user.emailVerified},
+                SetOptions(merge: true));
+          } catch (_) {}
+          return model.copyWith(emailVerified: user.emailVerified);
+        }
+        return model;
       }
     } catch (_) {}
     final model = UserModel(
       uid: user.uid,
       name: user.displayName ?? user.email?.split('@').first ?? 'Kullanıcı',
       email: user.email ?? '',
+      emailVerified: user.emailVerified,
     );
     try {
       await _writeUserDoc(model);
@@ -74,7 +110,8 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> _writeUserDoc(UserModel user) async {
     final publicData = user.toJson()
       ..remove('uid')
-      ..remove('email');
+      ..remove('email')
+      ..['emailVerified'] = _auth.currentUser?.emailVerified ?? false;
     await _db.collection('users').doc(user.uid).set(publicData);
     if (user.email.isNotEmpty) {
       await _db

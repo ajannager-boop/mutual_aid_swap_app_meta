@@ -4,6 +4,7 @@ class RequestModel {
   final String id;
   final String ownerId;
   final String ownerName;
+  final bool ownerVerified;
   final String title;
   final String description;
   final String offerCategory;
@@ -22,6 +23,7 @@ class RequestModel {
     required this.id,
     required this.ownerId,
     this.ownerName = 'Demo Kullanıcı',
+    this.ownerVerified = false,
     required this.title,
     required this.description,
     required String offerCategory,
@@ -47,6 +49,7 @@ class RequestModel {
     String? id,
     String? ownerId,
     String? ownerName,
+    bool? ownerVerified,
     String? title,
     String? description,
     String? offerCategory,
@@ -65,6 +68,7 @@ class RequestModel {
       id: id ?? this.id,
       ownerId: ownerId ?? this.ownerId,
       ownerName: ownerName ?? this.ownerName,
+      ownerVerified: ownerVerified ?? this.ownerVerified,
       title: title ?? this.title,
       description: description ?? this.description,
       offerCategory: offerCategory ?? this.offerCategory,
@@ -85,6 +89,7 @@ class RequestModel {
         'id': id,
         'ownerId': ownerId,
         'ownerName': ownerName,
+        'ownerVerified': ownerVerified,
         'title': title,
         'description': description,
         'offerCategory': offerCategory,
@@ -105,6 +110,7 @@ class RequestModel {
       id: id ?? (json['id'] ?? '').toString(),
       ownerId: (json['ownerId'] ?? '').toString(),
       ownerName: (json['ownerName'] ?? 'Demo Kullanıcı').toString(),
+      ownerVerified: json['ownerVerified'] == true,
       title: (json['title'] ?? '').toString(),
       description: (json['description'] ?? '').toString(),
       offerCategory: (json['offerCategory'] ?? 'other').toString(),

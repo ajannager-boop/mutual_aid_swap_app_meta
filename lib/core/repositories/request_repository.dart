@@ -17,6 +17,7 @@ abstract class RequestRepository {
     double? latitude,
     double? longitude,
     String rewardNote = '',
+    bool ownerVerified = false,
   });
 
   Future<void> updateRequest(RequestModel request);

@@ -108,6 +108,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           latitude: _place.latitude,
           longitude: _place.longitude,
           rewardNote: _reward.text.trim(),
+          ownerVerified: demo ? true : (fireUser?.emailVerified ?? false),
         );
       }
       if (!mounted) return;

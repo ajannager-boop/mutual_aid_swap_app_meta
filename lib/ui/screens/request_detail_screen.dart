@@ -165,7 +165,7 @@ class RequestDetailScreen extends StatelessWidget {
                     decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(18)),
                     child: Column(
                       children: [
-                        _infoRow(Icons.person_rounded, request.isOffer ? l10n.offeredBy : l10n.requestedBy, request.ownerName, text, muted),
+                        _infoRow(Icons.person_rounded, request.isOffer ? l10n.offeredBy : l10n.requestedBy, request.ownerVerified ? '${request.ownerName} · ${l10n.verifiedBadge}' : request.ownerName, text, muted),
                         StreamBuilder(
                           stream: RatingRepository.create()
                               .watchRatingsFor(request.ownerId),

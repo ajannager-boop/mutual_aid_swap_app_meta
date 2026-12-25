@@ -337,5 +337,19 @@
   "mapNoListings": "Noch keine Einträge auf der Karte",
   "mapListingsCount": "{count} Einträge",
   "mapDistanceKm": "{km} km entfernt",
-  "mapYourArea": "Dein Gebiet"
+  "mapYourArea": "Dein Gebiet",
+  "sortDistance": "Nächste zuerst",
+  "radiusAll": "Beliebige Entfernung",
+  "radiusKm": "{km} km",
+  "verifyEmailTitle": "E-Mail bestätigen",
+  "verifyEmailBody": "Bestätige deine E-Mail, um Vertrauen aufzubauen und ein Verifizierungsabzeichen für deine Einträge zu erhalten.",
+  "verifyEmailResend": "E-Mail erneut senden",
+  "verifyEmailCheck": "Ich habe bestätigt",
+  "verifyEmailSent": "Bestätigungs-E-Mail gesendet. Prüfe dein Postfach.",
+  "verifyEmailDone": "E-Mail bestätigt. Danke!",
+  "verifyEmailPending": "Noch nicht bestätigt. Öffne den Link in deiner E-Mail und versuche es erneut.",
+  "verifiedBadge": "Bestätigte E-Mail",
+  "profileCompleteTitle": "Profil vervollständigen",
+  "profileCompleteBody": "Füge deine Stadt und Fähigkeiten hinzu, damit Nachbarn dich finden und dir vertrauen können.",
+  "profileCompleteAction": "Profil bearbeiten"
 }

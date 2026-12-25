@@ -6,4 +6,6 @@ abstract class AuthRepository {
   Future<void> resetPassword(String email);
   Future<void> logout();
   Future<UserModel?> getCurrentUser();
+  Future<void> sendEmailVerification();
+  Future<bool> reloadEmailVerified();
 }

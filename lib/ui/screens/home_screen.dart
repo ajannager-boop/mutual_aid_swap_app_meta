@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/demo/demo_store.dart';
+import '../../core/geo.dart';
 import '../../core/models/application_model.dart';
 import '../../core/models/request_model.dart';
 import '../../core/models/user_model.dart';
@@ -46,7 +47,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   String _query = '';
   String _sort = 'new';
   Timer? _debounce;
-  bool _nearby = false;
+  int? _radiusKm;
+  bool _verifyBannerDismissed = false;
+  bool _verifyBusy = false;
   UserModel _profile = UserModel(uid: '', name: '');
   int _unread = 0;
 
@@ -148,15 +151,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       final matchesQuery = _query.isEmpty ||
           r.title.toLowerCase().contains(_query) ||
           r.description.toLowerCase().contains(_query);
-      final matchesNearby = !_nearby ||
-          (r.city.isNotEmpty && _profile.city.isNotEmpty
-              ? r.city == _profile.city
-              : r.locationLabel.isEmpty ||
-                  r.locationLabel == _profile.locationLabel);
-      return matchesKind && matchesCategory && matchesQuery && matchesNearby;
+      final dist = _distanceKm(r);
+      final matchesRadius =
+          _radiusKm == null || (dist != null && dist <= _radiusKm!);
+      return matchesKind && matchesCategory && matchesQuery && matchesRadius;
     }).toList();
     int matchScore(RequestModel r) => _matchLabel(r) == null ? 0 : 1;
     list.sort((a, b) {
+      if (_sort == 'distance') {
+        final da = _distanceKm(a) ?? double.infinity;
+        final db = _distanceKm(b) ?? double.infinity;
+        final byDist = da.compareTo(db);
+        if (byDist != 0) return byDist;
+        return b.createdAt.compareTo(a.createdAt);
+      }
       final byMatch = matchScore(b).compareTo(matchScore(a));
       if (byMatch != 0) return byMatch;
       return _sort == 'soon'
@@ -164,6 +172,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           : b.createdAt.compareTo(a.createdAt);
     });
     return list;
+  }
+
+  double? _distanceKm(RequestModel r) {
+    final plat = _profile.latitude;
+    final plng = _profile.longitude;
+    final rlat = r.latitude;
+    final rlng = r.longitude;
+    if (plat == null || plng == null || rlat == null || rlng == null) {
+      return null;
+    }
+    return haversineKm(plat, plng, rlat, rlng);
   }
 
   String? _matchLabel(RequestModel r) {
@@ -348,6 +367,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 100),
               children: [
+                _buildVerifyBanner(),
                 _buildSearchField(),
                 const SizedBox(height: 14),
                 _buildKindFilter(),
@@ -581,6 +601,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           itemBuilder: (_) => [
             PopupMenuItem(value: 'new', child: Text(AppLocalizations.of(context)!.sortNewest)),
             PopupMenuItem(value: 'soon', child: Text(AppLocalizations.of(context)!.sortEndingSoon)),
+            PopupMenuItem(value: 'distance', child: Text(AppLocalizations.of(context)!.sortDistance)),
           ],
         ),
         if (DemoStore.instance.demoMode)
@@ -741,24 +762,151 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Widget _buildNearbyToggle() {
-    final loc = _profile.locationLabel;
-    if (loc.isEmpty) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context)!;
     final muted = AppColors.mutedOf(context);
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: FilterChip(
-        label: Text(AppLocalizations.of(context)!.nearMe(loc)),
-        selected: _nearby,
-        onSelected: (v) => setState(() => _nearby = v),
-        selectedColor: AppColors.primary.withOpacity(0.16),
-        checkmarkColor: AppColors.primary,
-        labelStyle: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: _nearby ? AppColors.primary : muted,
+    final loc = _profile.city.isNotEmpty
+        ? _profile.city
+        : _profile.locationLabel;
+    Widget chip(String label, int? value) {
+      final selected = _radiusKm == value;
+      return Padding(
+        padding: const EdgeInsets.only(right: 8),
+        child: FilterChip(
+          label: Text(label),
+          selected: selected,
+          onSelected: (_) => setState(() => _radiusKm = value),
+          selectedColor: AppColors.primary.withOpacity(0.16),
+          checkmarkColor: AppColors.primary,
+          labelStyle: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: selected ? AppColors.primary : muted,
+          ),
+          backgroundColor: AppColors.softOf(context),
+          side: BorderSide(color: AppColors.borderOf(context)),
+          visualDensity: VisualDensity.compact,
         ),
-        backgroundColor: AppColors.softOf(context),
-        side: BorderSide(color: AppColors.borderOf(context)),
+      );
+    }
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          Icon(Icons.near_me_outlined, size: 15, color: muted),
+          const SizedBox(width: 5),
+          Text(
+            loc.isEmpty ? l10n.radiusAll : l10n.nearMe(loc),
+            style: TextStyle(
+                fontSize: 12, fontWeight: FontWeight.w600, color: muted),
+          ),
+          const SizedBox(width: 10),
+          chip(l10n.radiusAll, null),
+          chip(l10n.radiusKm(5), 5),
+          chip(l10n.radiusKm(25), 25),
+          chip(l10n.radiusKm(50), 50),
+          chip(l10n.radiusKm(100), 100),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildVerifyBanner() {
+    if (DemoStore.instance.demoMode || _verifyBannerDismissed) {
+      return const SizedBox.shrink();
+    }
+    final user = currentFirebaseUser();
+    if (user == null || user.emailVerified) {
+      return const SizedBox.shrink();
+    }
+    final l10n = AppLocalizations.of(context)!;
+    final text = AppColors.textOf(context);
+    final muted = AppColors.mutedOf(context);
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF3E0),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFFFCC80)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.mark_email_unread_outlined,
+                  color: Color(0xFFEF6C00), size: 20),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(l10n.verifyEmailTitle,
+                    style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                        color: text)),
+              ),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                icon: Icon(Icons.close_rounded, size: 18, color: muted),
+                onPressed: () =>
+                    setState(() => _verifyBannerDismissed = true),
+              ),
+            ],
+          ),
+          Text(l10n.verifyEmailBody,
+              style: TextStyle(fontSize: 12.5, color: muted, height: 1.35)),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              FilledButton(
+                onPressed: _verifyBusy
+                    ? null
+                    : () async {
+                        setState(() => _verifyBusy = true);
+                        try {
+                          await ref
+                              .read(authRepositoryProvider)
+                              .sendEmailVerification();
+                          if (!mounted) return;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(l10n.verifyEmailSent)));
+                        } catch (_) {
+                          if (!mounted) return;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(l10n.verifyEmailPending)));
+                        } finally {
+                          if (mounted) setState(() => _verifyBusy = false);
+                        }
+                      },
+                style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFFEF6C00)),
+                child: Text(l10n.verifyEmailResend),
+              ),
+              const SizedBox(width: 8),
+              TextButton(
+                onPressed: _verifyBusy
+                    ? null
+                    : () async {
+                        setState(() => _verifyBusy = true);
+                        var verified = false;
+                        try {
+                          verified = await ref
+                              .read(authRepositoryProvider)
+                              .reloadEmailVerified();
+                        } catch (_) {}
+                        if (!mounted) return;
+                        setState(() => _verifyBusy = false);
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content: Text(verified
+                                ? l10n.verifyEmailDone
+                                : l10n.verifyEmailPending)));
+                        if (verified) _loadProfile();
+                      },
+                child: Text(l10n.verifyEmailCheck),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -781,6 +929,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       child: RequestCard(
         request: r,
         matchLabel: _matchLabel(r),
+        distanceLabel: _distanceKm(r) == null
+            ? null
+            : AppLocalizations.of(context)!.mapDistanceKm(
+                _distanceKm(r)! < 1
+                    ? '<1'
+                    : _distanceKm(r)! < 10
+                        ? _distanceKm(r)!.toStringAsFixed(1)
+                        : _distanceKm(r)!.round().toString()),
         showInterestButton: r.ownerId != _uid,
         onInterest: () => _interest(r),
         onTap: () => _openDetail(r),
@@ -1053,12 +1209,63 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
           ),
+          if (_profile.emailVerified ||
+              (currentFirebaseUser()?.emailVerified ?? false)) ...[
+            const SizedBox(height: 8),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.verified_rounded,
+                    size: 15, color: AppColors.primary),
+                const SizedBox(width: 5),
+                Text(AppLocalizations.of(context)!.verifiedBadge,
+                    style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primary)),
+              ],
+            ),
+          ],
+          if (_profile.city.isEmpty || _profile.skills.isEmpty) ...[
+            const SizedBox(height: 16),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withOpacity(0.10),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(AppLocalizations.of(context)!.profileCompleteTitle,
+                      style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: text)),
+                  const SizedBox(height: 4),
+                  Text(AppLocalizations.of(context)!.profileCompleteBody,
+                      style:
+                          TextStyle(fontSize: 12.5, color: muted, height: 1.35)),
+                  const SizedBox(height: 8),
+                  FilledButton(
+                    onPressed: () => Navigator.of(context)
+                        .push(MaterialPageRoute(
+                            builder: (_) => const ProfileEditScreen()))
+                        .then((_) => _loadProfile()),
+                    child: Text(
+                        AppLocalizations.of(context)!.profileCompleteAction),
+                  ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 20),
           Row(
             children: [
               Expanded(child: _profileStat('${_myApplications.length}', AppLocalizations.of(context)!.statInterests)),
               const SizedBox(width: 10),
-              Expanded(child: _profileStat('${_profile.helpGiven}', AppLocalizations.of(context)!.statHelps)),
+              Expanded(child: _profileStat('${_applications.where((a) => a.status == 'completed').isNotEmpty ? _applications.where((a) => a.status == 'completed').length : _profile.helpGiven}', AppLocalizations.of(context)!.statHelps)),
               const SizedBox(width: 10),
               Expanded(
                 child: StreamBuilder(
