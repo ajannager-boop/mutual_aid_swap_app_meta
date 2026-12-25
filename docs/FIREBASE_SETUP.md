@@ -12,7 +12,7 @@ kurallar (`firestore.rules`), indeksler (`firestore.indexes.json`),
 | Android package | `com.nagerlabs.mutualaid` |
 | Android app nickname | Paylaş Android |
 | Web app nickname | Paylaş Web (PWA) |
-| Firestore konumu | `europe-west3` (Frankfurt) — sonradan değişmez |
+| Firestore konumu | `europe-west4` (Netherlands) — seçildi, sonradan değişmez |
 | Auth yöntemi | Email/Password (v1; Google girişi sonra) |
 | Plan | Spark (ücretsiz) yeterli; Blaze gerekmez |
 
@@ -24,7 +24,7 @@ kurallar (`firestore.rules`), indeksler (`firestore.indexes.json`),
 2. Sol menü **Build → Authentication → Get started**
    - Sign-in method → **Email/Password** → Enable → Save
 3. **Build → Firestore Database → Create database**
-   - Location: **europe-west3 (Frankfurt)**
+   - Location: **Netherlands (`europe-west4`)** — seçildi
    - Mode: **Production mode** (kuralları biz deploy edeceğiz)
 4. Proje ana sayfası → **Add app → Android**
    - Package: `com.nagerlabs.mutualaid`, nickname: Paylaş Android
@@ -40,12 +40,21 @@ kurallar (`firestore.rules`), indeksler (`firestore.indexes.json`),
    - Gösterilen config değerlerini bana gönder
      (apiKey vb. gizli değildir, istemci config'idir)
 
+## Güncel durum (2026-12-25)
+
+- Proje: `paylas-yardimlasma` (Spark)
+- Android uygulaması kayıtlı; `google-services.json` ve Gradle eklentisi bağlı
+- Web uygulaması kayıtlı; config `lib/core/firebase_options.dart` içine işlendi
+- Firestore konumu olarak Netherlands (`europe-west4`) seçildi
+- Teyit/deploy bekleyenler: Authentication'da Email/Password'un açık olduğu,
+  Firestore'un Production mode'da oluşturulduğu, PC'de `firebase login`,
+  kurallar/indeksler ve Hosting deploy'u
+
 ## Sonra Muse'un yapacakları (PC üzerinden)
 
 ```powershell
 firebase login            # tarayıcıda Ercan onaylar
 dart pub global activate flutterfire_cli
-flutterfire configure --project=<PROJECT_ID> --platforms=android,web --out=lib/core/firebase_options.dart
 firebase deploy --only firestore:rules,firestore:indexes
 flutter build web --release
 firebase deploy --only hosting

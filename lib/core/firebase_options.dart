@@ -3,9 +3,8 @@ import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
 
 /// Firebase options for project paylas-yardimlasma.
-/// Android is configured (google-services.json in android/app/).
-/// Web stays placeholder until the Web app is registered in the
-/// Firebase console; main.dart then keeps web in demo mode.
+/// Android is configured through google-services.json in android/app/;
+/// web uses the registered Paylaş Web app configuration below.
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) return web;
@@ -26,11 +25,12 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'PLACEHOLDER_API_KEY',
-    authDomain: 'PLACEHOLDER.firebaseapp.com',
-    projectId: 'PLACEHOLDER_PROJECT_ID',
-    storageBucket: 'PLACEHOLDER.appspot.com',
-    messagingSenderId: '000000000000',
-    appId: '1:000000000000:web:PLACEHOLDER',
+    apiKey: 'AIzaSyB-hhl8pbWq5ZtNYF0wj5JnoTYoaZVci38',
+    authDomain: 'paylas-yardimlasma.firebaseapp.com',
+    projectId: 'paylas-yardimlasma',
+    storageBucket: 'paylas-yardimlasma.firebasestorage.app',
+    messagingSenderId: '45991107741',
+    appId: '1:45991107741:web:c01a344016b05e61e24874',
+    measurementId: 'G-7JF3PB27ZN',
   );
 }
