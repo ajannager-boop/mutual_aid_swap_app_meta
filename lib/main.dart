@@ -43,7 +43,7 @@ Future<void> main() async {
 /// Activation failures must never block startup (demo/offline use),
 /// and enforcement stays off in the console until token metrics are
 /// verified for Android (Play Integrity + debug allowlist) and web
-/// (reCAPTCHA v3 site key in [AppCheckConfig]).
+/// (reCAPTCHA Enterprise site key in [AppCheckConfig]).
 Future<void> _activateAppCheck() async {
   try {
     await FirebaseAppCheck.instance
@@ -52,9 +52,9 @@ Future<void> _activateAppCheck() async {
               kDebugMode ? AndroidProvider.debug : AndroidProvider.playIntegrity,
           appleProvider:
               kDebugMode ? AppleProvider.debug : AppleProvider.appAttest,
-          webProvider: AppCheckConfig.recaptchaV3SiteKey.isEmpty
+          webProvider: AppCheckConfig.recaptchaEnterpriseSiteKey.isEmpty
               ? null
-              : ReCaptchaV3Provider(AppCheckConfig.recaptchaV3SiteKey),
+              : ReCaptchaEnterpriseProvider(AppCheckConfig.recaptchaEnterpriseSiteKey),
         )
         .timeout(const Duration(seconds: 8));
     final token = await FirebaseAppCheck.instance

@@ -79,7 +79,7 @@ kurallar (`firestore.rules`), indeksler (`firestore.indexes.json`),
 - Release keystore oluşunca release SHA-1 (ve Play App Signing SHA-1)
   Android anahtarı kısıtına eklenmeden yayın sürümü dağıtılmamalı.
 - App Check istemci kodu eklendi (2026-12-25): Android debug build'de
-  debug provider, release'da Play Integrity; web reCAPTCHA v3 site key
+  debug provider, release'da Play Integrity; web reCAPTCHA Enterprise (Fraud Defense) site key; classic reCAPTCHA v3 is deprecated in the console (seen 2026-12-25)
   `lib/core/app_check_config.dart` içine girilince aktif olur.
   Emülatör ilk denemede beklenen 403'ü aldı: konsolda App Check kaydı,
   debug token allowlist ve iki API anahtarına da "Firebase App Check
