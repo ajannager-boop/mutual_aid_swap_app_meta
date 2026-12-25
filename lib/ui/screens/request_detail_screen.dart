@@ -270,6 +270,7 @@ class RequestDetailScreen extends StatelessWidget {
                                       muted,
                                     ),
                                   ),
+                                  const SizedBox(width: 8),
                                   Icon(Icons.map_outlined,
                                       size: 18, color: muted),
                                 ],

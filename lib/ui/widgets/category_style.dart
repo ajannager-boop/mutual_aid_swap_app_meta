@@ -271,9 +271,9 @@ CategoryStyle categoryStyle(String category) {
     case 'other':
       return const CategoryStyle(
         Icons.category_rounded,
-        Color(0xFF616161),
-        Color(0xFFF5F5F5),
-        [Color(0xFFBDBDBD), Color(0xFF616161)],
+        Color(0xFF546E7A),
+        Color(0xFFECEFF1),
+        [Color(0xFF546E7A), Color(0xFF263238)],
       );
     default:
       return const CategoryStyle(

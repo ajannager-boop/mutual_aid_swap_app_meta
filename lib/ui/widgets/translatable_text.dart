@@ -52,6 +52,16 @@ class _TranslatableTextState extends State<TranslatableText> {
   Future<void> _load(String code) async {
     setState(() => _loading = true);
     var result = await TranslationService.translateTo(widget.original, code);
+    // First attempt done: drop the "Translating…" line even if we
+    // keep retrying below, so same-language text does not sit under
+    // a loading label for the whole retry window.
+    if (mounted && _targetCode == code) {
+      setState(() {
+        _result = result;
+        _loading = false;
+        if (result != null) _showOriginal = false;
+      });
+    }
     // A null can be transient (web model download racing other
     // language pairs failed once for nl>en, 2026-12-25). Retry a
     // couple of times before settling on the original; same-language

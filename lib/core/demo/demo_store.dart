@@ -98,6 +98,16 @@ class DemoStore {
         profileLanguages = (map['languages'] as List<dynamic>? ?? const [])
             .map((e) => e.toString())
             .toList();
+        // Demo is a showcase: saves from before skills/languages/
+        // city existed persisted empty values. Restore the demo
+        // defaults instead of showing a hollow profile.
+        if (profileSkills.isEmpty) {
+          profileSkills = ['bike_repair', 'math', 'home_cooking'];
+        }
+        if (profileLanguages.isEmpty) profileLanguages = ['tr', 'en'];
+        if (profileCity.isEmpty && profileLocation.isNotEmpty) {
+          profileCity = profileLocation.split(',').first.trim();
+        }
       } catch (_) {}
     }
 
