@@ -32,12 +32,12 @@
   "navMap": "Karte",
   "navConnections": "Verbindungen",
   "navProfile": "Profil",
-  "addRequest": "Anfrage hinzufügen",
+  "addRequest": "Neue Anzeige",
   "greeting": "Hallo",
   "greetingQuestion": "Wem helfen wir heute?",
-  "searchRequestsHint": "Anfragen suchen...",
+  "searchRequestsHint": "Anzeigen suchen...",
   "categoryAll": "Alle",
-  "activeRequests": "Aktive Anfragen",
+  "activeRequests": "Aktive Anzeigen",
   "sortTooltip": "Sortieren",
   "demoMode": "Demo-Modus",
   "nearMe": "In meiner Nähe · {location}",
@@ -48,8 +48,8 @@
       }
     }
   },
-  "noRequestsFound": "Keine passenden Anfragen",
-  "noRequestsHint": "Versuche eine andere Kategorie oder füge eine neue Anfrage hinzu.",
+  "noRequestsFound": "Keine passenden Anzeigen",
+  "noRequestsHint": "Versuche eine andere Kategorie oder erstelle eine neue Anzeige.",
   "iCanHelp": "Ich kann helfen",
   "expired": "Abgelaufen",
   "settingsTitle": "Einstellungen",
@@ -159,9 +159,9 @@
       }
     }
   },
-  "myRequests": "Meine Anfragen",
-  "noRequestsYet": "Du hast noch keine Anfrage erstellt",
-  "noRequestsYetHint": "Starte mit „Anfrage hinzufügen\" auf dem Startbildschirm.",
+  "myRequests": "Meine Anzeigen",
+  "noRequestsYet": "Noch keine Anzeigen",
+  "noRequestsYetHint": "Starte mit „Neue Anzeige\" auf dem Startbildschirm.",
   "deleteRequestTitle": "Diese Anfrage löschen?",
   "deleteRequestBody": "„{title}\" wird dauerhaft gelöscht.",
   "@deleteRequestBody": {
@@ -242,7 +242,7 @@
   "interestSavedSnack": "Interesse gespeichert — zum Tab Verbindungen hinzugefügt.",
   "interestFailedSnack": "Interesse konnte nicht gespeichert werden, bitte erneut versuchen.",
   "requestNoLongerAvailable": "Diese Anfrage ist nicht mehr verfügbar.",
-  "openRequestsCount": "{count} offene Anfragen",
+  "openRequestsCount": "{count} offene Anzeigen",
   "@openRequestsCount": {
     "placeholders": {
       "count": {
@@ -282,5 +282,19 @@
       }
     }
   },
-  "newMessageTitle": "Neue Nachricht"
+  "newMessageTitle": "Neue Nachricht",
+  "kindRequest": "Ich brauche Hilfe",
+  "kindOffer": "Ich kann anbieten",
+  "badgeRequest": "Anfrage",
+  "badgeOffer": "Angebot",
+  "filterRequests": "Anfragen",
+  "filterOffers": "Angebote",
+  "newOfferTitle": "Angebot erstellen",
+  "editListingTitle": "Anzeige bearbeiten",
+  "iAmInterested": "Ich habe Interesse",
+  "offeredBy": "Angeboten von",
+  "matchesYourSkills": "Passt zu deinen Fähigkeiten",
+  "matchesYourRequest": "Passt zu deiner Anfrage",
+  "listingPublishedTitle": "Anzeige veröffentlicht",
+  "listingUpdatedTitle": "Anzeige aktualisiert"
 }

@@ -113,7 +113,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get navProfile => 'Profil';
 
   @override
-  String get addRequest => 'Anfrage hinzufügen';
+  String get addRequest => 'Neue Anzeige';
 
   @override
   String get greeting => 'Hallo';
@@ -122,13 +122,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get greetingQuestion => 'Wem helfen wir heute?';
 
   @override
-  String get searchRequestsHint => 'Anfragen suchen...';
+  String get searchRequestsHint => 'Anzeigen suchen...';
 
   @override
   String get categoryAll => 'Alle';
 
   @override
-  String get activeRequests => 'Aktive Anfragen';
+  String get activeRequests => 'Aktive Anzeigen';
 
   @override
   String get sortTooltip => 'Sortieren';
@@ -142,11 +142,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get noRequestsFound => 'Keine passenden Anfragen';
+  String get noRequestsFound => 'Keine passenden Anzeigen';
 
   @override
   String get noRequestsHint =>
-      'Versuche eine andere Kategorie oder füge eine neue Anfrage hinzu.';
+      'Versuche eine andere Kategorie oder erstelle eine neue Anzeige.';
 
   @override
   String get iCanHelp => 'Ich kann helfen';
@@ -362,14 +362,14 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get myRequests => 'Meine Anfragen';
+  String get myRequests => 'Meine Anzeigen';
 
   @override
-  String get noRequestsYet => 'Du hast noch keine Anfrage erstellt';
+  String get noRequestsYet => 'Noch keine Anzeigen';
 
   @override
   String get noRequestsYetHint =>
-      'Starte mit „Anfrage hinzufügen\" auf dem Startbildschirm.';
+      'Starte mit „Neue Anzeige\" auf dem Startbildschirm.';
 
   @override
   String get deleteRequestTitle => 'Diese Anfrage löschen?';
@@ -486,7 +486,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String openRequestsCount(int count) {
-    return '$count offene Anfragen';
+    return '$count offene Anzeigen';
   }
 
   @override
@@ -581,4 +581,46 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get newMessageTitle => 'Neue Nachricht';
+
+  @override
+  String get kindRequest => 'Ich brauche Hilfe';
+
+  @override
+  String get kindOffer => 'Ich kann anbieten';
+
+  @override
+  String get badgeRequest => 'Anfrage';
+
+  @override
+  String get badgeOffer => 'Angebot';
+
+  @override
+  String get filterRequests => 'Anfragen';
+
+  @override
+  String get filterOffers => 'Angebote';
+
+  @override
+  String get newOfferTitle => 'Angebot erstellen';
+
+  @override
+  String get editListingTitle => 'Anzeige bearbeiten';
+
+  @override
+  String get iAmInterested => 'Ich habe Interesse';
+
+  @override
+  String get offeredBy => 'Angeboten von';
+
+  @override
+  String get matchesYourSkills => 'Passt zu deinen Fähigkeiten';
+
+  @override
+  String get matchesYourRequest => 'Passt zu deiner Anfrage';
+
+  @override
+  String get listingPublishedTitle => 'Anzeige veröffentlicht';
+
+  @override
+  String get listingUpdatedTitle => 'Anzeige aktualisiert';
 }

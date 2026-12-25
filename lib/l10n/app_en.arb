@@ -32,12 +32,12 @@
   "navMap": "Map",
   "navConnections": "Connections",
   "navProfile": "Profile",
-  "addRequest": "Add request",
+  "addRequest": "New listing",
   "greeting": "Hello",
   "greetingQuestion": "Who are we helping today?",
-  "searchRequestsHint": "Search requests...",
+  "searchRequestsHint": "Search listings...",
   "categoryAll": "All",
-  "activeRequests": "Active requests",
+  "activeRequests": "Active listings",
   "sortTooltip": "Sort",
   "demoMode": "Demo mode",
   "nearMe": "Near me · {location}",
@@ -48,8 +48,8 @@
       }
     }
   },
-  "noRequestsFound": "No matching requests",
-  "noRequestsHint": "Try another category or add a new request.",
+  "noRequestsFound": "No matching listings",
+  "noRequestsHint": "Try another category or create a new listing.",
   "iCanHelp": "I can help",
   "expired": "Expired",
   "settingsTitle": "Settings",
@@ -159,9 +159,9 @@
       }
     }
   },
-  "myRequests": "My requests",
-  "noRequestsYet": "You have not created a request yet",
-  "noRequestsYetHint": "Start with \"Add request\" on the home screen.",
+  "myRequests": "My listings",
+  "noRequestsYet": "No listings yet",
+  "noRequestsYetHint": "Start with \"New listing\" on the home screen.",
   "deleteRequestTitle": "Delete this request?",
   "deleteRequestBody": "\"{title}\" will be permanently deleted.",
   "@deleteRequestBody": {
@@ -242,7 +242,7 @@
   "interestSavedSnack": "Interest saved — added to the Connections tab.",
   "interestFailedSnack": "Could not save your interest, please try again.",
   "requestNoLongerAvailable": "This request is no longer available.",
-  "openRequestsCount": "{count} open requests",
+  "openRequestsCount": "{count} open listings",
   "@openRequestsCount": {
     "placeholders": {
       "count": {
@@ -282,5 +282,19 @@
       }
     }
   },
-  "newMessageTitle": "New message"
+  "newMessageTitle": "New message",
+  "kindRequest": "I need help",
+  "kindOffer": "I can offer",
+  "badgeRequest": "Request",
+  "badgeOffer": "Offer",
+  "filterRequests": "Requests",
+  "filterOffers": "Offers",
+  "newOfferTitle": "Create an offer",
+  "editListingTitle": "Edit listing",
+  "iAmInterested": "I'm interested",
+  "offeredBy": "Offered by",
+  "matchesYourSkills": "Matches your skills",
+  "matchesYourRequest": "Matches your request",
+  "listingPublishedTitle": "Listing published",
+  "listingUpdatedTitle": "Listing updated"
 }

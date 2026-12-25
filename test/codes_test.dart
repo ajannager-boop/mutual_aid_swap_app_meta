@@ -57,6 +57,30 @@ void main() {
     expect(u.skills, ['food', 'lessons']);
   });
 
+  test('listing kind defaults to request and roundtrips offer', () {
+    final offer = RequestModel(
+      id: 'o',
+      ownerId: 'u',
+      title: 't',
+      description: 'd',
+      offerCategory: 'repair',
+      kind: 'offer',
+      expiresAt: DateTime(2027),
+    );
+    expect(offer.isOffer, isTrue);
+    expect(RequestModel.fromJson(offer.toJson()).kind, 'offer');
+    final legacy = RequestModel.fromJson({
+      'id': 'l',
+      'ownerId': 'u',
+      'title': 't',
+      'description': 'd',
+      'offerCategory': 'food',
+      'expiresAt': '2027-01-01T00:00:00.000',
+    });
+    expect(legacy.kind, 'request');
+    expect(legacy.isOffer, isFalse);
+  });
+
   test('places resolve by id, label and legacy district', () {
     expect(placeById('nl-eindhoven')?.countryCode, 'NL');
     expect(placeByLabel('Berlin, DE')?.id, 'de-berlin');

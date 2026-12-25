@@ -32,12 +32,12 @@
   "navMap": "Harita",
   "navConnections": "Bağlantılar",
   "navProfile": "Profil",
-  "addRequest": "İstek Ekle",
+  "addRequest": "Yeni İlan",
   "greeting": "Merhaba",
   "greetingQuestion": "Bugün kime yardım ediyoruz?",
-  "searchRequestsHint": "İstek ara...",
+  "searchRequestsHint": "İlan ara...",
   "categoryAll": "Tümü",
-  "activeRequests": "Aktif İstekler",
+  "activeRequests": "Aktif İlanlar",
   "sortTooltip": "Sırala",
   "demoMode": "Demo Modu",
   "nearMe": "Yakınımdakiler · {location}",
@@ -48,8 +48,8 @@
       }
     }
   },
-  "noRequestsFound": "Uygun istek bulunamadı",
-  "noRequestsHint": "Farklı bir kategori seçebilir veya yeni istek ekleyebilirsin.",
+  "noRequestsFound": "Uygun ilan bulunamadı",
+  "noRequestsHint": "Farklı bir kategori seçebilir veya yeni ilan ekleyebilirsin.",
   "iCanHelp": "Yardım edebilirim",
   "expired": "Süresi doldu",
   "settingsTitle": "Ayarlar",
@@ -159,9 +159,9 @@
       }
     }
   },
-  "myRequests": "İsteklerim",
-  "noRequestsYet": "Henüz istek oluşturmadın",
-  "noRequestsYetHint": "Ana sayfadaki \"İstek Ekle\" ile başlayabilirsin.",
+  "myRequests": "İlanlarım",
+  "noRequestsYet": "Henüz ilan oluşturmadın",
+  "noRequestsYetHint": "Ana sayfadaki \"Yeni İlan\" ile başlayabilirsin.",
   "deleteRequestTitle": "İsteği sil?",
   "deleteRequestBody": "\"{title}\" kalıcı olarak silinecek.",
   "@deleteRequestBody": {
@@ -242,7 +242,7 @@
   "interestSavedSnack": "İlgi kaydedildi — Bağlantılar sekmesine eklendi.",
   "interestFailedSnack": "İlgi kaydedilemedi, tekrar deneyin.",
   "requestNoLongerAvailable": "İstek artık mevcut değil.",
-  "openRequestsCount": "{count} açık istek",
+  "openRequestsCount": "{count} açık ilan",
   "@openRequestsCount": {
     "placeholders": {
       "count": {
@@ -282,5 +282,19 @@
       }
     }
   },
-  "newMessageTitle": "Yeni mesaj"
+  "newMessageTitle": "Yeni mesaj",
+  "kindRequest": "Yardım istiyorum",
+  "kindOffer": "Sunabilirim",
+  "badgeRequest": "İstek",
+  "badgeOffer": "Teklif",
+  "filterRequests": "İstekler",
+  "filterOffers": "Teklifler",
+  "newOfferTitle": "Teklif Oluştur",
+  "editListingTitle": "İlanı Düzenle",
+  "iAmInterested": "İlgileniyorum",
+  "offeredBy": "Sunan",
+  "matchesYourSkills": "Becerilerinle eşleşiyor",
+  "matchesYourRequest": "İsteğinle eşleşiyor",
+  "listingPublishedTitle": "İlan yayınlandı",
+  "listingUpdatedTitle": "İlan güncellendi"
 }

@@ -21,6 +21,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
   late final TextEditingController _desc;
   late final TextEditingController _reward;
   late String _category;
+  late String _kind;
   late Place _place;
   late int _validDays;
   bool _busy = false;
@@ -33,6 +34,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
     _desc = TextEditingController(text: e?.description ?? '');
     _reward = TextEditingController(text: e?.rewardNote ?? '');
     _category = e?.offerCategory ?? kCategories.first;
+    _kind = e?.kind ?? 'request';
     _place = placeOrDefault(
       (e != null && e.city.isNotEmpty)
           ? e.city
@@ -75,6 +77,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           title: _title.text.trim(),
           description: _desc.text.trim(),
           offerCategory: _category,
+          kind: _kind,
           locationLabel: _place.city,
           countryCode: _place.countryCode,
           city: _place.city,
@@ -83,7 +86,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           rewardNote: _reward.text.trim(),
           expiresAt: DateTime.now().add(Duration(days: _validDays)),
         ));
-        store.addNotification(l10n.requestUpdatedTitle, l10n.requestUpdatedBody(_title.text.trim()));
+        store.addNotification(l10n.listingUpdatedTitle, l10n.requestUpdatedBody(_title.text.trim()));
       } else {
         await repo.createRequest(
           ownerId: uid,
@@ -91,6 +94,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           title: _title.text.trim(),
           description: _desc.text.trim(),
           offerCategory: _category,
+          kind: _kind,
           validDays: _validDays,
           locationLabel: _place.city,
           countryCode: _place.countryCode,
@@ -99,7 +103,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           longitude: _place.longitude,
           rewardNote: _reward.text.trim(),
         );
-        store.addNotification(l10n.requestPublishedTitle, l10n.requestPublishedBody(_title.text.trim()));
+        store.addNotification(l10n.listingPublishedTitle, l10n.requestPublishedBody(_title.text.trim()));
       }
       if (!mounted) return;
       Navigator.of(context).pop(true);
@@ -143,7 +147,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      isEdit ? AppLocalizations.of(context)!.editRequestTitle : AppLocalizations.of(context)!.newRequestTitle,
+                      isEdit ? AppLocalizations.of(context)!.editListingTitle : (_kind == 'offer' ? AppLocalizations.of(context)!.newOfferTitle : AppLocalizations.of(context)!.newRequestTitle),
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
@@ -156,6 +160,67 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                     icon: const Icon(Icons.close_rounded, color: AppColors.textMuted),
                   ),
                 ],
+              ),
+              const SizedBox(height: 14),
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF0F5F6),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Row(
+                  children: [
+                    for (final option in [
+                      ('request', AppLocalizations.of(context)!.kindRequest, Icons.front_hand_rounded),
+                      ('offer', AppLocalizations.of(context)!.kindOffer, Icons.volunteer_activism_rounded),
+                    ])
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => setState(() => _kind = option.$1),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            padding: const EdgeInsets.symmetric(vertical: 11),
+                            decoration: BoxDecoration(
+                              color: _kind == option.$1
+                                  ? Colors.white
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(11),
+                              boxShadow: _kind == option.$1
+                                  ? [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.08),
+                                        blurRadius: 8,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ]
+                                  : null,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(option.$3,
+                                    size: 17,
+                                    color: _kind == option.$1
+                                        ? AppColors.primary
+                                        : AppColors.textMuted),
+                                const SizedBox(width: 7),
+                                Text(
+                                  option.$2,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                    color: _kind == option.$1
+                                        ? AppColors.primary
+                                        : AppColors.textMuted,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
               const SizedBox(height: 14),
               TextField(

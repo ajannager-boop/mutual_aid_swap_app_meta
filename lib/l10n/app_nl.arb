@@ -32,12 +32,12 @@
   "navMap": "Kaart",
   "navConnections": "Verbindingen",
   "navProfile": "Profiel",
-  "addRequest": "Verzoek toevoegen",
+  "addRequest": "Nieuwe advertentie",
   "greeting": "Hallo",
   "greetingQuestion": "Wie helpen we vandaag?",
-  "searchRequestsHint": "Zoek verzoeken...",
+  "searchRequestsHint": "Zoek advertenties...",
   "categoryAll": "Alles",
-  "activeRequests": "Actieve verzoeken",
+  "activeRequests": "Actieve advertenties",
   "sortTooltip": "Sorteren",
   "demoMode": "Demomodus",
   "nearMe": "Bij mij in de buurt · {location}",
@@ -48,8 +48,8 @@
       }
     }
   },
-  "noRequestsFound": "Geen passende verzoeken",
-  "noRequestsHint": "Probeer een andere categorie of voeg een nieuw verzoek toe.",
+  "noRequestsFound": "Geen passende advertenties",
+  "noRequestsHint": "Probeer een andere categorie of maak een nieuwe advertentie.",
   "iCanHelp": "Ik kan helpen",
   "expired": "Verlopen",
   "settingsTitle": "Instellingen",
@@ -159,9 +159,9 @@
       }
     }
   },
-  "myRequests": "Mijn verzoeken",
-  "noRequestsYet": "Je hebt nog geen verzoek gemaakt",
-  "noRequestsYetHint": "Begin met \"Verzoek toevoegen\" op het homescherm.",
+  "myRequests": "Mijn advertenties",
+  "noRequestsYet": "Nog geen advertenties",
+  "noRequestsYetHint": "Begin met \"Nieuwe advertentie\" op het homescherm.",
   "deleteRequestTitle": "Dit verzoek verwijderen?",
   "deleteRequestBody": "\"{title}\" wordt permanent verwijderd.",
   "@deleteRequestBody": {
@@ -242,7 +242,7 @@
   "interestSavedSnack": "Interesse opgeslagen — toegevoegd aan het tabblad Verbindingen.",
   "interestFailedSnack": "Interesse opslaan mislukt, probeer het opnieuw.",
   "requestNoLongerAvailable": "Dit verzoek is niet meer beschikbaar.",
-  "openRequestsCount": "{count} open verzoeken",
+  "openRequestsCount": "{count} open advertenties",
   "@openRequestsCount": {
     "placeholders": {
       "count": {
@@ -282,5 +282,19 @@
       }
     }
   },
-  "newMessageTitle": "Nieuw bericht"
+  "newMessageTitle": "Nieuw bericht",
+  "kindRequest": "Ik heb hulp nodig",
+  "kindOffer": "Ik kan aanbieden",
+  "badgeRequest": "Verzoek",
+  "badgeOffer": "Aanbod",
+  "filterRequests": "Verzoeken",
+  "filterOffers": "Aanbiedingen",
+  "newOfferTitle": "Aanbod maken",
+  "editListingTitle": "Advertentie bewerken",
+  "iAmInterested": "Ik heb interesse",
+  "offeredBy": "Aangeboden door",
+  "matchesYourSkills": "Past bij je vaardigheden",
+  "matchesYourRequest": "Past bij je verzoek",
+  "listingPublishedTitle": "Advertentie gepubliceerd",
+  "listingUpdatedTitle": "Advertentie bijgewerkt"
 }

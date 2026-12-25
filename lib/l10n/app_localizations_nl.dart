@@ -112,7 +112,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get navProfile => 'Profiel';
 
   @override
-  String get addRequest => 'Verzoek toevoegen';
+  String get addRequest => 'Nieuwe advertentie';
 
   @override
   String get greeting => 'Hallo';
@@ -121,13 +121,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get greetingQuestion => 'Wie helpen we vandaag?';
 
   @override
-  String get searchRequestsHint => 'Zoek verzoeken...';
+  String get searchRequestsHint => 'Zoek advertenties...';
 
   @override
   String get categoryAll => 'Alles';
 
   @override
-  String get activeRequests => 'Actieve verzoeken';
+  String get activeRequests => 'Actieve advertenties';
 
   @override
   String get sortTooltip => 'Sorteren';
@@ -141,11 +141,11 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get noRequestsFound => 'Geen passende verzoeken';
+  String get noRequestsFound => 'Geen passende advertenties';
 
   @override
   String get noRequestsHint =>
-      'Probeer een andere categorie of voeg een nieuw verzoek toe.';
+      'Probeer een andere categorie of maak een nieuwe advertentie.';
 
   @override
   String get iCanHelp => 'Ik kan helpen';
@@ -360,14 +360,14 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get myRequests => 'Mijn verzoeken';
+  String get myRequests => 'Mijn advertenties';
 
   @override
-  String get noRequestsYet => 'Je hebt nog geen verzoek gemaakt';
+  String get noRequestsYet => 'Nog geen advertenties';
 
   @override
   String get noRequestsYetHint =>
-      'Begin met \"Verzoek toevoegen\" op het homescherm.';
+      'Begin met \"Nieuwe advertentie\" op het homescherm.';
 
   @override
   String get deleteRequestTitle => 'Dit verzoek verwijderen?';
@@ -483,7 +483,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String openRequestsCount(int count) {
-    return '$count open verzoeken';
+    return '$count open advertenties';
   }
 
   @override
@@ -578,4 +578,46 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get newMessageTitle => 'Nieuw bericht';
+
+  @override
+  String get kindRequest => 'Ik heb hulp nodig';
+
+  @override
+  String get kindOffer => 'Ik kan aanbieden';
+
+  @override
+  String get badgeRequest => 'Verzoek';
+
+  @override
+  String get badgeOffer => 'Aanbod';
+
+  @override
+  String get filterRequests => 'Verzoeken';
+
+  @override
+  String get filterOffers => 'Aanbiedingen';
+
+  @override
+  String get newOfferTitle => 'Aanbod maken';
+
+  @override
+  String get editListingTitle => 'Advertentie bewerken';
+
+  @override
+  String get iAmInterested => 'Ik heb interesse';
+
+  @override
+  String get offeredBy => 'Aangeboden door';
+
+  @override
+  String get matchesYourSkills => 'Past bij je vaardigheden';
+
+  @override
+  String get matchesYourRequest => 'Past bij je verzoek';
+
+  @override
+  String get listingPublishedTitle => 'Advertentie gepubliceerd';
+
+  @override
+  String get listingUpdatedTitle => 'Advertentie bijgewerkt';
 }

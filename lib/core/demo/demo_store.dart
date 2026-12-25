@@ -20,7 +20,7 @@ class DemoStore {
   static final DemoStore instance = DemoStore._();
 
   static const String demoUid = 'demo-user';
-  static const int _schemaVersion = 2;
+  static const int _schemaVersion = 3;
 
   SharedPreferences? _prefs;
 
@@ -36,7 +36,7 @@ class DemoStore {
   String profileCity = 'Eindhoven';
   double? profileLatitude = 51.4416;
   double? profileLongitude = 5.4697;
-  List<String> profileSkills = [];
+  List<String> profileSkills = ['repair', 'lessons'];
 
   final List<RequestModel> requests = [];
   final List<ApplicationModel> applications = [];
@@ -247,6 +247,7 @@ class DemoStore {
     required String title,
     required String description,
     required String offerCategory,
+    String kind = 'request',
     required int validDays,
     String locationLabel = '',
     String countryCode = '',
@@ -263,6 +264,7 @@ class DemoStore {
       title: title,
       description: description,
       offerCategory: offerCategory,
+      kind: kind,
       locationLabel: locationLabel,
       countryCode: countryCode,
       city: city,
@@ -306,54 +308,145 @@ class DemoStore {
 
   void _seed() {
     final now = DateTime.now();
+    RequestModel listing({
+      required String id,
+      required String owner,
+      required String title,
+      required String description,
+      required String category,
+      required String kind,
+      required Place place,
+      String reward = '',
+      required int hoursAgo,
+      required int validDays,
+    }) {
+      return RequestModel(
+        id: id,
+        ownerId: 'seed-$id',
+        ownerName: owner,
+        title: title,
+        description: description,
+        offerCategory: category,
+        kind: kind,
+        locationLabel: place.city,
+        countryCode: place.countryCode,
+        city: place.city,
+        latitude: place.latitude,
+        longitude: place.longitude,
+        rewardNote: reward,
+        createdAt: now.subtract(Duration(hours: hoursAgo)),
+        expiresAt: now.add(Duration(days: validDays)),
+      );
+    }
+
+    final eindhoven = placeById('nl-eindhoven')!;
+    final amsterdam = placeById('nl-amsterdam')!;
+    final utrecht = placeById('nl-utrecht')!;
+    final istanbul = placeById('tr-istanbul')!;
+    final berlin = placeById('de-berlin')!;
+
     requests.addAll([
-      RequestModel(
+      listing(
         id: 'demo-1',
-        ownerId: 'u1',
-        ownerName: 'Ayşe K.',
-        title: 'Sıcak çorba ihtiyacım var',
-        description: 'Akşam yemeği için sıcak çorba yapabilecek biri arıyorum.',
-        offerCategory: 'food',
-        locationLabel: 'Istanbul',
-        countryCode: 'TR',
-        city: 'Istanbul',
-        latitude: 41.0082,
-        longitude: 28.9784,
-        rewardNote: 'Karşılığında ev yapımı kurabiye 🍪',
-        createdAt: now.subtract(const Duration(hours: 3)),
-        expiresAt: now.add(const Duration(days: 3)),
+        owner: 'Sanne V.',
+        title: 'Help carrying a sofa upstairs',
+        description:
+            'Moving a two-seat sofa to the second floor on Saturday morning. Coffee and lunch are on me.',
+        category: 'other',
+        kind: 'request',
+        place: eindhoven,
+        reward: 'Lunch + homemade cake',
+        hoursAgo: 2,
+        validDays: 4,
       ),
-      RequestModel(
+      listing(
         id: 'demo-2',
-        ownerId: 'u2',
-        ownerName: 'Mehmet T.',
-        title: 'Bahçe temizliği yardımı',
-        description: 'Bahçedeki yaprakları toplayıp temizlemeye ihtiyacım var.',
-        offerCategory: 'cleaning',
-        locationLabel: 'Istanbul',
-        countryCode: 'TR',
-        city: 'Istanbul',
-        latitude: 41.0082,
-        longitude: 28.9784,
-        rewardNote: 'Öğle yemeği benden 🍽️',
-        createdAt: now.subtract(const Duration(hours: 8)),
-        expiresAt: now.add(const Duration(days: 2)),
+        owner: 'Emre K.',
+        title: 'Bisiklet tamiri yapabilirim',
+        description:
+            'Lastik, fren ve vites ayarı yapıyorum. Parçayı sen getir, işçilik benden. Hafta sonları müsaitim.',
+        category: 'repair',
+        kind: 'offer',
+        place: eindhoven,
+        reward: 'Bir kahve yeterli',
+        hoursAgo: 5,
+        validDays: 14,
       ),
-      RequestModel(
+      listing(
         id: 'demo-3',
-        ownerId: 'u3',
-        ownerName: 'Zeynep A.',
-        title: 'Kazak örme öğretimi',
-        description: 'El yapımı kazak örmeyi öğrenmek istiyorum.',
-        offerCategory: 'handcraft',
-        locationLabel: 'Istanbul',
-        countryCode: 'TR',
-        city: 'Istanbul',
-        latitude: 41.0082,
-        longitude: 28.9784,
-        rewardNote: 'Birlikte kahve içeriz ☕',
-        createdAt: now.subtract(const Duration(days: 1)),
-        expiresAt: now.add(const Duration(days: 5)),
+        owner: 'Lotte D.',
+        title: 'Boodschappen voor mijn moeder',
+        description:
+            'Mijn moeder (78) heeft hulp nodig met de wekelijkse boodschappen op donderdagmiddag.',
+        category: 'shopping',
+        kind: 'request',
+        place: eindhoven,
+        reward: 'Reiskosten worden vergoed',
+        hoursAgo: 8,
+        validDays: 7,
+      ),
+      listing(
+        id: 'demo-4',
+        owner: 'Fatma A.',
+        title: 'Ev yemekleri paylaşıyorum',
+        description:
+            'Her cuma fazla pişiriyorum; bir porsiyon sıcak yemek isteyen komşulara ücretsiz verebilirim.',
+        category: 'food',
+        kind: 'offer',
+        place: eindhoven,
+        hoursAgo: 12,
+        validDays: 7,
+      ),
+      listing(
+        id: 'demo-5',
+        owner: 'Jonas B.',
+        title: 'Dutch conversation practice',
+        description:
+            'I am learning Dutch (A2) and looking for a conversation partner for one hour a week. I can teach German in return.',
+        category: 'lessons',
+        kind: 'request',
+        place: amsterdam,
+        reward: 'German lessons in return',
+        hoursAgo: 20,
+        validDays: 14,
+      ),
+      listing(
+        id: 'demo-6',
+        owner: 'Meryem S.',
+        title: 'Çocuklara matematik dersi',
+        description:
+            'İlkokul ve ortaokul öğrencilerine hafta içi akşamları matematik ve Türkçe desteği verebilirim.',
+        category: 'lessons',
+        kind: 'offer',
+        place: utrecht,
+        hoursAgo: 26,
+        validDays: 14,
+      ),
+      listing(
+        id: 'demo-7',
+        owner: 'Ayşe K.',
+        title: 'Sıcak çorba ihtiyacım var',
+        description:
+            'Akşam yemeği için sıcak çorba yapabilecek biri arıyorum. Hastayım, dışarı çıkamıyorum.',
+        category: 'food',
+        kind: 'request',
+        place: istanbul,
+        reward: 'Karşılığında ev yapımı kurabiye',
+        hoursAgo: 30,
+        validDays: 3,
+      ),
+      listing(
+        id: 'demo-8',
+        owner: 'Lukas H.',
+        title: 'Hilfe beim Streichen angeboten',
+        description:
+            'Ich streiche gerne und habe am Wochenende Zeit für ein Zimmer. Farbe und Material bitte bereitstellen.',
+        category: 'handcraft',
+        kind: 'offer',
+        place: berlin,
+        reward: 'Ein gemeinsames Abendessen',
+        hoursAgo: 40,
+        validDays: 10,
       ),
     ]);
   }

@@ -9,6 +9,7 @@ class RequestCard extends StatelessWidget {
   final VoidCallback onInterest;
   final VoidCallback? onTap;
   final bool showInterestButton;
+  final String? matchLabel;
 
   const RequestCard({
     super.key,
@@ -16,6 +17,7 @@ class RequestCard extends StatelessWidget {
     required this.onInterest,
     this.onTap,
     this.showInterestButton = true,
+    this.matchLabel,
   });
 
   @override
@@ -117,7 +119,9 @@ class RequestCard extends StatelessWidget {
                             Icon(Icons.location_on_outlined, size: 13, color: muted),
                             const SizedBox(width: 2),
                             Text(
-                              request.locationLabel,
+                              request.countryCode.isEmpty
+                                  ? request.locationLabel
+                                  : '${request.locationLabel}, ${request.countryCode}',
                               style: TextStyle(fontSize: 12, color: muted),
                             ),
                           ],
@@ -160,9 +164,74 @@ class RequestCard extends StatelessWidget {
                 ),
               ],
             ),
+            if (matchLabel != null) ...[
+              const SizedBox(height: 12),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withOpacity(isDark ? 0.25 : 0.12),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.auto_awesome_rounded,
+                        size: 14, color: AppColors.primary),
+                    const SizedBox(width: 6),
+                    Text(
+                      matchLabel!,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
             const SizedBox(height: 14),
             Row(
               children: [
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: request.isOffer
+                        ? const Color(0xFFFF8F00)
+                            .withOpacity(isDark ? 0.25 : 0.14)
+                        : AppColors.primary
+                            .withOpacity(isDark ? 0.25 : 0.12),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        request.isOffer
+                            ? Icons.volunteer_activism_rounded
+                            : Icons.front_hand_rounded,
+                        size: 13,
+                        color: request.isOffer
+                            ? const Color(0xFFEF6C00)
+                            : AppColors.primary,
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        request.isOffer ? l10n.badgeOffer : l10n.badgeRequest,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: request.isOffer
+                              ? const Color(0xFFEF6C00)
+                              : AppColors.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,
@@ -185,8 +254,14 @@ class RequestCard extends StatelessWidget {
                 if (showInterestButton)
                   FilledButton.tonalIcon(
                     onPressed: onInterest,
-                    icon: const Icon(Icons.favorite_rounded, size: 18),
-                    label: Text(l10n.iCanHelp),
+                    icon: Icon(
+                      request.isOffer
+                          ? Icons.chat_bubble_outline_rounded
+                          : Icons.favorite_rounded,
+                      size: 18,
+                    ),
+                    label:
+                        Text(request.isOffer ? l10n.iAmInterested : l10n.iCanHelp),
                   ),
               ],
             ),

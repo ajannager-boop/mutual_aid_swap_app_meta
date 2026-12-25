@@ -111,7 +111,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navProfile => 'Profile';
 
   @override
-  String get addRequest => 'Add request';
+  String get addRequest => 'New listing';
 
   @override
   String get greeting => 'Hello';
@@ -120,13 +120,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get greetingQuestion => 'Who are we helping today?';
 
   @override
-  String get searchRequestsHint => 'Search requests...';
+  String get searchRequestsHint => 'Search listings...';
 
   @override
   String get categoryAll => 'All';
 
   @override
-  String get activeRequests => 'Active requests';
+  String get activeRequests => 'Active listings';
 
   @override
   String get sortTooltip => 'Sort';
@@ -140,10 +140,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get noRequestsFound => 'No matching requests';
+  String get noRequestsFound => 'No matching listings';
 
   @override
-  String get noRequestsHint => 'Try another category or add a new request.';
+  String get noRequestsHint => 'Try another category or create a new listing.';
 
   @override
   String get iCanHelp => 'I can help';
@@ -358,14 +358,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get myRequests => 'My requests';
+  String get myRequests => 'My listings';
 
   @override
-  String get noRequestsYet => 'You have not created a request yet';
+  String get noRequestsYet => 'No listings yet';
 
   @override
   String get noRequestsYetHint =>
-      'Start with \"Add request\" on the home screen.';
+      'Start with \"New listing\" on the home screen.';
 
   @override
   String get deleteRequestTitle => 'Delete this request?';
@@ -480,7 +480,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String openRequestsCount(int count) {
-    return '$count open requests';
+    return '$count open listings';
   }
 
   @override
@@ -575,4 +575,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newMessageTitle => 'New message';
+
+  @override
+  String get kindRequest => 'I need help';
+
+  @override
+  String get kindOffer => 'I can offer';
+
+  @override
+  String get badgeRequest => 'Request';
+
+  @override
+  String get badgeOffer => 'Offer';
+
+  @override
+  String get filterRequests => 'Requests';
+
+  @override
+  String get filterOffers => 'Offers';
+
+  @override
+  String get newOfferTitle => 'Create an offer';
+
+  @override
+  String get editListingTitle => 'Edit listing';
+
+  @override
+  String get iAmInterested => 'I\'m interested';
+
+  @override
+  String get offeredBy => 'Offered by';
+
+  @override
+  String get matchesYourSkills => 'Matches your skills';
+
+  @override
+  String get matchesYourRequest => 'Matches your request';
+
+  @override
+  String get listingPublishedTitle => 'Listing published';
+
+  @override
+  String get listingUpdatedTitle => 'Listing updated';
 }

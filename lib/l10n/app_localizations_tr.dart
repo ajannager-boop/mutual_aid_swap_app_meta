@@ -111,7 +111,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get navProfile => 'Profil';
 
   @override
-  String get addRequest => 'İstek Ekle';
+  String get addRequest => 'Yeni İlan';
 
   @override
   String get greeting => 'Merhaba';
@@ -120,13 +120,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get greetingQuestion => 'Bugün kime yardım ediyoruz?';
 
   @override
-  String get searchRequestsHint => 'İstek ara...';
+  String get searchRequestsHint => 'İlan ara...';
 
   @override
   String get categoryAll => 'Tümü';
 
   @override
-  String get activeRequests => 'Aktif İstekler';
+  String get activeRequests => 'Aktif İlanlar';
 
   @override
   String get sortTooltip => 'Sırala';
@@ -140,11 +140,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get noRequestsFound => 'Uygun istek bulunamadı';
+  String get noRequestsFound => 'Uygun ilan bulunamadı';
 
   @override
   String get noRequestsHint =>
-      'Farklı bir kategori seçebilir veya yeni istek ekleyebilirsin.';
+      'Farklı bir kategori seçebilir veya yeni ilan ekleyebilirsin.';
 
   @override
   String get iCanHelp => 'Yardım edebilirim';
@@ -359,14 +359,14 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get myRequests => 'İsteklerim';
+  String get myRequests => 'İlanlarım';
 
   @override
-  String get noRequestsYet => 'Henüz istek oluşturmadın';
+  String get noRequestsYet => 'Henüz ilan oluşturmadın';
 
   @override
   String get noRequestsYetHint =>
-      'Ana sayfadaki \"İstek Ekle\" ile başlayabilirsin.';
+      'Ana sayfadaki \"Yeni İlan\" ile başlayabilirsin.';
 
   @override
   String get deleteRequestTitle => 'İsteği sil?';
@@ -479,7 +479,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String openRequestsCount(int count) {
-    return '$count açık istek';
+    return '$count açık ilan';
   }
 
   @override
@@ -573,4 +573,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get newMessageTitle => 'Yeni mesaj';
+
+  @override
+  String get kindRequest => 'Yardım istiyorum';
+
+  @override
+  String get kindOffer => 'Sunabilirim';
+
+  @override
+  String get badgeRequest => 'İstek';
+
+  @override
+  String get badgeOffer => 'Teklif';
+
+  @override
+  String get filterRequests => 'İstekler';
+
+  @override
+  String get filterOffers => 'Teklifler';
+
+  @override
+  String get newOfferTitle => 'Teklif Oluştur';
+
+  @override
+  String get editListingTitle => 'İlanı Düzenle';
+
+  @override
+  String get iAmInterested => 'İlgileniyorum';
+
+  @override
+  String get offeredBy => 'Sunan';
+
+  @override
+  String get matchesYourSkills => 'Becerilerinle eşleşiyor';
+
+  @override
+  String get matchesYourRequest => 'İsteğinle eşleşiyor';
+
+  @override
+  String get listingPublishedTitle => 'İlan yayınlandı';
+
+  @override
+  String get listingUpdatedTitle => 'İlan güncellendi';
 }

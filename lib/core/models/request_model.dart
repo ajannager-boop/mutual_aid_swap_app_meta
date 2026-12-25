@@ -7,6 +7,7 @@ class RequestModel {
   final String title;
   final String description;
   final String offerCategory;
+  final String kind; // request | offer
   final String status; // open | accepted | completed | expired
   final String locationLabel; // display city name
   final String countryCode; // ISO alpha-2, '' if unknown
@@ -24,6 +25,7 @@ class RequestModel {
     required this.title,
     required this.description,
     required String offerCategory,
+    this.kind = 'request',
     this.status = 'open',
     this.locationLabel = '',
     this.countryCode = '',
@@ -37,6 +39,7 @@ class RequestModel {
         createdAt = createdAt ?? DateTime.now();
 
   bool get isOpen => status == 'open';
+  bool get isOffer => kind == 'offer';
   bool get isExpired => expiresAt.isBefore(DateTime.now());
   int get daysLeft => expiresAt.difference(DateTime.now()).inDays;
 
@@ -47,6 +50,7 @@ class RequestModel {
     String? title,
     String? description,
     String? offerCategory,
+    String? kind,
     String? status,
     String? locationLabel,
     String? countryCode,
@@ -64,6 +68,7 @@ class RequestModel {
       title: title ?? this.title,
       description: description ?? this.description,
       offerCategory: offerCategory ?? this.offerCategory,
+      kind: kind ?? this.kind,
       status: status ?? this.status,
       locationLabel: locationLabel ?? this.locationLabel,
       countryCode: countryCode ?? this.countryCode,
@@ -83,6 +88,7 @@ class RequestModel {
         'title': title,
         'description': description,
         'offerCategory': offerCategory,
+        'kind': kind,
         'status': status,
         'locationLabel': locationLabel,
         'countryCode': countryCode,
@@ -102,6 +108,9 @@ class RequestModel {
       title: (json['title'] ?? '').toString(),
       description: (json['description'] ?? '').toString(),
       offerCategory: (json['offerCategory'] ?? 'other').toString(),
+      kind: (json['kind'] ?? 'request').toString() == 'offer'
+          ? 'offer'
+          : 'request',
       status: (json['status'] ?? 'open').toString(),
       locationLabel: (json['locationLabel'] ?? '').toString(),
       countryCode: (json['countryCode'] ?? '').toString(),

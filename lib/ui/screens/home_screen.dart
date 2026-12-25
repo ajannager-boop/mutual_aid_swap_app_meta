@@ -40,6 +40,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   bool _loading = true;
   int _tab = 0;
   String _category = 'all';
+  String _kindFilter = 'all'; // all | request | offer
   String _query = '';
   String _sort = 'new';
   Timer? _debounce;
@@ -127,6 +128,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   List<RequestModel> _filteredRequests() {
     final list = _openRequests.where((r) {
+      final matchesKind = _kindFilter == 'all' || r.kind == _kindFilter;
       final matchesCategory =
           _category == 'all' || r.offerCategory == _category;
       final matchesQuery = _query.isEmpty ||
@@ -137,12 +139,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ? r.city == _profile.city
               : r.locationLabel.isEmpty ||
                   r.locationLabel == _profile.locationLabel);
-      return matchesCategory && matchesQuery && matchesNearby;
+      return matchesKind && matchesCategory && matchesQuery && matchesNearby;
     }).toList();
-    list.sort((a, b) => _sort == 'soon'
-        ? a.expiresAt.compareTo(b.expiresAt)
-        : b.createdAt.compareTo(a.createdAt));
+    int matchScore(RequestModel r) => _matchLabel(r) == null ? 0 : 1;
+    list.sort((a, b) {
+      final byMatch = matchScore(b).compareTo(matchScore(a));
+      if (byMatch != 0) return byMatch;
+      return _sort == 'soon'
+          ? a.expiresAt.compareTo(b.expiresAt)
+          : b.createdAt.compareTo(a.createdAt);
+    });
     return list;
+  }
+
+  String? _matchLabel(RequestModel r) {
+    if (r.ownerId == _uid) return null;
+    final l10n = AppLocalizations.of(context)!;
+    if (!r.isOffer && _profile.skills.contains(r.offerCategory)) {
+      return l10n.matchesYourSkills;
+    }
+    if (r.isOffer &&
+        _openRequests.any(
+            (o) => o.ownerId == _uid && !o.isOffer && o.offerCategory == r.offerCategory)) {
+      return l10n.matchesYourRequest;
+    }
+    return null;
   }
 
   Future<void> _interest(RequestModel request) async {
@@ -292,6 +313,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               children: [
                 _buildSearchField(),
                 const SizedBox(height: 14),
+                _buildKindFilter(),
+                const SizedBox(height: 12),
                 _buildCategoryChips(),
                 const SizedBox(height: 10),
                 _buildNearbyToggle(),
@@ -536,6 +559,72 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
+  Widget _buildKindFilter() {
+    final l10n = AppLocalizations.of(context)!;
+    final options = <(String, String, IconData)>[
+      ('all', l10n.categoryAll, Icons.grid_view_rounded),
+      ('request', l10n.filterRequests, Icons.front_hand_rounded),
+      ('offer', l10n.filterOffers, Icons.volunteer_activism_rounded),
+    ];
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: AppColors.softOf(context),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        children: options.map((o) {
+          final selected = _kindFilter == o.$1;
+          return Expanded(
+            child: GestureDetector(
+              onTap: () => setState(() => _kindFilter = o.$1),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                decoration: BoxDecoration(
+                  color: selected
+                      ? AppColors.surfaceOf(context)
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.circular(11),
+                  boxShadow: selected
+                      ? [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.08),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ]
+                      : null,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(o.$3,
+                        size: 16,
+                        color: selected
+                            ? AppColors.primary
+                            : AppColors.mutedOf(context)),
+                    const SizedBox(width: 6),
+                    Text(
+                      o.$2,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: selected
+                            ? AppColors.primary
+                            : AppColors.mutedOf(context),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
   Widget _buildCategoryChips() {
     final cats = ['all', ...kCategories];
     final surface = AppColors.surfaceOf(context);
@@ -623,6 +712,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       },
       child: RequestCard(
         request: r,
+        matchLabel: _matchLabel(r),
         onInterest: () => _interest(r),
         onTap: () => _openDetail(r),
       ),

@@ -294,7 +294,7 @@ abstract class AppLocalizations {
   /// No description provided for @addRequest.
   ///
   /// In en, this message translates to:
-  /// **'Add request'**
+  /// **'New listing'**
   String get addRequest;
 
   /// No description provided for @greeting.
@@ -312,7 +312,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchRequestsHint.
   ///
   /// In en, this message translates to:
-  /// **'Search requests...'**
+  /// **'Search listings...'**
   String get searchRequestsHint;
 
   /// No description provided for @categoryAll.
@@ -324,7 +324,7 @@ abstract class AppLocalizations {
   /// No description provided for @activeRequests.
   ///
   /// In en, this message translates to:
-  /// **'Active requests'**
+  /// **'Active listings'**
   String get activeRequests;
 
   /// No description provided for @sortTooltip.
@@ -348,13 +348,13 @@ abstract class AppLocalizations {
   /// No description provided for @noRequestsFound.
   ///
   /// In en, this message translates to:
-  /// **'No matching requests'**
+  /// **'No matching listings'**
   String get noRequestsFound;
 
   /// No description provided for @noRequestsHint.
   ///
   /// In en, this message translates to:
-  /// **'Try another category or add a new request.'**
+  /// **'Try another category or create a new listing.'**
   String get noRequestsHint;
 
   /// No description provided for @iCanHelp.
@@ -744,19 +744,19 @@ abstract class AppLocalizations {
   /// No description provided for @myRequests.
   ///
   /// In en, this message translates to:
-  /// **'My requests'**
+  /// **'My listings'**
   String get myRequests;
 
   /// No description provided for @noRequestsYet.
   ///
   /// In en, this message translates to:
-  /// **'You have not created a request yet'**
+  /// **'No listings yet'**
   String get noRequestsYet;
 
   /// No description provided for @noRequestsYetHint.
   ///
   /// In en, this message translates to:
-  /// **'Start with \"Add request\" on the home screen.'**
+  /// **'Start with \"New listing\" on the home screen.'**
   String get noRequestsYetHint;
 
   /// No description provided for @deleteRequestTitle.
@@ -948,7 +948,7 @@ abstract class AppLocalizations {
   /// No description provided for @openRequestsCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} open requests'**
+  /// **'{count} open listings'**
   String openRequestsCount(int count);
 
   /// No description provided for @sortNewest.
@@ -1106,6 +1106,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New message'**
   String get newMessageTitle;
+
+  /// No description provided for @kindRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'I need help'**
+  String get kindRequest;
+
+  /// No description provided for @kindOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'I can offer'**
+  String get kindOffer;
+
+  /// No description provided for @badgeRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get badgeRequest;
+
+  /// No description provided for @badgeOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get badgeOffer;
+
+  /// No description provided for @filterRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get filterRequests;
+
+  /// No description provided for @filterOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get filterOffers;
+
+  /// No description provided for @newOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an offer'**
+  String get newOfferTitle;
+
+  /// No description provided for @editListingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit listing'**
+  String get editListingTitle;
+
+  /// No description provided for @iAmInterested.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m interested'**
+  String get iAmInterested;
+
+  /// No description provided for @offeredBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Offered by'**
+  String get offeredBy;
+
+  /// No description provided for @matchesYourSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches your skills'**
+  String get matchesYourSkills;
+
+  /// No description provided for @matchesYourRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches your request'**
+  String get matchesYourRequest;
+
+  /// No description provided for @listingPublishedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing published'**
+  String get listingPublishedTitle;
+
+  /// No description provided for @listingUpdatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing updated'**
+  String get listingUpdatedTitle;
 }
 
 class _AppLocalizationsDelegate

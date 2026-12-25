@@ -82,7 +82,7 @@ class RequestDetailScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          request.offerCategory,
+                          localizedCategory(context, request.offerCategory),
                           style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: style.color),
                         ),
                       ),
@@ -93,6 +93,47 @@ class RequestDetailScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 18),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: request.isOffer
+                            ? const Color(0xFFFF8F00).withOpacity(0.14)
+                            : AppColors.primary.withOpacity(0.12),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            request.isOffer
+                                ? Icons.volunteer_activism_rounded
+                                : Icons.front_hand_rounded,
+                            size: 15,
+                            color: request.isOffer
+                                ? const Color(0xFFEF6C00)
+                                : AppColors.primary,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            request.isOffer
+                                ? l10n.badgeOffer
+                                : l10n.badgeRequest,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800,
+                              color: request.isOffer
+                                  ? const Color(0xFFEF6C00)
+                                  : AppColors.primary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
                   Text(
                     request.title,
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: text, height: 1.25),
@@ -108,7 +149,7 @@ class RequestDetailScreen extends StatelessWidget {
                     decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(18)),
                     child: Column(
                       children: [
-                        _infoRow(Icons.person_rounded, l10n.requestedBy, request.ownerName, text, muted),
+                        _infoRow(Icons.person_rounded, request.isOffer ? l10n.offeredBy : l10n.requestedBy, request.ownerName, text, muted),
                         Divider(height: 26, color: AppColors.borderOf(context)),
                         _infoRow(Icons.category_rounded, l10n.category, localizedCategory(context, request.offerCategory), text, muted),
                         if (request.locationLabel.isNotEmpty) ...[
@@ -145,7 +186,7 @@ class RequestDetailScreen extends StatelessWidget {
                     child: FilledButton.icon(
                       onPressed: () => Navigator.of(context).pop(true),
                       icon: const Icon(Icons.favorite_rounded),
-                      label: Text(l10n.iCanHelp),
+                      label: Text(request.isOffer ? l10n.iAmInterested : l10n.iCanHelp),
                       style: FilledButton.styleFrom(
                         backgroundColor: style.color,
                         foregroundColor: Colors.white,
