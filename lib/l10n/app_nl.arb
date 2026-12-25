@@ -92,7 +92,7 @@
   "signUpSubtitle": "Vraag hulp, help anderen, verdien vertrouwen.",
   "createAccount": "Account aanmaken",
   "signUpFailed": "Registratie mislukt. Als Firebase niet is verbonden, gebruik dan de demomodus.",
-  "signUpNote": "Let op: als Firebase niet is geconfigureerd, werkt echte registratie niet; de demomodus is altijd beschikbaar.",
+  "signUpNote": "Je e-mailadres blijft privé. Het wordt nooit op je openbare profiel getoond.",
   "newRequestTitle": "Nieuw verzoek maken",
   "editRequestTitle": "Verzoek bewerken",
   "requestTitleLabel": "Titel",
@@ -320,5 +320,7 @@
   "userBlocked": "Gebruiker geblokkeerd. Hun advertenties zijn verborgen.",
   "safetyTipsTitle": "Blijf veilig",
   "safetyTipsBody": "Spreek eerst af op een openbare plek, vertel iemand waar je heen gaat en deel nooit je exacte adres of betaalgegevens in de chat.",
-  "waitingForAcceptance": "Wachten"
+  "waitingForAcceptance": "Wachten",
+  "passwordTooShort": "Minimaal 6 tekens",
+  "signInRequired": "Log opnieuw in om verder te gaan."
 }

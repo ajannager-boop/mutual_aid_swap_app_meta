@@ -92,7 +92,7 @@
   "signUpSubtitle": "Bitte um Hilfe, hilf anderen, gewinne Vertrauen.",
   "createAccount": "Konto erstellen",
   "signUpFailed": "Registrierung fehlgeschlagen. Wenn Firebase nicht verbunden ist, nutze den Demo-Modus.",
-  "signUpNote": "Hinweis: Wenn Firebase nicht konfiguriert ist, funktioniert die echte Registrierung nicht; der Demo-Modus ist immer verfügbar.",
+  "signUpNote": "Deine E-Mail bleibt privat. Sie wird nie in deinem öffentlichen Profil angezeigt.",
   "newRequestTitle": "Neue Anfrage erstellen",
   "editRequestTitle": "Anfrage bearbeiten",
   "requestTitleLabel": "Titel",
@@ -320,5 +320,7 @@
   "userBlocked": "Nutzer blockiert. Seine Anzeigen sind ausgeblendet.",
   "safetyTipsTitle": "Bleib sicher",
   "safetyTipsBody": "Triff dich zuerst an einem öffentlichen Ort, sag jemandem, wohin du gehst, und teile nie deine genaue Adresse oder Zahlungsdaten im Chat.",
-  "waitingForAcceptance": "Warten"
+  "waitingForAcceptance": "Warten",
+  "passwordTooShort": "Mindestens 6 Zeichen",
+  "signInRequired": "Bitte melde dich erneut an, um fortzufahren."
 }

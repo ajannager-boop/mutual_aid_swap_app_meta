@@ -263,7 +263,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get signUpNote =>
-      'Let op: als Firebase niet is geconfigureerd, werkt echte registratie niet; de demomodus is altijd beschikbaar.';
+      'Je e-mailadres blijft privé. Het wordt nooit op je openbare profiel getoond.';
 
   @override
   String get newRequestTitle => 'Nieuw verzoek maken';
@@ -676,4 +676,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get waitingForAcceptance => 'Wachten';
+
+  @override
+  String get passwordTooShort => 'Minimaal 6 tekens';
+
+  @override
+  String get signInRequired => 'Log opnieuw in om verder te gaan.';
 }

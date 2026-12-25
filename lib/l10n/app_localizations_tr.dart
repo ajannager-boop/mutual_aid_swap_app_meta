@@ -263,7 +263,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get signUpNote =>
-      'Not: Firebase yapılandırılmadıysa gerçek kayıt çalışmaz; demo modu her zaman kullanılabilir.';
+      'E-postan gizli kalır. Herkese açık profilinde asla gösterilmez.';
 
   @override
   String get newRequestTitle => 'Yeni İstek Oluştur';
@@ -671,4 +671,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get waitingForAcceptance => 'Bekleniyor';
+
+  @override
+  String get passwordTooShort => 'En az 6 karakter';
+
+  @override
+  String get signInRequired => 'Devam etmek için lütfen tekrar giriş yap.';
 }

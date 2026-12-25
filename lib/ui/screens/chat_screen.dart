@@ -29,11 +29,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
   String get _uid {
     if (DemoStore.instance.demoMode) return DemoStore.demoUid;
-    try {
-      return ref.read(currentUserProvider).valueOrNull?.uid ?? '';
-    } catch (_) {
-      return '';
-    }
+    return currentFirebaseUid();
   }
 
   // A pending application must be accepted by the listing owner

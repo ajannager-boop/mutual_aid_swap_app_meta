@@ -46,6 +46,21 @@ final userRepositoryProvider = Provider<UserRepository>((ref) {
   return demo ? DemoUserRepository() : UserRepositoryImpl();
 });
 
+/// Synchronous current Firebase user for actions (create listing, send
+/// message, save profile). Reading the StreamProvider below with
+/// valueOrNull at action time can still be loading if nothing has
+/// listened to it yet, which previously produced an empty uid and
+/// Firestore permission-denied writes in real mode.
+User? currentFirebaseUser() {
+  try {
+    return FirebaseAuth.instance.currentUser;
+  } catch (_) {
+    return null;
+  }
+}
+
+String currentFirebaseUid() => currentFirebaseUser()?.uid ?? '';
+
 final currentUserProvider = StreamProvider<User?>((ref) {
   try {
     return FirebaseAuth.instance.authStateChanges();

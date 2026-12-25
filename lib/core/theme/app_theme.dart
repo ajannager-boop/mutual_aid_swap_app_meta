@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class AppColors {
   static const Color primary = Color(0xFF00897B);
@@ -70,6 +71,9 @@ class AppTheme {
         centerTitle: true,
         foregroundColor: scheme.onSurface,
         surfaceTintColor: Colors.transparent,
+        systemOverlayStyle: scheme.brightness == Brightness.light
+            ? SystemUiOverlayStyle.dark
+            : SystemUiOverlayStyle.light,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,

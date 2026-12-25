@@ -64,11 +64,18 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
     setState(() => _busy = true);
     final demo = ref.read(demoModeProvider);
     final store = DemoStore.instance;
-    final fireUser = demo ? null : ref.read(currentUserProvider).valueOrNull;
+    final fireUser = demo ? null : currentFirebaseUser();
     final uid = demo ? DemoStore.demoUid : (fireUser?.uid ?? '');
     final name = demo
         ? store.profileName
         : (fireUser?.displayName ?? AppLocalizations.of(context)!.userFallback);
+    if (!demo && uid.isEmpty) {
+      setState(() => _busy = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.signInRequired)),
+      );
+      return;
+    }
     final repo = ref.read(requestRepositoryProvider);
     try {
       final existing = widget.existing;
@@ -279,7 +286,9 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
               Row(
                 children: [
                   Expanded(
+                    flex: 3,
                     child: DropdownButtonFormField<String>(
+                      isExpanded: true,
                       initialValue: _place.id,
                       decoration: InputDecoration(
                         labelText: AppLocalizations.of(context)!.location,
@@ -294,7 +303,9 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                   ),
                   const SizedBox(width: 10),
                   Expanded(
+                    flex: 2,
                     child: DropdownButtonFormField<int>(
+                      isExpanded: true,
                       initialValue: _validDays,
                       decoration: InputDecoration(labelText: AppLocalizations.of(context)!.durationLabel),
                       items: kValidDayOptions

@@ -96,7 +96,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         labelText: AppLocalizations.of(context)!.password,
                         prefixIcon: Icon(Icons.lock_outline_rounded, color: AppColors.textMuted),
                       ),
-                      validator: (v) => v!.length < 6 ? 'En az 6 karakter' : null,
+                      validator: (v) => v!.length < 6 ? AppLocalizations.of(context)!.passwordTooShort : null,
                     ),
                     const SizedBox(height: 22),
                     SizedBox(

@@ -8,6 +8,7 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
 
   @override
   Stream<List<ApplicationModel>> watchApplications(String uid) {
+    if (uid.isEmpty) return Stream.value(const []);
     // Two party-scoped queries merged client-side; rules deny unscoped
     // reads, and Firestore has no OR across fields in one query here.
     final controller = StreamController<List<ApplicationModel>>();

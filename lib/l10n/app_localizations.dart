@@ -570,7 +570,7 @@ abstract class AppLocalizations {
   /// No description provided for @signUpNote.
   ///
   /// In en, this message translates to:
-  /// **'Note: if Firebase is not configured, real sign-up will not work; demo mode is always available.'**
+  /// **'Your email stays private. It is never shown on your public profile.'**
   String get signUpNote;
 
   /// No description provided for @newRequestTitle.
@@ -1292,6 +1292,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waiting'**
   String get waitingForAcceptance;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 6 characters'**
+  String get passwordTooShort;
+
+  /// No description provided for @signInRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in again to continue.'**
+  String get signInRequired;
 }
 
 class _AppLocalizationsDelegate

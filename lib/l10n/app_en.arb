@@ -92,7 +92,7 @@
   "signUpSubtitle": "Ask for help, help others, earn trust.",
   "createAccount": "Create account",
   "signUpFailed": "Sign-up failed. If Firebase is not connected, use demo mode.",
-  "signUpNote": "Note: if Firebase is not configured, real sign-up will not work; demo mode is always available.",
+  "signUpNote": "Your email stays private. It is never shown on your public profile.",
   "newRequestTitle": "Create a new request",
   "editRequestTitle": "Edit request",
   "requestTitleLabel": "Title",
@@ -320,5 +320,7 @@
   "userBlocked": "User blocked. Their listings are hidden.",
   "safetyTipsTitle": "Stay safe",
   "safetyTipsBody": "Meet in a public place first, tell someone where you are going, and never share your exact home address or payment details in chat.",
-  "waitingForAcceptance": "Waiting"
+  "waitingForAcceptance": "Waiting",
+  "passwordTooShort": "At least 6 characters",
+  "signInRequired": "Please sign in again to continue."
 }

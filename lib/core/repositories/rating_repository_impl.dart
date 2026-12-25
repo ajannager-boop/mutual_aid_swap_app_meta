@@ -34,6 +34,7 @@ class RatingRepositoryImpl implements RatingRepository {
 
   @override
   Stream<List<RewardModel>> watchRatingsFor(String uid) {
+    if (uid.isEmpty) return Stream.value(const []);
     return _db
         .collection('ratings')
         .where('toUid', isEqualTo: uid)

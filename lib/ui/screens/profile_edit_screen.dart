@@ -34,7 +34,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
       user = DemoStore.instance.demoUser();
     } else {
       try {
-        final uid = ref.read(currentUserProvider).valueOrNull?.uid ?? '';
+        final uid = currentFirebaseUid();
         user = await ref.read(userRepositoryProvider).getUser(uid);
       } catch (_) {}
     }
@@ -75,7 +75,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
           skills: _skills.toList(),
         );
       } else {
-        final uid = ref.read(currentUserProvider).valueOrNull?.uid ?? '';
+        final uid = currentFirebaseUid();
         final existing = await ref.read(userRepositoryProvider).getUser(uid) ??
             UserModel(uid: uid, name: _name.text.trim());
         await ref.read(userRepositoryProvider).saveUser(existing.copyWith(

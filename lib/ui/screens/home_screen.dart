@@ -80,6 +80,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ..clear()
           ..addAll(list);
       });
+    }, onError: (_) {
+      // Signing out revokes Firestore access while listeners are
+      // closing; that expected permission error is not user-facing.
     });
     _unread = DemoStore.instance.unreadNotifications;
     if (DemoStore.instance.demoMode) {
@@ -225,19 +228,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   Future<void> _logout() async {
     final store = DemoStore.instance;
+    final authRepo = store.demoMode ? null : ref.read(authRepositoryProvider);
     if (store.demoMode) {
       store.setDemoMode(false);
       ref.read(demoModeProvider.notifier).state = false;
-    } else {
-      try {
-        await ref.read(authRepositoryProvider).logout();
-      } catch (_) {}
     }
     if (!mounted) return;
+    // Leave Home first so its Firestore listeners are disposed before
+    // auth is revoked; otherwise sign-out surfaces permission-denied
+    // stream errors from queries that were valid a moment earlier.
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => const LoginScreen()),
       (route) => false,
     );
+    try {
+      await authRepo?.logout();
+    } catch (_) {}
   }
 
   @override
@@ -1064,7 +1070,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               secondary: const Icon(Icons.dark_mode_rounded, color: AppColors.primary),
               title: Text(
-                'Koyu Tema',
+                AppLocalizations.of(context)!.darkTheme,
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: text),
               ),
               value: isDark,

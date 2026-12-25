@@ -265,7 +265,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get signUpNote =>
-      'Hinweis: Wenn Firebase nicht konfiguriert ist, funktioniert die echte Registrierung nicht; der Demo-Modus ist immer verfügbar.';
+      'Deine E-Mail bleibt privat. Sie wird nie in deinem öffentlichen Profil angezeigt.';
 
   @override
   String get newRequestTitle => 'Neue Anfrage erstellen';
@@ -680,4 +680,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get waitingForAcceptance => 'Warten';
+
+  @override
+  String get passwordTooShort => 'Mindestens 6 Zeichen';
+
+  @override
+  String get signInRequired => 'Bitte melde dich erneut an, um fortzufahren.';
 }

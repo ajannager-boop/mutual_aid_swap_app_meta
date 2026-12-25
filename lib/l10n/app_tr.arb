@@ -92,7 +92,7 @@
   "signUpSubtitle": "Yardım iste, yardım et, güven kazan.",
   "createAccount": "Hesap Oluştur",
   "signUpFailed": "Kayıt başarısız. Firebase bağlı değilse demo modunu kullanın.",
-  "signUpNote": "Not: Firebase yapılandırılmadıysa gerçek kayıt çalışmaz; demo modu her zaman kullanılabilir.",
+  "signUpNote": "E-postan gizli kalır. Herkese açık profilinde asla gösterilmez.",
   "newRequestTitle": "Yeni İstek Oluştur",
   "editRequestTitle": "İsteği Düzenle",
   "requestTitleLabel": "Başlık",
@@ -320,5 +320,7 @@
   "userBlocked": "Kullanıcı engellendi. İlanları gizlendi.",
   "safetyTipsTitle": "Güvende kal",
   "safetyTipsBody": "Önce kamusal bir yerde buluş, birine nereye gittiğini söyle ve kesin ev adresini ya da ödeme bilgilerini sohbette asla paylaşma.",
-  "waitingForAcceptance": "Bekleniyor"
+  "waitingForAcceptance": "Bekleniyor",
+  "passwordTooShort": "En az 6 karakter",
+  "signInRequired": "Devam etmek için lütfen tekrar giriş yap."
 }
