@@ -9,7 +9,6 @@ import 'package:mutual_aid_swap_app/core/locale_provider.dart';
 import 'package:mutual_aid_swap_app/l10n/app_localizations.dart';
 import 'package:mutual_aid_swap_app/core/app_check_config.dart';
 import 'package:mutual_aid_swap_app/core/firebase_options.dart';
-import 'package:mutual_aid_swap_app/core/providers.dart';
 import 'package:mutual_aid_swap_app/core/theme/app_theme.dart';
 import 'package:mutual_aid_swap_app/core/theme/theme_provider.dart';
 import 'package:mutual_aid_swap_app/ui/screens/splash_screen.dart';
@@ -75,17 +74,9 @@ class MyApp extends ConsumerStatefulWidget {
 }
 
 class _MyAppState extends ConsumerState<MyApp> {
-  @override
-  void initState() {
-    super.initState();
-    final store = DemoStore.instance;
-    ref.read(themeModeProvider.notifier).state =
-        store.themeMode == 'dark' ? ThemeMode.dark : ThemeMode.light;
-    ref.read(demoModeProvider.notifier).state = store.demoMode;
-    if (store.languageCode.isNotEmpty) {
-      ref.read(localeProvider.notifier).state = Locale(store.languageCode);
-    }
-  }
+  // Theme/locale/demo providers seed themselves from DemoStore.
+  // Mutating them here in initState crashed splash navigation on
+  // every launch with a persisted dark theme (2026-12-25).
 
   @override
   Widget build(BuildContext context) {

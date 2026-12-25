@@ -17,10 +17,21 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  NavigatorState? _navigator;
+  bool _decided = false;
+
   @override
-  void initState() {
-    super.initState();
-    _decide();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Capture the navigator while the element is active. Looking it up
+    // after the delay crashed with "deactivated widget's ancestor"
+    // (mounted is still true while deactivated during a tree rebuild),
+    // which surfaced as a red screen on relaunch (2026-12-25).
+    _navigator ??= Navigator.of(context);
+    if (!_decided) {
+      _decided = true;
+      _decide();
+    }
   }
 
   Future<void> _decide() async {
@@ -41,7 +52,7 @@ class _SplashScreenState extends State<SplashScreen> {
       }
       next = loggedIn ? const HomeScreen() : const LoginScreen();
     }
-    Navigator.of(context).pushReplacement(
+    _navigator?.pushReplacement(
       MaterialPageRoute(builder: (_) => next),
     );
   }
