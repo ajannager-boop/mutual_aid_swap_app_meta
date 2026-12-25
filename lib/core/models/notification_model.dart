@@ -105,4 +105,5 @@ abstract final class NotificationType {
   static const spotOpened = 'spot_opened';
   static const listingClosed = 'listing_closed';
   static const applicantWithdrawn = 'applicant_withdrawn';
+  static const listingRepublished = 'listing_republished';
 }

@@ -14,6 +14,8 @@ class RequestCard extends StatelessWidget {
   final bool showInterestButton;
   final String? matchLabel;
   final String? distanceLabel;
+  final bool isFavorite;
+  final VoidCallback? onFavoriteToggle; // null hides the heart (own listing)
 
   const RequestCard({
     super.key,
@@ -23,6 +25,8 @@ class RequestCard extends StatelessWidget {
     this.showInterestButton = true,
     this.matchLabel,
     this.distanceLabel,
+    this.isFavorite = false,
+    this.onFavoriteToggle,
   });
 
   @override
@@ -39,7 +43,9 @@ class RequestCard extends StatelessWidget {
 
     return GestureDetector(
       onTap: onTap,
-      child: Container(
+      child: Stack(
+        children: [
+          Container(
         margin: const EdgeInsets.only(bottom: 14),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
@@ -373,6 +379,28 @@ class RequestCard extends StatelessWidget {
             ),
           ],
         ),
+          ),
+          if (onFavoriteToggle != null)
+            Positioned(
+              top: 4,
+              right: 4,
+              child: IconButton(
+                tooltip: isFavorite
+                    ? l10n.favoriteRemove
+                    : l10n.favoriteAdd,
+                icon: Icon(
+                  isFavorite
+                      ? Icons.favorite_rounded
+                      : Icons.favorite_border_rounded,
+                  color: isFavorite
+                      ? const Color(0xFFE53935)
+                      : muted,
+                  size: 22,
+                ),
+                onPressed: onFavoriteToggle,
+              ),
+            ),
+        ],
       ),
     );
   }

@@ -83,7 +83,7 @@ class _MyAppState extends ConsumerState<MyApp> {
     final mode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
     return MaterialApp(
-      title: 'Paylaş — Yardımlaşma Ağı',
+      title: 'Elver — Lend a hand, nearby',
       locale: locale,
       localizationsDelegates: const [
         AppLocalizations.delegate,

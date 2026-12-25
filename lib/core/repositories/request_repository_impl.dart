@@ -36,6 +36,7 @@ class RequestRepositoryImpl implements RequestRepository {
     bool ownerVerified = false,
     int capacity = 1,
     DateTime? eventAt,
+    bool repeatWeekly = false,
   }) async {
     final doc = _db.collection('requests').doc();
     final now = DateTime.now();
@@ -59,6 +60,8 @@ class RequestRepositoryImpl implements RequestRepository {
       expiresAt: now.add(Duration(days: validDays)),
       capacity: capacity,
       eventAt: eventAt,
+      repeatWeekly: repeatWeekly,
+      repeatDays: validDays,
     );
     await doc.set(request.toJson()
       ..remove('id')

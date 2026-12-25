@@ -52,6 +52,9 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
   void initState() {
     super.initState();
     _req = widget.request;
+    ref
+        .read(personalRepositoryProvider)
+        .markRead(_uid, 'group_${_req.id}');
     _reqSub = ref.read(requestRepositoryProvider).watchRequests().listen((list) {
       for (final r in list) {
         if (r.id == _req.id && mounted) setState(() => _req = r);

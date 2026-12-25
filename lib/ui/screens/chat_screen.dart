@@ -98,6 +98,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    ref
+        .read(personalRepositoryProvider)
+        .markRead(_uid, widget.application.id);
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     _scrollController.dispose();

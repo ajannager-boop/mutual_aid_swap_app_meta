@@ -566,7 +566,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Paylaş — Netzwerk für gegenseitige Hilfe\nVersion 1.0.0\n\nEine Plattform für gegenseitige Hilfe in der Nachbarschaft. Freundlichkeit wächst, wenn man sie teilt.';
+      'Elver — Hilf mit, gleich in der Nähe\nVersion 1.0.0\n\nEine Plattform für gegenseitige Hilfe in der Nachbarschaft. Freundlichkeit wächst, wenn man sie teilt.';
 
   @override
   String durationDays(int count) {
@@ -1548,4 +1548,56 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get clearDate => 'Datum löschen';
+
+  @override
+  String get appSlogan => 'Hilf mit, gleich in der Nähe';
+
+  @override
+  String get favorites => 'Favoriten';
+
+  @override
+  String get favoriteAdd => 'Zu Favoriten hinzufügen';
+
+  @override
+  String get favoriteRemove => 'Aus Favoriten entfernen';
+
+  @override
+  String get noFavoritesYet => 'Noch keine Favoriten';
+
+  @override
+  String get noFavoritesHint =>
+      'Tippe auf das Herz bei einem Angebot, um es hier zu speichern.';
+
+  @override
+  String get repeatWeekly => 'Wöchentlich wiederholen';
+
+  @override
+  String get repeatWeeklyHint =>
+      'Nach Ablauf wird das Angebot automatisch mit derselben Laufzeit erneut veröffentlicht.';
+
+  @override
+  String get notifListingRepublishedTitle => 'Angebot erneut veröffentlicht';
+
+  @override
+  String get previewYou => 'Du';
+
+  @override
+  String notifListingRepublishedBody(String title) {
+    return '\"$title\" wurde automatisch erneut veröffentlicht, weil die wöchentliche Wiederholung aktiv ist.';
+  }
+
+  @override
+  String timeMinutesAgo(int m) {
+    return '$m Min.';
+  }
+
+  @override
+  String timeHoursAgo(int h) {
+    return '$h Std.';
+  }
+
+  @override
+  String timeDaysAgo(int d) {
+    return '$d T.';
+  }
 }

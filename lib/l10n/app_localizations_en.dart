@@ -561,7 +561,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Paylaş — Mutual Aid Network\nVersion 1.0.0\n\nA neighbourhood mutual-aid and support platform. Kindness grows when shared.';
+      'Elver — Lend a hand, nearby\nVersion 1.0.0\n\nA neighbourhood mutual-aid and support platform. Kindness grows when shared.';
 
   @override
   String durationDays(int count) {
@@ -1530,4 +1530,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearDate => 'Clear date';
+
+  @override
+  String get appSlogan => 'Lend a hand, nearby';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get favoriteAdd => 'Save to favorites';
+
+  @override
+  String get favoriteRemove => 'Remove from favorites';
+
+  @override
+  String get noFavoritesYet => 'No favorites yet';
+
+  @override
+  String get noFavoritesHint => 'Tap the heart on a listing to save it here.';
+
+  @override
+  String get repeatWeekly => 'Repeat weekly';
+
+  @override
+  String get repeatWeeklyHint =>
+      'When it expires, this listing is republished automatically with the same lifetime.';
+
+  @override
+  String get notifListingRepublishedTitle => 'Listing republished';
+
+  @override
+  String get previewYou => 'You';
+
+  @override
+  String notifListingRepublishedBody(String title) {
+    return '\"$title\" was republished automatically because weekly repeat is on.';
+  }
+
+  @override
+  String timeMinutesAgo(int m) {
+    return '${m}m';
+  }
+
+  @override
+  String timeHoursAgo(int h) {
+    return '${h}h';
+  }
+
+  @override
+  String timeDaysAgo(int d) {
+    return '${d}d';
+  }
 }

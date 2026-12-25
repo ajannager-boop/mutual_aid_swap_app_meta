@@ -95,6 +95,14 @@ service cloud.firestore {
         allow read, write: if isOwner(userId);
       }
 
+      // Favorite listings and chat read markers: private per user.
+      match /favorites/{listingId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /readState/{threadKey} {
+        allow read, write: if isOwner(userId);
+      }
+
       // In-app notification inbox. Other signed-in users may drop a
       // typed event here (actor must be themselves, never a
       // self-notification); only the recipient can read, mark read,
@@ -116,7 +124,8 @@ service cloud.firestore {
               // upcoming-event reminder (no server scheduler).
               || (userId == request.auth.uid
                   && request.resource.data.type
-                     in ['listing_expired', 'event_reminder']))
+                     in ['listing_expired', 'event_reminder',
+                     'listing_republished']))
           && request.resource.data.read == false
           && request.resource.data.createdAt == request.time
           && request.resource.data.actorName is string
@@ -148,6 +157,10 @@ service cloud.firestore {
         && request.resource.data.get('capacity', 1) is int
         && request.resource.data.get('capacity', 1) >= 1
         && request.resource.data.get('capacity', 1) <= 50
+        && request.resource.data.get('repeatWeekly', false) is bool
+        && request.resource.data.get('repeatDays', 0) is int
+        && request.resource.data.get('repeatDays', 0) >= 0
+        && request.resource.data.get('repeatDays', 0) <= 90
         && request.resource.data.status == 'open'
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0

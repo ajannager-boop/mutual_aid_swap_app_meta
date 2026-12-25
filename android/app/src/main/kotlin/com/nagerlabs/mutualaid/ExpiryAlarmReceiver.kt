@@ -77,7 +77,7 @@ class ExpiryAlarmReceiver : BroadcastReceiver() {
             manager.createNotificationChannel(
                 NotificationChannel(
                     LocalAlarms.CHANNEL_ID,
-                    "Paylaş reminders",
+                    "Elver reminders",
                     NotificationManager.IMPORTANCE_DEFAULT
                 )
             )

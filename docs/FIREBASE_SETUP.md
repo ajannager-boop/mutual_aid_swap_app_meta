@@ -1,4 +1,4 @@
-# Firebase kurulumu — Paylaş
+# Firebase kurulumu — Elver
 
 Hedef: demo moddan gerçek kullanıcılara geçiş. Kod tarafı hazır:
 kurallar (`firestore.rules`), indeksler (`firestore.indexes.json`),
@@ -155,4 +155,4 @@ Sağlayıcı açılmadan düğme "henüz etkin değil" mesajı gösterir.
       (veri cihazdan çıkmaz), hesap silme uygulama içinde var
 - [ ] Mağaza metinleri TR/EN/NL/DE + ekran görüntüleri
 - [ ] Demo modu üretimde kalacak mı kararı
-- [ ] Nihai marka adı kararı (Paylaş global için tartışmalı)
+- [x] Nihai marka adı: **Elver** (2026-12-25 kararı; Firebase proje id `paylas-yardimlasma` değişmedi)

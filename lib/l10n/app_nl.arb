@@ -273,7 +273,7 @@
   "helpFaqSubtitle": "Veelgestelde vragen",
   "helpFaqBody": "• Hoe maak ik een verzoek? Gebruik de knop \"Verzoek toevoegen\" op het homescherm.\n• Wat doet \"Ik kan helpen\"? Het stuurt een verbindingsverzoek; je kunt chatten via het tabblad Verbindingen.\n• Hoe voltooi ik hulp? Gebruik de ✓-knop in het chatscherm om af te ronden en een beoordeling te geven.\n• Wat is de demomodus? Een serverloze modus met voorbeeldgegevens; je gegevens blijven op je apparaat.",
   "aboutApp": "Over de app",
-  "aboutBody": "Paylaş — Netwerk voor wederzijdse hulp\nVersie 1.0.0\n\nEen platform voor wederzijdse hulp in de buurt. Vriendelijkheid groeit als je deelt.",
+  "aboutBody": "Elver — Steek een handje toe, in de buurt\nVersie 1.0.0\n\nEen platform voor wederzijdse hulp in de buurt. Vriendelijkheid groeit als je deelt.",
   "durationDays": "{count, plural, =1{1 dag} other{{count} dagen}}",
   "@durationDays": {
     "placeholders": {
@@ -686,5 +686,47 @@
   "photoReportChip": "Fotomelding",
   "rateLimitReached": "Je doet dit te vaak. Wacht even en probeer opnieuw.",
   "blockedChatNote": "Je hebt deze persoon geblokkeerd, dus deze chat is gesloten. Deblokkeer in Instellingen om weer te schrijven.",
-  "clearDate": "Datum wissen"
+  "clearDate": "Datum wissen",
+  "appSlogan": "Steek een handje toe, in de buurt",
+  "favorites": "Favorieten",
+  "favoriteAdd": "Bewaar als favoriet",
+  "favoriteRemove": "Verwijder uit favorieten",
+  "noFavoritesYet": "Nog geen favorieten",
+  "noFavoritesHint": "Tik op het hart bij een advertentie om die hier te bewaren.",
+  "repeatWeekly": "Wekelijks herhalen",
+  "repeatWeeklyHint": "Als de advertentie verloopt, wordt die automatisch opnieuw geplaatst met dezelfde looptijd.",
+  "notifListingRepublishedTitle": "Advertentie opnieuw geplaatst",
+  "previewYou": "Jij",
+  "notifListingRepublishedBody": "\"{title}\" is automatisch opnieuw geplaatst omdat wekelijks herhalen aanstaat.",
+  "@notifListingRepublishedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "timeMinutesAgo": "{m} min",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "{h} u",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDaysAgo": "{d} d",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      }
+    }
+  }
 }

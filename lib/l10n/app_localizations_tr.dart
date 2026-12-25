@@ -559,7 +559,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Paylaş — Yardımlaşma Ağı\nSürüm 1.0.0\n\nKomşular arası yardımlaşma ve karşılıklı destek platformu. İyilik paylaştıkça çoğalır.';
+      'Elver — Bir el de sen ver\nSürüm 1.0.0\n\nKomşular arası yardımlaşma ve karşılıklı destek platformu. İyilik paylaştıkça çoğalır.';
 
   @override
   String durationDays(int count) {
@@ -1533,4 +1533,55 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get clearDate => 'Tarihi temizle';
+
+  @override
+  String get appSlogan => 'Bir el de sen ver';
+
+  @override
+  String get favorites => 'Favoriler';
+
+  @override
+  String get favoriteAdd => 'Favorilere ekle';
+
+  @override
+  String get favoriteRemove => 'Favorilerden çıkar';
+
+  @override
+  String get noFavoritesYet => 'Henüz favori yok';
+
+  @override
+  String get noFavoritesHint => 'Bir ilandaki kalbe dokun, burada saklansın.';
+
+  @override
+  String get repeatWeekly => 'Her hafta tekrarla';
+
+  @override
+  String get repeatWeeklyHint =>
+      'Süresi dolunca ilan aynı süreyle otomatik yeniden yayınlanır.';
+
+  @override
+  String get notifListingRepublishedTitle => 'İlanın yeniden yayınlandı';
+
+  @override
+  String get previewYou => 'Sen';
+
+  @override
+  String notifListingRepublishedBody(String title) {
+    return '\"$title\" haftalık tekrar açık olduğu için otomatik yeniden yayınlandı.';
+  }
+
+  @override
+  String timeMinutesAgo(int m) {
+    return '$m dk';
+  }
+
+  @override
+  String timeHoursAgo(int h) {
+    return '$h sa';
+  }
+
+  @override
+  String timeDaysAgo(int d) {
+    return '$d g';
+  }
 }

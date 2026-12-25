@@ -1,11 +1,11 @@
 {
-    "name": "Paylaş — Yardımlaşma Ağı",
-    "short_name": "Paylaş",
+    "name": "Elver — Lend a hand, nearby",
+    "short_name": "Elver",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0B3D36",
     "theme_color": "#0B3D36",
-    "description": "Neighbourhood mutual aid: ask for help, offer what you can, earn trust.",
+    "description": "Elver — neighbourhood mutual aid: ask for help, offer what you can, earn trust.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -273,7 +273,7 @@
   "helpFaqSubtitle": "Häufige Fragen",
   "helpFaqBody": "• Wie erstelle ich eine Anfrage? Nutze die Schaltfläche „Anfrage hinzufügen\" auf dem Startbildschirm.\n• Was macht „Ich kann helfen\"? Es sendet eine Verbindungsanfrage; du kannst im Tab Verbindungen chatten.\n• Wie schließe ich eine Hilfe ab? Nutze die ✓-Schaltfläche im Chat, um abzuschließen und zu bewerten.\n• Was ist der Demo-Modus? Ein serverloser Modus mit Beispieldaten; deine Daten bleiben auf deinem Gerät.",
   "aboutApp": "Über die App",
-  "aboutBody": "Paylaş — Netzwerk für gegenseitige Hilfe\nVersion 1.0.0\n\nEine Plattform für gegenseitige Hilfe in der Nachbarschaft. Freundlichkeit wächst, wenn man sie teilt.",
+  "aboutBody": "Elver — Hilf mit, gleich in der Nähe\nVersion 1.0.0\n\nEine Plattform für gegenseitige Hilfe in der Nachbarschaft. Freundlichkeit wächst, wenn man sie teilt.",
   "durationDays": "{count, plural, =1{1 Tag} other{{count} Tage}}",
   "@durationDays": {
     "placeholders": {
@@ -686,5 +686,47 @@
   "photoReportChip": "Fotomeldung",
   "rateLimitReached": "Du machst das zu oft. Bitte warte kurz und versuch es erneut.",
   "blockedChatNote": "Du hast diese Person blockiert, dieser Chat ist geschlossen. Entsperre sie in den Einstellungen, um wieder zu schreiben.",
-  "clearDate": "Datum löschen"
+  "clearDate": "Datum löschen",
+  "appSlogan": "Hilf mit, gleich in der Nähe",
+  "favorites": "Favoriten",
+  "favoriteAdd": "Zu Favoriten hinzufügen",
+  "favoriteRemove": "Aus Favoriten entfernen",
+  "noFavoritesYet": "Noch keine Favoriten",
+  "noFavoritesHint": "Tippe auf das Herz bei einem Angebot, um es hier zu speichern.",
+  "repeatWeekly": "Wöchentlich wiederholen",
+  "repeatWeeklyHint": "Nach Ablauf wird das Angebot automatisch mit derselben Laufzeit erneut veröffentlicht.",
+  "notifListingRepublishedTitle": "Angebot erneut veröffentlicht",
+  "previewYou": "Du",
+  "notifListingRepublishedBody": "\"{title}\" wurde automatisch erneut veröffentlicht, weil die wöchentliche Wiederholung aktiv ist.",
+  "@notifListingRepublishedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "timeMinutesAgo": "{m} Min.",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "{h} Std.",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDaysAgo": "{d} T.",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      }
+    }
+  }
 }

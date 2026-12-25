@@ -34,7 +34,7 @@ class DemoStore {
   String languageCode = ''; // '' = system language
 
   String profileName = 'Demo Kullanıcı';
-  String profileEmail = 'demo@paylas.app';
+  String profileEmail = 'demo@elver.app';
   String profileLocation = 'Eindhoven';
   String profileCountryCode = 'NL';
   String profileCity = 'Eindhoven';
@@ -57,6 +57,28 @@ class DemoStore {
 
   /// Moderation bans (demo mirror of Firestore banned/{uid}).
   final Map<String, String> bannedUsers = {};
+
+  /// Favorite listing ids + chat read markers (demo mirror of
+  /// users/{uid}/favorites and users/{uid}/readState).
+  final Set<String> favorites = {};
+  final Map<String, DateTime> readState = {};
+
+  void setFavorite(String listingId, bool favorite) {
+    if (favorite) {
+      favorites.add(listingId);
+    } else {
+      favorites.remove(listingId);
+    }
+    _prefs?.setStringList('demo_favorites', favorites.toList());
+    _notify();
+  }
+
+  void markRead(String threadKey) {
+    readState[threadKey] = DateTime.now();
+    _prefs?.setString('demo_read_state',
+        jsonEncode(readState.map((k, v) => MapEntry(k, v.toIso8601String()))));
+    _notify();
+  }
 
   final StreamController<void> _changes = StreamController<void>.broadcast();
   Stream<void> get changes => _changes.stream;
@@ -151,6 +173,16 @@ class DemoStore {
       } catch (_) {}
     }
 
+    favorites.addAll(_prefs!.getStringList('demo_favorites') ?? const []);
+    final readRaw = _prefs!.getString('demo_read_state');
+    if (readRaw != null) {
+      try {
+        (jsonDecode(readRaw) as Map<String, dynamic>).forEach((k, v) {
+          final at = DateTime.tryParse(v.toString());
+          if (at != null) readState[k] = at;
+        });
+      } catch (_) {}
+    }
     final msgRaw = _prefs!.getString('demo_messages');
     if (msgRaw != null) {
       try {
@@ -722,6 +754,7 @@ class DemoStore {
     bool ownerVerified = false,
     int capacity = 1,
     DateTime? eventAt,
+    bool repeatWeekly = false,
   }) {
     final now = DateTime.now();
     final req = RequestModel(
@@ -744,6 +777,8 @@ class DemoStore {
       expiresAt: now.add(Duration(days: validDays)),
       capacity: capacity,
       eventAt: eventAt,
+      repeatWeekly: repeatWeekly,
+      repeatDays: validDays,
       participants: [ownerId],
     );
     requests.insert(0, req);
@@ -1166,6 +1201,8 @@ class DemoStore {
     blockedUsers.clear();
     reports.clear();
     bannedUsers.clear();
+    favorites.clear();
+    readState.clear();
     listingPhotos.clear();
     profileName = 'Demo Kullanıcı';
     profileEmail = 'demo@paylas.app';

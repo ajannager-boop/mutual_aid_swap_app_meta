@@ -1092,7 +1092,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutBody.
   ///
   /// In en, this message translates to:
-  /// **'Paylaş — Mutual Aid Network\nVersion 1.0.0\n\nA neighbourhood mutual-aid and support platform. Kindness grows when shared.'**
+  /// **'Elver — Lend a hand, nearby\nVersion 1.0.0\n\nA neighbourhood mutual-aid and support platform. Kindness grows when shared.'**
   String get aboutBody;
 
   /// No description provided for @durationDays.
@@ -2840,6 +2840,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear date'**
   String get clearDate;
+
+  /// No description provided for @appSlogan.
+  ///
+  /// In en, this message translates to:
+  /// **'Lend a hand, nearby'**
+  String get appSlogan;
+
+  /// No description provided for @favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favorites;
+
+  /// No description provided for @favoriteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to favorites'**
+  String get favoriteAdd;
+
+  /// No description provided for @favoriteRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get favoriteRemove;
+
+  /// No description provided for @noFavoritesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get noFavoritesYet;
+
+  /// No description provided for @noFavoritesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart on a listing to save it here.'**
+  String get noFavoritesHint;
+
+  /// No description provided for @repeatWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat weekly'**
+  String get repeatWeekly;
+
+  /// No description provided for @repeatWeeklyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When it expires, this listing is republished automatically with the same lifetime.'**
+  String get repeatWeeklyHint;
+
+  /// No description provided for @notifListingRepublishedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing republished'**
+  String get notifListingRepublishedTitle;
+
+  /// No description provided for @previewYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get previewYou;
+
+  /// No description provided for @notifListingRepublishedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" was republished automatically because weekly repeat is on.'**
+  String notifListingRepublishedBody(String title);
+
+  /// No description provided for @timeMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{m}m'**
+  String timeMinutesAgo(int m);
+
+  /// No description provided for @timeHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{h}h'**
+  String timeHoursAgo(int h);
+
+  /// No description provided for @timeDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{d}d'**
+  String timeDaysAgo(int d);
 }
 
 class _AppLocalizationsDelegate

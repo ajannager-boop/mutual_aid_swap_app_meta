@@ -21,6 +21,7 @@ abstract class RequestRepository {
     bool ownerVerified = false,
     int capacity = 1,
     DateTime? eventAt,
+    bool repeatWeekly = false,
   });
 
   Future<void> updateRequest(RequestModel request);

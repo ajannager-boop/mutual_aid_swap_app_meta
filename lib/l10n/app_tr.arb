@@ -273,7 +273,7 @@
   "helpFaqSubtitle": "Sıkça sorulan sorular",
   "helpFaqBody": "• Nasıl istek oluştururum? Ana sayfadaki \"İstek Ekle\" butonunu kullan.\n• \"Yardım edebilirim\" ne yapar? İsteğe bağlantı isteği gönderir; Bağlantılar sekmesinden sohbete başlayabilirsin.\n• Yardımı nasıl tamamlarım? Sohbet ekranındaki ✓ butonuyla tamamlayıp puan verebilirsin.\n• Demo modu nedir? Sunucusuz çalışan örnek veri modudur; veriler cihazında saklanır.",
   "aboutApp": "Uygulama Hakkında",
-  "aboutBody": "Paylaş — Yardımlaşma Ağı\nSürüm 1.0.0\n\nKomşular arası yardımlaşma ve karşılıklı destek platformu. İyilik paylaştıkça çoğalır.",
+  "aboutBody": "Elver — Bir el de sen ver\nSürüm 1.0.0\n\nKomşular arası yardımlaşma ve karşılıklı destek platformu. İyilik paylaştıkça çoğalır.",
   "durationDays": "{count, plural, =1{1 gün} other{{count} gün}}",
   "@durationDays": {
     "placeholders": {
@@ -686,5 +686,47 @@
   "photoReportChip": "Fotoğraf şikâyeti",
   "rateLimitReached": "Bunu çok sık yapıyorsun. Biraz bekleyip tekrar dene.",
   "blockedChatNote": "Bu kişiyi engelledin, bu sohbet kapalı. Tekrar yazmak için Ayarlar’dan engeli kaldır.",
-  "clearDate": "Tarihi temizle"
+  "clearDate": "Tarihi temizle",
+  "appSlogan": "Bir el de sen ver",
+  "favorites": "Favoriler",
+  "favoriteAdd": "Favorilere ekle",
+  "favoriteRemove": "Favorilerden çıkar",
+  "noFavoritesYet": "Henüz favori yok",
+  "noFavoritesHint": "Bir ilandaki kalbe dokun, burada saklansın.",
+  "repeatWeekly": "Her hafta tekrarla",
+  "repeatWeeklyHint": "Süresi dolunca ilan aynı süreyle otomatik yeniden yayınlanır.",
+  "notifListingRepublishedTitle": "İlanın yeniden yayınlandı",
+  "previewYou": "Sen",
+  "notifListingRepublishedBody": "\"{title}\" haftalık tekrar açık olduğu için otomatik yeniden yayınlandı.",
+  "@notifListingRepublishedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "timeMinutesAgo": "{m} dk",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "{h} sa",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDaysAgo": "{d} g",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      }
+    }
+  }
 }

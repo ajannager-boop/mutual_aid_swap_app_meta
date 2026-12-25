@@ -40,6 +40,7 @@ class DemoRequestRepository implements RequestRepository {
     bool ownerVerified = false,
     int capacity = 1,
     DateTime? eventAt,
+    bool repeatWeekly = false,
   }) async {
     return _store.addRequest(
       ownerId: ownerId,
@@ -59,6 +60,7 @@ class DemoRequestRepository implements RequestRepository {
       ownerVerified: ownerVerified,
       capacity: capacity,
       eventAt: eventAt,
+      repeatWeekly: repeatWeekly,
     );
   }
 

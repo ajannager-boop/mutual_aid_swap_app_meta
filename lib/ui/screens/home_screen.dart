@@ -9,6 +9,8 @@ import '../../core/models/application_model.dart';
 import '../../core/models/request_model.dart';
 import '../../core/models/user_model.dart';
 import '../../core/application_flow.dart';
+import '../../core/connections_logic.dart';
+import '../../core/models/message_model.dart';
 import '../../core/providers.dart';
 import '../../core/rate_limiter.dart';
 import '../../core/repositories/safety_repository.dart';
@@ -60,6 +62,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   UserModel _profile = UserModel(uid: '', name: '');
   final Set<String> _expiryNotified = {};
   int _unread = 0;
+  Set<String> _favorites = {};
+  Map<String, DateTime> _readState = {};
+  final Map<String, List<MessageModel>> _threadMessages = {};
+  final Map<String, StreamSubscription<List<MessageModel>>> _threadSubs = {};
+  StreamSubscription<Set<String>>? _favSub;
+  StreamSubscription<Map<String, DateTime>>? _readSub;
+  final Map<String, String> _nameCache = {};
 
   String get _uid {
     if (DemoStore.instance.demoMode) return DemoStore.demoUid;
@@ -81,6 +90,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ..addAll(list);
         _loading = false;
       });
+      _syncThreads();
       _notifyExpiredOwnListings(list);
       _notifyUpcomingEvents(list);
       if (mounted) {
@@ -107,6 +117,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ..clear()
           ..addAll(list);
       });
+      _syncThreads();
     }, onError: (_) {
       // Signing out revokes Firestore access while listeners are
       // closing; that expected permission error is not user-facing.
@@ -129,8 +140,65 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         }
       });
     });
+    final personal = ref.read(personalRepositoryProvider);
+    _favSub = personal.watchFavorites(_uid).listen((fav) {
+      if (mounted) setState(() => _favorites = fav);
+    }, onError: (_) {});
+    _readSub = personal.watchReadState(_uid).listen((state) {
+      if (mounted) setState(() => _readState = state);
+    }, onError: (_) {});
     _loadProfile();
   }
+
+  /// Chat threads the user can see: 1:1 per application in a chat
+  /// status, group thread per group listing (deduped across the
+  /// user's applications on it). Bounded: one listener per thread,
+  /// messages already capped by chat usage; preview/unread derive
+  /// from the same stream the chat screen uses.
+  String? _threadKeyFor(ApplicationModel app) {
+    if (!['chatting', 'active', 'completed'].contains(app.status)) {
+      return null;
+    }
+    final req = _requestById(app.requestId);
+    if (req != null && req.isGroup && app.status != 'chatting') {
+      return groupThreadKey(req.id);
+    }
+    return appThreadKey(app.id);
+  }
+
+  void _syncThreads() {
+    final wanted = <String, bool>{}; // key -> isGroup
+    for (final app in _applications) {
+      final key = _threadKeyFor(app);
+      if (key != null) wanted[key] = key.startsWith('group_');
+    }
+    for (final key in _threadSubs.keys.toList()) {
+      if (!wanted.containsKey(key)) {
+        _threadSubs.remove(key)?.cancel();
+        _threadMessages.remove(key);
+      }
+    }
+    final repo = ref.read(messageRepositoryProvider);
+    wanted.forEach((key, isGroup) {
+      if (_threadSubs.containsKey(key)) return;
+      final stream = isGroup
+          ? repo.watchGroupMessages(key.substring(6))
+          : repo.watchMessages(key);
+      _threadSubs[key] = stream.listen((msgs) {
+        if (!mounted) return;
+        setState(() => _threadMessages[key] = msgs);
+      }, onError: (_) {});
+    });
+  }
+
+  int _threadUnread(String? key) {
+    if (key == null) return 0;
+    return unreadCount(
+        _threadMessages[key] ?? const [], _uid, _readState[key]);
+  }
+
+  int get _totalUnread =>
+      _threadMessages.keys.fold(0, (sum, k) => sum + _threadUnread(k));
 
   /// No server scheduler on the free plan, so expiry notices are
   /// generated client-side when the owner next opens the app. The
@@ -138,7 +206,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   /// second write, which notify() swallows). Push delivery can hook
   /// into the same event once a sender backend exists.
   void _notifyExpiredOwnListings(List<RequestModel> list) {
+    final now = DateTime.now();
     for (final r in list) {
+      // Weekly-recurring offers/groups republish themselves instead
+      // of expiring; applicants stay attached to the same listing.
+      if (shouldAutoRepublish(r, _uid, now)) {
+        final key = 'repub_${r.id}_${r.expiresAt.millisecondsSinceEpoch}';
+        if (!_expiryNotified.add(key)) continue;
+        ref.read(requestRepositoryProvider).updateRequest(r.copyWith(
+              expiresAt: republishedExpiry(r, now),
+              eventAt: nextWeeklyEvent(r.eventAt, now),
+              clearEventAt: r.eventAt == null,
+            ));
+        ref.read(notificationRepositoryProvider).notify(
+              recipientId: _uid,
+              type: NotificationType.listingRepublished,
+              actorId: _uid,
+              listingId: r.id,
+              listingTitle: r.title,
+              dedupeKey: key,
+            );
+        continue;
+      }
       if (r.ownerId != _uid || !r.isOpen || !r.isExpired) continue;
       final key = 'exp_${r.id}_${r.expiresAt.millisecondsSinceEpoch}';
       if (!_expiryNotified.add(key)) continue;
@@ -210,6 +299,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     _appSub.cancel();
     _storeSub.cancel();
     _notifSub.cancel();
+    _favSub?.cancel();
+    _readSub?.cancel();
+    for (final s in _threadSubs.values) {
+      s.cancel();
+    }
     _searchController.dispose();
     super.dispose();
   }
@@ -232,7 +326,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       if (r.ownerId != _uid && DemoStore.instance.isBlocked(r.ownerId)) {
         return false;
       }
-      final matchesKind = _kindFilter == 'all' || r.kind == _kindFilter;
+      final matchesKind = _kindFilter == 'all' ||
+          r.kind == _kindFilter ||
+          (_kindFilter == 'favorites' && _favorites.contains(r.id));
       final matchesCategory =
           _category == 'all' || r.offerCategory == _category;
       final matchesQuery = _query.isEmpty ||
@@ -450,8 +546,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             label: l10n.navMap,
           ),
           NavigationDestination(
-            icon: Icon(Icons.handshake_outlined),
-            selectedIcon: Icon(Icons.handshake_rounded, color: AppColors.primary),
+            icon: Badge(
+              isLabelVisible: _totalUnread > 0,
+              label: Text('$_totalUnread'),
+              child: const Icon(Icons.handshake_outlined),
+            ),
+            selectedIcon: Badge(
+              isLabelVisible: _totalUnread > 0,
+              label: Text('$_totalUnread'),
+              child: const Icon(Icons.handshake_rounded,
+                  color: AppColors.primary),
+            ),
             label: l10n.navConnections,
           ),
           NavigationDestination(
@@ -549,7 +654,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                       const SizedBox(width: 9),
                       const Text(
-                        'Paylaş',
+                        'Elver',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 16,
@@ -630,7 +735,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: Text(
-                          _profile.name.isNotEmpty ? _profile.name.substring(0, 1) : 'P',
+                          _profile.name.isNotEmpty ? _profile.name.substring(0, 1) : 'E',
                           style: const TextStyle(color: AppColors.primary, fontSize: 18, fontWeight: FontWeight.w800),
                         ),
                         ),
@@ -796,6 +901,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ('all', l10n.categoryAll, Icons.grid_view_rounded),
       ('request', l10n.filterRequests, Icons.front_hand_rounded),
       ('offer', l10n.filterOffers, Icons.volunteer_activism_rounded),
+      ('favorites', l10n.favorites, Icons.favorite_rounded),
     ];
     return Container(
       padding: const EdgeInsets.all(4),
@@ -1082,6 +1188,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ? _distanceKm(r)!.toStringAsFixed(1)
                         : _distanceKm(r)!.round().toString()),
         showInterestButton: r.ownerId != _uid,
+        isFavorite: _favorites.contains(r.id),
+        onFavoriteToggle: r.ownerId == _uid
+            ? null
+            : () => ref.read(personalRepositoryProvider).setFavorite(
+                _uid, r.id, !_favorites.contains(r.id)),
         onInterest: () => _interest(r),
         onTap: () => _openDetail(r),
       ),
@@ -1106,12 +1217,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            AppLocalizations.of(context)!.noRequestsFound,
+            _kindFilter == 'favorites'
+                ? AppLocalizations.of(context)!.noFavoritesYet
+                : AppLocalizations.of(context)!.noRequestsFound,
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: text),
           ),
           const SizedBox(height: 6),
           Text(
-            AppLocalizations.of(context)!.noRequestsHint,
+            _kindFilter == 'favorites'
+                ? AppLocalizations.of(context)!.noFavoritesHint
+                : AppLocalizations.of(context)!.noRequestsHint,
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13, color: muted),
           ),
@@ -1150,7 +1265,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Widget _buildConnections() {
-    final apps = _myApplications;
+    // Own applications plus owner-side connections that reached a
+    // chat, so unread/preview cover both directions. Sorted by
+    // last message activity, newest first.
+    final apps = _applications
+        .where((a) =>
+            a.applicantId == _uid ||
+            (a.ownerId == _uid &&
+                ['chatting', 'active', 'completed'].contains(a.status)))
+        .toList()
+      ..sort((a, b) {
+        final ka = _threadKeyFor(a);
+        final kb = _threadKeyFor(b);
+        final actA = connectionActivity(
+            ka == null ? const [] : (_threadMessages[ka] ?? const []),
+            a.createdAt);
+        final actB = connectionActivity(
+            kb == null ? const [] : (_threadMessages[kb] ?? const []),
+            b.createdAt);
+        return actB.compareTo(actA);
+      });
     final text = AppColors.textOf(context);
     final muted = AppColors.mutedOf(context);
     return Column(
@@ -1239,7 +1373,49 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         .showSnackBar(SnackBar(content: Text(l10n.withdrawnSnack)));
   }
 
+  String? _previewLine(ApplicationModel app) {
+    final key = _threadKeyFor(app);
+    if (key == null) return null;
+    final last = lastMessageOf(_threadMessages[key] ?? const []);
+    if (last == null) return null;
+    final l10n = AppLocalizations.of(context)!;
+    final who = last.senderId == _uid
+        ? l10n.previewYou
+        : (last.senderName.isNotEmpty ? last.senderName : null);
+    return who == null ? last.text : '$who: ${last.text}';
+  }
+
+  String _relativeTime(ApplicationModel app) {
+    final key = _threadKeyFor(app);
+    final last = key == null
+        ? null
+        : lastMessageOf(_threadMessages[key] ?? const []);
+    if (last == null) return '';
+    final l10n = AppLocalizations.of(context)!;
+    final (bucket, value) = relativeBucket(last.createdAt, DateTime.now());
+    return switch (bucket) {
+      'minutes' => l10n.timeMinutesAgo(value),
+      'hours' => l10n.timeHoursAgo(value),
+      'days' => l10n.timeDaysAgo(value),
+      _ => l10n.timeNow,
+    };
+  }
+
+  void _resolveApplicantName(ApplicationModel app) {
+    if (app.applicantId == _uid ||
+        _nameCache.containsKey(app.applicantId)) {
+      return;
+    }
+    _nameCache[app.applicantId] = '';
+    ref.read(userRepositoryProvider).getUser(app.applicantId).then((u) {
+      if (u != null && mounted) {
+        setState(() => _nameCache[app.applicantId] = u.name);
+      }
+    }).catchError((_) {});
+  }
+
   Widget _connectionCard(ApplicationModel app) {
+    _resolveApplicantName(app);
     final req = _requestById(app.requestId);
     final style = categoryStyle(req?.offerCategory ?? 'other');
     final text = AppColors.textOf(context);
@@ -1354,7 +1530,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        req?.ownerName ?? '',
+                        app.applicantId == _uid
+                            ? (req?.ownerName ?? '')
+                            : (_nameCache[app.applicantId] ?? ''),
                         style: TextStyle(fontSize: 12, color: muted),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -1362,6 +1540,53 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ],
                 ),
+                if (_previewLine(app) != null) ...[
+                  const SizedBox(height: 5),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          _previewLine(app)!,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            color: _threadUnread(_threadKeyFor(app)) > 0
+                                ? text
+                                : muted,
+                            fontWeight:
+                                _threadUnread(_threadKeyFor(app)) > 0
+                                    ? FontWeight.w700
+                                    : FontWeight.w400,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        _relativeTime(app),
+                        style: TextStyle(fontSize: 11, color: muted),
+                      ),
+                      if (_threadUnread(_threadKeyFor(app)) > 0) ...[
+                        const SizedBox(width: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 7, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE53935),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            '${_threadUnread(_threadKeyFor(app))}',
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
@@ -1421,7 +1646,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               shape: BoxShape.circle,
             ),
             child: Text(
-              _profile.name.isNotEmpty ? _profile.name.substring(0, 1) : 'P',
+              _profile.name.isNotEmpty ? _profile.name.substring(0, 1) : 'E',
               style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: Colors.white),
             ),
           ),
@@ -1432,7 +1657,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            _profile.email.isEmpty ? 'demo@paylas.app' : _profile.email,
+            _profile.email.isEmpty ? 'demo@elver.app' : _profile.email,
             style: TextStyle(fontSize: 13, color: muted),
           ),
           if (_profile.locationLabel.isNotEmpty) ...[

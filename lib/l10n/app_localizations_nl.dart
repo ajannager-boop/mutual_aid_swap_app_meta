@@ -563,7 +563,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Paylaş — Netwerk voor wederzijdse hulp\nVersie 1.0.0\n\nEen platform voor wederzijdse hulp in de buurt. Vriendelijkheid groeit als je deelt.';
+      'Elver — Steek een handje toe, in de buurt\nVersie 1.0.0\n\nEen platform voor wederzijdse hulp in de buurt. Vriendelijkheid groeit als je deelt.';
 
   @override
   String durationDays(int count) {
@@ -1542,4 +1542,56 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get clearDate => 'Datum wissen';
+
+  @override
+  String get appSlogan => 'Steek een handje toe, in de buurt';
+
+  @override
+  String get favorites => 'Favorieten';
+
+  @override
+  String get favoriteAdd => 'Bewaar als favoriet';
+
+  @override
+  String get favoriteRemove => 'Verwijder uit favorieten';
+
+  @override
+  String get noFavoritesYet => 'Nog geen favorieten';
+
+  @override
+  String get noFavoritesHint =>
+      'Tik op het hart bij een advertentie om die hier te bewaren.';
+
+  @override
+  String get repeatWeekly => 'Wekelijks herhalen';
+
+  @override
+  String get repeatWeeklyHint =>
+      'Als de advertentie verloopt, wordt die automatisch opnieuw geplaatst met dezelfde looptijd.';
+
+  @override
+  String get notifListingRepublishedTitle => 'Advertentie opnieuw geplaatst';
+
+  @override
+  String get previewYou => 'Jij';
+
+  @override
+  String notifListingRepublishedBody(String title) {
+    return '\"$title\" is automatisch opnieuw geplaatst omdat wekelijks herhalen aanstaat.';
+  }
+
+  @override
+  String timeMinutesAgo(int m) {
+    return '$m min';
+  }
+
+  @override
+  String timeHoursAgo(int h) {
+    return '$h u';
+  }
+
+  @override
+  String timeDaysAgo(int d) {
+    return '$d d';
+  }
 }

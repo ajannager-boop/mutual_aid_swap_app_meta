@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../core/demo/demo_store.dart';
@@ -15,13 +16,13 @@ import '../widgets/map_view.dart';
 import 'public_profile_screen.dart';
 import '../../core/providers.dart';
 
-class RequestDetailScreen extends StatelessWidget {
+class RequestDetailScreen extends ConsumerWidget {
   final RequestModel request;
 
   const RequestDetailScreen({super.key, required this.request});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final style = categoryStyle(request.offerCategory);
     final daysLeft = request.expiresAt.difference(DateTime.now()).inDays;
     final l10n = AppLocalizations.of(context)!;
@@ -46,6 +47,27 @@ class RequestDetailScreen extends StatelessWidget {
             backgroundColor: style.gradient.last,
             foregroundColor: Colors.white,
             actions: [
+              if (request.ownerId != myUid)
+                StreamBuilder<Set<String>>(
+                  stream: ref
+                      .read(personalRepositoryProvider)
+                      .watchFavorites(myUid),
+                  builder: (context, snap) {
+                    final fav = (snap.data ?? const <String>{})
+                        .contains(request.id);
+                    return IconButton(
+                      tooltip:
+                          fav ? l10n.favoriteRemove : l10n.favoriteAdd,
+                      icon: Icon(fav
+                          ? Icons.favorite_rounded
+                          : Icons.favorite_border_rounded),
+                      color: fav ? const Color(0xFFFF8A80) : Colors.white,
+                      onPressed: () => ref
+                          .read(personalRepositoryProvider)
+                          .setFavorite(myUid, request.id, !fav),
+                    );
+                  },
+                ),
               SafetyMenu(
                 listingId: request.id,
                 ownerId: request.ownerId,

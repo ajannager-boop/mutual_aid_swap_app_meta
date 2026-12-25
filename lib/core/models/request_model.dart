@@ -23,6 +23,8 @@ class RequestModel {
   final DateTime? eventAt;
   final List<String> participants; // owner + accepted applicants
   final bool hasPhoto;
+  final bool repeatWeekly; // auto-republish on expiry (offers/groups)
+  final int repeatDays; // lifetime to reuse when republishing
 
   RequestModel({
     required this.id,
@@ -47,6 +49,8 @@ class RequestModel {
     this.eventAt,
     List<String>? participants,
     this.hasPhoto = false,
+    this.repeatWeekly = false,
+    this.repeatDays = 0,
   })  : offerCategory = categoryCode(offerCategory),
         subcategory = kSkillCategory[subcategory] == categoryCode(offerCategory)
             ? subcategory
@@ -86,6 +90,8 @@ class RequestModel {
     bool clearEventAt = false,
     List<String>? participants,
     bool? hasPhoto,
+    bool? repeatWeekly,
+    int? repeatDays,
   }) {
     return RequestModel(
       id: id ?? this.id,
@@ -110,6 +116,8 @@ class RequestModel {
       eventAt: clearEventAt ? null : (eventAt ?? this.eventAt),
       participants: participants ?? this.participants,
       hasPhoto: hasPhoto ?? this.hasPhoto,
+      repeatWeekly: repeatWeekly ?? this.repeatWeekly,
+      repeatDays: repeatDays ?? this.repeatDays,
     );
   }
 
@@ -136,6 +144,8 @@ class RequestModel {
         'eventAt': eventAt?.toIso8601String(),
         'participants': participants,
         'hasPhoto': hasPhoto,
+        'repeatWeekly': repeatWeekly,
+        'repeatDays': repeatDays,
       };
 
   factory RequestModel.fromJson(Map<String, dynamic> json, {String? id}) {
@@ -170,6 +180,8 @@ class RequestModel {
           .map((e) => e.toString())
           .toList(),
       hasPhoto: json['hasPhoto'] == true,
+      repeatWeekly: json['repeatWeekly'] == true,
+      repeatDays: (json['repeatDays'] is num) ? (json['repeatDays'] as num).toInt() : 0,
     );
   }
 

@@ -1,4 +1,6 @@
-# Paylaş — Yardımlaşma Ağı 🤝
+# Elver — Lend a hand, nearby 🤝
+
+> Bir el de sen ver · Steek een handje toe, in de buurt · Hilf mit, gleich in der Nähe
 
 Komşular arası yardımlaşma, istek ve karşılıklı destek platformu.
 Yardım iste, yardım et, güven kazan. **İyilik paylaştıkça çoğalır.**

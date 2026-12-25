@@ -141,6 +141,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           body: l10n.notifApplicantWithdrawnBody(_titleOf(n)),
           icon: Icons.undo_rounded,
         ),
+      NotificationType.listingRepublished => (
+          title: l10n.notifListingRepublishedTitle,
+          body: l10n.notifListingRepublishedBody(_titleOf(n)),
+          icon: Icons.autorenew_rounded,
+        ),
       NotificationType.spotOpened => (
           title: l10n.notifSpotOpenedTitle,
           body: l10n.notifSpotOpenedBody(_titleOf(n)),
@@ -155,7 +160,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   }
 
   void _open(AppNotification n) {
-    if (n.type == NotificationType.listingExpired) {
+    if (n.type == NotificationType.listingExpired ||
+        n.type == NotificationType.listingRepublished) {
       Navigator.of(context).push(
         MaterialPageRoute(builder: (_) => const MyRequestsScreen()),
       );

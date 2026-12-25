@@ -37,6 +37,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
   bool _photoLoaded = false;
   int _capacity = 1;
   DateTime? _eventAt;
+  bool _repeatWeekly = false;
 
   @override
   void initState() {
@@ -48,6 +49,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
     _category = e?.offerCategory ?? kCategories.first;
     _subcategory = e?.subcategory ?? '';
     _capacity = e?.capacity ?? 1;
+    _repeatWeekly = e?.repeatWeekly ?? false;
     _eventAt = e?.eventAt;
     _kind = e?.kind ?? 'request';
     _place = e != null
@@ -153,6 +155,8 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           subcategory: _subcategory,
           kind: _kind,
           capacity: _capacity,
+          repeatWeekly: _repeatWeekly && (_kind == 'offer' || _capacity > 1),
+          repeatDays: _validDays,
           eventAt: _capacity > 1 ? _eventAt : null,
           clearEventAt: _capacity <= 1 || _eventAt == null,
           locationLabel: _place.city,
@@ -180,6 +184,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           kind: _kind,
           capacity: _capacity,
           eventAt: _capacity > 1 ? _eventAt : null,
+          repeatWeekly: _repeatWeekly && (_kind == 'offer' || _capacity > 1),
           validDays: _validDays,
           locationLabel: _place.city,
           countryCode: _place.countryCode,
@@ -544,6 +549,15 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                   ),
                 ),
               ),
+              if (_kind == 'offer' || _capacity > 1)
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: _repeatWeekly,
+                  onChanged: (v) => setState(() => _repeatWeekly = v),
+                  title: Text(AppLocalizations.of(context)!.repeatWeekly),
+                  subtitle:
+                      Text(AppLocalizations.of(context)!.repeatWeeklyHint),
+                ),
               const SizedBox(height: 16),
               Row(
                 children: [

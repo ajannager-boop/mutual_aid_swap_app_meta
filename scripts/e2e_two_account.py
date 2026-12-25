@@ -451,6 +451,27 @@ try:
         'reason': 'photo', 'status': 'open', 'createdAt': now_iso()})
     check('photo report filed', st == 200, f'http {st}')
 
+    # Personal state: favorites + read markers are owner-only.
+    fav = f"users/{users['B']['uid']}/favorites/{req4}"
+    st = set_doc('B', fav, {'createdAt': now_iso()})
+    check('B favorites a listing', st == 200, f'http {st}')
+    st, _ = get_doc('A', fav)
+    check('others cannot read favorites', st == 403, f'http {st}')
+    st = set_doc('A', fav, {'createdAt': now_iso()}, track=False)
+    check('others cannot write favorites', st == 403, f'http {st}')
+    rs = f"users/{users['B']['uid']}/readState/{appC4}"
+    st = set_doc('B', rs, {'lastReadAt': now_iso()})
+    check('B writes read marker', st == 200, f'http {st}')
+    st, _ = get_doc('A', rs)
+    check('others cannot read read markers', st == 403, f'http {st}')
+    st = notify('A', users['A']['uid'], f'e2e{ts}nrepub', {
+        'type': 'listing_republished', 'actorId': users['A']['uid'],
+        'actorName': 'E2E Owner', 'listingId': req4,
+        'listingTitle': 'E2E selection listing', 'applicationId': '',
+        'stars': 0, 'read': False})
+    if st == 200: created.append(('A', f"users/{users['A']['uid']}/notifications/e2e{ts}nrepub"))
+    check('listing_republished self notification', st == 200, f'http {st}')
+
     # Moderation: reports are admin-only, nobody can self-grant admin
     # or ban others. (Admin happy path needs a console-created
     # admins/{uid} doc, so only the denials are provable here.)

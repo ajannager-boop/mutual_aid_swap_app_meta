@@ -229,10 +229,10 @@ class SettingsScreen extends ConsumerWidget {
               AppLocalizations.of(context)!.helpFaqBody,
             );
           }),
-          _tile(context, Icons.info_outline_rounded, AppLocalizations.of(context)!.aboutApp, 'Paylaş v1.0.0', () {
+          _tile(context, Icons.info_outline_rounded, AppLocalizations.of(context)!.aboutApp, 'Elver v1.0.0', () {
             _showInfo(
               context,
-              'Paylaş',
+              'Elver',
               AppLocalizations.of(context)!.aboutBody,
             );
           }),
