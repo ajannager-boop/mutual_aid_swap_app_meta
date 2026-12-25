@@ -114,7 +114,20 @@ service cloud.firestore {
       // and status may move to completed by a participant.
       allow update: if isSignedIn() && (
         (resource.data.ownerId == request.auth.uid
-          && request.resource.data.ownerId == resource.data.ownerId)
+          && request.resource.data.ownerId == resource.data.ownerId
+          // Capacity is enforced here, not only in the client: when
+          // participants change, the list may hold at most the owner
+          // plus `capacity` accepted applicants. Without this, a
+          // direct API call could add unlimited (or fake) uids and
+          // grant them group-chat access (found by two-account E2E,
+          // 2026-12-25). Shrinking capacity alone stays allowed so
+          // existing participants are grandfathered.
+          && (!request.resource.data.diff(resource.data)
+                 .affectedKeys().hasAny(['participants'])
+              || (request.resource.data.get('participants', []).size()
+                    <= request.resource.data.get('capacity', 1) + 1
+                  && request.auth.uid
+                     in request.resource.data.get('participants', []))))
         || (request.auth.uid in resource.data.get('participants', [])
           && request.resource.data.diff(resource.data)
                .affectedKeys().hasOnly(['status'])
