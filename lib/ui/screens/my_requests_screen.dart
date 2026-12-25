@@ -589,6 +589,15 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
                                         a.status == 'chatting' ||
                                         a.status == 'waitlisted')
                                       FilledButton(
+                                        style: FilledButton.styleFrom(
+                                          minimumSize: const Size(0, 44),
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 18),
+                                          shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      AppRadius.pill)),
+                                        ),
                                         onPressed: () => _select(a),
                                         child: Text(l10n.selectPerson),
                                       ),

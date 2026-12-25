@@ -5,6 +5,7 @@ import '../../core/providers.dart';
 import '../../core/translation_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../widgets/empty_state.dart';
 import 'my_requests_screen.dart';
 
 class NotificationsScreen extends ConsumerStatefulWidget {
@@ -217,25 +218,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           }
           if (list.isEmpty) {
             return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.notifications_none_rounded,
-                      size: 56, color: muted),
-                  const SizedBox(height: 12),
-                  Text(
-                    AppLocalizations.of(context)!.noNotifications,
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: text),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    AppLocalizations.of(context)!.noNotificationsHint,
-                    style: TextStyle(fontSize: 13, color: muted),
-                  ),
-                ],
+              child: EmptyState(
+                icon: Icons.notifications_none_rounded,
+                title: AppLocalizations.of(context)!.noNotifications,
+                hint: AppLocalizations.of(context)!.noNotificationsHint,
               ),
             );
           }
@@ -249,9 +235,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Material(
                 color: surface,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadius.lg),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
                   onTap: () => _open(n),
                   child: Container(
                     padding: const EdgeInsets.all(14),

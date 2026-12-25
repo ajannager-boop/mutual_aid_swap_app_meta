@@ -13,6 +13,7 @@ import '../../core/rate_limiter.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/translatable_text.dart';
+import '../widgets/empty_state.dart';
 import 'request_detail_screen.dart';
 
 /// Group-activity thread: organizer + accepted participants.
@@ -587,8 +588,11 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                     .toList();
                 if (list.isEmpty) {
                   return Center(
-                    child: Text(l10n.groupActivityHint,
-                        style: TextStyle(color: muted)),
+                    child: EmptyState(
+                      icon: Icons.groups_rounded,
+                      title: l10n.noMessagesYet,
+                      hint: l10n.groupActivityHint,
+                    ),
                   );
                 }
                 return ListView.builder(

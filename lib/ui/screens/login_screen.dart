@@ -117,7 +117,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     Container(
                       padding: const EdgeInsets.all(22),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: AppColors.surfaceOf(context),
+                        border: Border.all(color: AppColors.borderOf(context)),
                         borderRadius: BorderRadius.circular(24),
                         boxShadow: [
                           BoxShadow(
@@ -134,12 +135,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           children: [
                             Text(
                               AppLocalizations.of(context)!.loginWelcome,
-                              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.textDark),
+                              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.textOf(context)),
                             ),
                             const SizedBox(height: 6),
                             Text(
                               AppLocalizations.of(context)!.loginSubtitle,
-                              style: TextStyle(fontSize: 13, color: AppColors.textMuted),
+                              style: TextStyle(fontSize: 13, color: AppColors.mutedOf(context)),
                             ),
                             const SizedBox(height: 18),
                             TextFormField(
@@ -147,7 +148,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               keyboardType: TextInputType.emailAddress,
                               decoration: InputDecoration(
                                 labelText: AppLocalizations.of(context)!.email,
-                                prefixIcon: Icon(Icons.alternate_email_rounded, color: AppColors.textMuted),
+                                prefixIcon: Icon(Icons.alternate_email_rounded, color: AppColors.mutedOf(context)),
                               ),
                               validator: (v) => v!.isEmpty || !v.contains('@') ? AppLocalizations.of(context)!.validEmailError : null,
                             ),
@@ -157,7 +158,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               obscureText: true,
                               decoration: InputDecoration(
                                 labelText: AppLocalizations.of(context)!.password,
-                                prefixIcon: Icon(Icons.lock_outline_rounded, color: AppColors.textMuted),
+                                prefixIcon: Icon(Icons.lock_outline_rounded, color: AppColors.mutedOf(context)),
                               ),
                               validator: (v) => v!.isEmpty ? AppLocalizations.of(context)!.enterPasswordError : null,
                             ),
@@ -194,12 +195,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             const SizedBox(height: 12),
                             Row(
                               children: [
-                                Expanded(child: Divider(color: AppColors.border)),
+                                Expanded(child: Divider(color: AppColors.borderOf(context))),
                                 Padding(
                                   padding: EdgeInsets.symmetric(horizontal: 10),
-                                  child: Text(AppLocalizations.of(context)!.orDivider, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+                                  child: Text(AppLocalizations.of(context)!.orDivider, style: TextStyle(fontSize: 12, color: AppColors.mutedOf(context))),
                                 ),
-                                Expanded(child: Divider(color: AppColors.border)),
+                                Expanded(child: Divider(color: AppColors.borderOf(context))),
                               ],
                             ),
                             const SizedBox(height: 12),

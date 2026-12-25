@@ -8,6 +8,7 @@ import '../../core/providers.dart';
 import '../../core/rate_limiter.dart';
 import '../../core/theme/app_theme.dart';
 import '../widgets/translatable_text.dart';
+import '../widgets/empty_state.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/safety_menu.dart';
 import 'request_detail_screen.dart';
@@ -344,9 +345,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 final list = snap.data ?? const <MessageModel>[];
                 if (list.isEmpty) {
                   return Center(
-                    child: Text(
-                      AppLocalizations.of(context)!.noMessagesYet,
-                      style: TextStyle(color: muted, fontSize: 13),
+                    child: EmptyState(
+                      icon: Icons.chat_bubble_outline_rounded,
+                      title: AppLocalizations.of(context)!.noMessagesYet,
                     ),
                   );
                 }
@@ -460,11 +461,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   ),
                   const SizedBox(width: 10),
                   Container(
-                    width: 46,
-                    height: 46,
+                    width: 48,
+                    height: 48,
                     decoration: BoxDecoration(
                       gradient: AppColors.heroGradient,
-                      borderRadius: BorderRadius.circular(14),
+                      shape: BoxShape.circle,
                     ),
                     child: IconButton(
                       icon: const Icon(Icons.send_rounded, color: Colors.white, size: 20),

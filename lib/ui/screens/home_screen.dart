@@ -22,6 +22,7 @@ import '../widgets/category_style.dart';
 import '../widgets/decorative_pattern.dart';
 import '../widgets/map_view.dart';
 import '../widgets/request_card.dart';
+import '../widgets/empty_state.dart';
 import '../widgets/translatable_text.dart';
 import '../widgets/shimmer_card.dart';
 import 'chat_screen.dart';
@@ -695,8 +696,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           clipBehavior: Clip.none,
                           children: [
                             Container(
-                              width: 46,
-                              height: 46,
+                              width: 44,
+                              height: 44,
                               decoration: BoxDecoration(
                                 color: Colors.white.withOpacity(0.18),
                                 borderRadius: BorderRadius.circular(14),
@@ -727,16 +728,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       GestureDetector(
                         onTap: () => setState(() => _tab = 3),
                         child: Container(
-                        width: 46,
-                        height: 46,
+                        width: 44,
+                        height: 44,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          gradient: const LinearGradient(colors: [
+                            AppColors.amber,
+                            Color(0xFFE76F2E),
+                          ]),
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: Text(
                           _profile.name.isNotEmpty ? _profile.name.substring(0, 1) : 'E',
-                          style: const TextStyle(color: AppColors.primary, fontSize: 18, fontWeight: FontWeight.w800),
+                          style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800),
                         ),
                         ),
                       ),
@@ -802,7 +806,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.16),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+        border: Border.all(color: Colors.white.withOpacity(0.18)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -941,9 +946,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         color: selected
                             ? AppColors.primary
                             : AppColors.mutedOf(context)),
-                    const SizedBox(width: 6),
-                    Text(
+                    const SizedBox(width: 5),
+                    Flexible(child: Text(
                       o.$2,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -951,7 +958,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             ? AppColors.primary
                             : AppColors.mutedOf(context),
                       ),
-                    ),
+                    )),
                   ],
                 ),
               ),
@@ -968,7 +975,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final text = AppColors.textOf(context);
     final border = AppColors.borderOf(context);
     return SizedBox(
-      height: 40,
+      height: 42,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: cats.length,
@@ -983,7 +990,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
                 color: selected ? AppColors.primary : surface,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.pill),
                 border: Border.all(color: selected ? AppColors.primary : border),
               ),
               child: Row(
@@ -1200,37 +1207,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Widget _buildEmptyState() {
-    final text = AppColors.textOf(context);
-    final muted = AppColors.mutedOf(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 50),
-      child: Column(
-        children: [
-          Container(
-            width: 84,
-            height: 84,
-            decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.14),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(Icons.volunteer_activism_rounded, size: 40, color: AppColors.primary),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            _kindFilter == 'favorites'
-                ? AppLocalizations.of(context)!.noFavoritesYet
-                : AppLocalizations.of(context)!.noRequestsFound,
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: text),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            _kindFilter == 'favorites'
-                ? AppLocalizations.of(context)!.noFavoritesHint
-                : AppLocalizations.of(context)!.noRequestsHint,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: muted),
-          ),
-        ],
+    return Center(
+      child: EmptyState(
+        icon: _kindFilter == 'favorites'
+            ? Icons.favorite_border_rounded
+            : Icons.volunteer_activism_rounded,
+        title: _kindFilter == 'favorites'
+            ? AppLocalizations.of(context)!.noFavoritesYet
+            : AppLocalizations.of(context)!.noRequestsFound,
+        hint: _kindFilter == 'favorites'
+            ? AppLocalizations.of(context)!.noFavoritesHint
+            : AppLocalizations.of(context)!.noRequestsHint,
       ),
     );
   }
@@ -1285,29 +1272,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             b.createdAt);
         return actB.compareTo(actA);
       });
-    final text = AppColors.textOf(context);
-    final muted = AppColors.mutedOf(context);
     return Column(
       children: [
         _plainHeader(AppLocalizations.of(context)!.navConnections, AppLocalizations.of(context)!.connectionsSubtitle),
         Expanded(
           child: apps.isEmpty
               ? Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.handshake_outlined, size: 56, color: muted),
-                      const SizedBox(height: 12),
-                      Text(
-                        AppLocalizations.of(context)!.noConnectionsYet,
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: text),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        AppLocalizations.of(context)!.noConnectionsHint,
-                        style: TextStyle(fontSize: 13, color: muted),
-                      ),
-                    ],
+                  child: EmptyState(
+                    icon: Icons.handshake_outlined,
+                    title: AppLocalizations.of(context)!.noConnectionsYet,
+                    hint: AppLocalizations.of(context)!.noConnectionsHint,
                   ),
                 )
               : ListView.builder(
@@ -1469,7 +1443,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -1502,7 +1477,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     style: TextStyle(
                         fontSize: 15, fontWeight: FontWeight.w700, color: text),
                     mutedColor: muted,
-                    maxLines: 1,
+                    maxLines: 2,
                     showLoading: false,
                   )
                 else
@@ -1510,7 +1485,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     req?.title ?? AppLocalizations.of(context)!.requestFallback,
                     style: TextStyle(
                         fontSize: 15, fontWeight: FontWeight.w700, color: text),
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                 const SizedBox(height: 4),
@@ -1595,6 +1570,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               app.status == 'active' ||
               app.status == 'completed')
             FilledButton.tonal(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(0, 44),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppRadius.pill)),
+              ),
               onPressed: req == null
                   ? null
                   : () => (req.isGroup && app.status != 'chatting')
@@ -1849,11 +1830,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: AppColors.surfaceOf(context),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: AppColors.borderOf(context)),
       ),
       child: ListTile(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        leading: Icon(icon, color: AppColors.primary),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
+        leading: Container(
+          width: 38,
+          height: 38,
+          decoration: BoxDecoration(
+            color: AppColors.primary.withOpacity(
+                AppColors.isDark(context) ? 0.22 : 0.10),
+            borderRadius: BorderRadius.circular(11),
+          ),
+          child: Icon(icon, color: AppColors.primary, size: 20),
+        ),
         title: Text(
           label,
           style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: text),

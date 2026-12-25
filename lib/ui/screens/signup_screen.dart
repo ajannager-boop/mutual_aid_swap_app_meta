@@ -63,19 +63,19 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                   children: [
                     Text(
                       AppLocalizations.of(context)!.signUpTitle,
-                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.textDark),
+                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.textOf(context)),
                     ),
                     const SizedBox(height: 6),
                     Text(
                       AppLocalizations.of(context)!.signUpSubtitle,
-                      style: TextStyle(fontSize: 14, color: AppColors.textMuted),
+                      style: TextStyle(fontSize: 14, color: AppColors.mutedOf(context)),
                     ),
                     const SizedBox(height: 22),
                     TextFormField(
                       controller: _name,
                       decoration: InputDecoration(
                         labelText: AppLocalizations.of(context)!.fullName,
-                        prefixIcon: Icon(Icons.person_outline_rounded, color: AppColors.textMuted),
+                        prefixIcon: Icon(Icons.person_outline_rounded, color: AppColors.mutedOf(context)),
                       ),
                       validator: (v) => v!.trim().isEmpty ? AppLocalizations.of(context)!.enterYourName : null,
                     ),
@@ -85,7 +85,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
                         labelText: AppLocalizations.of(context)!.email,
-                        prefixIcon: Icon(Icons.alternate_email_rounded, color: AppColors.textMuted),
+                        prefixIcon: Icon(Icons.alternate_email_rounded, color: AppColors.mutedOf(context)),
                       ),
                       validator: (v) => v!.isEmpty || !v.contains('@') ? AppLocalizations.of(context)!.validEmailError : null,
                     ),
@@ -95,7 +95,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       obscureText: true,
                       decoration: InputDecoration(
                         labelText: AppLocalizations.of(context)!.password,
-                        prefixIcon: Icon(Icons.lock_outline_rounded, color: AppColors.textMuted),
+                        prefixIcon: Icon(Icons.lock_outline_rounded, color: AppColors.mutedOf(context)),
                       ),
                       validator: (v) => v!.length < 6 ? AppLocalizations.of(context)!.passwordTooShort : null,
                     ),
@@ -127,7 +127,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     const SizedBox(height: 14),
                     Text(
                       AppLocalizations.of(context)!.signUpNote,
-                      style: TextStyle(fontSize: 12, color: AppColors.textMuted),
+                      style: TextStyle(fontSize: 12, color: AppColors.mutedOf(context)),
                     ),
                   ],
                 ),
