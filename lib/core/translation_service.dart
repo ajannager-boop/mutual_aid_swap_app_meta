@@ -38,10 +38,13 @@ abstract final class TranslationService {
                     r == null ? null : TranslationResult(r.$1, r.$2))
             : await _translate(trimmed, targetCode)
                 .timeout(const Duration(seconds: 90));
-        _cache[key] = result;
+        // Never cache failures: a transient model-download error
+        // (web) would otherwise pin the original text for the whole
+        // session and defeat widget retries (2026-12-25, German
+        // listing stuck untranslated in English UI).
+        if (result != null) _cache[key] = result;
         return result;
       } catch (_) {
-        _cache[key] = null;
         return null;
       } finally {
         _inFlight.remove(key);
