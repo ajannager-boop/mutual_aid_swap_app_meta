@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mutual_aid_swap_app/core/repositories/auth_repository.dart';
 import 'package:mutual_aid_swap_app/core/connections_logic.dart';
 import 'package:mutual_aid_swap_app/core/models/message_model.dart';
 import 'package:mutual_aid_swap_app/core/models/request_model.dart';
@@ -131,6 +132,12 @@ void main() {
       final back = RequestModel.fromJson(r.toJson(), id: r.id);
       expect(back.repeatWeekly, isTrue);
       expect(back.repeatDays, 90);
+    });
+  });
+  group('account deletion cleanup', () {
+    test('erases favorites and readState subcollections', () {
+      expect(accountDeletionSubcollections,
+          containsAll(['private', 'blocks', 'notifications', 'favorites', 'readState']));
     });
   });
 }

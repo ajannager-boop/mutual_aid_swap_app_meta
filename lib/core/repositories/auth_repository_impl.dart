@@ -161,7 +161,7 @@ class AuthRepositoryImpl implements AuthRepository {
     await deleteQuery(
         _db.collection('ratings').where('fromUid', isEqualTo: uid));
     final userDoc = _db.collection('users').doc(uid);
-    for (final sub in ['private', 'blocks', 'notifications']) {
+    for (final sub in accountDeletionSubcollections) {
       await deleteQuery(userDoc.collection(sub));
     }
     await userDoc.delete();

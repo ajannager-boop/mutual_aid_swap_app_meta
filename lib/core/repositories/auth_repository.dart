@@ -1,5 +1,15 @@
 import '../models/user_model.dart';
 
+/// Per-user subcollections under users/{uid} that account deletion
+/// must erase (all owner-only in firestore.rules).
+const accountDeletionSubcollections = [
+  'private',
+  'blocks',
+  'notifications',
+  'favorites',
+  'readState',
+];
+
 abstract class AuthRepository {
   Future<UserModel> signIn(String email, String password);
   Future<UserModel> signUp(String email, String password, String name);
