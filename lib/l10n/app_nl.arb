@@ -479,5 +479,72 @@
   "settingsAccount": "Account",
   "settingsPreferences": "Voorkeuren",
   "settingsPrivacySafety": "Privacy & veiligheid",
-  "settingsHelp": "Hulp & over"
+  "settingsHelp": "Hulp & over",
+  "joinWaitlist": "Op wachtlijst",
+  "waitlisted": "Op wachtlijst",
+  "waitlistSnack": "Groep is vol — je staat op de wachtlijst. We laten het weten als er plek vrijkomt.",
+  "members": "Leden",
+  "organizer": "Organisator",
+  "removeParticipant": "Uit groep verwijderen",
+  "removeParticipantBody": "{name} uit deze groep verwijderen? Diegene verliest toegang tot de groepschat.",
+  "@removeParticipantBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantRemovedSnack": "Deelnemer verwijderd.",
+  "cancelEvent": "Evenement annuleren",
+  "cancelEventBody": "Dit evenement annuleren? Alle deelnemers krijgen bericht.",
+  "eventCancelledSnack": "Evenement geannuleerd, deelnemers ingelicht.",
+  "rsvpComing": "Ik kom",
+  "rsvpNotComing": "Ik kan niet",
+  "comingCount": "{count} komen",
+  "@comingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifGroupMessageTitle": "Nieuw groepsbericht",
+  "notifGroupMessageBody": "{actor} schreef in {title}.",
+  "@notifGroupMessageBody": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEventReminderTitle": "Evenement binnenkort",
+  "notifEventReminderBody": "{title} begint binnen 24 uur.",
+  "@notifEventReminderBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEventCancelledTitle": "Evenement geannuleerd",
+  "notifEventCancelledBody": "{title} is geannuleerd door de organisator.",
+  "@notifEventCancelledBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifParticipantRemovedTitle": "Uit groep verwijderd",
+  "notifParticipantRemovedBody": "Je bent verwijderd uit {title}.",
+  "@notifParticipantRemovedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  }
 }

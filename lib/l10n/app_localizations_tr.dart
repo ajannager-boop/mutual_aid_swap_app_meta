@@ -1187,4 +1187,85 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsHelp => 'Yardım ve hakkında';
+
+  @override
+  String get joinWaitlist => 'Bekleme listesine katıl';
+
+  @override
+  String get waitlisted => 'Bekleme listesinde';
+
+  @override
+  String get waitlistSnack =>
+      'Grup dolu — bekleme listesindesin. Yer açılırsa haber vereceğiz.';
+
+  @override
+  String get members => 'Üyeler';
+
+  @override
+  String get organizer => 'Düzenleyen';
+
+  @override
+  String get removeParticipant => 'Gruptan çıkar';
+
+  @override
+  String removeParticipantBody(String name) {
+    return '$name gruptan çıkarılsın mı? Grup sohbetine erişimi kapanır.';
+  }
+
+  @override
+  String get participantRemovedSnack => 'Katılımcı çıkarıldı.';
+
+  @override
+  String get cancelEvent => 'Etkinliği iptal et';
+
+  @override
+  String get cancelEventBody =>
+      'Etkinlik iptal edilsin mi? Tüm katılımcılara bildirim gider.';
+
+  @override
+  String get eventCancelledSnack =>
+      'Etkinlik iptal edildi, katılımcılara bildirildi.';
+
+  @override
+  String get rsvpComing => 'Geliyorum';
+
+  @override
+  String get rsvpNotComing => 'Gelemiyorum';
+
+  @override
+  String comingCount(int count) {
+    return '$count kişi geliyor';
+  }
+
+  @override
+  String get notifGroupMessageTitle => 'Yeni grup mesajı';
+
+  @override
+  String notifGroupMessageBody(String actor, String title) {
+    return '$actor, $title grubuna yazdı.';
+  }
+
+  @override
+  String get notifEventReminderTitle => 'Etkinlik yaklaşıyor';
+
+  @override
+  String notifEventReminderBody(String title) {
+    return '$title 24 saat içinde başlıyor.';
+  }
+
+  @override
+  String get notifEventCancelledTitle => 'Etkinlik iptal edildi';
+
+  @override
+  String notifEventCancelledBody(String title) {
+    return '$title düzenleyen tarafından iptal edildi.';
+  }
+
+  @override
+  String get notifParticipantRemovedTitle => 'Gruptan çıkarıldın';
+
+  @override
+  String notifParticipantRemovedBody(String title) {
+    return '$title grubundan çıkarıldın.';
+  }
 }

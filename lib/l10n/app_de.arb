@@ -479,5 +479,72 @@
   "settingsAccount": "Konto",
   "settingsPreferences": "Einstellungen",
   "settingsPrivacySafety": "Datenschutz & Sicherheit",
-  "settingsHelp": "Hilfe & Über"
+  "settingsHelp": "Hilfe & Über",
+  "joinWaitlist": "Auf Warteliste",
+  "waitlisted": "Auf Warteliste",
+  "waitlistSnack": "Gruppe ist voll — du bist auf der Warteliste. Wir melden uns, wenn ein Platz frei wird.",
+  "members": "Mitglieder",
+  "organizer": "Organisator",
+  "removeParticipant": "Aus Gruppe entfernen",
+  "removeParticipantBody": "{name} aus dieser Gruppe entfernen? Der Zugang zum Gruppenchat geht verloren.",
+  "@removeParticipantBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantRemovedSnack": "Teilnehmer entfernt.",
+  "cancelEvent": "Veranstaltung absagen",
+  "cancelEventBody": "Diese Veranstaltung absagen? Alle Teilnehmer werden benachrichtigt.",
+  "eventCancelledSnack": "Veranstaltung abgesagt, Teilnehmer benachrichtigt.",
+  "rsvpComing": "Ich komme",
+  "rsvpNotComing": "Ich kann nicht",
+  "comingCount": "{count} kommen",
+  "@comingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifGroupMessageTitle": "Neue Gruppennachricht",
+  "notifGroupMessageBody": "{actor} schrieb in {title}.",
+  "@notifGroupMessageBody": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEventReminderTitle": "Veranstaltung steht bevor",
+  "notifEventReminderBody": "{title} beginnt innerhalb von 24 Stunden.",
+  "@notifEventReminderBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEventCancelledTitle": "Veranstaltung abgesagt",
+  "notifEventCancelledBody": "{title} wurde vom Organisator abgesagt.",
+  "@notifEventCancelledBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifParticipantRemovedTitle": "Aus Gruppe entfernt",
+  "notifParticipantRemovedBody": "Du wurdest aus {title} entfernt.",
+  "@notifParticipantRemovedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  }
 }

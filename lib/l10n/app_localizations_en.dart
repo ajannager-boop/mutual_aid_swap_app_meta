@@ -1189,4 +1189,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsHelp => 'Help & about';
+
+  @override
+  String get joinWaitlist => 'Join waitlist';
+
+  @override
+  String get waitlisted => 'Waitlisted';
+
+  @override
+  String get waitlistSnack =>
+      'Group is full — you are on the waitlist. We will notify you if a spot opens.';
+
+  @override
+  String get members => 'Members';
+
+  @override
+  String get organizer => 'Organizer';
+
+  @override
+  String get removeParticipant => 'Remove from group';
+
+  @override
+  String removeParticipantBody(String name) {
+    return 'Remove $name from this group? They will lose access to the group chat.';
+  }
+
+  @override
+  String get participantRemovedSnack => 'Participant removed.';
+
+  @override
+  String get cancelEvent => 'Cancel event';
+
+  @override
+  String get cancelEventBody =>
+      'Cancel this event? All participants will be notified.';
+
+  @override
+  String get eventCancelledSnack => 'Event cancelled, participants notified.';
+
+  @override
+  String get rsvpComing => 'I am coming';
+
+  @override
+  String get rsvpNotComing => 'Can not make it';
+
+  @override
+  String comingCount(int count) {
+    return '$count coming';
+  }
+
+  @override
+  String get notifGroupMessageTitle => 'New group message';
+
+  @override
+  String notifGroupMessageBody(String actor, String title) {
+    return '$actor wrote in $title.';
+  }
+
+  @override
+  String get notifEventReminderTitle => 'Event coming up';
+
+  @override
+  String notifEventReminderBody(String title) {
+    return '$title starts within 24 hours.';
+  }
+
+  @override
+  String get notifEventCancelledTitle => 'Event cancelled';
+
+  @override
+  String notifEventCancelledBody(String title) {
+    return '$title was cancelled by the organizer.';
+  }
+
+  @override
+  String get notifParticipantRemovedTitle => 'Removed from group';
+
+  @override
+  String notifParticipantRemovedBody(String title) {
+    return 'You were removed from $title.';
+  }
 }

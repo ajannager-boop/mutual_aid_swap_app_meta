@@ -1195,4 +1195,85 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsHelp => 'Hulp & over';
+
+  @override
+  String get joinWaitlist => 'Op wachtlijst';
+
+  @override
+  String get waitlisted => 'Op wachtlijst';
+
+  @override
+  String get waitlistSnack =>
+      'Groep is vol — je staat op de wachtlijst. We laten het weten als er plek vrijkomt.';
+
+  @override
+  String get members => 'Leden';
+
+  @override
+  String get organizer => 'Organisator';
+
+  @override
+  String get removeParticipant => 'Uit groep verwijderen';
+
+  @override
+  String removeParticipantBody(String name) {
+    return '$name uit deze groep verwijderen? Diegene verliest toegang tot de groepschat.';
+  }
+
+  @override
+  String get participantRemovedSnack => 'Deelnemer verwijderd.';
+
+  @override
+  String get cancelEvent => 'Evenement annuleren';
+
+  @override
+  String get cancelEventBody =>
+      'Dit evenement annuleren? Alle deelnemers krijgen bericht.';
+
+  @override
+  String get eventCancelledSnack =>
+      'Evenement geannuleerd, deelnemers ingelicht.';
+
+  @override
+  String get rsvpComing => 'Ik kom';
+
+  @override
+  String get rsvpNotComing => 'Ik kan niet';
+
+  @override
+  String comingCount(int count) {
+    return '$count komen';
+  }
+
+  @override
+  String get notifGroupMessageTitle => 'Nieuw groepsbericht';
+
+  @override
+  String notifGroupMessageBody(String actor, String title) {
+    return '$actor schreef in $title.';
+  }
+
+  @override
+  String get notifEventReminderTitle => 'Evenement binnenkort';
+
+  @override
+  String notifEventReminderBody(String title) {
+    return '$title begint binnen 24 uur.';
+  }
+
+  @override
+  String get notifEventCancelledTitle => 'Evenement geannuleerd';
+
+  @override
+  String notifEventCancelledBody(String title) {
+    return '$title is geannuleerd door de organisator.';
+  }
+
+  @override
+  String get notifParticipantRemovedTitle => 'Uit groep verwijderd';
+
+  @override
+  String notifParticipantRemovedBody(String title) {
+    return 'Je bent verwijderd uit $title.';
+  }
 }

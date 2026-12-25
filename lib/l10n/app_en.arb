@@ -595,5 +595,72 @@
   "settingsAccount": "Account",
   "settingsPreferences": "Preferences",
   "settingsPrivacySafety": "Privacy & safety",
-  "settingsHelp": "Help & about"
+  "settingsHelp": "Help & about",
+  "joinWaitlist": "Join waitlist",
+  "waitlisted": "Waitlisted",
+  "waitlistSnack": "Group is full — you are on the waitlist. We will notify you if a spot opens.",
+  "members": "Members",
+  "organizer": "Organizer",
+  "removeParticipant": "Remove from group",
+  "removeParticipantBody": "Remove {name} from this group? They will lose access to the group chat.",
+  "@removeParticipantBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantRemovedSnack": "Participant removed.",
+  "cancelEvent": "Cancel event",
+  "cancelEventBody": "Cancel this event? All participants will be notified.",
+  "eventCancelledSnack": "Event cancelled, participants notified.",
+  "rsvpComing": "I am coming",
+  "rsvpNotComing": "Can not make it",
+  "comingCount": "{count} coming",
+  "@comingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifGroupMessageTitle": "New group message",
+  "notifGroupMessageBody": "{actor} wrote in {title}.",
+  "@notifGroupMessageBody": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEventReminderTitle": "Event coming up",
+  "notifEventReminderBody": "{title} starts within 24 hours.",
+  "@notifEventReminderBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEventCancelledTitle": "Event cancelled",
+  "notifEventCancelledBody": "{title} was cancelled by the organizer.",
+  "@notifEventCancelledBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifParticipantRemovedTitle": "Removed from group",
+  "notifParticipantRemovedBody": "You were removed from {title}.",
+  "@notifParticipantRemovedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1199,4 +1199,85 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsHelp => 'Hilfe & Über';
+
+  @override
+  String get joinWaitlist => 'Auf Warteliste';
+
+  @override
+  String get waitlisted => 'Auf Warteliste';
+
+  @override
+  String get waitlistSnack =>
+      'Gruppe ist voll — du bist auf der Warteliste. Wir melden uns, wenn ein Platz frei wird.';
+
+  @override
+  String get members => 'Mitglieder';
+
+  @override
+  String get organizer => 'Organisator';
+
+  @override
+  String get removeParticipant => 'Aus Gruppe entfernen';
+
+  @override
+  String removeParticipantBody(String name) {
+    return '$name aus dieser Gruppe entfernen? Der Zugang zum Gruppenchat geht verloren.';
+  }
+
+  @override
+  String get participantRemovedSnack => 'Teilnehmer entfernt.';
+
+  @override
+  String get cancelEvent => 'Veranstaltung absagen';
+
+  @override
+  String get cancelEventBody =>
+      'Diese Veranstaltung absagen? Alle Teilnehmer werden benachrichtigt.';
+
+  @override
+  String get eventCancelledSnack =>
+      'Veranstaltung abgesagt, Teilnehmer benachrichtigt.';
+
+  @override
+  String get rsvpComing => 'Ich komme';
+
+  @override
+  String get rsvpNotComing => 'Ich kann nicht';
+
+  @override
+  String comingCount(int count) {
+    return '$count kommen';
+  }
+
+  @override
+  String get notifGroupMessageTitle => 'Neue Gruppennachricht';
+
+  @override
+  String notifGroupMessageBody(String actor, String title) {
+    return '$actor schrieb in $title.';
+  }
+
+  @override
+  String get notifEventReminderTitle => 'Veranstaltung steht bevor';
+
+  @override
+  String notifEventReminderBody(String title) {
+    return '$title beginnt innerhalb von 24 Stunden.';
+  }
+
+  @override
+  String get notifEventCancelledTitle => 'Veranstaltung abgesagt';
+
+  @override
+  String notifEventCancelledBody(String title) {
+    return '$title wurde vom Organisator abgesagt.';
+  }
+
+  @override
+  String get notifParticipantRemovedTitle => 'Aus Gruppe entfernt';
+
+  @override
+  String notifParticipantRemovedBody(String title) {
+    return 'Du wurdest aus $title entfernt.';
+  }
 }

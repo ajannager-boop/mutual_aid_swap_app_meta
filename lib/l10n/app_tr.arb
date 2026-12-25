@@ -479,5 +479,72 @@
   "settingsAccount": "Hesap",
   "settingsPreferences": "Tercihler",
   "settingsPrivacySafety": "Gizlilik ve güvenlik",
-  "settingsHelp": "Yardım ve hakkında"
+  "settingsHelp": "Yardım ve hakkında",
+  "joinWaitlist": "Bekleme listesine katıl",
+  "waitlisted": "Bekleme listesinde",
+  "waitlistSnack": "Grup dolu — bekleme listesindesin. Yer açılırsa haber vereceğiz.",
+  "members": "Üyeler",
+  "organizer": "Düzenleyen",
+  "removeParticipant": "Gruptan çıkar",
+  "removeParticipantBody": "{name} gruptan çıkarılsın mı? Grup sohbetine erişimi kapanır.",
+  "@removeParticipantBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantRemovedSnack": "Katılımcı çıkarıldı.",
+  "cancelEvent": "Etkinliği iptal et",
+  "cancelEventBody": "Etkinlik iptal edilsin mi? Tüm katılımcılara bildirim gider.",
+  "eventCancelledSnack": "Etkinlik iptal edildi, katılımcılara bildirildi.",
+  "rsvpComing": "Geliyorum",
+  "rsvpNotComing": "Gelemiyorum",
+  "comingCount": "{count} kişi geliyor",
+  "@comingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifGroupMessageTitle": "Yeni grup mesajı",
+  "notifGroupMessageBody": "{actor}, {title} grubuna yazdı.",
+  "@notifGroupMessageBody": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEventReminderTitle": "Etkinlik yaklaşıyor",
+  "notifEventReminderBody": "{title} 24 saat içinde başlıyor.",
+  "@notifEventReminderBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEventCancelledTitle": "Etkinlik iptal edildi",
+  "notifEventCancelledBody": "{title} düzenleyen tarafından iptal edildi.",
+  "@notifEventCancelledBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifParticipantRemovedTitle": "Gruptan çıkarıldın",
+  "notifParticipantRemovedBody": "{title} grubundan çıkarıldın.",
+  "@notifParticipantRemovedBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  }
 }

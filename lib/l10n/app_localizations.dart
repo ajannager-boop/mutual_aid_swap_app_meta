@@ -2246,6 +2246,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Help & about'**
   String get settingsHelp;
+
+  /// No description provided for @joinWaitlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Join waitlist'**
+  String get joinWaitlist;
+
+  /// No description provided for @waitlisted.
+  ///
+  /// In en, this message translates to:
+  /// **'Waitlisted'**
+  String get waitlisted;
+
+  /// No description provided for @waitlistSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Group is full — you are on the waitlist. We will notify you if a spot opens.'**
+  String get waitlistSnack;
+
+  /// No description provided for @members.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get members;
+
+  /// No description provided for @organizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer'**
+  String get organizer;
+
+  /// No description provided for @removeParticipant.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from group'**
+  String get removeParticipant;
+
+  /// No description provided for @removeParticipantBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from this group? They will lose access to the group chat.'**
+  String removeParticipantBody(String name);
+
+  /// No description provided for @participantRemovedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Participant removed.'**
+  String get participantRemovedSnack;
+
+  /// No description provided for @cancelEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel event'**
+  String get cancelEvent;
+
+  /// No description provided for @cancelEventBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this event? All participants will be notified.'**
+  String get cancelEventBody;
+
+  /// No description provided for @eventCancelledSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled, participants notified.'**
+  String get eventCancelledSnack;
+
+  /// No description provided for @rsvpComing.
+  ///
+  /// In en, this message translates to:
+  /// **'I am coming'**
+  String get rsvpComing;
+
+  /// No description provided for @rsvpNotComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Can not make it'**
+  String get rsvpNotComing;
+
+  /// No description provided for @comingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} coming'**
+  String comingCount(int count);
+
+  /// No description provided for @notifGroupMessageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New group message'**
+  String get notifGroupMessageTitle;
+
+  /// No description provided for @notifGroupMessageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} wrote in {title}.'**
+  String notifGroupMessageBody(String actor, String title);
+
+  /// No description provided for @notifEventReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Event coming up'**
+  String get notifEventReminderTitle;
+
+  /// No description provided for @notifEventReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} starts within 24 hours.'**
+  String notifEventReminderBody(String title);
+
+  /// No description provided for @notifEventCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled'**
+  String get notifEventCancelledTitle;
+
+  /// No description provided for @notifEventCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} was cancelled by the organizer.'**
+  String notifEventCancelledBody(String title);
+
+  /// No description provided for @notifParticipantRemovedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from group'**
+  String get notifParticipantRemovedTitle;
+
+  /// No description provided for @notifParticipantRemovedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You were removed from {title}.'**
+  String notifParticipantRemovedBody(String title);
 }
 
 class _AppLocalizationsDelegate
