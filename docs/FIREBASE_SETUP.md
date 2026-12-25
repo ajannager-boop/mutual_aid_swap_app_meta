@@ -1,0 +1,68 @@
+# Firebase kurulumu — Paylaş
+
+Hedef: demo moddan gerçek kullanıcılara geçiş. Kod tarafı hazır:
+kurallar (`firestore.rules`), indeksler (`firestore.indexes.json`),
+`firebase.json` (Firestore + Hosting/PWA), placeholder algılama
+(`lib/main.dart` gerçek config görünce Firebase'i başlatır).
+
+## Sabit değerler
+
+| Alan | Değer |
+|---|---|
+| Android package | `com.nagerlabs.mutualaid` |
+| Android app nickname | Paylaş Android |
+| Web app nickname | Paylaş Web (PWA) |
+| Firestore konumu | `europe-west3` (Frankfurt) — sonradan değişmez |
+| Auth yöntemi | Email/Password (v1; Google girişi sonra) |
+| Plan | Spark (ücretsiz) yeterli; Blaze gerekmez |
+
+## Ercan'ın konsol adımları (~10 dk)
+
+1. https://console.firebase.google.com → **Add project**
+   - İsim: `paylas-yardimlasma` (project id otomatik üretilir, not al)
+   - Google Analytics: kapatılabilir (portföy için istersen aç)
+2. Sol menü **Build → Authentication → Get started**
+   - Sign-in method → **Email/Password** → Enable → Save
+3. **Build → Firestore Database → Create database**
+   - Location: **europe-west3 (Frankfurt)**
+   - Mode: **Production mode** (kuralları biz deploy edeceğiz)
+4. Proje ana sayfası → **Add app → Android**
+   - Package: `com.nagerlabs.mutualaid`, nickname: Paylaş Android
+   - SHA-1 (debug, bu PC): `22:C7:79:DF:96:D4:A2:80:D7:65:1C:FF:79:74:9B:01:CF:A2:2B:A3`
+   - SHA-256 (debug): `75:20:6A:47:20:DA:70:A5:5F:07:86:E7:5B:D0:BA:E0:5C:B4:84:02:0C:78:A7:FD:B5:69:21:64:BA:A6:A0:A6`
+   - Release keystore oluşunca parmak izleri ayrıca eklenecek;
+     ayrıca eklenecek (Google girişi/App Check için gerekir,
+     email girişi için şart değil)
+   - `google-services.json` indir (bana gönder veya PC'de
+     `mutual-aid-src\android\app\` altına koy)
+5. **Add app → Web** (`</>` ikonu)
+   - Nickname: Paylaş Web, Hosting kutusunu işaretle
+   - Gösterilen config değerlerini bana gönder
+     (apiKey vb. gizli değildir, istemci config'idir)
+
+## Sonra Muse'un yapacakları (PC üzerinden)
+
+```powershell
+firebase login            # tarayıcıda Ercan onaylar
+dart pub global activate flutterfire_cli
+flutterfire configure --project=<PROJECT_ID> --platforms=android,web --out=lib/core/firebase_options.dart
+firebase deploy --only firestore:rules,firestore:indexes
+flutter build web --release
+firebase deploy --only hosting
+```
+
+Sonra: analyze/test, emülatörde gerçek kayıt → ilan → başvuru →
+kabul → sohbet → tamamla/puanla uçtan uca testi, ikinci hesapla
+kuralların başkasının sohbetini/puanını engellediğini doğrulama.
+
+## Güvenlik notları
+
+- `google-services.json` ve web config gizli değildir; güvenlik
+  Firestore kurallarından gelir. Yine de repo public olduğu için
+  konsolda API key kısıtlaması (Android package + SHA, web referrer)
+  kurulum sonrası eklenmeli.
+- Kurallar: sohbet sadece iki tarafa, şikayetler yazma-only,
+  puan tek seferlik ve tamamlanmış bağlantı şartı, e-posta herkese
+  açık profil dokümanında yok.
+- App Check (Play Integrity) kapalı teste yakın eklenmeli;
+  Spark planda da çalışır.

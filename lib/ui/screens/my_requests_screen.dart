@@ -44,7 +44,7 @@ class _MyRequestsScreenState extends ConsumerState<MyRequestsScreen> {
         });
       }
     });
-    _appSub = ref.read(applicationRepositoryProvider).watchApplications().listen((list) {
+    _appSub = ref.read(applicationRepositoryProvider).watchApplications(_uid).listen((list) {
       if (mounted) {
         setState(() {
           _apps

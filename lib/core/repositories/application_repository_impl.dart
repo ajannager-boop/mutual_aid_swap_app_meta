@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/application_model.dart';
 import 'application_repository.dart';
@@ -6,14 +7,51 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
   final _db = FirebaseFirestore.instance;
 
   @override
-  Stream<List<ApplicationModel>> watchApplications() {
-    return _db
-        .collection('applications')
-        .orderBy('createdAt', descending: true)
-        .snapshots()
-        .map((snap) => snap.docs
-            .map((d) => ApplicationModel.fromJson(d.data(), id: d.id))
-            .toList());
+  Stream<List<ApplicationModel>> watchApplications(String uid) {
+    // Two party-scoped queries merged client-side; rules deny unscoped
+    // reads, and Firestore has no OR across fields in one query here.
+    final controller = StreamController<List<ApplicationModel>>();
+    final byId = <String, ApplicationModel>{};
+    final subs = <StreamSubscription<QuerySnapshot<Map<String, dynamic>>>>[];
+
+    void emit() {
+      final list = byId.values.toList()
+        ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      if (!controller.isClosed) controller.add(list);
+    }
+
+    for (final field in ['applicantId', 'ownerId']) {
+      subs.add(
+        _db
+            .collection('applications')
+            .where(field, isEqualTo: uid)
+            .orderBy('createdAt', descending: true)
+            .snapshots()
+            .listen(
+          (snap) {
+            for (final d in snap.docs) {
+              byId[d.id] = ApplicationModel.fromJson(d.data(), id: d.id);
+            }
+            // Drop docs this query no longer returns (deleted/changed).
+            final ids = snap.docs.map((d) => d.id).toSet();
+            byId.removeWhere((id, app) =>
+                (field == 'applicantId'
+                    ? app.applicantId == uid
+                    : app.ownerId == uid) &&
+                !ids.contains(id) &&
+                app.applicantId != app.ownerId);
+            emit();
+          },
+          onError: controller.addError,
+        ),
+      );
+    }
+    controller.onCancel = () async {
+      for (final s in subs) {
+        await s.cancel();
+      }
+    };
+    return controller.stream;
   }
 
   @override

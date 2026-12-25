@@ -70,10 +70,13 @@ class DemoApplicationRepository implements ApplicationRepository {
   final _store = DemoStore.instance;
 
   @override
-  Stream<List<ApplicationModel>> watchApplications() async* {
-    yield List<ApplicationModel>.from(_store.applications);
+  Stream<List<ApplicationModel>> watchApplications(String uid) async* {
+    List<ApplicationModel> mine() => _store.applications
+        .where((a) => a.applicantId == uid || a.ownerId == uid)
+        .toList();
+    yield mine();
     await for (final _ in _store.changes) {
-      yield List<ApplicationModel>.from(_store.applications);
+      yield mine();
     }
   }
 

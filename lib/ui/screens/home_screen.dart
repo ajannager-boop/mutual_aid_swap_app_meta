@@ -73,7 +73,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       if (mounted) setState(() => _loading = false);
     });
     _appSub =
-        ref.read(applicationRepositoryProvider).watchApplications().listen((list) {
+        ref.read(applicationRepositoryProvider).watchApplications(_uid).listen((list) {
       if (!mounted) return;
       setState(() {
         _applications
