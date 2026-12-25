@@ -51,8 +51,17 @@ class _TranslatableTextState extends State<TranslatableText> {
 
   Future<void> _load(String code) async {
     setState(() => _loading = true);
-    final result =
-        await TranslationService.translateTo(widget.original, code);
+    var result = await TranslationService.translateTo(widget.original, code);
+    // A null can be transient (web model download racing other
+    // language pairs failed once for nl>en, 2026-12-25). Retry a
+    // couple of times before settling on the original; same-language
+    // text just returns null again cheaply.
+    for (final delay in const [Duration(seconds: 4), Duration(seconds: 8)]) {
+      if (result != null || !mounted || _targetCode != code) break;
+      await Future<void>.delayed(delay);
+      if (!mounted || _targetCode != code) return;
+      result = await TranslationService.translateTo(widget.original, code);
+    }
     if (!mounted) return;
     setState(() {
       _result = result;

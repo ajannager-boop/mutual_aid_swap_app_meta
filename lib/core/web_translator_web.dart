@@ -7,6 +7,7 @@ import 'dart:js_interop_unsafe';
 /// no key. Browsers without the API (Safari, Firefox, Android Chrome
 /// for now) return null and the original text is shown.
 final Map<String, JSObject> _translators = {};
+final Map<String, Future<JSObject?>> _translatorCreations = {};
 JSObject? _detector;
 
 JSObject _options(Map<String, String> values) {
@@ -72,6 +73,36 @@ Future<String?> _detectLanguage(String text) async {
   return _string(first.getProperty('detectedLanguage'.toJS));
 }
 
+Future<JSObject?> _createTranslator(
+    JSObject factory, String source, String targetCode) async {
+  final options =
+      _options({'sourceLanguage': source, 'targetLanguage': targetCode});
+  final availability =
+      _string(await _await(factory.callMethod('availability'.toJS, options)));
+  if (availability == null ||
+      availability == 'unavailable' ||
+      availability == 'no') {
+    return null;
+  }
+  if (availability != 'available' && availability != 'readily') {
+    // downloadable / downloading / after-download: model fetch
+    // needs a user gesture first.
+    await _waitForActivation();
+  }
+  for (var attempt = 0; attempt < 3; attempt++) {
+    try {
+      final created =
+          await _await(factory.callMethod('create'.toJS, options))
+              as JSObject?;
+      if (created != null) return created;
+    } catch (_) {
+      // Model download can fail transiently while other pairs fetch.
+    }
+    await Future<void>.delayed(const Duration(seconds: 3));
+  }
+  return null;
+}
+
 Future<(String, String)?> webTranslate(String text, String targetCode) async {
   try {
     final factory = globalContext.getProperty('Translator'.toJS);
@@ -83,27 +114,14 @@ Future<(String, String)?> webTranslate(String text, String targetCode) async {
     final key = '$source>$targetCode';
     var translator = _translators[key];
     if (translator == null) {
-      final availability = _string(await _await((factory as JSObject)
-          .callMethod(
-              'availability'.toJS,
-              _options(
-                  {'sourceLanguage': source, 'targetLanguage': targetCode}))));
-      if (availability == null ||
-          availability == 'unavailable' ||
-          availability == 'no') {
+      // Many cards translate at once; share one creation per pair so
+      // concurrent model downloads don't race each other.
+      translator = await (_translatorCreations[key] ??=
+          _createTranslator(factory as JSObject, source, targetCode));
+      if (translator == null) {
+        _translatorCreations.remove(key);
         return null;
       }
-      if (availability != 'available' && availability != 'readily') {
-        // downloadable / downloading / after-download: model fetch
-        // needs a user gesture first.
-        await _waitForActivation();
-      }
-      translator = await _await((factory).callMethod(
-          'create'.toJS,
-          _options(
-              {'sourceLanguage': source, 'targetLanguage': targetCode})))
-          as JSObject?;
-      if (translator == null) return null;
       _translators[key] = translator;
     }
     final translated =
