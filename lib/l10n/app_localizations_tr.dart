@@ -1175,4 +1175,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get joinGroup => 'Gruba katıl';
+
+  @override
+  String get settingsAccount => 'Hesap';
+
+  @override
+  String get settingsPreferences => 'Tercihler';
+
+  @override
+  String get settingsPrivacySafety => 'Gizlilik ve güvenlik';
+
+  @override
+  String get settingsHelp => 'Yardım ve hakkında';
 }

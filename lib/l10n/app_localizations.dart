@@ -2222,6 +2222,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Join group'**
   String get joinGroup;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get settingsPreferences;
+
+  /// No description provided for @settingsPrivacySafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & safety'**
+  String get settingsPrivacySafety;
+
+  /// No description provided for @settingsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & about'**
+  String get settingsHelp;
 }
 
 class _AppLocalizationsDelegate

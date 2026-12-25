@@ -56,6 +56,24 @@ class _PatternPainter extends CustomPainter {
         fill,
       );
     }
+
+    // Concentric echo of the big ring + warm amber sparks: the
+    // brand's amber dot from the heart mark, scattered lightly.
+    canvas.drawCircle(
+      Offset(size.width * 0.94, size.height * 0.08),
+      size.width * 0.19,
+      stroke,
+    );
+    final amber = Paint()
+      ..color = const Color(0xFFF2A93B).withOpacity(opacity * 2.2);
+    for (final (fx, fy, r) in [
+      (0.16, 0.30, 3.0),
+      (0.86, 0.42, 2.4),
+      (0.62, 0.16, 2.0),
+      (0.30, 0.82, 2.6),
+    ]) {
+      canvas.drawCircle(Offset(size.width * fx, size.height * fy), r, amber);
+    }
   }
 
   @override

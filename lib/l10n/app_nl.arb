@@ -475,5 +475,9 @@
   "spotsUpTo": "Groep · max. {count} personen",
   "participantsOf": "{count}/{capacity} deelnemers",
   "groupFull": "Groep is vol",
-  "joinGroup": "Deelnemen aan groep"
+  "joinGroup": "Deelnemen aan groep",
+  "settingsAccount": "Account",
+  "settingsPreferences": "Voorkeuren",
+  "settingsPrivacySafety": "Privacy & veiligheid",
+  "settingsHelp": "Hulp & over"
 }

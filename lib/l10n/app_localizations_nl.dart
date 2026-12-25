@@ -1183,4 +1183,16 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get joinGroup => 'Deelnemen aan groep';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String get settingsPreferences => 'Voorkeuren';
+
+  @override
+  String get settingsPrivacySafety => 'Privacy & veiligheid';
+
+  @override
+  String get settingsHelp => 'Hulp & over';
 }

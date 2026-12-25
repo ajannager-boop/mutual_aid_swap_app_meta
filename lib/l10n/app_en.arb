@@ -591,5 +591,9 @@
     }
   },
   "groupFull": "Group is full",
-  "joinGroup": "Join group"
+  "joinGroup": "Join group",
+  "settingsAccount": "Account",
+  "settingsPreferences": "Preferences",
+  "settingsPrivacySafety": "Privacy & safety",
+  "settingsHelp": "Help & about"
 }

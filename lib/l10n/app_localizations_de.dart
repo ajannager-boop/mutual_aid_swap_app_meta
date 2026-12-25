@@ -1187,4 +1187,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get joinGroup => 'Gruppe beitreten';
+
+  @override
+  String get settingsAccount => 'Konto';
+
+  @override
+  String get settingsPreferences => 'Einstellungen';
+
+  @override
+  String get settingsPrivacySafety => 'Datenschutz & Sicherheit';
+
+  @override
+  String get settingsHelp => 'Hilfe & Über';
 }

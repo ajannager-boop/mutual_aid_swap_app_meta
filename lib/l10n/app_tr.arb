@@ -475,5 +475,9 @@
   "spotsUpTo": "Grup · en fazla {count} kişi",
   "participantsOf": "{count}/{capacity} katılımcı",
   "groupFull": "Grup doldu",
-  "joinGroup": "Gruba katıl"
+  "joinGroup": "Gruba katıl",
+  "settingsAccount": "Hesap",
+  "settingsPreferences": "Tercihler",
+  "settingsPrivacySafety": "Gizlilik ve güvenlik",
+  "settingsHelp": "Yardım ve hakkında"
 }

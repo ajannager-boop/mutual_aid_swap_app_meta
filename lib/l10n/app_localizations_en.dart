@@ -1177,4 +1177,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get joinGroup => 'Join group';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String get settingsPreferences => 'Preferences';
+
+  @override
+  String get settingsPrivacySafety => 'Privacy & safety';
+
+  @override
+  String get settingsHelp => 'Help & about';
 }

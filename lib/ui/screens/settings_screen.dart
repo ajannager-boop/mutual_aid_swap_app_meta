@@ -9,6 +9,7 @@ import '../../core/theme/theme_provider.dart';
 import '../../core/repositories/safety_repository.dart';
 import '../../l10n/app_localizations.dart';
 import 'login_screen.dart';
+import 'profile_edit_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -102,6 +103,17 @@ class SettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          _section(context, AppLocalizations.of(context)!.settingsAccount),
+          _tile(
+            context,
+            Icons.person_rounded,
+            AppLocalizations.of(context)!.editProfile,
+            AppLocalizations.of(context)!.skillsLabel,
+            () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const ProfileEditScreen()),
+            ),
+          ),
+          _section(context, AppLocalizations.of(context)!.settingsPreferences),
           Container(
             decoration: BoxDecoration(
               color: AppColors.surfaceOf(context),
@@ -157,28 +169,8 @@ class SettingsScreen extends ConsumerWidget {
                 AppLocalizations.of(context)!.languageSystem,
             () => _pickLanguage(context, ref),
           ),
-          _tile(context, Icons.privacy_tip_rounded, AppLocalizations.of(context)!.privacyPolicy,
-              AppLocalizations.of(context)!.privacySubtitle, () {
-            _showInfo(
-              context,
-              AppLocalizations.of(context)!.privacyPolicy,
-              AppLocalizations.of(context)!.privacyBody,
-            );
-          }),
-          _tile(context, Icons.help_outline_rounded, AppLocalizations.of(context)!.helpFaq, AppLocalizations.of(context)!.helpFaqSubtitle, () {
-            _showInfo(
-              context,
-              AppLocalizations.of(context)!.helpFaq,
-              AppLocalizations.of(context)!.helpFaqBody,
-            );
-          }),
-          _tile(context, Icons.info_outline_rounded, AppLocalizations.of(context)!.aboutApp, 'Paylaş v1.0.0', () {
-            _showInfo(
-              context,
-              'Paylaş',
-              AppLocalizations.of(context)!.aboutBody,
-            );
-          }),
+          _section(
+              context, AppLocalizations.of(context)!.settingsPrivacySafety),
           _tile(
             context,
             Icons.shield_outlined,
@@ -199,7 +191,29 @@ class SettingsScreen extends ConsumerWidget {
                 : '${DemoStore.instance.blockedUsers.length}',
             () => _showBlockedUsers(context, ref),
           ),
-          const SizedBox(height: 8),
+          _tile(context, Icons.privacy_tip_rounded, AppLocalizations.of(context)!.privacyPolicy,
+              AppLocalizations.of(context)!.privacySubtitle, () {
+            _showInfo(
+              context,
+              AppLocalizations.of(context)!.privacyPolicy,
+              AppLocalizations.of(context)!.privacyBody,
+            );
+          }),
+          _section(context, AppLocalizations.of(context)!.settingsHelp),
+          _tile(context, Icons.help_outline_rounded, AppLocalizations.of(context)!.helpFaq, AppLocalizations.of(context)!.helpFaqSubtitle, () {
+            _showInfo(
+              context,
+              AppLocalizations.of(context)!.helpFaq,
+              AppLocalizations.of(context)!.helpFaqBody,
+            );
+          }),
+          _tile(context, Icons.info_outline_rounded, AppLocalizations.of(context)!.aboutApp, 'Paylaş v1.0.0', () {
+            _showInfo(
+              context,
+              'Paylaş',
+              AppLocalizations.of(context)!.aboutBody,
+            );
+          }),
           _tile(context, Icons.logout_rounded, AppLocalizations.of(context)!.logOut, '', () => _logout(context, ref)),
           _tile(
             context,
@@ -297,6 +311,21 @@ class SettingsScreen extends ConsumerWidget {
     DemoStore.instance.setLanguageCode(selected);
     ref.read(localeProvider.notifier).state =
         selected.isEmpty ? null : Locale(selected);
+  }
+
+  Widget _section(BuildContext context, String title) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
+      child: Text(
+        title.toUpperCase(),
+        style: TextStyle(
+          fontSize: 11.5,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 1.1,
+          color: AppColors.mutedOf(context),
+        ),
+      ),
+    );
   }
 
   Widget _tile(

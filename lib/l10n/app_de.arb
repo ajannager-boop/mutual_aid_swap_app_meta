@@ -475,5 +475,9 @@
   "spotsUpTo": "Gruppe · bis zu {count} Personen",
   "participantsOf": "{count}/{capacity} Teilnehmer",
   "groupFull": "Gruppe ist voll",
-  "joinGroup": "Gruppe beitreten"
+  "joinGroup": "Gruppe beitreten",
+  "settingsAccount": "Konto",
+  "settingsPreferences": "Einstellungen",
+  "settingsPrivacySafety": "Datenschutz & Sicherheit",
+  "settingsHelp": "Hilfe & Über"
 }

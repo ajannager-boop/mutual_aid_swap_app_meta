@@ -10,7 +10,6 @@ import '../../core/models/user_model.dart';
 import '../../core/providers.dart';
 import '../../core/taxonomy.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/theme/theme_provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/category_style.dart';
@@ -23,6 +22,7 @@ import 'group_chat_screen.dart';
 import 'login_screen.dart';
 import 'my_requests_screen.dart';
 import 'notifications_screen.dart';
+import 'public_profile_screen.dart';
 import 'profile_edit_screen.dart';
 import 'request_detail_screen.dart';
 import 'request_form.dart';
@@ -1202,8 +1202,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget _buildProfile() {
     final text = AppColors.textOf(context);
     final muted = AppColors.mutedOf(context);
-    final surface = AppColors.surfaceOf(context);
-    final isDark = AppColors.isDark(context);
     final rating = _profile.rating;
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
@@ -1335,7 +1333,46 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
             ],
           ),
+          if (_profile.bio.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Text(_profile.bio,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 13.5, height: 1.45, color: muted)),
+          ],
+          if (_profile.skills.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final skill in _profile.skills)
+                  Chip(
+                    avatar: Icon(
+                      categoryStyle(kSkillCategory[skill] ?? skill).icon,
+                      size: 15,
+                      color: categoryStyle(kSkillCategory[skill] ?? skill).color,
+                    ),
+                    label: Text(localizedSkill(context, skill)),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                for (final lang in _profile.languages)
+                  Chip(
+                    avatar: const Icon(Icons.language_rounded, size: 15),
+                    label: Text(lang.toUpperCase()),
+                    visualDensity: VisualDensity.compact,
+                  ),
+              ],
+            ),
+          ],
           const SizedBox(height: 20),
+          _profileTile(Icons.badge_rounded,
+              AppLocalizations.of(context)!.viewProfile, () {
+            Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => PublicProfileScreen(
+                  uid: _uid, fallbackName: _profile.name),
+            ));
+          }),
           _profileTile(Icons.list_alt_rounded, AppLocalizations.of(context)!.myRequests, () {
             Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const MyRequestsScreen()),
@@ -1348,24 +1385,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               MaterialPageRoute(builder: (_) => const SettingsScreen()),
             );
           }),
-          Container(
-            margin: const EdgeInsets.only(bottom: 10),
-            decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(14)),
-            child: SwitchListTile(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-              secondary: const Icon(Icons.dark_mode_rounded, color: AppColors.primary),
-              title: Text(
-                AppLocalizations.of(context)!.darkTheme,
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: text),
-              ),
-              value: isDark,
-              onChanged: (v) {
-                DemoStore.instance.setThemeMode(v ? 'dark' : 'light');
-                ref.read(themeModeProvider.notifier).state =
-                    v ? ThemeMode.dark : ThemeMode.light;
-              },
-            ),
-          ),
           _profileTile(Icons.logout_rounded, AppLocalizations.of(context)!.logOut, _logout),
         ],
       ),
