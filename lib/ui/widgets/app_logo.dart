@@ -45,6 +45,10 @@ class _BrandMarkPainter extends CustomPainter {
 
     final highlight = Paint()..color = Colors.white.withOpacity(0.85);
     canvas.drawCircle(Offset(w * 0.36, h * 0.34), w * 0.075, highlight);
+
+    // Amber accent: the second person in the exchange.
+    final accent = Paint()..color = const Color(0xFFFFA726);
+    canvas.drawCircle(Offset(w * 0.80, h * 0.20), w * 0.085, accent);
   }
 
   @override

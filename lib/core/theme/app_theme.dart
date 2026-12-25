@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   static const Color primary = Color(0xFF00897B);
-  static const Color primaryDark = Color(0xFF00695C);
+  static const Color primaryDark = Color(0xFF0B3D36); // deep pine
   static const Color primaryLight = Color(0xFF4DB6AC);
   static const Color accent = Color(0xFFFFB74D);
-  static const Color background = Color(0xFFF4F7F8);
+  static const Color background = Color(0xFFF7F5EF); // warm cream
   static const Color surface = Colors.white;
   static const Color textDark = Color(0xFF1B2B2F);
   static const Color textMuted = Color(0xFF6B7C82);
@@ -18,7 +18,7 @@ class AppColors {
   static const Color darkMuted = Color(0xFF93A8AE);
 
   static const LinearGradient heroGradient = LinearGradient(
-    colors: [Color(0xFF00695C), Color(0xFF26A69A)],
+    colors: [Color(0xFF0B3D36), Color(0xFF00897B)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );

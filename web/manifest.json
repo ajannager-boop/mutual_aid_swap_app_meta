@@ -3,9 +3,9 @@
     "short_name": "Paylaş",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0C171A",
-    "theme_color": "#00897B",
-    "description": "Komşular arası yardımlaşma, istek ve destek platformu.",
+    "background_color": "#0B3D36",
+    "theme_color": "#0B3D36",
+    "description": "Neighbourhood mutual aid: ask for help, offer what you can, earn trust.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
