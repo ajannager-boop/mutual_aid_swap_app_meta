@@ -10,35 +10,112 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == uid;
     }
 
-    // Kullanıcı profilleri: herkes okur, sadece sahibi yazar
-    match /users/{userId} {
-      allow read: if isSignedIn();
-      allow create, update: if isOwner(userId);
-      allow delete: if isOwner(userId);
+    function isValidCategory(c) {
+      return c in ['food', 'cleaning', 'handcraft', 'repair',
+                   'lessons', 'shopping', 'care', 'other'];
     }
 
-    // İstekler: girişli herkes okur; sahibi oluşturur/günceller/siler
+    // Public profiles: signed-in members can read the public doc, which
+    // must never contain email/contact data. Private contact data lives
+    // in users/{uid}/private/contact, readable/writable only by the owner.
+    match /users/{userId} {
+      allow get: if isSignedIn();
+      allow list: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && !('email' in request.resource.data);
+      allow delete: if isOwner(userId);
+
+      match /private/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Who this user blocked; only they can see or change it.
+      match /blocks/{blockedId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Listings (requests + offers): members read, owner writes.
+    // participants[] holds the owner plus accepted applicants and gates
+    // the chat subcollection below.
     match /requests/{requestId} {
       allow read: if isSignedIn();
-      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid;
-      allow update, delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.kind in ['request', 'offer']
+        && isValidCategory(request.resource.data.offerCategory)
+        && request.resource.data.status == 'open'
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 2000;
+      // Owner edits their listing; an accepted applicant may only be
+      // added to participants (done by the owner's client on accept)
+      // and status may move to completed by a participant.
+      allow update: if isSignedIn() && (
+        (resource.data.ownerId == request.auth.uid
+          && request.resource.data.ownerId == resource.data.ownerId)
+        || (request.auth.uid in resource.data.get('participants', [])
+          && request.resource.data.diff(resource.data)
+               .affectedKeys().hasOnly(['status'])
+          && request.resource.data.status in ['completed', 'closed'])
+      );
+      allow delete: if isSignedIn()
+        && resource.data.ownerId == request.auth.uid;
 
-      // Sohbet alt koleksiyonu: taraflar okur/yazar
+      // Chat: only the listing owner and accepted participants.
       match /messages/{messageId} {
-        allow read: if isSignedIn();
-        allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
+        function parentRequest() {
+          return get(/databases/$(database)/documents/requests/$(requestId)).data;
+        }
+        function isParticipant() {
+          return isSignedIn() && (
+            parentRequest().ownerId == request.auth.uid
+            || request.auth.uid in parentRequest().get('participants', [])
+          );
+        }
+        allow read: if isParticipant();
+        allow create: if isParticipant()
+          && request.resource.data.senderId == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000;
         allow update, delete: if false;
       }
     }
 
-    // Bağlantı istekleri (applications)
+    // Connection applications: only the two parties can see them.
     match /applications/{applicationId} {
-      allow read: if isSignedIn() &&
-        (resource.data.ownerId == request.auth.uid || resource.data.applicantId == request.auth.uid);
-      allow create: if isSignedIn() && request.resource.data.applicantId == request.auth.uid;
-      allow update: if isSignedIn() &&
-        (resource.data.ownerId == request.auth.uid || resource.data.applicantId == request.auth.uid);
-      allow delete: if isSignedIn() && resource.data.applicantId == request.auth.uid;
+      function isParty() {
+        return isSignedIn() && (
+          resource.data.ownerId == request.auth.uid
+          || resource.data.applicantId == request.auth.uid
+        );
+      }
+      allow read: if isParty();
+      allow create: if isSignedIn()
+        && request.resource.data.applicantId == request.auth.uid
+        && request.resource.data.ownerId != request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update: if isParty()
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.applicantId == resource.data.applicantId
+        && request.resource.data.requestId == resource.data.requestId
+        && request.resource.data.status
+             in ['pending', 'active', 'rejected', 'completed'];
+      allow delete: if isParty();
+    }
+
+    // Reports are write-only from the app; moderation reads them with
+    // admin tooling outside client rules.
+    match /reports/{reportId} {
+      allow create: if isSignedIn()
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.reason
+             in ['spam', 'inappropriate', 'safety', 'other']
+        && request.resource.data.status == 'open';
+      allow read, update, delete: if false;
     }
   }
 }

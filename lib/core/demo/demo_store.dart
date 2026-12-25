@@ -44,6 +44,10 @@ class DemoStore {
   final List<AppNotification> notifications = [];
   final List<RewardModel> ratings = [];
 
+  /// Blocked user id -> display name (local mirror for feed filtering).
+  final Map<String, String> blockedUsers = {};
+  final List<Map<String, dynamic>> reports = [];
+
   final StreamController<void> _changes = StreamController<void>.broadcast();
   Stream<void> get changes => _changes.stream;
 
@@ -92,6 +96,20 @@ class DemoStore {
     _loadList('demo_notifications',
         (m, {id}) => AppNotification.fromJson(m), notifications);
     _loadList('demo_ratings', RewardModel.fromJson, ratings);
+    final blockedRaw = _prefs!.getString('blocked_users');
+    if (blockedRaw != null) {
+      try {
+        (jsonDecode(blockedRaw) as Map<String, dynamic>)
+            .forEach((k, v) => blockedUsers[k] = v.toString());
+      } catch (_) {}
+    }
+    final reportsRaw = _prefs!.getString('demo_reports');
+    if (reportsRaw != null) {
+      try {
+        reports.addAll((jsonDecode(reportsRaw) as List<dynamic>)
+            .map((e) => Map<String, dynamic>.from(e as Map)));
+      } catch (_) {}
+    }
 
     final msgRaw = _prefs!.getString('demo_messages');
     if (msgRaw != null) {
@@ -157,6 +175,36 @@ class DemoStore {
 
   void _persistRatings() => _saveString(
       'demo_ratings', jsonEncode(ratings.map((r) => r.toJson()).toList()));
+
+  // ---- Safety: blocks + reports ----
+  bool isBlocked(String userId) => blockedUsers.containsKey(userId);
+
+  void blockUser(String userId, String name) {
+    blockedUsers[userId] = name;
+    _saveString('blocked_users', jsonEncode(blockedUsers));
+    _notify();
+  }
+
+  void unblockUser(String userId) {
+    blockedUsers.remove(userId);
+    _saveString('blocked_users', jsonEncode(blockedUsers));
+    _notify();
+  }
+
+  void addReport({
+    required String listingId,
+    required String ownerId,
+    required String reason,
+  }) {
+    reports.add({
+      'listingId': listingId,
+      'ownerId': ownerId,
+      'reason': reason,
+      'createdAt': DateTime.now().toIso8601String(),
+    });
+    _saveString('demo_reports', jsonEncode(reports));
+    _notify();
+  }
 
   void _persistProfile() => _saveString(
       'demo_profile',
@@ -566,6 +614,8 @@ class DemoStore {
     messages.clear();
     notifications.clear();
     ratings.clear();
+    blockedUsers.clear();
+    reports.clear();
     profileName = 'Demo Kullanıcı';
     profileEmail = 'demo@paylas.app';
     profileLocation = 'Eindhoven';

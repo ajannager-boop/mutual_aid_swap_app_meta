@@ -51,7 +51,9 @@ class RequestRepositoryImpl implements RequestRepository {
       createdAt: now,
       expiresAt: now.add(Duration(days: validDays)),
     );
-    await doc.set(request.toJson()..remove('id'));
+    await doc.set(request.toJson()
+      ..remove('id')
+      ..['participants'] = [ownerId]);
     return request;
   }
 

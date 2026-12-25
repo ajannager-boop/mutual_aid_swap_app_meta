@@ -623,4 +623,58 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get listingUpdatedTitle => 'Anzeige aktualisiert';
+
+  @override
+  String get report => 'Melden';
+
+  @override
+  String get blockUser => 'Nutzer blockieren';
+
+  @override
+  String get unblock => 'Entsperren';
+
+  @override
+  String get blockedUsers => 'Blockierte Nutzer';
+
+  @override
+  String get noBlockedUsers => 'Du hast niemanden blockiert.';
+
+  @override
+  String get reportListingTitle => 'Diese Anzeige melden';
+
+  @override
+  String get reportReasonSpam => 'Spam oder Betrug';
+
+  @override
+  String get reportReasonInappropriate => 'Unangemessener Inhalt';
+
+  @override
+  String get reportReasonSafety => 'Sicherheitsbedenken';
+
+  @override
+  String get reportReasonOther => 'Sonstiges';
+
+  @override
+  String get reportSent =>
+      'Danke, deine Meldung wurde gesendet. Wir prüfen sie.';
+
+  @override
+  String blockConfirmTitle(String name) {
+    return '$name blockieren?';
+  }
+
+  @override
+  String get blockConfirmBody =>
+      'Du siehst ihre Anzeigen nicht mehr. Du kannst die Blockierung später in den Einstellungen aufheben.';
+
+  @override
+  String get userBlocked =>
+      'Nutzer blockiert. Seine Anzeigen sind ausgeblendet.';
+
+  @override
+  String get safetyTipsTitle => 'Bleib sicher';
+
+  @override
+  String get safetyTipsBody =>
+      'Triff dich zuerst an einem öffentlichen Ort, sag jemandem, wohin du gehst, und teile nie deine genaue Adresse oder Zahlungsdaten im Chat.';
 }

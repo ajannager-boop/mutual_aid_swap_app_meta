@@ -41,9 +41,18 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
 
   @override
   Future<void> setStatus(String applicationId, String status) async {
-    await _db
-        .collection('applications')
-        .doc(applicationId)
-        .update({'status': status});
+    final ref = _db.collection('applications').doc(applicationId);
+    await ref.update({'status': status});
+    if (status == 'active') {
+      // Grant the accepted applicant chat access: Firestore rules gate
+      // messages on the listing's participants array.
+      final snap = await ref.get();
+      final data = snap.data();
+      if (data != null) {
+        await _db.collection('requests').doc(data['requestId'] as String).update({
+          'participants': FieldValue.arrayUnion([data['applicantId']]),
+        });
+      }
+    }
   }
 }

@@ -296,5 +296,28 @@
   "matchesYourSkills": "Past bij je vaardigheden",
   "matchesYourRequest": "Past bij je verzoek",
   "listingPublishedTitle": "Advertentie gepubliceerd",
-  "listingUpdatedTitle": "Advertentie bijgewerkt"
+  "listingUpdatedTitle": "Advertentie bijgewerkt",
+  "report": "Melden",
+  "blockUser": "Gebruiker blokkeren",
+  "unblock": "Deblokkeren",
+  "blockedUsers": "Geblokkeerde gebruikers",
+  "noBlockedUsers": "Je hebt niemand geblokkeerd.",
+  "reportListingTitle": "Deze advertentie melden",
+  "reportReasonSpam": "Spam of oplichting",
+  "reportReasonInappropriate": "Ongepaste inhoud",
+  "reportReasonSafety": "Veiligheidszorg",
+  "reportReasonOther": "Anders",
+  "reportSent": "Bedankt, je melding is verzonden. We bekijken het.",
+  "blockConfirmTitle": "{name} blokkeren?",
+  "@blockConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockConfirmBody": "Je ziet hun advertenties niet meer. Je kunt dit later opheffen in Instellingen.",
+  "userBlocked": "Gebruiker geblokkeerd. Hun advertenties zijn verborgen.",
+  "safetyTipsTitle": "Blijf veilig",
+  "safetyTipsBody": "Spreek eerst af op een openbare plek, vertel iemand waar je heen gaat en deel nooit je exacte adres of betaalgegevens in de chat."
 }

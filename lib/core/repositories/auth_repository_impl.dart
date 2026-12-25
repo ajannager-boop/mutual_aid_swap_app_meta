@@ -29,7 +29,7 @@ class AuthRepositoryImpl implements AuthRepository {
       email: email.trim(),
     );
     try {
-      await _db.collection('users').doc(user.uid).set(user.toJson()..remove('uid'));
+      await _writeUserDoc(user);
     } catch (_) {}
     return user;
   }
@@ -64,8 +64,25 @@ class AuthRepositoryImpl implements AuthRepository {
       email: user.email ?? '',
     );
     try {
-      await _db.collection('users').doc(user.uid).set(model.toJson()..remove('uid'));
+      await _writeUserDoc(model);
     } catch (_) {}
     return model;
+  }
+
+  /// Public profile doc never contains email; contact data goes to the
+  /// owner-only private subdoc (see firestore.rules).
+  Future<void> _writeUserDoc(UserModel user) async {
+    final publicData = user.toJson()
+      ..remove('uid')
+      ..remove('email');
+    await _db.collection('users').doc(user.uid).set(publicData);
+    if (user.email.isNotEmpty) {
+      await _db
+          .collection('users')
+          .doc(user.uid)
+          .collection('private')
+          .doc('contact')
+          .set({'email': user.email});
+    }
   }
 }

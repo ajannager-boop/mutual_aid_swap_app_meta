@@ -128,6 +128,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   List<RequestModel> _filteredRequests() {
     final list = _openRequests.where((r) {
+      if (r.ownerId != _uid && DemoStore.instance.isBlocked(r.ownerId)) {
+        return false;
+      }
       final matchesKind = _kindFilter == 'all' || r.kind == _kindFilter;
       final matchesCategory =
           _category == 'all' || r.offerCategory == _category;

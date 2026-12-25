@@ -296,5 +296,28 @@
   "matchesYourSkills": "Becerilerinle eşleşiyor",
   "matchesYourRequest": "İsteğinle eşleşiyor",
   "listingPublishedTitle": "İlan yayınlandı",
-  "listingUpdatedTitle": "İlan güncellendi"
+  "listingUpdatedTitle": "İlan güncellendi",
+  "report": "Şikayet et",
+  "blockUser": "Kullanıcıyı engelle",
+  "unblock": "Engeli kaldır",
+  "blockedUsers": "Engellenen kullanıcılar",
+  "noBlockedUsers": "Kimseyi engellemedin.",
+  "reportListingTitle": "Bu ilanı şikayet et",
+  "reportReasonSpam": "Spam veya dolandırıcılık",
+  "reportReasonInappropriate": "Uygunsuz içerik",
+  "reportReasonSafety": "Güvenlik endişesi",
+  "reportReasonOther": "Diğer",
+  "reportSent": "Teşekkürler, şikayetin gönderildi. İnceleyeceğiz.",
+  "blockConfirmTitle": "{name} engellensin mi?",
+  "@blockConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockConfirmBody": "İlanlarını artık görmeyeceksin. Daha sonra Ayarlar’dan engeli kaldırabilirsin.",
+  "userBlocked": "Kullanıcı engellendi. İlanları gizlendi.",
+  "safetyTipsTitle": "Güvende kal",
+  "safetyTipsBody": "Önce kamusal bir yerde buluş, birine nereye gittiğini söyle ve kesin ev adresini ya da ödeme bilgilerini sohbette asla paylaşma."
 }

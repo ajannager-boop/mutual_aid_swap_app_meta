@@ -617,4 +617,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingUpdatedTitle => 'Listing updated';
+
+  @override
+  String get report => 'Report';
+
+  @override
+  String get blockUser => 'Block user';
+
+  @override
+  String get unblock => 'Unblock';
+
+  @override
+  String get blockedUsers => 'Blocked users';
+
+  @override
+  String get noBlockedUsers => 'You have not blocked anyone.';
+
+  @override
+  String get reportListingTitle => 'Report this listing';
+
+  @override
+  String get reportReasonSpam => 'Spam or scam';
+
+  @override
+  String get reportReasonInappropriate => 'Inappropriate content';
+
+  @override
+  String get reportReasonSafety => 'Safety concern';
+
+  @override
+  String get reportReasonOther => 'Other';
+
+  @override
+  String get reportSent => 'Thanks, your report was sent. We will review it.';
+
+  @override
+  String blockConfirmTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String get blockConfirmBody =>
+      'You will no longer see their listings. You can unblock them later in Settings.';
+
+  @override
+  String get userBlocked => 'User blocked. Their listings are hidden.';
+
+  @override
+  String get safetyTipsTitle => 'Stay safe';
+
+  @override
+  String get safetyTipsBody =>
+      'Meet in a public place first, tell someone where you are going, and never share your exact home address or payment details in chat.';
 }

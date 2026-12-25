@@ -5,6 +5,7 @@ import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/locale_provider.dart';
 import '../../core/theme/theme_provider.dart';
+import '../../core/repositories/safety_repository.dart';
 import '../../l10n/app_localizations.dart';
 import 'login_screen.dart';
 
@@ -134,6 +135,26 @@ class SettingsScreen extends ConsumerWidget {
               AppLocalizations.of(context)!.aboutBody,
             );
           }),
+          _tile(
+            context,
+            Icons.shield_outlined,
+            AppLocalizations.of(context)!.safetyTipsTitle,
+            '',
+            () => _showInfo(
+              context,
+              AppLocalizations.of(context)!.safetyTipsTitle,
+              AppLocalizations.of(context)!.safetyTipsBody,
+            ),
+          ),
+          _tile(
+            context,
+            Icons.block_rounded,
+            AppLocalizations.of(context)!.blockedUsers,
+            DemoStore.instance.blockedUsers.isEmpty
+                ? AppLocalizations.of(context)!.noBlockedUsers
+                : '${DemoStore.instance.blockedUsers.length}',
+            () => _showBlockedUsers(context, ref),
+          ),
           const SizedBox(height: 8),
           _tile(context, Icons.logout_rounded, AppLocalizations.of(context)!.logOut, '', () => _logout(context, ref)),
           _tile(
@@ -145,6 +166,55 @@ class SettingsScreen extends ConsumerWidget {
             danger: true,
           ),
         ],
+      ),
+    );
+  }
+
+  Future<void> _showBlockedUsers(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSt) {
+          final blocked = DemoStore.instance.blockedUsers;
+          return AlertDialog(
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            title: Text(l10n.blockedUsers),
+            content: blocked.isEmpty
+                ? Text(l10n.noBlockedUsers)
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: blocked.entries
+                        .map(
+                          (e) => ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            leading: const Icon(Icons.person_off_outlined),
+                            title: Text(e.value),
+                            trailing: TextButton(
+                              onPressed: () async {
+                                await SafetyRepository().unblockUser(
+                                  blockerId: DemoStore.instance.demoMode
+                                      ? DemoStore.demoUid
+                                      : '',
+                                  blockedId: e.key,
+                                );
+                                setSt(() {});
+                              },
+                              child: Text(l10n.unblock),
+                            ),
+                          ),
+                        )
+                        .toList(),
+                  ),
+            actions: [
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: Text(l10n.commonOk),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

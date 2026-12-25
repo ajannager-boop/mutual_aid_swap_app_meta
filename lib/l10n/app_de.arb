@@ -296,5 +296,28 @@
   "matchesYourSkills": "Passt zu deinen Fähigkeiten",
   "matchesYourRequest": "Passt zu deiner Anfrage",
   "listingPublishedTitle": "Anzeige veröffentlicht",
-  "listingUpdatedTitle": "Anzeige aktualisiert"
+  "listingUpdatedTitle": "Anzeige aktualisiert",
+  "report": "Melden",
+  "blockUser": "Nutzer blockieren",
+  "unblock": "Entsperren",
+  "blockedUsers": "Blockierte Nutzer",
+  "noBlockedUsers": "Du hast niemanden blockiert.",
+  "reportListingTitle": "Diese Anzeige melden",
+  "reportReasonSpam": "Spam oder Betrug",
+  "reportReasonInappropriate": "Unangemessener Inhalt",
+  "reportReasonSafety": "Sicherheitsbedenken",
+  "reportReasonOther": "Sonstiges",
+  "reportSent": "Danke, deine Meldung wurde gesendet. Wir prüfen sie.",
+  "blockConfirmTitle": "{name} blockieren?",
+  "@blockConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockConfirmBody": "Du siehst ihre Anzeigen nicht mehr. Du kannst die Blockierung später in den Einstellungen aufheben.",
+  "userBlocked": "Nutzer blockiert. Seine Anzeigen sind ausgeblendet.",
+  "safetyTipsTitle": "Bleib sicher",
+  "safetyTipsBody": "Triff dich zuerst an einem öffentlichen Ort, sag jemandem, wohin du gehst, und teile nie deine genaue Adresse oder Zahlungsdaten im Chat."
 }

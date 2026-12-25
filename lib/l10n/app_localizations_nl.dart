@@ -620,4 +620,57 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get listingUpdatedTitle => 'Advertentie bijgewerkt';
+
+  @override
+  String get report => 'Melden';
+
+  @override
+  String get blockUser => 'Gebruiker blokkeren';
+
+  @override
+  String get unblock => 'Deblokkeren';
+
+  @override
+  String get blockedUsers => 'Geblokkeerde gebruikers';
+
+  @override
+  String get noBlockedUsers => 'Je hebt niemand geblokkeerd.';
+
+  @override
+  String get reportListingTitle => 'Deze advertentie melden';
+
+  @override
+  String get reportReasonSpam => 'Spam of oplichting';
+
+  @override
+  String get reportReasonInappropriate => 'Ongepaste inhoud';
+
+  @override
+  String get reportReasonSafety => 'Veiligheidszorg';
+
+  @override
+  String get reportReasonOther => 'Anders';
+
+  @override
+  String get reportSent => 'Bedankt, je melding is verzonden. We bekijken het.';
+
+  @override
+  String blockConfirmTitle(String name) {
+    return '$name blokkeren?';
+  }
+
+  @override
+  String get blockConfirmBody =>
+      'Je ziet hun advertenties niet meer. Je kunt dit later opheffen in Instellingen.';
+
+  @override
+  String get userBlocked =>
+      'Gebruiker geblokkeerd. Hun advertenties zijn verborgen.';
+
+  @override
+  String get safetyTipsTitle => 'Blijf veilig';
+
+  @override
+  String get safetyTipsBody =>
+      'Spreek eerst af op een openbare plek, vertel iemand waar je heen gaat en deel nooit je exacte adres of betaalgegevens in de chat.';
 }

@@ -296,5 +296,28 @@
   "matchesYourSkills": "Matches your skills",
   "matchesYourRequest": "Matches your request",
   "listingPublishedTitle": "Listing published",
-  "listingUpdatedTitle": "Listing updated"
+  "listingUpdatedTitle": "Listing updated",
+  "report": "Report",
+  "blockUser": "Block user",
+  "unblock": "Unblock",
+  "blockedUsers": "Blocked users",
+  "noBlockedUsers": "You have not blocked anyone.",
+  "reportListingTitle": "Report this listing",
+  "reportReasonSpam": "Spam or scam",
+  "reportReasonInappropriate": "Inappropriate content",
+  "reportReasonSafety": "Safety concern",
+  "reportReasonOther": "Other",
+  "reportSent": "Thanks, your report was sent. We will review it.",
+  "blockConfirmTitle": "Block {name}?",
+  "@blockConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockConfirmBody": "You will no longer see their listings. You can unblock them later in Settings.",
+  "userBlocked": "User blocked. Their listings are hidden.",
+  "safetyTipsTitle": "Stay safe",
+  "safetyTipsBody": "Meet in a public place first, tell someone where you are going, and never share your exact home address or payment details in chat."
 }

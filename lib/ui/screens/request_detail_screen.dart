@@ -1,9 +1,13 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import '../../core/demo/demo_store.dart';
 import '../../core/models/request_model.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/category_style.dart';
 import '../widgets/decorative_pattern.dart';
+import '../widgets/safety_menu.dart';
 
 class RequestDetailScreen extends StatelessWidget {
   final RequestModel request;
@@ -31,6 +35,17 @@ class RequestDetailScreen extends StatelessWidget {
             pinned: true,
             backgroundColor: style.gradient.last,
             foregroundColor: Colors.white,
+            actions: [
+              SafetyMenu(
+                listingId: request.id,
+                ownerId: request.ownerId,
+                ownerName: request.ownerName,
+                reporterId: DemoStore.instance.demoMode
+                    ? DemoStore.demoUid
+                    : (FirebaseAuth.instance.currentUser?.uid ?? ''),
+                onBlocked: () => Navigator.of(context).pop(false),
+              ),
+            ],
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
                 decoration: BoxDecoration(
@@ -172,7 +187,7 @@ class RequestDetailScreen extends StatelessWidget {
                         _infoRow(
                           Icons.event_rounded,
                           l10n.deadline,
-                          '${request.expiresAt.day}/${request.expiresAt.month}/${request.expiresAt.year}',
+                          DateFormat.yMMMd(Localizations.localeOf(context).languageCode).format(request.expiresAt),
                           text,
                           muted,
                         ),

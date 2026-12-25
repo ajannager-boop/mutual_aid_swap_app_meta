@@ -7,6 +7,7 @@ import '../../core/models/request_model.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../widgets/safety_menu.dart';
 
 class ChatScreen extends ConsumerStatefulWidget {
   final RequestModel request;
@@ -179,6 +180,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               onPressed: _complete,
               icon: const Icon(Icons.task_alt_rounded),
             ),
+          SafetyMenu(
+            listingId: widget.request.id,
+            ownerId: _uid == widget.request.ownerId
+                ? widget.application.applicantId
+                : widget.request.ownerId,
+            ownerName: _uid == widget.request.ownerId
+                ? AppLocalizations.of(context)!.userFallback
+                : widget.request.ownerName,
+            reporterId: _uid,
+            onBlocked: () => Navigator.of(context).pop(),
+          ),
         ],
       ),
       body: Column(

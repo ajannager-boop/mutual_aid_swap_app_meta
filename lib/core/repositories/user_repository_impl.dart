@@ -9,14 +9,38 @@ class UserRepositoryImpl implements UserRepository {
   Future<UserModel?> getUser(String uid) async {
     final doc = await _db.collection('users').doc(uid).get();
     if (!doc.exists) return null;
-    return UserModel.fromJson(doc.data() ?? {}, uid: uid);
+    final data = Map<String, dynamic>.from(doc.data() ?? {});
+    // Email lives in the owner-only private subdoc; merge it back when
+    // readable (own profile). Legacy docs may still carry it inline.
+    try {
+      final priv = await _db
+          .collection('users')
+          .doc(uid)
+          .collection('private')
+          .doc('contact')
+          .get();
+      final email = priv.data()?['email'];
+      if (email is String && email.isNotEmpty) data['email'] = email;
+    } catch (_) {}
+    return UserModel.fromJson(data, uid: uid);
   }
 
   @override
   Future<void> saveUser(UserModel user) async {
+    final publicData = user.toJson()
+      ..remove('uid')
+      ..remove('email');
     await _db
         .collection('users')
         .doc(user.uid)
-        .set(user.toJson()..remove('uid'), SetOptions(merge: true));
+        .set(publicData, SetOptions(merge: true));
+    if (user.email.isNotEmpty) {
+      await _db
+          .collection('users')
+          .doc(user.uid)
+          .collection('private')
+          .doc('contact')
+          .set({'email': user.email}, SetOptions(merge: true));
+    }
   }
 }

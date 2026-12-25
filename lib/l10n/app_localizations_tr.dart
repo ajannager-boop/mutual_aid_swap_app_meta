@@ -615,4 +615,56 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get listingUpdatedTitle => 'İlan güncellendi';
+
+  @override
+  String get report => 'Şikayet et';
+
+  @override
+  String get blockUser => 'Kullanıcıyı engelle';
+
+  @override
+  String get unblock => 'Engeli kaldır';
+
+  @override
+  String get blockedUsers => 'Engellenen kullanıcılar';
+
+  @override
+  String get noBlockedUsers => 'Kimseyi engellemedin.';
+
+  @override
+  String get reportListingTitle => 'Bu ilanı şikayet et';
+
+  @override
+  String get reportReasonSpam => 'Spam veya dolandırıcılık';
+
+  @override
+  String get reportReasonInappropriate => 'Uygunsuz içerik';
+
+  @override
+  String get reportReasonSafety => 'Güvenlik endişesi';
+
+  @override
+  String get reportReasonOther => 'Diğer';
+
+  @override
+  String get reportSent => 'Teşekkürler, şikayetin gönderildi. İnceleyeceğiz.';
+
+  @override
+  String blockConfirmTitle(String name) {
+    return '$name engellensin mi?';
+  }
+
+  @override
+  String get blockConfirmBody =>
+      'İlanlarını artık görmeyeceksin. Daha sonra Ayarlar’dan engeli kaldırabilirsin.';
+
+  @override
+  String get userBlocked => 'Kullanıcı engellendi. İlanları gizlendi.';
+
+  @override
+  String get safetyTipsTitle => 'Güvende kal';
+
+  @override
+  String get safetyTipsBody =>
+      'Önce kamusal bir yerde buluş, birine nereye gittiğini söyle ve kesin ev adresini ya da ödeme bilgilerini sohbette asla paylaşma.';
 }
