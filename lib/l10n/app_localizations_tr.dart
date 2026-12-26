@@ -1584,4 +1584,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String timeDaysAgo(int d) {
     return '$d g';
   }
+
+  @override
+  String get sendMessage => 'Mesaj gönder';
+
+  @override
+  String get clearSearch => 'Aramayı temizle';
+
+  @override
+  String get decreaseCapacity => 'Kapasiteyi azalt';
+
+  @override
+  String get increaseCapacity => 'Kapasiteyi artır';
 }

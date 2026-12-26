@@ -250,6 +250,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                     ),
                   ),
                   IconButton(
+                    tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                     onPressed: () => Navigator.pop(context),
                     icon: Icon(Icons.close_rounded, color: AppColors.mutedOf(context)),
                   ),
@@ -470,6 +471,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                     ),
                   ),
                   IconButton(
+                    tooltip: AppLocalizations.of(context)!.decreaseCapacity,
                     onPressed: _capacity > 1
                         ? () => setState(() => _capacity--)
                         : null,
@@ -482,6 +484,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                           fontWeight: FontWeight.w700,
                           color: AppColors.textOf(context))),
                   IconButton(
+                    tooltip: AppLocalizations.of(context)!.increaseCapacity,
                     onPressed: _capacity < 20
                         ? () => setState(() => _capacity++)
                         : null,

@@ -728,5 +728,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sendMessage": "Nachricht senden",
+  "clearSearch": "Suche löschen",
+  "decreaseCapacity": "Kapazität verringern",
+  "increaseCapacity": "Kapazität erhöhen"
 }

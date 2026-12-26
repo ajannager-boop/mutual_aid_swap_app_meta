@@ -202,6 +202,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: List.generate(5, (i) {
                     return IconButton(
+                      tooltip: '${i + 1}/5',
                       icon: Icon(
                         i < selected ? Icons.star_rounded : Icons.star_outline_rounded,
                         color: const Color(0xFFFFB300),
@@ -496,6 +497,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       shape: BoxShape.circle,
                     ),
                     child: IconButton(
+                      tooltip: AppLocalizations.of(context)!.sendMessage,
                       icon: const Icon(Icons.send_rounded, color: Colors.white, size: 20),
                       onPressed: _canWrite ? _send : null,
                     ),

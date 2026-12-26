@@ -458,6 +458,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                                     fontWeight: FontWeight.w700))),
                         for (var i = 1; i <= 5; i++)
                           IconButton(
+                            tooltip: '$i/5',
                             visualDensity: VisualDensity.compact,
                             icon: Icon(
                               (stars[app.id] ?? 0) >= i
@@ -736,13 +737,16 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  FilledButton(
+                  Tooltip(
+                    message: l10n.sendMessage,
+                    child: FilledButton(
                     onPressed: _send,
                     style: FilledButton.styleFrom(
                       shape: const CircleBorder(),
                       padding: const EdgeInsets.all(14),
                     ),
                     child: const Icon(Icons.send_rounded, size: 20),
+                    ),
                   ),
                 ],
               ),

@@ -469,6 +469,7 @@ class DemoStore {
         expiresAt: now.add(const Duration(days: 5)),
         capacity: 6,
         eventAt: now.subtract(const Duration(hours: 3)),
+        repeatWeekly: true,
         participants: const [demoUid, 'seed-demo-5'],
       ));
       _persistRequests();
@@ -542,6 +543,17 @@ class DemoStore {
         ),
       ]);
       _persistNotifications();
+    }
+    // Persisted own soup group from before weekly repeat existed.
+    final oi = requests.indexWhere((r) => r.id == 'demo-own-group');
+    if (oi != -1 && !requests[oi].repeatWeekly) {
+      requests[oi] = requests[oi].copyWith(repeatWeekly: true);
+      _persistRequests();
+    }
+    // Seed favorites so the Favorites segment is not empty in demo.
+    if (favorites.isEmpty) {
+      favorites.addAll(const ['demo-4', 'demo-group']);
+      _prefs?.setStringList('demo_favorites', favorites.toList());
     }
     final seenApps = <String>{};
     applications.retainWhere((a) => seenApps.add(a.id));

@@ -2924,6 +2924,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{d}d'**
   String timeDaysAgo(int d);
+
+  /// No description provided for @sendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get sendMessage;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @decreaseCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease capacity'**
+  String get decreaseCapacity;
+
+  /// No description provided for @increaseCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase capacity'**
+  String get increaseCapacity;
 }
 
 class _AppLocalizationsDelegate

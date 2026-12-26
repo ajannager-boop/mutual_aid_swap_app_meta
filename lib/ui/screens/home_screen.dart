@@ -892,6 +892,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         prefixIcon: Icon(Icons.search_rounded, color: muted),
         suffixIcon: _query.isNotEmpty
             ? IconButton(
+                tooltip: AppLocalizations.of(context)!.clearSearch,
                 icon: Icon(Icons.close_rounded, color: muted),
                 onPressed: () {
                   _searchController.clear();
@@ -1106,6 +1107,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         color: text)),
               ),
               IconButton(
+                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                 visualDensity: VisualDensity.compact,
                 icon: Icon(Icons.close_rounded, size: 18, color: muted),
                 onPressed: () =>

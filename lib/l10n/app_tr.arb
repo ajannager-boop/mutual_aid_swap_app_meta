@@ -728,5 +728,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sendMessage": "Mesaj gönder",
+  "clearSearch": "Aramayı temizle",
+  "decreaseCapacity": "Kapasiteyi azalt",
+  "increaseCapacity": "Kapasiteyi artır"
 }

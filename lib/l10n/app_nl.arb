@@ -728,5 +728,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sendMessage": "Bericht versturen",
+  "clearSearch": "Zoekopdracht wissen",
+  "decreaseCapacity": "Capaciteit verlagen",
+  "increaseCapacity": "Capaciteit verhogen"
 }

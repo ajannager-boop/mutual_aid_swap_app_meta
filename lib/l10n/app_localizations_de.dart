@@ -1600,4 +1600,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String timeDaysAgo(int d) {
     return '$d T.';
   }
+
+  @override
+  String get sendMessage => 'Nachricht senden';
+
+  @override
+  String get clearSearch => 'Suche löschen';
+
+  @override
+  String get decreaseCapacity => 'Kapazität verringern';
+
+  @override
+  String get increaseCapacity => 'Kapazität erhöhen';
 }

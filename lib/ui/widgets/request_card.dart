@@ -41,9 +41,13 @@ class RequestCard extends StatelessWidget {
           Icon(icon, size: 13, color: color),
           const SizedBox(width: 5),
         ],
-        Text(label,
-            style: TextStyle(
-                fontSize: 12, fontWeight: FontWeight.w700, color: color)),
+        Flexible(
+          child: Text(label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                  fontSize: 12, fontWeight: FontWeight.w700, color: color)),
+        ),
       ]),
     );
   }
@@ -200,68 +204,81 @@ class RequestCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: Wrap(spacing: 6, runSpacing: 6, children: [
-                      _chip(
-                        context,
-                        request.isOffer
-                            ? Icons.volunteer_activism_rounded
-                            : Icons.front_hand_rounded,
-                        request.isOffer ? l10n.badgeOffer : l10n.badgeRequest,
-                        request.isOffer
-                            ? const Color(0xFFEF6C00)
-                            : AppColors.primary,
-                      ),
-                      _chip(
-                        context,
-                        null,
-                        request.subcategory.isEmpty
-                            ? localizedCategory(context, request.offerCategory)
-                            : localizedSkill(context, request.subcategory),
-                        style.color,
-                      ),
-                      if (request.isGroup)
-                        _chip(
-                          context,
-                          Icons.groups_rounded,
-                          request.isFull
-                              ? l10n.fullBadge
-                              : '${request.acceptedCount}/${request.capacity}',
-                          AppColors.primary,
-                        ),
-                      if (matchLabel != null)
-                        _chip(context, Icons.auto_awesome_rounded, matchLabel!,
-                            AppColors.primary),
-                    ]),
+              LayoutBuilder(builder: (context, constraints) {
+                final chips = Wrap(spacing: 6, runSpacing: 6, children: [
+                  _chip(
+                    context,
+                    request.isOffer
+                        ? Icons.volunteer_activism_rounded
+                        : Icons.front_hand_rounded,
+                    request.isOffer ? l10n.badgeOffer : l10n.badgeRequest,
+                    request.isOffer
+                        ? const Color(0xFFEF6C00)
+                        : AppColors.primary,
                   ),
-                  if (showInterestButton) ...[
-                    const SizedBox(width: 8),
-                    FilledButton.tonalIcon(
-                      onPressed: onInterest,
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size(0, 44),
-                        padding: const EdgeInsets.symmetric(horizontal: 14),
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(AppRadius.pill)),
-                      ),
-                      icon: Icon(
-                        request.isOffer
-                            ? Icons.chat_bubble_outline_rounded
-                            : Icons.favorite_rounded,
-                        size: 17,
-                      ),
-                      label: Text(request.isFull
-                          ? l10n.joinWaitlist
-                          : request.isOffer
-                              ? l10n.iAmInterested
-                              : l10n.iCanHelp),
+                  _chip(
+                    context,
+                    null,
+                    request.subcategory.isEmpty
+                        ? localizedCategory(context, request.offerCategory)
+                        : localizedSkill(context, request.subcategory),
+                    style.color,
+                  ),
+                  if (request.isGroup)
+                    _chip(
+                      context,
+                      Icons.groups_rounded,
+                      request.isFull
+                          ? l10n.fullBadge
+                          : '${request.acceptedCount}/${request.capacity}',
+                      AppColors.primary,
                     ),
+                  if (matchLabel != null)
+                    _chip(context, Icons.auto_awesome_rounded, matchLabel!,
+                        AppColors.primary),
+                ]);
+                if (!showInterestButton) return chips;
+                final button = FilledButton.tonalIcon(
+                  onPressed: onInterest,
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(0, 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppRadius.pill)),
+                  ),
+                  icon: Icon(
+                    request.isOffer
+                        ? Icons.chat_bubble_outline_rounded
+                        : Icons.favorite_rounded,
+                    size: 17,
+                  ),
+                  label: Text(request.isFull
+                      ? l10n.joinWaitlist
+                      : request.isOffer
+                          ? l10n.iAmInterested
+                          : l10n.iCanHelp),
+                );
+                // Narrow card / large text: stack instead of squeezing
+                // the chips into a sliver next to the CTA.
+                if (constraints.maxWidth < 340) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      chips,
+                      const SizedBox(height: 10),
+                      Align(alignment: Alignment.centerRight, child: button),
+                    ],
+                  );
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Expanded(child: chips),
+                    const SizedBox(width: 8),
+                    button,
                   ],
-                ],
-              ),
+                );
+              }),
             ],
           ),
         ),
