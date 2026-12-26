@@ -25,11 +25,11 @@ class _BrandMarkPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    // Base geometry is a wide, short band (91% x 50%); stretch
-    // vertically so the mark fills its box like the launcher icon
-    // (tool/gen_elver_icons.py sx=0.86, sy=1.36).
+    // Near-natural aspect like the launcher icon
+    // (tool/gen_elver_icons.py sx=0.92, sy=1.02); a vertical
+    // stretch squeezed the heart into a slit.
     canvas.translate(w / 2, h / 2);
-    canvas.scale(0.86, 1.36);
+    canvas.scale(0.92, 1.02);
     canvas.translate(-w / 2, -h / 2);
     final paint = Paint()
       ..shader = const LinearGradient(

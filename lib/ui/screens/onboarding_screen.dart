@@ -25,13 +25,13 @@ List<_OnboardingItem> _items(AppLocalizations l10n) => [
         Icons.handshake_rounded,
         l10n.onboarding2Title,
         l10n.onboarding2Body,
-        const [Color(0xFF42A5F5), Color(0xFF1565C0)],
+        const [Color(0xFFF2A93B), Color(0xFFE76F2E)],
       ),
       _OnboardingItem(
         Icons.favorite_rounded,
         l10n.onboarding3Title,
         l10n.onboarding3Body,
-        const [Color(0xFFAB47BC), Color(0xFF6A1B9A)],
+        const [Color(0xFF14B8A6), Color(0xFF0B3D36)],
       ),
     ];
 

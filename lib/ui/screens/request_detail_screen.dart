@@ -61,7 +61,9 @@ class RequestDetailScreen extends ConsumerWidget {
                       icon: Icon(fav
                           ? Icons.favorite_rounded
                           : Icons.favorite_border_rounded),
-                      color: fav ? const Color(0xFFFF8A80) : Colors.white,
+                      color: fav ? const Color(0xFFD32F2F) : Colors.white,
+                      style: IconButton.styleFrom(
+                          backgroundColor: Colors.black26),
                       onPressed: () => ref
                           .read(personalRepositoryProvider)
                           .setFavorite(myUid, request.id, !fav),

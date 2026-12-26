@@ -649,10 +649,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         width: 30,
                         height: 30,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: const Color(0xFF07231F),
                           borderRadius: BorderRadius.circular(9),
+                          border: Border.all(
+                              color: Colors.white.withOpacity(0.25)),
                         ),
-                        child: const Center(child: BrandMark(size: 18)),
+                        child: const Center(child: BrandMark(size: 27)),
                       ),
                       const SizedBox(width: 9),
                       const Text(
