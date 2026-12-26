@@ -17,96 +17,85 @@ class BrandMark extends StatelessWidget {
 }
 
 class _BrandMarkPainter extends CustomPainter {
-  // Final icon geometry (2026-12-26): symmetric hands, negative-space
-  // heart, both hands amber #F2A93B at the fingertips grading to deep
-  // orange #E76F2E at the wrists. Same curves as
-  // tool/gen_elver_icons.py / tool/elver-icon.svg.
+  // Icon geometry (2026-12-26): hand outlines contour-traced from
+  // the approved reference render (previous hand-coded beziers had
+  // stubby fingers / unclear heart). Same points as
+  // tool/gen_elver_icons.py and tool/elver-icon.svg; coordinates
+  // are canvas fractions, wrists crop at the edges so the heart
+  // fills the mark. Uniform scale only, no anisotropic stretch.
+  Path _smoothPath(List<Offset> pts, double w, double h) {
+    Offset at(Offset p) => Offset(p.dx * w, p.dy * h);
+    Offset mid(Offset a, Offset b) =>
+        Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
+    final path = Path();
+    final start = mid(pts.last, pts.first);
+    path.moveTo(start.dx * w, start.dy * h);
+    for (var i = 0; i < pts.length; i++) {
+      final control = at(pts[i]);
+      final end = mid(pts[i], pts[(i + 1) % pts.length]);
+      path.quadraticBezierTo(
+          control.dx, control.dy, end.dx * w, end.dy * h);
+    }
+    return path..close();
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    // Uniform scale only, like the launcher icon
-    // (tool/gen_elver_icons.py sx=sy=1.02); anisotropic stretch
-    // distorts the hands and squeezes the heart.
-    canvas.translate(w / 2, h / 2);
-    canvas.scale(1.02, 1.02);
-    canvas.translate(-w / 2, -h / 2);
     final paint = Paint()
       ..shader = const LinearGradient(
         colors: [Color(0xFFE76F2E), Color(0xFFF2A93B), Color(0xFFE76F2E)],
         stops: [0, 0.5, 1],
       ).createShader(Rect.fromLTWH(0, 0, w, h));
-    final left = Path()
-      ..moveTo(0.045 * w, 0.405 * h)
-      ..cubicTo(0.130 * w, 0.395 * h, 0.190 * w, 0.365 * h, 0.245 * w, 0.325 * h)
-      ..cubicTo(0.285 * w, 0.285 * h, 0.325 * w, 0.255 * h, 0.360 * w, 0.250 * h)
-      ..cubicTo(0.378 * w, 0.248 * h, 0.382 * w, 0.268 * h, 0.372 * w, 0.292 * h)
-      ..cubicTo(0.360 * w, 0.320 * h, 0.348 * w, 0.340 * h, 0.338 * w, 0.355 * h)
-      ..cubicTo(0.375 * w, 0.310 * h, 0.410 * w, 0.278 * h, 0.438 * w, 0.272 * h)
-      ..cubicTo(0.456 * w, 0.270 * h, 0.460 * w, 0.292 * h, 0.448 * w, 0.318 * h)
-      ..cubicTo(0.436 * w, 0.342 * h, 0.425 * w, 0.358 * h, 0.416 * w, 0.370 * h)
-      ..cubicTo(0.445 * w, 0.332 * h, 0.485 * w, 0.352 * h, 0.496 * w, 0.395 * h)
-      ..cubicTo(0.501 * w, 0.418 * h, 0.486 * w, 0.436 * h, 0.465 * w, 0.433 * h)
-      ..cubicTo(0.420 * w, 0.426 * h, 0.392 * w, 0.460 * h, 0.388 * w, 0.515 * h)
-      ..cubicTo(0.385 * w, 0.565 * h, 0.400 * w, 0.600 * h, 0.428 * w, 0.620 * h)
-      ..cubicTo(0.458 * w, 0.636 * h, 0.480 * w, 0.650 * h, 0.492 * w, 0.662 * h)
-      ..cubicTo(0.498 * w, 0.674 * h, 0.488 * w, 0.684 * h, 0.474 * w, 0.680 * h)
-      ..cubicTo(0.420 * w, 0.662 * h, 0.355 * w, 0.645 * h, 0.285 * w, 0.638 * h)
-      ..cubicTo(0.200 * w, 0.630 * h, 0.115 * w, 0.628 * h, 0.045 * w, 0.630 * h)
-      ..cubicTo(0.045 * w, 0.630 * h, 0.045 * w, 0.405 * h, 0.045 * w, 0.405 * h)
-      ..close();
-    final right = Path()
-      ..moveTo(0.955 * w, 0.595 * h)
-      ..cubicTo(0.870 * w, 0.605 * h, 0.810 * w, 0.635 * h, 0.755 * w, 0.675 * h)
-      ..cubicTo(0.715 * w, 0.715 * h, 0.675 * w, 0.745 * h, 0.640 * w, 0.750 * h)
-      ..cubicTo(0.622 * w, 0.752 * h, 0.618 * w, 0.732 * h, 0.628 * w, 0.708 * h)
-      ..cubicTo(0.640 * w, 0.680 * h, 0.652 * w, 0.660 * h, 0.662 * w, 0.645 * h)
-      ..cubicTo(0.625 * w, 0.690 * h, 0.590 * w, 0.722 * h, 0.562 * w, 0.728 * h)
-      ..cubicTo(0.544 * w, 0.730 * h, 0.540 * w, 0.708 * h, 0.552 * w, 0.682 * h)
-      ..cubicTo(0.564 * w, 0.658 * h, 0.575 * w, 0.642 * h, 0.584 * w, 0.630 * h)
-      ..cubicTo(0.555 * w, 0.668 * h, 0.515 * w, 0.648 * h, 0.504 * w, 0.605 * h)
-      ..cubicTo(0.499 * w, 0.582 * h, 0.514 * w, 0.564 * h, 0.535 * w, 0.567 * h)
-      ..cubicTo(0.580 * w, 0.574 * h, 0.608 * w, 0.540 * h, 0.612 * w, 0.485 * h)
-      ..cubicTo(0.615 * w, 0.435 * h, 0.600 * w, 0.400 * h, 0.572 * w, 0.380 * h)
-      ..cubicTo(0.542 * w, 0.364 * h, 0.520 * w, 0.350 * h, 0.508 * w, 0.338 * h)
-      ..cubicTo(0.502 * w, 0.326 * h, 0.512 * w, 0.316 * h, 0.526 * w, 0.320 * h)
-      ..cubicTo(0.580 * w, 0.338 * h, 0.645 * w, 0.355 * h, 0.715 * w, 0.362 * h)
-      ..cubicTo(0.800 * w, 0.370 * h, 0.885 * w, 0.372 * h, 0.955 * w, 0.370 * h)
-      ..cubicTo(0.955 * w, 0.370 * h, 0.955 * w, 0.595 * h, 0.955 * w, 0.595 * h)
-      ..close();
+    final left = _smoothPath(const [
+      Offset(0.3550, 0.2648), Offset(0.3790, 0.2688), Offset(0.4515, 0.3060),
+      Offset(0.4717, 0.3271), Offset(0.4788, 0.3473), Offset(0.4022, 0.3060),
+      Offset(0.3901, 0.3020), Offset(0.3670, 0.3020), Offset(0.3015, 0.3422),
+      Offset(0.2713, 0.3644), Offset(0.2693, 0.3724), Offset(0.2764, 0.3735),
+      Offset(0.3599, 0.3211), Offset(0.3892, 0.3171), Offset(0.4697, 0.3564),
+      Offset(0.4979, 0.3997), Offset(0.5130, 0.4329), Offset(0.4999, 0.4429),
+      Offset(0.4808, 0.4429), Offset(0.4576, 0.4288), Offset(0.4365, 0.4006),
+      Offset(0.3841, 0.3875), Offset(0.3248, 0.4399), Offset(0.3086, 0.4671),
+      Offset(0.3006, 0.4902), Offset(0.3006, 0.5204), Offset(0.3066, 0.5446),
+      Offset(0.3228, 0.5758), Offset(0.3408, 0.5950), Offset(0.3730, 0.6130),
+      Offset(0.4344, 0.6332), Offset(0.4637, 0.6513), Offset(0.4837, 0.6735),
+      Offset(0.4919, 0.6895), Offset(0.4939, 0.7168), Offset(0.4908, 0.7237),
+      Offset(0.4858, 0.7288), Offset(0.4737, 0.7299), Offset(0.4274, 0.7066),
+      Offset(0.3337, 0.6825), Offset(0.2633, 0.6805), Offset(0.2039, 0.6835),
+      Offset(0.1275, 0.6684), Offset(0.1062, 0.6684), Offset(0.0489, 0.6866),
+      Offset(-0.0900, 0.7490), Offset(-0.0900, 0.5366), Offset(-0.0034, 0.5104),
+      Offset(0.0409, 0.4882), Offset(0.1646, 0.3593), Offset(0.2684, 0.2829),
+      Offset(0.2895, 0.2749), Offset(0.3035, 0.2769), Offset(0.2382, 0.3242),
+      Offset(0.2351, 0.3333), Offset(0.2422, 0.3342), Offset(0.3268, 0.2769),
+      Offset(0.3539, 0.2658),
+    ], w, h);
+    final right = _smoothPath(const [
+      Offset(1.0887, 0.2305), Offset(1.0907, 0.4449), Offset(0.9800, 0.4751),
+      Offset(0.9469, 0.4893), Offset(0.9196, 0.5124), Offset(0.8381, 0.6231),
+      Offset(0.7676, 0.6886), Offset(0.7434, 0.7017), Offset(0.7756, 0.6664),
+      Offset(0.7756, 0.6604), Offset(0.7687, 0.6594), Offset(0.7083, 0.7188),
+      Offset(0.5935, 0.7590), Offset(0.5834, 0.7570), Offset(0.5845, 0.7539),
+      Offset(0.6750, 0.7117), Offset(0.6992, 0.6956), Offset(0.7656, 0.6272),
+      Offset(0.7656, 0.6211), Offset(0.7585, 0.6201), Offset(0.6992, 0.6785),
+      Offset(0.6720, 0.6986), Offset(0.5865, 0.7388), Offset(0.5330, 0.7690),
+      Offset(0.5159, 0.7690), Offset(0.5070, 0.7519), Offset(0.5110, 0.7379),
+      Offset(0.5290, 0.7359), Offset(0.5874, 0.6976), Offset(0.6569, 0.6594),
+      Offset(0.7283, 0.5859), Offset(0.7283, 0.5799), Offset(0.7214, 0.5788),
+      Offset(0.6549, 0.6443), Offset(0.5774, 0.6886), Offset(0.5241, 0.7248),
+      Offset(0.5130, 0.7268), Offset(0.5039, 0.7117), Offset(0.5050, 0.6946),
+      Offset(0.5110, 0.6815), Offset(0.5301, 0.6594), Offset(0.6056, 0.6030),
+      Offset(0.6680, 0.5295), Offset(0.6961, 0.4792), Offset(0.7032, 0.4389),
+      Offset(0.7002, 0.4178), Offset(0.6921, 0.4027), Offset(0.6750, 0.3886),
+      Offset(0.6639, 0.3846), Offset(0.6187, 0.3846), Offset(0.5885, 0.4087),
+      Offset(0.5552, 0.4208), Offset(0.5352, 0.4208), Offset(0.5241, 0.4168),
+      Offset(0.5110, 0.4037), Offset(0.5110, 0.3926), Offset(0.5441, 0.3655),
+      Offset(0.5794, 0.3271), Offset(0.6036, 0.3151), Offset(0.7112, 0.2909),
+      Offset(0.7454, 0.2909), Offset(0.8421, 0.3071), Offset(0.8854, 0.3051),
+      Offset(1.0878, 0.2315),
+    ], w, h);
     canvas.drawPath(left, paint);
     canvas.drawPath(right, paint);
-    // Simplified finger separation lines, punched in the mark's
-    // background tone so they read on light and dark surfaces.
-    final linePaint = Paint()
-      ..color = const Color(0xFF07231F)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.008
-      ..strokeCap = StrokeCap.round;
-    canvas.drawPath(
-      Path()
-        ..moveTo(0.345 * w, 0.360 * h)
-        ..cubicTo(0.330 * w, 0.395 * h, 0.318 * w, 0.425 * h, 0.310 * w, 0.450 * h),
-      linePaint,
-    );
-    canvas.drawPath(
-      Path()
-        ..moveTo(0.422 * w, 0.378 * h)
-        ..cubicTo(0.405 * w, 0.410 * h, 0.395 * w, 0.438 * h, 0.390 * w, 0.462 * h),
-      linePaint,
-    );
-    canvas.drawPath(
-      Path()
-        ..moveTo(0.655 * w, 0.640 * h)
-        ..cubicTo(0.670 * w, 0.605 * h, 0.682 * w, 0.575 * h, 0.690 * w, 0.550 * h),
-      linePaint,
-    );
-    canvas.drawPath(
-      Path()
-        ..moveTo(0.578 * w, 0.622 * h)
-        ..cubicTo(0.595 * w, 0.590 * h, 0.605 * w, 0.562 * h, 0.610 * w, 0.538 * h),
-      linePaint,
-    );
   }
 
   @override

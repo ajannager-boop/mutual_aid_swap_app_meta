@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
 """Generate Elver launcher/PWA/favicon icons.
 
-Final design (Ercan, 2026-12-26): symmetric two hands forming a
-negative-space heart, both hands the same subtle gradient
-amber #F2A93B (fingertips) -> deep orange #E76F2E (wrists),
-deep pine #07231F background, flat clean vector, no frame/shadow.
-Original artwork; geometry mirrors lib/ui/widgets/app_logo.dart
-(BrandMark) and tool/elver-icon.svg.
+Design (Ercan, 2026-12-26): two hands forming a negative-space
+heart, both hands amber #F2A93B (fingertips) -> deep orange
+#E76F2E (wrists), deep pine #07231F background.
+
+Geometry: hand outlines contour-traced from the approved
+reference render and simplified (Douglas-Peucker), because the
+previous hand-coded beziers had stubby fingers and an unclear
+heart that no scaling could fix. Points are normalized: origin
+at artwork center, unit = artwork width. Rendered with
+midpoint-quadratic smoothing; same points in
+lib/ui/widgets/app_logo.dart (BrandMark) and tool/elver-icon.svg.
+Uniform scale only; wrists crop at the frame edges so the heart
+fills the icon (artwork is ~2.2:1, so fitting the whole width
+would leave it small in a square).
 
 Usage: python3 tool/gen_elver_icons.py   (requires Pillow)
 """
@@ -19,70 +27,56 @@ AMBER = (0xF2, 0xA9, 0x3B)
 DEEP = (0xE7, 0x6F, 0x2E)
 SS = 4  # supersampling
 
-# Left-hand outline as cubic Bezier segments (start, c1, c2, end),
-# normalized 0..1. Wrist at left, index fingertip meets the other
-# hand at top-center, thumb tip at bottom-center; the gap between
-# the hands is the heart. Right hand = 180-degree rotation.
 LEFT = [
-    ((0.045, 0.405), (0.045, 0.405), (0.045, 0.405), (0.045, 0.405)),
-    ((0.045, 0.405), (0.130, 0.395), (0.190, 0.365), (0.245, 0.325)),
-    # middle finger up
-    ((0.245, 0.325), (0.285, 0.285), (0.325, 0.255), (0.360, 0.250)),
-    ((0.360, 0.250), (0.378, 0.248), (0.382, 0.268), (0.372, 0.292)),
-    ((0.372, 0.292), (0.360, 0.320), (0.348, 0.340), (0.338, 0.355)),
-    # ring/index finger up
-    ((0.338, 0.355), (0.375, 0.310), (0.410, 0.278), (0.438, 0.272)),
-    ((0.438, 0.272), (0.456, 0.270), (0.460, 0.292), (0.448, 0.318)),
-    ((0.448, 0.318), (0.436, 0.342), (0.425, 0.358), (0.416, 0.370)),
-    # index finger curving to top-center fingertip
-    ((0.416, 0.370), (0.445, 0.332), (0.485, 0.352), (0.496, 0.395)),
-    ((0.496, 0.395), (0.501, 0.418), (0.486, 0.436), (0.465, 0.433)),
-    # inner edge: left lobe of the heart, dipping from top-center
-    ((0.465, 0.433), (0.420, 0.426), (0.392, 0.460), (0.388, 0.515)),
-    ((0.388, 0.515), (0.385, 0.565), (0.400, 0.600), (0.428, 0.620)),
-    # thumb to bottom-center tip
-    ((0.428, 0.620), (0.458, 0.636), (0.480, 0.650), (0.492, 0.662)),
-    ((0.492, 0.662), (0.498, 0.674), (0.488, 0.684), (0.474, 0.680)),
-    # thumb underside back to wrist
-    ((0.474, 0.680), (0.420, 0.662), (0.355, 0.645), (0.285, 0.638)),
-    ((0.285, 0.638), (0.200, 0.630), (0.115, 0.628), (0.045, 0.630)),
-    ((0.045, 0.630), (0.045, 0.630), (0.045, 0.405), (0.045, 0.405)),
+    (-0.1229, -0.1993), (-0.1025, -0.1959), (-0.0411, -0.1644), (-0.0240, -0.1465),
+    (-0.0180, -0.1294), (-0.0829, -0.1644), (-0.0931, -0.1678), (-0.1127, -0.1678),
+    (-0.1682, -0.1337), (-0.1938, -0.1149), (-0.1955, -0.1081), (-0.1895, -0.1072),
+    (-0.1187, -0.1516), (-0.0939, -0.1550), (-0.0257, -0.1217), (-0.0018, -0.0850),
+    (0.0110, -0.0569), (-0.0001, -0.0484), (-0.0163, -0.0484), (-0.0359, -0.0603),
+    (-0.0538, -0.0842), (-0.0982, -0.0953), (-0.1485, -0.0509), (-0.1622, -0.0279),
+    (-0.1690, -0.0083), (-0.1690, 0.0173), (-0.1639, 0.0378), (-0.1502, 0.0642),
+    (-0.1349, 0.0805), (-0.1076, 0.0958), (-0.0556, 0.1129), (-0.0308, 0.1282),
+    (-0.0138, 0.1470), (-0.0069, 0.1606), (-0.0052, 0.1837), (-0.0078, 0.1896),
+    (-0.0120, 0.1939), (-0.0223, 0.1948), (-0.0615, 0.1751), (-0.1409, 0.1547),
+    (-0.2006, 0.1530), (-0.2509, 0.1555), (-0.3157, 0.1427), (-0.3337, 0.1427),
+    (-0.3823, 0.1581), (-0.5000, 0.2110), (-0.5000, 0.0310), (-0.4266, 0.0088),
+    (-0.3891, -0.0100), (-0.2842, -0.1192), (-0.1963, -0.1840), (-0.1784, -0.1908),
+    (-0.1665, -0.1891), (-0.2219, -0.1490), (-0.2245, -0.1413), (-0.2185, -0.1405),
+    (-0.1468, -0.1891), (-0.1238, -0.1985),
 ]
 
-# Simplified finger separation lines (bg-colored strokes).
-LINES = [
-    ((0.345, 0.360), (0.330, 0.395), (0.318, 0.425), (0.310, 0.450)),
-    ((0.422, 0.378), (0.405, 0.410), (0.395, 0.438), (0.390, 0.462)),
+RIGHT = [
+    (0.4989, -0.2284), (0.5006, -0.0467), (0.4068, -0.0211), (0.3787, -0.0091),
+    (0.3556, 0.0105), (0.2865, 0.1043), (0.2268, 0.1598), (0.2063, 0.1709),
+    (0.2336, 0.1410), (0.2336, 0.1359), (0.2277, 0.1351), (0.1765, 0.1854),
+    (0.0792, 0.2195), (0.0707, 0.2178), (0.0716, 0.2152), (0.1483, 0.1794),
+    (0.1688, 0.1658), (0.2251, 0.1078), (0.2251, 0.1026), (0.2191, 0.1018),
+    (0.1688, 0.1513), (0.1458, 0.1683), (0.0733, 0.2024), (0.0280, 0.2280),
+    (0.0135, 0.2280), (0.0059, 0.2135), (0.0093, 0.2016), (0.0246, 0.1999),
+    (0.0741, 0.1675), (0.1330, 0.1351), (0.1935, 0.0728), (0.1935, 0.0677),
+    (0.1876, 0.0668), (0.1313, 0.1223), (0.0656, 0.1598), (0.0204, 0.1905),
+    (0.0110, 0.1922), (0.0033, 0.1794), (0.0042, 0.1649), (0.0093, 0.1538),
+    (0.0255, 0.1351), (0.0895, 0.0873), (0.1424, 0.0250), (0.1662, -0.0176),
+    (0.1722, -0.0518), (0.1697, -0.0697), (0.1628, -0.0825), (0.1483, -0.0944),
+    (0.1389, -0.0978), (0.1006, -0.0978), (0.0750, -0.0774), (0.0468, -0.0671),
+    (0.0298, -0.0671), (0.0204, -0.0705), (0.0093, -0.0816), (0.0093, -0.0910),
+    (0.0374, -0.1140), (0.0673, -0.1465), (0.0878, -0.1567), (0.1790, -0.1772),
+    (0.2080, -0.1772), (0.2899, -0.1635), (0.3266, -0.1652), (0.4981, -0.2275),
 ]
 
 
-def cubic(p0, p1, p2, p3, n=24):
-    pts = []
-    for i in range(n + 1):
-        t = i / n
-        mt = 1 - t
-        x = mt**3 * p0[0] + 3 * mt**2 * t * p1[0] + 3 * mt * t**2 * p2[0] + t**3 * p3[0]
-        y = mt**3 * p0[1] + 3 * mt**2 * t * p1[1] + 3 * mt * t**2 * p2[1] + t**3 * p3[1]
-        pts.append((x, y))
-    return pts
-
-
-def hand_points(rotated):
-    pts = []
-    for seg in LEFT[1:]:
-        pts.extend(cubic(*seg))
-    if rotated:
-        pts = [(1 - x, 1 - y) for x, y in pts]
-    return pts
-
-
-def line_points(rotated):
+def smooth(pts, steps=10):
+    """Midpoint-quadratic smoothing through polygon points."""
     out = []
-    for seg in LINES:
-        pts = cubic(*seg)
-        if rotated:
-            pts = [(1 - x, 1 - y) for x, y in pts]
-        out.append(pts)
+    n = len(pts)
+    for i in range(n):
+        p0, p1, p2 = pts[i], pts[(i + 1) % n], pts[(i + 2) % n]
+        m0 = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2)
+        m1 = ((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2)
+        for j in range(steps):
+            t = j / steps
+            out.append(((1 - t) ** 2 * m0[0] + 2 * (1 - t) * t * p1[0] + t * t * m1[0],
+                        (1 - t) ** 2 * m0[1] + 2 * (1 - t) * t * p1[1] + t * t * m1[1]))
     return out
 
 
@@ -90,34 +84,23 @@ def lerp(a, b, t):
     return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
-def render(size, sx=1.02, sy=1.02, transparent=False):
-    """Uniform scale only (sx == sy): anisotropic stretch distorts
-    the hands and squeezes the heart (Ercan, 2026-12-26). At 1.02
-    the artwork spans ~93% x 51%, wrists inside the frame, heart
-    and fingertips inside the adaptive safe-zone circle."""
+def render(size, frac=1.18, transparent=False):
+    """frac = artwork width as a fraction of canvas width.
+    1.18 crops the wrists at the edges; heart and fingertips
+    stay well inside. Uniform scale only."""
     s = size * SS
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0) if transparent else BG + (255,))
-    # Horizontal gradient: deep at wrists (edges) -> amber at center.
     grad = Image.new("RGB", (s, 1))
     for x in range(s):
-        t = 1 - abs(2 * x / s - 1)  # 0 at edges, 1 at center
+        t = 1 - abs(2 * x / s - 1)  # deep at wrists, amber at center
         grad.putpixel((x, 0), lerp(DEEP, AMBER, t))
     grad = grad.resize((s, s))
     mask = Image.new("L", (s, s), 0)
     md = ImageDraw.Draw(mask)
-    def tf(pts):
-        return [((0.5 + (x - 0.5) * sx) * s,
-                 (0.5 + (y - 0.5) * sy) * s) for x, y in pts]
-    for rotated in (False, True):
-        md.polygon(tf(hand_points(rotated)), fill=255)
+    for poly in (LEFT, RIGHT):
+        md.polygon([(s / 2 + x * frac * s, s / 2 + y * frac * s)
+                    for x, y in smooth(poly)], fill=255)
     img.paste(grad, (0, 0), mask)
-    # Finger lines in background color (or erase when transparent).
-    d = ImageDraw.Draw(img)
-    width = max(2, round(s * 0.008 * sx))
-    for rotated in (False, True):
-        for pts in line_points(rotated):
-            d.line(tf(pts), fill=(0, 0, 0, 0) if transparent else BG + (255,),
-                   width=width, joint="curve")
     return img.resize((size, size), Image.LANCZOS)
 
 
@@ -129,22 +112,21 @@ def save(img, *parts):
 
 
 def main():
-    # PWA + favicon (hands fill the frame).
     save(render(192).convert("RGB"), "web/icons/Icon-192.png")
     save(render(512).convert("RGB"), "web/icons/Icon-512.png")
-    save(render(192, sx=0.86, sy=0.86).convert("RGB"), "web/icons/Icon-maskable-192.png")
-    save(render(512, sx=0.86, sy=0.86).convert("RGB"), "web/icons/Icon-maskable-512.png")
+    # Maskable: heart/fingertips inside the center safe circle.
+    save(render(192, frac=0.98).convert("RGB"), "web/icons/Icon-maskable-192.png")
+    save(render(512, frac=0.98).convert("RGB"), "web/icons/Icon-maskable-512.png")
     save(render(64).convert("RGB"), "web/favicon.png")
-    # Android launcher (legacy square) + adaptive foreground.
     densities = {"mdpi": (48, 108), "hdpi": (72, 162), "xhdpi": (96, 216),
                  "xxhdpi": (144, 324), "xxxhdpi": (192, 432)}
     for name, (launcher, fg) in densities.items():
         save(render(launcher).convert("RGB"),
              f"android/app/src/main/res/mipmap-{name}/ic_launcher.png")
-        # Foreground: transparent, artwork inside adaptive safe zone.
-        save(render(fg, sx=0.74, sy=0.74, transparent=True),
+        # Adaptive foreground: 108dp canvas, 72dp visible viewport;
+        # frac 0.79 of canvas = 1.18 of the visible viewport.
+        save(render(fg, frac=0.79, transparent=True),
              f"android/app/src/main/res/mipmap-{name}/ic_launcher_foreground.png")
-    # Preview for review.
     save(render(512).convert("RGB"), "tool/elver-icon-preview.png")
 
 
