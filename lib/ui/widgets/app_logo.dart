@@ -94,6 +94,10 @@ class _BrandMarkPainter extends CustomPainter {
       Offset(0.7454, 0.2909), Offset(0.8421, 0.3071), Offset(0.8854, 0.3051),
       Offset(1.0878, 0.2315),
     ], w, h);
+    // Wrist points sit outside the canvas (x -0.09..1.09) so the
+    // heart fills the mark; clip so they crop at the mark bounds
+    // instead of painting over the surrounding chip.
+    canvas.clipRect(Offset.zero & size);
     canvas.drawPath(left, paint);
     canvas.drawPath(right, paint);
   }
