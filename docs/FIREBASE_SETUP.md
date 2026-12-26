@@ -10,10 +10,10 @@ kurallar (`firestore.rules`), indeksler (`firestore.indexes.json`),
 | Alan | Değer |
 |---|---|
 | Android package | `com.nagerlabs.mutualaid` |
-| Android app nickname | Paylaş Android |
-| Web app nickname | Paylaş Web (PWA) |
+| Android app nickname | Elver Android (konsolda eski ad kalabilir) |
+| Web app nickname | Elver Web (PWA) |
 | Firestore konumu | `europe-west4` (Netherlands) — seçildi, sonradan değişmez |
-| Auth yöntemi | Email/Password (v1; Google girişi sonra) |
+| Auth yöntemi | Email/Password + Google (ikisi de etkin) |
 | Plan | Spark (ücretsiz) yeterli; Blaze gerekmez |
 
 ## Ercan'ın konsol adımları (~10 dk)
@@ -40,7 +40,7 @@ kurallar (`firestore.rules`), indeksler (`firestore.indexes.json`),
    - Gösterilen config değerlerini bana gönder
      (apiKey vb. gizli değildir, istemci config'idir)
 
-## Güncel durum (2026-12-25)
+## Güncel durum (2026-12-26)
 
 - Proje: `paylas-yardimlasma` (Spark)
 - Android uygulaması kayıtlı; `google-services.json` ve Gradle eklentisi bağlı
@@ -92,18 +92,43 @@ kurallar (`firestore.rules`), indeksler (`firestore.indexes.json`),
   istekler görüldükten ve release Play Integrity kapalı testte
   doğrulandıktan sonra açılmalı; erken enforcement gerçek
   kullanıcıları kilitleyebilir.
-- Kalan sertleştirme: App Check konsol kaydı + enforcement kararı;
-  Storage/Messaging/Remote Config eklenirse ilgili API'ler anahtar
-  kısıtlarına da eklenmeli
+- Kalan sertleştirme: App Check enforcement kararı (metrikler
+  konsoldan izlenmeli; erken açma). Storage/Messaging/Remote Config
+  eklenirse ilgili API'ler anahtar kısıtlarına da eklenmeli.
+- Google girişi etkin (2026-12-25): webde kayıt doğrulandı; Android
+  hesap seçici açılıyor, gerçek telefonda tam akış henüz doğrulanmadı.
+  Web client ID `lib/core/google_sign_in_config.dart` içinde.
+- Ürün durumu (2026-12-26): Elver kimliği (turuncu degrade eller,
+  koyu çam zemin; ikonlar `python3 tool/gen_elver_icons.py` ile
+  üretilir), kapasite + sohbet-sonra-seçim akışı, bekleme listesi,
+  geri çekilme, grup sohbeti/RSVP/devam yoklaması, ilan fotoğrafı
+  (Firebase Storage yerine Firestore'da base64, Blaze gerekmez),
+  favoriler + okunmamış rozetleri (`users/{uid}/favorites` ve
+  `readState`, owner-only), haftalık tekrar (otomatik yeniden yayın),
+  uygulama içi bildirimler + Android yerel hatırlatmalar (FCM/push
+  yok; Blaze gerektirdiği için ertelendi), moderasyon kuyruğu +
+  yasaklama, engelleme kurallarda zorlanıyor, istemci tarafı
+  hız sınırları, hesap silme (favoriler/okundu dahil).
+- Moderasyon: `admins/{uid}` dokümanı konsoldan elle oluşturulur
+  (istemci yazamaz); `banned/{uid}` yalnızca admin yazar. Ercan'ın
+  ana hesabı admin; gerçek hesapla uçtan uca doğrulandı (2026-12-25).
+- Doğrulama (2026-12-26): analyze temiz, birim/widget testleri,
+  canlı iki hesap E2E `scripts/e2e_two_account.py` 101/101,
+  hesap silme E2E `scripts/e2e_account_deletion.py` 19/19.
+  E2E web API anahtarını Hosting referer'ı ile kullanır; Android
+  kısıtlı anahtar Auth REST'te 403 verir.
 
 ## Sonra Muse'un yapacakları (PC üzerinden)
 
 ```powershell
-firebase login            # tarayıcıda Ercan onaylar
-dart pub global activate flutterfire_cli
-firebase deploy --only firestore:rules,firestore:indexes
+# PowerShell execution policy firebase.ps1'i engelleyebilir;
+# her zaman Bypass ile çalıştır ve çıktıda "Deploy complete!"
+# / "released rules" satırlarını görmeden başarılı sayma.
+powershell -NoProfile -ExecutionPolicy Bypass -Command "firebase deploy --only firestore:rules,firestore:indexes"
 flutter build web --release
-firebase deploy --only hosting
+powershell -NoProfile -ExecutionPolicy Bypass -Command "firebase deploy --only hosting"
+# Android debug (emülatör): android klasöründe
+.\gradlew.bat :app:assembleDebug -Ptarget-platform=android-x64
 ```
 
 Sonra: analyze/test, emülatörde gerçek kayıt → ilan → başvuru →
@@ -116,31 +141,24 @@ kuralların başkasının sohbetini/puanını engellediğini doğrulama.
   Firestore kurallarından gelir. Yine de repo public olduğu için
   konsolda API key kısıtlaması (Android package + SHA, web referrer)
   kurulum sonrası eklenmeli.
-- Kurallar: sohbet sadece iki tarafa, şikayetler yazma-only,
+- Kurallar: sohbet sadece iki tarafa (engelleme iki yönde de
+  sohbeti ve ilgiyi keser), şikayetler yalnızca admin okur,
   puan tek seferlik ve tamamlanmış bağlantı şartı, e-posta herkese
-  açık profil dokümanında yok.
+  açık profil dokümanında yok, kapasite katılımcı sayısıyla
+  kurallarda sınırlı, favoriler/okundu owner-only.
 - App Check (Play Integrity) kapalı teste yakın eklenmeli;
   Spark planda da çalışır.
 
-## Google ile giriş (kod hazır, konsol adımı bekliyor)
+## Google ile giriş (etkin)
 
-Kod tarafı tamam (commit d8d5b2a): giriş/kayıt ekranlarında
-"Google ile devam et", yalnızca temel profil + e-posta izni,
-e-posta/şifre yedek olarak duruyor. Etkinleştirmek için:
-
-1. Firebase Console → Authentication → Sign-in method → **Google**
-   → Enable, destek e-postası seç, Save.
-2. Android için web client ID gerekir: aynı ekranda görünen
-   "Web client ID" değerini Muse'a ver (gizli değildir) ya da
-   Project settings → Android app → güncel `google-services.json`
-   indir; Muse `lib/core/google_sign_in_config.dart` içine işler.
-3. PWA popup akışı ek ayar istemez; sağlayıcı açılınca çalışır.
-
-Sağlayıcı açılmadan düğme "henüz etkin değil" mesajı gösterir.
+Giriş/kayıt ekranlarında "Google ile devam et" çalışıyor (webde
+doğrulandı); yalnızca temel profil + e-posta izni, e-posta/şifre
+yedek. Android tam akış gerçek telefonda doğrulanmayı bekliyor.
+Apple girişi iOS ile birlikte gelecek; Facebook/Instagram yok.
 
 ## Release / Play öncesi kontrol listesi
 
-- [ ] Google sağlayıcısı etkin + web client ID kodda (yukarıda)
+- [x] Google sağlayıcısı etkin + web client ID kodda
 - [ ] Release keystore oluştur (Ercan'ın makinesinde, şifre onda),
       `android/app/build.gradle.kts` release signing debug yerine
       keystore'a bağlanacak
