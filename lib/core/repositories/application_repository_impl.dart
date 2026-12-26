@@ -27,6 +27,7 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
             .collection('applications')
             .where(field, isEqualTo: uid)
             .orderBy('createdAt', descending: true)
+            .limit(200)
             .snapshots()
             .listen(
           (snap) {

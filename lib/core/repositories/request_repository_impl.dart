@@ -8,9 +8,13 @@ class RequestRepositoryImpl implements RequestRepository {
 
   @override
   Stream<List<RequestModel>> watchRequests() {
+    // Bounded feed: newest 300 listings. Older listings fall out of
+    // the home/map stream (they are expired by then in practice:
+    // max lifetime 90 days); revisit with pagination at scale.
     return _db
         .collection('requests')
         .orderBy('createdAt', descending: true)
+        .limit(300)
         .snapshots()
         .map((snap) => snap.docs
             .map((d) => RequestModel.fromJson(d.data(), id: d.id))

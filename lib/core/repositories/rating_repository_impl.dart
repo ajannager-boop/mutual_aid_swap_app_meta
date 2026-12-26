@@ -49,6 +49,7 @@ class RatingRepositoryImpl implements RatingRepository {
     return _db
         .collection('ratings')
         .where('toUid', isEqualTo: uid)
+        .limit(200)
         .snapshots()
         .map((snap) => snap.docs
             .map((d) => RewardModel.fromJson(d.data(), id: d.id))

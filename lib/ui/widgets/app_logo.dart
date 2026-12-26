@@ -25,11 +25,11 @@ class _BrandMarkPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    // Near-natural aspect like the launcher icon
-    // (tool/gen_elver_icons.py sx=0.92, sy=1.02); a vertical
-    // stretch squeezed the heart into a slit.
+    // Uniform scale only, like the launcher icon
+    // (tool/gen_elver_icons.py sx=sy=1.02); anisotropic stretch
+    // distorts the hands and squeezes the heart.
     canvas.translate(w / 2, h / 2);
-    canvas.scale(0.92, 1.02);
+    canvas.scale(1.02, 1.02);
     canvas.translate(-w / 2, -h / 2);
     final paint = Paint()
       ..shader = const LinearGradient(
