@@ -738,5 +738,30 @@
   "sendMessage": "Mesaj gönder",
   "clearSearch": "Aramayı temizle",
   "decreaseCapacity": "Kapasiteyi azalt",
-  "increaseCapacity": "Kapasiteyi artır"
+  "increaseCapacity": "Kapasiteyi artır",
+  "chatToday": "Bugün",
+  "chatYesterday": "Dün",
+  "messageCopied": "Mesaj kopyalandı",
+  "linkCopied": "Bağlantı kopyalandı",
+  "errorStateTitle": "Bir şeyler ters gitti",
+  "errorStateHint": "Bağlantınızı kontrol edip tekrar deneyin.",
+  "commonRetry": "Tekrar dene",
+  "listingDraftRestored": "Taslak geri yüklendi",
+  "discardDraft": "Taslağı sil",
+  "titleTooShort": "Başlık en az {min} karakter olmalı",
+  "@titleTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "descriptionTooShort": "Açıklama en az {min} karakter olmalı",
+  "@descriptionTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  }
 }

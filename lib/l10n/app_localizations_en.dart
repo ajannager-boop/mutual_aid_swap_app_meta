@@ -1611,4 +1611,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get increaseCapacity => 'Increase capacity';
+
+  @override
+  String get chatToday => 'Today';
+
+  @override
+  String get chatYesterday => 'Yesterday';
+
+  @override
+  String get messageCopied => 'Message copied';
+
+  @override
+  String get linkCopied => 'Link copied';
+
+  @override
+  String get errorStateTitle => 'Something went wrong';
+
+  @override
+  String get errorStateHint => 'Check your connection and try again.';
+
+  @override
+  String get commonRetry => 'Try again';
+
+  @override
+  String get listingDraftRestored => 'Draft restored';
+
+  @override
+  String get discardDraft => 'Discard draft';
+
+  @override
+  String titleTooShort(int min) {
+    return 'Title needs at least $min characters';
+  }
+
+  @override
+  String descriptionTooShort(int min) {
+    return 'Description needs at least $min characters';
+  }
 }

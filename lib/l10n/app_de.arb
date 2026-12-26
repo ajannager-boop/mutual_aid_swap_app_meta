@@ -738,5 +738,30 @@
   "sendMessage": "Nachricht senden",
   "clearSearch": "Suche löschen",
   "decreaseCapacity": "Kapazität verringern",
-  "increaseCapacity": "Kapazität erhöhen"
+  "increaseCapacity": "Kapazität erhöhen",
+  "chatToday": "Heute",
+  "chatYesterday": "Gestern",
+  "messageCopied": "Nachricht kopiert",
+  "linkCopied": "Link kopiert",
+  "errorStateTitle": "Etwas ist schiefgelaufen",
+  "errorStateHint": "Prüfe deine Verbindung und versuche es erneut.",
+  "commonRetry": "Erneut versuchen",
+  "listingDraftRestored": "Entwurf wiederhergestellt",
+  "discardDraft": "Entwurf verwerfen",
+  "titleTooShort": "Der Titel braucht mindestens {min} Zeichen",
+  "@titleTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "descriptionTooShort": "Die Beschreibung braucht mindestens {min} Zeichen",
+  "@descriptionTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -854,5 +854,30 @@
   "sendMessage": "Send message",
   "clearSearch": "Clear search",
   "decreaseCapacity": "Decrease capacity",
-  "increaseCapacity": "Increase capacity"
+  "increaseCapacity": "Increase capacity",
+  "chatToday": "Today",
+  "chatYesterday": "Yesterday",
+  "messageCopied": "Message copied",
+  "linkCopied": "Link copied",
+  "errorStateTitle": "Something went wrong",
+  "errorStateHint": "Check your connection and try again.",
+  "commonRetry": "Try again",
+  "listingDraftRestored": "Draft restored",
+  "discardDraft": "Discard draft",
+  "titleTooShort": "Title needs at least {min} characters",
+  "@titleTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "descriptionTooShort": "Description needs at least {min} characters",
+  "@descriptionTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  }
 }

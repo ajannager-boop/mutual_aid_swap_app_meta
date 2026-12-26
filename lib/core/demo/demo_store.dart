@@ -383,22 +383,54 @@ class DemoStore {
         createdAt: now.subtract(const Duration(hours: 1)),
       ),
     ]);
-    messages.putIfAbsent('demo-app-active', () => [
-      MessageModel(
-        id: 'demo-msg-1',
-        applicationId: 'demo-app-active',
-        senderId: 'seed-demo-2',
-        text: 'Merhaba! Bisikletin sorunu ne, lastik mi fren mi?',
-        createdAt: now.subtract(const Duration(hours: 3)),
-      ),
-      MessageModel(
-        id: 'demo-msg-2',
-        applicationId: 'demo-app-active',
-        senderId: demoUid,
-        text: 'Arka lastik patlak, iç lastiği aldım. Cumartesi uygun mu?',
-        createdAt: now.subtract(const Duration(hours: 3, minutes: -12)),
-      ),
-    ]);
+    // Two-day thread so day separators, grouped time labels and
+    // link styling are visible in demo chat.
+    List<MessageModel> demoActiveThread() => [
+          MessageModel(
+            id: 'demo-msg-0',
+            applicationId: 'demo-app-active',
+            senderId: 'seed-demo-2',
+            text: 'Selam! Bisiklet tamiri için hâlâ müsait misin?',
+            createdAt: now.subtract(const Duration(days: 1, hours: 2)),
+          ),
+          MessageModel(
+            id: 'demo-msg-0b',
+            applicationId: 'demo-app-active',
+            senderId: demoUid,
+            text: 'Selam, evet! Sorun neydi tam olarak?',
+            createdAt:
+                now.subtract(const Duration(days: 1, hours: 1, minutes: 40)),
+          ),
+          MessageModel(
+            id: 'demo-msg-1',
+            applicationId: 'demo-app-active',
+            senderId: 'seed-demo-2',
+            text: 'Merhaba! Bisikletin sorunu ne, lastik mi fren mi?',
+            createdAt: now.subtract(const Duration(hours: 3)),
+          ),
+          MessageModel(
+            id: 'demo-msg-2',
+            applicationId: 'demo-app-active',
+            senderId: demoUid,
+            text: 'Arka lastik patlak, iç lastiği aldım. Cumartesi uygun mu?',
+            createdAt: now.subtract(const Duration(hours: 3, minutes: -12)),
+          ),
+          MessageModel(
+            id: 'demo-msg-3',
+            applicationId: 'demo-app-active',
+            senderId: 'seed-demo-2',
+            text:
+                'Cumartesi olur. Ölçü için şuna baktım: https://example.org/bisiklet-lastik-olcusu — 28 inç doğru mu?',
+            createdAt: now.subtract(const Duration(minutes: 40)),
+          ),
+        ];
+    messages.putIfAbsent('demo-app-active', demoActiveThread);
+    // Persisted installs from before the richer thread existed.
+    final activeThread = messages['demo-app-active']!;
+    if (!activeThread.any((m) => m.id == 'demo-msg-0')) {
+      messages['demo-app-active'] = demoActiveThread();
+      _persistMessages();
+    }
     // Completed group so post-event rating is reachable in demo.
     if (!requests.any((r) => r.id == 'demo-group-done')) {
       requests.add(RequestModel(

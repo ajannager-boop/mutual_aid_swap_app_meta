@@ -1,9 +1,12 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/constants.dart';
+import '../../core/listing_draft.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/models/request_model.dart';
 import '../../core/places.dart';
@@ -39,6 +42,24 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
   DateTime? _eventAt;
   bool _repeatWeekly = false;
 
+  // Draft autosave (new listings only) + inline validation.
+  Timer? _draftTimer;
+  SharedPreferences? _prefs;
+  bool _draftRestored = false;
+  bool _draftChecked = false;
+  bool _published = false;
+  bool _titleTouched = false;
+  bool _descTouched = false;
+  bool _submitAttempted = false;
+
+  bool get _isNew => widget.existing == null;
+  bool get _showTitleError =>
+      (_titleTouched || _submitAttempted) &&
+      !isListingTitleValid(_title.text);
+  bool get _showDescError =>
+      (_descTouched || _submitAttempted) &&
+      !isListingDescriptionValid(_desc.text);
+
   @override
   void initState() {
     super.initState();
@@ -68,6 +89,12 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
             label: DemoStore.instance.profileLocation,
           );
     _validDays = defaultValidDaysFor(_kind);
+    if (_isNew) {
+      _restoreDraft();
+      for (final c in [_title, _desc, _reward]) {
+        c.addListener(_scheduleDraftSave);
+      }
+    }
     if (e != null) {
       final remaining = e.expiresAt.difference(DateTime.now()).inDays + 1;
       final options = validDayOptionsFor(_kind);
@@ -76,8 +103,118 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
     }
   }
 
+  /// Restores an autosaved draft into a fresh form. Skipped if
+  /// the user already started typing before prefs loaded, and
+  /// never applied when editing an existing listing.
+  Future<void> _restoreDraft() async {
+    _prefs = await SharedPreferences.getInstance();
+    final draft =
+        ListingDraft.decode(_prefs!.getString(kListingDraftPrefsKey));
+    _draftChecked = true;
+    if (draft == null || !mounted) return;
+    if (_title.text.isNotEmpty ||
+        _desc.text.isNotEmpty ||
+        _reward.text.isNotEmpty) {
+      return;
+    }
+    setState(() {
+      _title.text = draft.title;
+      _desc.text = draft.description;
+      _reward.text = draft.rewardNote;
+      _kind = draft.kind;
+      if (kCategories.contains(draft.category)) {
+        _category = draft.category;
+        _subcategory = (kSubSkills[_category] ?? const [])
+                .contains(draft.subcategory)
+            ? draft.subcategory
+            : '';
+      }
+      _capacity = draft.capacity;
+      _repeatWeekly = draft.repeatWeekly;
+      _validDays = validDayOptionsFor(_kind).contains(draft.validDays)
+          ? draft.validDays
+          : defaultValidDaysFor(_kind);
+      _eventAt = (draft.eventAt != null &&
+              draft.eventAt!.isAfter(DateTime.now()))
+          ? draft.eventAt
+          : null;
+      if (draft.city.isNotEmpty) {
+        _place = placeFromStored(
+          city: draft.city,
+          countryCode: draft.countryCode,
+          latitude: draft.latitude,
+          longitude: draft.longitude,
+          label: draft.city,
+        );
+      }
+      _draftRestored = true;
+    });
+  }
+
+  ListingDraft _currentDraft() => ListingDraft(
+        title: _title.text,
+        description: _desc.text,
+        rewardNote: _reward.text,
+        category: _category,
+        subcategory: _subcategory,
+        kind: _kind,
+        capacity: _capacity,
+        validDays: _validDays,
+        repeatWeekly: _repeatWeekly,
+        city: _place.city,
+        countryCode: _place.countryCode,
+        latitude: _place.latitude,
+        longitude: _place.longitude,
+        eventAt: _eventAt,
+      );
+
+  void _scheduleDraftSave() {
+    if (!_isNew || _published) return;
+    _draftTimer?.cancel();
+    _draftTimer = Timer(const Duration(milliseconds: 600), _saveDraft);
+  }
+
+  Future<void> _saveDraft() async {
+    if (!_isNew || _published) return;
+    final draft = _currentDraft();
+    _prefs ??= await SharedPreferences.getInstance();
+    if (draft.isEmpty) {
+      await _prefs!.remove(kListingDraftPrefsKey);
+    } else {
+      await _prefs!.setString(kListingDraftPrefsKey, draft.encode());
+    }
+  }
+
+  Future<void> _clearDraft() async {
+    _draftTimer?.cancel();
+    _prefs ??= await SharedPreferences.getInstance();
+    await _prefs!.remove(kListingDraftPrefsKey);
+  }
+
+  Future<void> _discardDraft() async {
+    await _clearDraft();
+    if (!mounted) return;
+    setState(() {
+      _title.clear();
+      _desc.clear();
+      _reward.clear();
+      _draftRestored = false;
+      _titleTouched = false;
+      _descTouched = false;
+      _submitAttempted = false;
+    });
+  }
+
   @override
   void dispose() {
+    // Flush a pending autosave so closing the dialog mid-typing
+    // keeps the draft; a published listing clears it instead.
+    if (_isNew && !_published && (_draftTimer?.isActive ?? false)) {
+      _draftTimer!.cancel();
+      _saveDraft();
+    } else {
+      _draftTimer?.cancel();
+    }
     _title.dispose();
     _desc.dispose();
     _reward.dispose();
@@ -116,10 +253,10 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
 
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context)!;
-    if (_title.text.trim().isEmpty || _desc.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.enterTitleDescription)),
-      );
+    if (!isListingTitleValid(_title.text) ||
+        !isListingDescriptionValid(_desc.text)) {
+      // Inline errors under the fields say exactly what is short.
+      setState(() => _submitAttempted = true);
       return;
     }
     setState(() => _busy = true);
@@ -199,6 +336,10 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           await repo.updateRequest(created.copyWith(hasPhoto: true));
         }
       }
+      if (_isNew) {
+        _published = true;
+        await _clearDraft();
+      }
       if (!mounted) return;
       Navigator.of(context).pop(true);
     } catch (e) {
@@ -214,6 +355,11 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
   @override
   Widget build(BuildContext context) {
     final isEdit = widget.existing != null;
+    // Autosave hook: every state change rebuilds, so a debounced
+    // save scheduled here captures text, chips and pickers alike.
+    // Guarded until the restore check finished so an empty fresh
+    // form cannot erase a stored draft before it is read.
+    if (_isNew && _draftChecked) _scheduleDraftSave();
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       backgroundColor: AppColors.surfaceOf(context),
@@ -256,6 +402,43 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                   ),
                 ],
               ),
+              if (_draftRestored) ...[
+                const SizedBox(height: 12),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withOpacity(0.10),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.drafts_rounded,
+                          size: 17, color: AppColors.primary),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          AppLocalizations.of(context)!
+                              .listingDraftRestored,
+                          style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.textOf(context)),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: _discardDraft,
+                        style: TextButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                          foregroundColor: AppColors.primary,
+                        ),
+                        child: Text(
+                            AppLocalizations.of(context)!.discardDraft),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
               const SizedBox(height: 14),
               Container(
                 padding: const EdgeInsets.all(4),
@@ -326,18 +509,28 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
               const SizedBox(height: 14),
               TextField(
                 controller: _title,
+                onChanged: (_) => setState(() => _titleTouched = true),
                 decoration: InputDecoration(
                   labelText: AppLocalizations.of(context)!.requestTitleLabel,
                   prefixIcon: Icon(Icons.title_rounded, color: AppColors.mutedOf(context)),
+                  errorText: _showTitleError
+                      ? AppLocalizations.of(context)!
+                          .titleTooShort(kMinListingTitleLength)
+                      : null,
                 ),
               ),
               const SizedBox(height: 10),
               TextField(
                 controller: _desc,
                 maxLines: 2,
+                onChanged: (_) => setState(() => _descTouched = true),
                 decoration: InputDecoration(
                   labelText: AppLocalizations.of(context)!.requestDescriptionLabel,
                   prefixIcon: Icon(Icons.notes_rounded, color: AppColors.mutedOf(context)),
+                  errorText: _showDescError
+                      ? AppLocalizations.of(context)!.descriptionTooShort(
+                          kMinListingDescriptionLength)
+                      : null,
                 ),
               ),
               const SizedBox(height: 10),

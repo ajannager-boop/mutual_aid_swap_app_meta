@@ -1624,4 +1624,42 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get increaseCapacity => 'Capaciteit verhogen';
+
+  @override
+  String get chatToday => 'Vandaag';
+
+  @override
+  String get chatYesterday => 'Gisteren';
+
+  @override
+  String get messageCopied => 'Bericht gekopieerd';
+
+  @override
+  String get linkCopied => 'Link gekopieerd';
+
+  @override
+  String get errorStateTitle => 'Er ging iets mis';
+
+  @override
+  String get errorStateHint =>
+      'Controleer je verbinding en probeer het opnieuw.';
+
+  @override
+  String get commonRetry => 'Opnieuw proberen';
+
+  @override
+  String get listingDraftRestored => 'Concept hersteld';
+
+  @override
+  String get discardDraft => 'Concept verwijderen';
+
+  @override
+  String titleTooShort(int min) {
+    return 'Titel heeft minstens $min tekens nodig';
+  }
+
+  @override
+  String descriptionTooShort(int min) {
+    return 'Beschrijving heeft minstens $min tekens nodig';
+  }
 }

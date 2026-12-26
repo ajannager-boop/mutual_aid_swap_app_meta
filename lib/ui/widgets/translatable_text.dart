@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/translation_service.dart';
 import '../../l10n/app_localizations.dart';
+import 'chat_bits.dart';
 
 /// Other people's text (chat messages, listing title/description),
 /// translated on-device into the app language by default
@@ -88,12 +89,14 @@ class _TranslatableTextState extends State<TranslatableText> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          showingTranslated ? translated : widget.original,
+        // Linkified so URLs stay tappable (tap copies; no
+        // url_launcher dependency) in both the translated and
+        // the original wording; the toggle below is unchanged.
+        LinkifiedText(
+          text: showingTranslated ? translated : widget.original,
           style: widget.style,
+          linkColor: AppColors.primary,
           maxLines: widget.maxLines,
-          overflow:
-              widget.maxLines == null ? null : TextOverflow.ellipsis,
         ),
         if (_loading && widget.showLoading)
           Padding(

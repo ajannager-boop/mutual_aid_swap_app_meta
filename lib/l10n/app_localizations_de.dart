@@ -1630,4 +1630,41 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get increaseCapacity => 'Kapazität erhöhen';
+
+  @override
+  String get chatToday => 'Heute';
+
+  @override
+  String get chatYesterday => 'Gestern';
+
+  @override
+  String get messageCopied => 'Nachricht kopiert';
+
+  @override
+  String get linkCopied => 'Link kopiert';
+
+  @override
+  String get errorStateTitle => 'Etwas ist schiefgelaufen';
+
+  @override
+  String get errorStateHint => 'Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get commonRetry => 'Erneut versuchen';
+
+  @override
+  String get listingDraftRestored => 'Entwurf wiederhergestellt';
+
+  @override
+  String get discardDraft => 'Entwurf verwerfen';
+
+  @override
+  String titleTooShort(int min) {
+    return 'Der Titel braucht mindestens $min Zeichen';
+  }
+
+  @override
+  String descriptionTooShort(int min) {
+    return 'Die Beschreibung braucht mindestens $min Zeichen';
+  }
 }

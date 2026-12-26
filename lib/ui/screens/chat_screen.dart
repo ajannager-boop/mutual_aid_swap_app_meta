@@ -8,8 +8,11 @@ import '../../core/providers.dart';
 import '../../core/connections_logic.dart';
 import '../../core/rate_limiter.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/chat_format.dart';
 import '../widgets/translatable_text.dart';
+import '../widgets/chat_bits.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/error_state.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/safety_menu.dart';
 import 'request_detail_screen.dart';
@@ -33,6 +36,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
   DateTime? _readMarkedThrough;
+  late Stream<List<MessageModel>> _messages;
+
+  Stream<List<MessageModel>> _watch() => ref
+      .read(messageRepositoryProvider)
+      .watchMessages(widget.application.id, limit: kChatHistoryLimit);
+
+  void _retry() => setState(() => _messages = _watch());
 
   /// Messages arriving while this screen is open are read by
   /// definition; advance readState so leaving does not resurrect
@@ -128,6 +138,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   @override
   void initState() {
     super.initState();
+    _messages = _watch();
     ref
         .read(personalRepositoryProvider)
         .markRead(_uid, widget.application.id);
@@ -297,9 +308,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     Navigator.of(context).pop();
   }
 
-  String _timeLabel(DateTime d) =>
-      '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
-
   @override
   Widget build(BuildContext context) {
     final surface = AppColors.surfaceOf(context);
@@ -366,12 +374,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         children: [
           Expanded(
             child: StreamBuilder<List<MessageModel>>(
-              stream: ref
-                  .read(messageRepositoryProvider)
-                  .watchMessages(widget.application.id, limit: kChatHistoryLimit),
+              stream: _messages,
               builder: (context, snap) {
                 final list = snap.data ?? const <MessageModel>[];
                 _markSeen(list);
+                if (snap.hasError && list.isEmpty) {
+                  return ErrorState(onRetry: _retry);
+                }
                 if (list.isEmpty) {
                   return Center(
                     child: EmptyState(
@@ -380,6 +389,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     ),
                   );
                 }
+                final separators = chatSeparators(
+                    list.map((m) => m.createdAt).toList(), DateTime.now());
                 return ListView.builder(
                   controller: _scrollController,
                   padding: const EdgeInsets.all(16),
@@ -387,9 +398,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   itemBuilder: (context, i) {
                     final m = list[i];
                     final mine = m.senderId == _uid;
-                    return Align(
+                    final separator = separators[i];
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (separator != null)
+                          ChatSeparatorLabel(separator: separator),
+                        Align(
                       alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-                      child: Container(
+                      child: GestureDetector(
+                        onLongPress: () => copyChatText(context, m.text),
+                        child: Container(
                         margin: const EdgeInsets.only(bottom: 10),
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                         constraints: BoxConstraints(
@@ -405,7 +424,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                           ),
                         ),
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             if (!mine &&
                                 DemoStore.instance.translateMessages)
@@ -420,25 +439,22 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                 mutedColor: muted,
                               )
                             else
-                              Text(
-                                m.text,
+                              LinkifiedText(
+                                text: m.text,
                                 style: TextStyle(
                                   fontSize: 14,
                                   height: 1.35,
                                   color: mine ? Colors.white : text,
                                 ),
+                                linkColor:
+                                    mine ? Colors.white : AppColors.primary,
                               ),
-                            const SizedBox(height: 2),
-                            Text(
-                              _timeLabel(m.createdAt),
-                              style: TextStyle(
-                                fontSize: 10,
-                                color: mine ? Colors.white70 : muted,
-                              ),
-                            ),
                           ],
                         ),
+                        ),
                       ),
+                        ),
+                      ],
                     );
                   },
                 );

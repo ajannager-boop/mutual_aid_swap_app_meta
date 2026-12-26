@@ -6,6 +6,7 @@ import '../../core/translation_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/error_state.dart';
 import 'my_requests_screen.dart';
 
 class NotificationsScreen extends ConsumerStatefulWidget {
@@ -25,6 +26,18 @@ class NotificationsScreen extends ConsumerStatefulWidget {
 
 class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   bool _markedRead = false;
+  late Stream<List<AppNotification>> _notifications;
+
+  Stream<List<AppNotification>> _watch() =>
+      ref.read(notificationRepositoryProvider).watchNotifications(_uid);
+
+  void _retry() => setState(() => _notifications = _watch());
+
+  @override
+  void initState() {
+    super.initState();
+    _notifications = _watch();
+  }
   final Map<String, String> _translatedTitles = {};
   final Set<String> _translating = {};
 
@@ -197,8 +210,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(AppLocalizations.of(context)!.notifications)),
       body: StreamBuilder<List<AppNotification>>(
-        stream:
-            ref.read(notificationRepositoryProvider).watchNotifications(_uid),
+        stream: _notifications,
         builder: (context, snap) {
           final list = snap.data ?? const <AppNotification>[];
           if (snap.hasData) {
@@ -211,6 +223,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               ref.read(notificationRepositoryProvider).markAllRead(_uid);
             });
+          }
+          if (snap.hasError && list.isEmpty) {
+            return ErrorState(onRetry: _retry);
           }
           if (snap.connectionState == ConnectionState.waiting &&
               !snap.hasData) {

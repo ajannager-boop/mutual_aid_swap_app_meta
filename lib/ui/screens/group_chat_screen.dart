@@ -13,8 +13,11 @@ import '../../core/connections_logic.dart';
 import '../../core/rate_limiter.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/chat_format.dart';
 import '../widgets/translatable_text.dart';
+import '../widgets/chat_bits.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/error_state.dart';
 import 'request_detail_screen.dart';
 
 /// Group-activity thread: organizer + accepted participants.
@@ -37,6 +40,13 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
   final Map<String, String> _names = {};
   final Set<String> _ratedApps = {};
   DateTime? _readMarkedThrough;
+  late Stream<List<MessageModel>> _messages;
+
+  Stream<List<MessageModel>> _watch() => ref
+      .read(messageRepositoryProvider)
+      .watchGroupMessages(widget.request.id, limit: kChatHistoryLimit);
+
+  void _retry() => setState(() => _messages = _watch());
 
   /// See ChatScreen._markSeen: visible messages are read.
   void _markSeen(List<MessageModel> list) {
@@ -79,6 +89,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
   void initState() {
     super.initState();
     _req = widget.request;
+    _messages = _watch();
     ref
         .read(personalRepositoryProvider)
         .markRead(_uid, 'group_${_req.id}');
@@ -603,9 +614,7 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
         children: [
           Expanded(
             child: StreamBuilder<List<MessageModel>>(
-              stream: ref
-                  .read(messageRepositoryProvider)
-                  .watchGroupMessages(req.id, limit: kChatHistoryLimit),
+              stream: _messages,
               builder: (context, snap) {
                 // Messages from people I blocked stay hidden.
                 final list = (snap.data ?? const <MessageModel>[])
@@ -614,6 +623,9 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                         !DemoStore.instance.isBlocked(m.senderId))
                     .toList();
                 _markSeen(list);
+                if (snap.hasError && list.isEmpty) {
+                  return ErrorState(onRetry: _retry);
+                }
                 if (list.isEmpty) {
                   return Center(
                     child: EmptyState(
@@ -623,6 +635,8 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                     ),
                   );
                 }
+                final separators = chatSeparators(
+                    list.map((m) => m.createdAt).toList(), DateTime.now());
                 return ListView.builder(
                   controller: _scrollController,
                   padding: const EdgeInsets.all(16),
@@ -630,10 +644,18 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                   itemBuilder: (ctx, i) {
                     final m = list[i];
                     final mine = m.senderId == _uid;
-                    return Align(
+                    final separator = separators[i];
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (separator != null)
+                          ChatSeparatorLabel(separator: separator),
+                        Align(
                       alignment:
                           mine ? Alignment.centerRight : Alignment.centerLeft,
-                      child: Container(
+                      child: GestureDetector(
+                        onLongPress: () => copyChatText(context, m.text),
+                        child: Container(
                         margin: const EdgeInsets.only(bottom: 10),
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 10),
@@ -657,11 +679,15 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                               ),
                             if (mine ||
                                 !DemoStore.instance.translateMessages)
-                              Text(m.text,
-                                  style: TextStyle(
-                                      color: mine ? Colors.white : text,
-                                      fontSize: 14,
-                                      height: 1.4))
+                              LinkifiedText(
+                                text: m.text,
+                                style: TextStyle(
+                                    color: mine ? Colors.white : text,
+                                    fontSize: 14,
+                                    height: 1.4),
+                                linkColor:
+                                    mine ? Colors.white : AppColors.primary,
+                              )
                             else
                               TranslatableText(
                                 original: m.text,
@@ -669,16 +695,12 @@ class _GroupChatScreenState extends ConsumerState<GroupChatScreen> {
                                     color: text, fontSize: 14, height: 1.4),
                                 mutedColor: muted,
                               ),
-                            const SizedBox(height: 3),
-                            Text(
-                              '${m.createdAt.hour.toString().padLeft(2, '0')}:${m.createdAt.minute.toString().padLeft(2, '0')}',
-                              style: TextStyle(
-                                  fontSize: 10,
-                                  color: mine ? Colors.white70 : muted),
-                            ),
                           ],
                         ),
+                        ),
                       ),
+                        ),
+                      ],
                     );
                   },
                 );

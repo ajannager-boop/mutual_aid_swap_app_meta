@@ -738,5 +738,30 @@
   "sendMessage": "Bericht versturen",
   "clearSearch": "Zoekopdracht wissen",
   "decreaseCapacity": "Capaciteit verlagen",
-  "increaseCapacity": "Capaciteit verhogen"
+  "increaseCapacity": "Capaciteit verhogen",
+  "chatToday": "Vandaag",
+  "chatYesterday": "Gisteren",
+  "messageCopied": "Bericht gekopieerd",
+  "linkCopied": "Link gekopieerd",
+  "errorStateTitle": "Er ging iets mis",
+  "errorStateHint": "Controleer je verbinding en probeer het opnieuw.",
+  "commonRetry": "Opnieuw proberen",
+  "listingDraftRestored": "Concept hersteld",
+  "discardDraft": "Concept verwijderen",
+  "titleTooShort": "Titel heeft minstens {min} tekens nodig",
+  "@titleTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "descriptionTooShort": "Beschrijving heeft minstens {min} tekens nodig",
+  "@descriptionTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  }
 }

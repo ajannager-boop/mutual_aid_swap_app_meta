@@ -1614,4 +1614,41 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get increaseCapacity => 'Kapasiteyi artır';
+
+  @override
+  String get chatToday => 'Bugün';
+
+  @override
+  String get chatYesterday => 'Dün';
+
+  @override
+  String get messageCopied => 'Mesaj kopyalandı';
+
+  @override
+  String get linkCopied => 'Bağlantı kopyalandı';
+
+  @override
+  String get errorStateTitle => 'Bir şeyler ters gitti';
+
+  @override
+  String get errorStateHint => 'Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get commonRetry => 'Tekrar dene';
+
+  @override
+  String get listingDraftRestored => 'Taslak geri yüklendi';
+
+  @override
+  String get discardDraft => 'Taslağı sil';
+
+  @override
+  String titleTooShort(int min) {
+    return 'Başlık en az $min karakter olmalı';
+  }
+
+  @override
+  String descriptionTooShort(int min) {
+    return 'Açıklama en az $min karakter olmalı';
+  }
 }

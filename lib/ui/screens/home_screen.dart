@@ -25,6 +25,7 @@ import '../widgets/decorative_pattern.dart';
 import '../widgets/map_view.dart';
 import '../widgets/request_card.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/error_state.dart';
 import '../widgets/translatable_text.dart';
 import '../widgets/shimmer_card.dart';
 import 'chat_screen.dart';
@@ -47,8 +48,12 @@ class HomeScreen extends ConsumerStatefulWidget {
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final List<RequestModel> _allRequests = [];
   final List<ApplicationModel> _applications = [];
-  late final StreamSubscription<List<RequestModel>> _reqSub;
-  late final StreamSubscription<List<ApplicationModel>> _appSub;
+  StreamSubscription<List<RequestModel>>? _reqSub;
+  StreamSubscription<List<ApplicationModel>>? _appSub;
+  // Stream failures with nothing loaded yet surface as an
+  // error state with retry instead of a misleading empty feed.
+  bool _feedError = false;
+  bool _appsError = false;
   late final StreamSubscription<void> _storeSub;
   late final StreamSubscription<List<AppNotification>> _notifSub;
   final _searchController = TextEditingController();
@@ -84,19 +89,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     }
   }
 
-  @override
-  void initState() {
-    super.initState();
-    _loadRecentSearches();
-    _searchFocus.addListener(() {
-      if (!mounted) return;
-      // Leaving the field commits the typed query as a recent
-      // search (typing alone would record partial queries).
-      if (!_searchFocus.hasFocus) {
-        _commitRecentSearch(_searchController.text);
-      }
-      setState(() {});
-    });
+  void _subscribeRequests() {
+    _reqSub?.cancel();
     _reqSub = ref.read(requestRepositoryProvider).watchRequests().listen((list) {
       if (!mounted) return;
       setState(() {
@@ -104,6 +98,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ..clear()
           ..addAll(list);
         _loading = false;
+        _feedError = false;
       });
       _syncThreads();
       _notifyExpiredOwnListings(list);
@@ -122,8 +117,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         }
       }
     }, onError: (_) {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _feedError = true;
+        });
+      }
     });
+  }
+
+  void _subscribeApplications() {
+    _appSub?.cancel();
     _appSub =
         ref.read(applicationRepositoryProvider).watchApplications(_uid).listen((list) {
       if (!mounted) return;
@@ -131,12 +135,45 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         _applications
           ..clear()
           ..addAll(list);
+        _appsError = false;
       });
       _syncThreads();
     }, onError: (_) {
       // Signing out revokes Firestore access while listeners are
-      // closing; that expected permission error is not user-facing.
+      // closing; that expected permission error is not user-facing,
+      // hence the uid guard.
+      if (mounted && _uid.isNotEmpty) setState(() => _appsError = true);
     });
+  }
+
+  void _retryFeed() {
+    setState(() {
+      _feedError = false;
+      _loading = _allRequests.isEmpty;
+    });
+    _subscribeRequests();
+  }
+
+  void _retryApplications() {
+    setState(() => _appsError = false);
+    _subscribeApplications();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadRecentSearches();
+    _searchFocus.addListener(() {
+      if (!mounted) return;
+      // Leaving the field commits the typed query as a recent
+      // search (typing alone would record partial queries).
+      if (!_searchFocus.hasFocus) {
+        _commitRecentSearch(_searchController.text);
+      }
+      setState(() {});
+    });
+    _subscribeRequests();
+    _subscribeApplications();
     _notifSub = ref
         .read(notificationRepositoryProvider)
         .watchNotifications(_uid)
@@ -382,8 +419,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   void dispose() {
     _debounce?.cancel();
-    _reqSub.cancel();
-    _appSub.cancel();
+    _reqSub?.cancel();
+    _appSub?.cancel();
     _storeSub.cancel();
     _notifSub.cancel();
     _favSub?.cancel();
@@ -670,6 +707,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         Expanded(
           child: RefreshIndicator(
             onRefresh: () async {
+              if (_feedError) _retryFeed();
               if (DemoStore.instance.demoMode) {
                 setState(() => _profile = DemoStore.instance.demoUser());
               } else {
@@ -716,6 +754,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 const SizedBox(height: 6),
                 if (_loading)
                   ...List.generate(3, (_) => const ShimmerCard())
+                else if (_feedError && _allRequests.isEmpty)
+                  ErrorState(onRetry: _retryFeed)
                 else if (filtered.isEmpty)
                   _buildEmptyState()
                 else
@@ -1514,7 +1554,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       children: [
         _plainHeader(AppLocalizations.of(context)!.navConnections, AppLocalizations.of(context)!.connectionsSubtitle),
         Expanded(
-          child: apps.isEmpty
+          child: _appsError && apps.isEmpty
+              ? ErrorState(onRetry: _retryApplications)
+              : apps.isEmpty
               ? Center(
                   child: EmptyState(
                     icon: Icons.handshake_outlined,
