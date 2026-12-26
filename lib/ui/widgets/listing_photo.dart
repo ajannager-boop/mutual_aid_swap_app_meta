@@ -32,12 +32,17 @@ class ListingPhoto extends ConsumerWidget {
       builder: (ctx, snap) {
         final bytes = snap.data;
         if (bytes == null) return fallback;
+        // Decode at display size, not full photo size: cards show
+        // a small tile, so a 300 KB JPEG need not become a
+        // multi-megabyte bitmap.
+        final dpr = MediaQuery.devicePixelRatioOf(ctx);
         return ClipRRect(
           borderRadius: BorderRadius.circular(borderRadius),
           child: Image.memory(
             bytes,
             width: width,
             height: height,
+            cacheWidth: (width * dpr).round().clamp(1, 2048),
             fit: BoxFit.cover,
             errorBuilder: (_, __, ___) => fallback,
           ),

@@ -763,5 +763,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "onboardingExploreDemo": "Önce demoyu keşfet",
+  "onboardingNotifTitle": "Haberdar ol",
+  "onboardingNotifBody": "İlanının süresi dolmadan ve katıldığın grup etkinliklerinden önce nazik bir hatırlatma al — spam yok, sadece kendi hareketlerin.",
+  "onboardingNotifEnable": "Bildirimleri aç",
+  "onboardingNotifLater": "Şimdi değil",
+  "exportData": "Verilerimi dışa aktar",
+  "exportDataSubtitle": "Profil, ilanlar, başvurular ve favoriler (JSON)",
+  "exportDataCopied": "Verilerin JSON olarak kopyalandı ({size}). Güvenli bir yere yapıştır.",
+  "exportDataDownloaded": "Verilerin JSON olarak indirildi ({size}).",
+  "exportDataFailed": "Dışa aktarılamadı. Lütfen tekrar dene.",
+  "feedShowMore": "{count} tane daha göster"
 }

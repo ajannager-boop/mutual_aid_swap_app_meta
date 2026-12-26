@@ -1651,4 +1651,45 @@ class AppLocalizationsTr extends AppLocalizations {
   String descriptionTooShort(int min) {
     return 'Açıklama en az $min karakter olmalı';
   }
+
+  @override
+  String get onboardingExploreDemo => 'Önce demoyu keşfet';
+
+  @override
+  String get onboardingNotifTitle => 'Haberdar ol';
+
+  @override
+  String get onboardingNotifBody =>
+      'İlanının süresi dolmadan ve katıldığın grup etkinliklerinden önce nazik bir hatırlatma al — spam yok, sadece kendi hareketlerin.';
+
+  @override
+  String get onboardingNotifEnable => 'Bildirimleri aç';
+
+  @override
+  String get onboardingNotifLater => 'Şimdi değil';
+
+  @override
+  String get exportData => 'Verilerimi dışa aktar';
+
+  @override
+  String get exportDataSubtitle =>
+      'Profil, ilanlar, başvurular ve favoriler (JSON)';
+
+  @override
+  String exportDataCopied(String size) {
+    return 'Verilerin JSON olarak kopyalandı ($size). Güvenli bir yere yapıştır.';
+  }
+
+  @override
+  String exportDataDownloaded(String size) {
+    return 'Verilerin JSON olarak indirildi ($size).';
+  }
+
+  @override
+  String get exportDataFailed => 'Dışa aktarılamadı. Lütfen tekrar dene.';
+
+  @override
+  String feedShowMore(int count) {
+    return '$count tane daha göster';
+  }
 }

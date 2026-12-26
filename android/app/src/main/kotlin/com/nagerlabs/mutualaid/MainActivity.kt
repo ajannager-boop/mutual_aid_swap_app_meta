@@ -46,5 +46,14 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+        // Initial share-link intent (https://.../?listing=<id>),
+        // read once by DeepLink.captureInitial() at startup.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "paylas/deep_link")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "getInitialLink" -> result.success(intent?.data?.toString())
+                    else -> result.notImplemented()
+                }
+            }
     }
 }

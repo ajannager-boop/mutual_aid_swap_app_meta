@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/demo/demo_store.dart';
+import '../../core/local_notifications.dart';
+import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/decorative_pattern.dart';
+import 'home_screen.dart';
 import 'login_screen.dart';
 
 class _OnboardingItem {
@@ -11,7 +15,13 @@ class _OnboardingItem {
   final String description;
   final List<Color> gradient;
 
-  const _OnboardingItem(this.icon, this.title, this.description, this.gradient);
+  /// The notification-permission priming page: explains the value
+  /// first, and the system prompt only appears if the user taps
+  /// "Enable notifications" there.
+  final bool isNotificationPriming;
+
+  const _OnboardingItem(this.icon, this.title, this.description, this.gradient,
+      {this.isNotificationPriming = false});
 }
 
 List<_OnboardingItem> _items(AppLocalizations l10n) => [
@@ -33,16 +43,26 @@ List<_OnboardingItem> _items(AppLocalizations l10n) => [
         l10n.onboarding3Body,
         const [Color(0xFF14B8A6), Color(0xFF0B3D36)],
       ),
+      // Only where on-device reminders exist (Android); the web
+      // build has no local notifications to prime for.
+      if (LocalNotifications.supported)
+        _OnboardingItem(
+          Icons.notifications_active_rounded,
+          l10n.onboardingNotifTitle,
+          l10n.onboardingNotifBody,
+          const [Color(0xFF00897B), Color(0xFF0B3D36)],
+          isNotificationPriming: true,
+        ),
     ];
 
-class OnboardingScreen extends StatefulWidget {
+class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
   @override
-  State<OnboardingScreen> createState() => _OnboardingScreenState();
+  ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-class _OnboardingScreenState extends State<OnboardingScreen> {
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _controller = PageController();
   int _page = 0;
 
@@ -59,19 +79,45 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
+  void _exploreDemo() {
+    DemoStore.instance.setOnboardingSeen();
+    DemoStore.instance.setDemoMode(true);
+    ref.read(demoModeProvider.notifier).state = true;
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const HomeScreen()),
+    );
+  }
+
+  Future<void> _finishWithNotifications(bool enabled) async {
+    await LocalNotifications.markPrimingDecided(enabled: enabled);
+    if (mounted) _finish();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final items = _items(l10n);
     final isLast = _page == items.length - 1;
+    final isPriming = items[_page].isNotificationPriming;
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.isDark(context)
+          ? AppColors.darkBackground
+          : AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
             Align(
               alignment: Alignment.centerRight,
-              child: TextButton(onPressed: _finish, child: Text(l10n.commonSkip)),
+              child: TextButton.icon(
+                onPressed: _finish,
+                icon: const Icon(Icons.skip_next_rounded, size: 18),
+                label: Text(l10n.commonSkip),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.mutedOf(context),
+                  textStyle: const TextStyle(
+                      fontSize: 14, fontWeight: FontWeight.w700),
+                ),
+              ),
             ),
             Expanded(
               child: PageView.builder(
@@ -119,20 +165,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         Text(
                           item.title,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.textDark,
+                            color: AppColors.textOf(context),
                           ),
                         ),
                         const SizedBox(height: 12),
                         Text(
                           item.description,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
                             height: 1.5,
-                            color: AppColors.textMuted,
+                            color: AppColors.mutedOf(context),
                           ),
                         ),
                       ],
@@ -151,7 +197,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   width: active ? 26 : 8,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: active ? AppColors.primary : AppColors.border,
+                    color: active
+                        ? AppColors.primary
+                        : AppColors.borderOf(context),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 );
@@ -159,23 +207,44 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
             const SizedBox(height: 24),
             Padding(
-              padding: const EdgeInsets.fromLTRB(28, 0, 28, 24),
-              child: SizedBox(
-                width: double.infinity,
-                height: 54,
-                child: FilledButton(
-                  onPressed: () {
-                    if (isLast) {
-                      _finish();
-                    } else {
-                      _controller.nextPage(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeOutCubic,
-                      );
-                    }
-                  },
-                  child: Text(isLast ? l10n.commonGetStarted : l10n.commonNext),
-                ),
+              padding: const EdgeInsets.fromLTRB(28, 0, 28, 16),
+              child: Column(
+                children: [
+                  SizedBox(
+                    width: double.infinity,
+                    height: 54,
+                    child: FilledButton(
+                      onPressed: () {
+                        if (isPriming) {
+                          _finishWithNotifications(true);
+                        } else if (isLast) {
+                          _finish();
+                        } else {
+                          _controller.nextPage(
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.easeOutCubic,
+                          );
+                        }
+                      },
+                      child: Text(isPriming
+                          ? l10n.onboardingNotifEnable
+                          : isLast
+                              ? l10n.commonGetStarted
+                              : l10n.commonNext),
+                    ),
+                  ),
+                  if (isPriming)
+                    TextButton(
+                      onPressed: () => _finishWithNotifications(false),
+                      child: Text(l10n.onboardingNotifLater),
+                    )
+                  else
+                    TextButton.icon(
+                      onPressed: _exploreDemo,
+                      icon: const Icon(Icons.explore_rounded, size: 18),
+                      label: Text(l10n.onboardingExploreDemo),
+                    ),
+                ],
               ),
             ),
           ],

@@ -879,5 +879,37 @@
         "type": "int"
       }
     }
+  },
+  "onboardingExploreDemo": "Explore demo first",
+  "onboardingNotifTitle": "Stay in the loop",
+  "onboardingNotifBody": "Get a gentle reminder before your listing expires and before group events you joined — no spam, only your own activity.",
+  "onboardingNotifEnable": "Enable notifications",
+  "onboardingNotifLater": "Not now",
+  "exportData": "Export my data",
+  "exportDataSubtitle": "Profile, listings, applications and favorites as JSON",
+  "exportDataCopied": "Your data was copied as JSON ({size}). Paste it somewhere safe.",
+  "@exportDataCopied": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "exportDataDownloaded": "Your data was downloaded as JSON ({size}).",
+  "@exportDataDownloaded": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "exportDataFailed": "Export failed. Please try again.",
+  "feedShowMore": "Show {count} more",
+  "@feedShowMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

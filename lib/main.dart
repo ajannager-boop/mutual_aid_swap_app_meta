@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show debugPrint, kDebugMode, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mutual_aid_swap_app/core/deep_link.dart';
 import 'package:mutual_aid_swap_app/core/demo/demo_store.dart';
 import 'package:mutual_aid_swap_app/core/locale_provider.dart';
 import 'package:mutual_aid_swap_app/l10n/app_localizations.dart';
@@ -35,6 +36,8 @@ Future<void> main() async {
     }
   }
   await DemoStore.instance.init();
+  // Park any ?listing=<id> share link; Home opens it after load.
+  await DeepLink.captureInitial();
   runApp(const ProviderScope(child: MyApp()));
 }
 

@@ -1648,4 +1648,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String descriptionTooShort(int min) {
     return 'Description needs at least $min characters';
   }
+
+  @override
+  String get onboardingExploreDemo => 'Explore demo first';
+
+  @override
+  String get onboardingNotifTitle => 'Stay in the loop';
+
+  @override
+  String get onboardingNotifBody =>
+      'Get a gentle reminder before your listing expires and before group events you joined — no spam, only your own activity.';
+
+  @override
+  String get onboardingNotifEnable => 'Enable notifications';
+
+  @override
+  String get onboardingNotifLater => 'Not now';
+
+  @override
+  String get exportData => 'Export my data';
+
+  @override
+  String get exportDataSubtitle =>
+      'Profile, listings, applications and favorites as JSON';
+
+  @override
+  String exportDataCopied(String size) {
+    return 'Your data was copied as JSON ($size). Paste it somewhere safe.';
+  }
+
+  @override
+  String exportDataDownloaded(String size) {
+    return 'Your data was downloaded as JSON ($size).';
+  }
+
+  @override
+  String get exportDataFailed => 'Export failed. Please try again.';
+
+  @override
+  String feedShowMore(int count) {
+    return 'Show $count more';
+  }
 }

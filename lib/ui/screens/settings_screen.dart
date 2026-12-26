@@ -1,7 +1,13 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/data_export.dart';
 import '../../core/demo/demo_store.dart';
+import '../../core/export_download.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/locale_provider.dart';
@@ -77,6 +83,51 @@ class SettingsScreen extends ConsumerWidget {
       MaterialPageRoute(builder: (_) => const LoginScreen()),
       (route) => false,
     );
+  }
+
+  /// Exports the user's own data (profile, own listings, sent
+  /// applications, favorites) as JSON, entirely client-side:
+  /// a file download on web, the clipboard elsewhere (no file
+  /// saver/share plugin in the dependency set).
+  Future<void> _exportData(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final store = DemoStore.instance;
+      final uid = store.demoMode ? DemoStore.demoUid : currentFirebaseUid();
+      final profile = await ref.read(userRepositoryProvider).getUser(uid);
+      final listings =
+          await ref.read(requestRepositoryProvider).watchRequests().first;
+      final applications = await ref
+          .read(applicationRepositoryProvider)
+          .watchApplications(uid)
+          .first;
+      final favorites =
+          await ref.read(personalRepositoryProvider).watchFavorites(uid).first;
+      final json = encodeDataExport(buildDataExport(
+        uid: uid,
+        profile: profile,
+        listings: listings,
+        applications: applications,
+        favoriteIds: favorites,
+        exportedAt: DateTime.now(),
+        demoMode: store.demoMode,
+      ));
+      final size = formatExportSize(utf8.encode(json).length);
+      final downloaded =
+          kIsWeb && downloadTextFile('elver-my-data.json', json);
+      if (!downloaded) {
+        await Clipboard.setData(ClipboardData(text: json));
+      }
+      messenger.showSnackBar(SnackBar(
+        content: Text(downloaded
+            ? l10n.exportDataDownloaded(size)
+            : l10n.exportDataCopied(size)),
+      ));
+    } catch (_) {
+      messenger.showSnackBar(
+          SnackBar(content: Text(l10n.exportDataFailed)));
+    }
   }
 
   void _showInfo(BuildContext context, String title, String body) {
@@ -221,6 +272,13 @@ class SettingsScreen extends ConsumerWidget {
               AppLocalizations.of(context)!.privacyBody,
             );
           }),
+          _tile(
+            context,
+            Icons.download_rounded,
+            AppLocalizations.of(context)!.exportData,
+            AppLocalizations.of(context)!.exportDataSubtitle,
+            () => _exportData(context, ref),
+          ),
           _section(context, AppLocalizations.of(context)!.settingsHelp),
           _tile(context, Icons.help_outline_rounded, AppLocalizations.of(context)!.helpFaq, AppLocalizations.of(context)!.helpFaqSubtitle, () {
             _showInfo(

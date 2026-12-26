@@ -763,5 +763,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "onboardingExploreDemo": "Zuerst die Demo entdecken",
+  "onboardingNotifTitle": "Bleib auf dem Laufenden",
+  "onboardingNotifBody": "Erhalte eine freundliche Erinnerung, bevor dein Inserat abläuft und vor Gruppenveranstaltungen, an denen du teilnimmst — kein Spam, nur deine eigene Aktivität.",
+  "onboardingNotifEnable": "Benachrichtigungen aktivieren",
+  "onboardingNotifLater": "Nicht jetzt",
+  "exportData": "Meine Daten exportieren",
+  "exportDataSubtitle": "Profil, Inserate, Bewerbungen und Favoriten als JSON",
+  "exportDataCopied": "Deine Daten wurden als JSON kopiert ({size}). Füge sie an einem sicheren Ort ein.",
+  "exportDataDownloaded": "Deine Daten wurden als JSON heruntergeladen ({size}).",
+  "exportDataFailed": "Export fehlgeschlagen. Bitte versuch es erneut.",
+  "feedShowMore": "{count} weitere anzeigen"
 }

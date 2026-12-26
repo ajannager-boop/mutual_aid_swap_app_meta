@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/deep_link.dart';
 import '../../core/demo/demo_store.dart';
 import '../../core/listing_discovery.dart';
 import '../../core/geo.dart';
@@ -58,6 +59,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   late final StreamSubscription<List<AppNotification>> _notifSub;
   final _searchController = TextEditingController();
   final _searchFocus = FocusNode();
+  final _feedScroll = ScrollController();
+  // Incremental feed reveal: render the first page of cards, then
+  // grow on scroll / "show more" instead of building every card
+  // (and firing every photo load) up front.
+  static const _feedPageSize = 30;
+  int _visibleCount = _feedPageSize;
+  int _filteredCount = 0;
+  String _feedSignature = '';
   List<String> _recentSearches = [];
   bool _loading = true;
   int _tab = 0;
@@ -101,6 +110,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         _feedError = false;
       });
       _syncThreads();
+      _consumeDeepLink(list);
       _notifyExpiredOwnListings(list);
       _notifyUpcomingEvents(list);
       if (mounted) {
@@ -146,6 +156,40 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     });
   }
 
+  /// Opens the listing from a share deep link (?listing=<id>) once
+  /// the feed has loaded. Unknown ids are ignored once a non-empty
+  /// feed proves the listing is not there; an empty first emission
+  /// (still loading) keeps the link pending for the next one.
+  void _consumeDeepLink(List<RequestModel> list) {
+    final id = DeepLink.pendingListingId;
+    if (id == null) return;
+    RequestModel? match;
+    for (final r in list) {
+      if (r.id == id) match = r;
+    }
+    if (match == null) {
+      if (list.isNotEmpty) DeepLink.pendingListingId = null;
+      return;
+    }
+    DeepLink.pendingListingId = null;
+    if (match.ownerId != _uid && DemoStore.instance.isBlocked(match.ownerId)) {
+      return;
+    }
+    final request = match;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _openDetail(request);
+    });
+  }
+
+  void _onFeedScroll() {
+    if (!_feedScroll.hasClients) return;
+    final pos = _feedScroll.position;
+    if (pos.pixels >= pos.maxScrollExtent - 600 &&
+        _visibleCount < _filteredCount) {
+      setState(() => _visibleCount += _feedPageSize);
+    }
+  }
+
   void _retryFeed() {
     setState(() {
       _feedError = false;
@@ -162,6 +206,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    _feedScroll.addListener(_onFeedScroll);
     _loadRecentSearches();
     _searchFocus.addListener(() {
       if (!mounted) return;
@@ -430,6 +475,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     }
     _searchController.dispose();
     _searchFocus.dispose();
+    _feedScroll.dispose();
     super.dispose();
   }
 
@@ -701,6 +747,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   Widget _buildHome() {
     final filtered = _filteredRequests();
+    _filteredCount = filtered.length;
+    // Any filter/sort change restarts the incremental reveal from
+    // the first page (field reset only; no setState in build).
+    final signature = '$_kindFilter|$_category|$_query|$_radiusKm|$_sort';
+    if (signature != _feedSignature) {
+      _feedSignature = signature;
+      _visibleCount = _feedPageSize;
+    }
+    final visibleCount =
+        _visibleCount < filtered.length ? _visibleCount : filtered.length;
     return Column(
       children: [
         _buildHeader(),
@@ -716,6 +772,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             },
             color: AppColors.primary,
             child: ListView(
+              controller: _feedScroll,
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 100),
               children: [
@@ -758,11 +815,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ErrorState(onRetry: _retryFeed)
                 else if (filtered.isEmpty)
                   _buildEmptyState()
-                else
+                else ...[
                   ...List.generate(
-                    filtered.length,
+                    visibleCount,
                     (i) => _animatedCard(i, filtered[i]),
                   ),
+                  if (visibleCount < filtered.length)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: OutlinedButton(
+                        onPressed: () =>
+                            setState(() => _visibleCount += _feedPageSize),
+                        child: Text(AppLocalizations.of(context)!
+                            .feedShowMore(
+                                filtered.length - visibleCount > _feedPageSize
+                                    ? _feedPageSize
+                                    : filtered.length - visibleCount)),
+                      ),
+                    ),
+                ],
               ],
             ),
           ),
@@ -1450,7 +1521,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return TweenAnimationBuilder<double>(
       key: ValueKey('${r.id}-$index'),
       tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 320 + index * 70),
+      // Cap the stagger so cards revealed by pagination do not
+      // animate for seconds.
+      duration: Duration(milliseconds: 320 + (index > 8 ? 8 : index) * 70),
       curve: Curves.easeOutCubic,
       builder: (context, value, child) {
         return Opacity(

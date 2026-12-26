@@ -3050,6 +3050,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Description needs at least {min} characters'**
   String descriptionTooShort(int min);
+
+  /// No description provided for @onboardingExploreDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore demo first'**
+  String get onboardingExploreDemo;
+
+  /// No description provided for @onboardingNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in the loop'**
+  String get onboardingNotifTitle;
+
+  /// No description provided for @onboardingNotifBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a gentle reminder before your listing expires and before group events you joined — no spam, only your own activity.'**
+  String get onboardingNotifBody;
+
+  /// No description provided for @onboardingNotifEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable notifications'**
+  String get onboardingNotifEnable;
+
+  /// No description provided for @onboardingNotifLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get onboardingNotifLater;
+
+  /// No description provided for @exportData.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data'**
+  String get exportData;
+
+  /// No description provided for @exportDataSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile, listings, applications and favorites as JSON'**
+  String get exportDataSubtitle;
+
+  /// No description provided for @exportDataCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data was copied as JSON ({size}). Paste it somewhere safe.'**
+  String exportDataCopied(String size);
+
+  /// No description provided for @exportDataDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data was downloaded as JSON ({size}).'**
+  String exportDataDownloaded(String size);
+
+  /// No description provided for @exportDataFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed. Please try again.'**
+  String get exportDataFailed;
+
+  /// No description provided for @feedShowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {count} more'**
+  String feedShowMore(int count);
 }
 
 class _AppLocalizationsDelegate

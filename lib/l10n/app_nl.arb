@@ -763,5 +763,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "onboardingExploreDemo": "Ontdek eerst de demo",
+  "onboardingNotifTitle": "Blijf op de hoogte",
+  "onboardingNotifBody": "Krijg een vriendelijke herinnering voordat je advertentie verloopt en voor groepsevenementen waaraan je meedoet — geen spam, alleen je eigen activiteit.",
+  "onboardingNotifEnable": "Meldingen inschakelen",
+  "onboardingNotifLater": "Niet nu",
+  "exportData": "Mijn gegevens exporteren",
+  "exportDataSubtitle": "Profiel, advertenties, aanmeldingen en favorieten als JSON",
+  "exportDataCopied": "Je gegevens zijn als JSON gekopieerd ({size}). Plak ze op een veilige plek.",
+  "exportDataDownloaded": "Je gegevens zijn als JSON gedownload ({size}).",
+  "exportDataFailed": "Exporteren mislukt. Probeer het opnieuw.",
+  "feedShowMore": "Nog {count} tonen"
 }

@@ -1667,4 +1667,46 @@ class AppLocalizationsDe extends AppLocalizations {
   String descriptionTooShort(int min) {
     return 'Die Beschreibung braucht mindestens $min Zeichen';
   }
+
+  @override
+  String get onboardingExploreDemo => 'Zuerst die Demo entdecken';
+
+  @override
+  String get onboardingNotifTitle => 'Bleib auf dem Laufenden';
+
+  @override
+  String get onboardingNotifBody =>
+      'Erhalte eine freundliche Erinnerung, bevor dein Inserat abläuft und vor Gruppenveranstaltungen, an denen du teilnimmst — kein Spam, nur deine eigene Aktivität.';
+
+  @override
+  String get onboardingNotifEnable => 'Benachrichtigungen aktivieren';
+
+  @override
+  String get onboardingNotifLater => 'Nicht jetzt';
+
+  @override
+  String get exportData => 'Meine Daten exportieren';
+
+  @override
+  String get exportDataSubtitle =>
+      'Profil, Inserate, Bewerbungen und Favoriten als JSON';
+
+  @override
+  String exportDataCopied(String size) {
+    return 'Deine Daten wurden als JSON kopiert ($size). Füge sie an einem sicheren Ort ein.';
+  }
+
+  @override
+  String exportDataDownloaded(String size) {
+    return 'Deine Daten wurden als JSON heruntergeladen ($size).';
+  }
+
+  @override
+  String get exportDataFailed =>
+      'Export fehlgeschlagen. Bitte versuch es erneut.';
+
+  @override
+  String feedShowMore(int count) {
+    return '$count weitere anzeigen';
+  }
 }

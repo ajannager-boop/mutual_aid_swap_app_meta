@@ -1662,4 +1662,45 @@ class AppLocalizationsNl extends AppLocalizations {
   String descriptionTooShort(int min) {
     return 'Beschrijving heeft minstens $min tekens nodig';
   }
+
+  @override
+  String get onboardingExploreDemo => 'Ontdek eerst de demo';
+
+  @override
+  String get onboardingNotifTitle => 'Blijf op de hoogte';
+
+  @override
+  String get onboardingNotifBody =>
+      'Krijg een vriendelijke herinnering voordat je advertentie verloopt en voor groepsevenementen waaraan je meedoet — geen spam, alleen je eigen activiteit.';
+
+  @override
+  String get onboardingNotifEnable => 'Meldingen inschakelen';
+
+  @override
+  String get onboardingNotifLater => 'Niet nu';
+
+  @override
+  String get exportData => 'Mijn gegevens exporteren';
+
+  @override
+  String get exportDataSubtitle =>
+      'Profiel, advertenties, aanmeldingen en favorieten als JSON';
+
+  @override
+  String exportDataCopied(String size) {
+    return 'Je gegevens zijn als JSON gekopieerd ($size). Plak ze op een veilige plek.';
+  }
+
+  @override
+  String exportDataDownloaded(String size) {
+    return 'Je gegevens zijn als JSON gedownload ($size).';
+  }
+
+  @override
+  String get exportDataFailed => 'Exporteren mislukt. Probeer het opnieuw.';
+
+  @override
+  String feedShowMore(int count) {
+    return 'Nog $count tonen';
+  }
 }

@@ -12,10 +12,38 @@ import 'models/request_model.dart';
 abstract final class LocalNotifications {
   static const _channel = MethodChannel('paylas/local_notifications');
   static const _prefsKey = 'local_notif_ids';
+  static const _primingKey = 'notif_priming_decided';
   static bool _permissionAsked = false;
 
   static bool get _supported =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  /// Whether on-device reminders can work on this platform at all
+  /// (drives the onboarding priming page).
+  static bool get supported => _supported;
+
+  /// Asks the system for the Android 13+ notification permission.
+  /// Only call after the user explicitly opted in (onboarding
+  /// priming "Enable" tap) — never cold.
+  static Future<void> requestPermission() async {
+    if (!_supported) return;
+    _permissionAsked = true;
+    try {
+      await _channel.invokeMethod('requestPermission');
+    } catch (_) {}
+  }
+
+  /// Records the onboarding priming choice. When the user said
+  /// "not now", [sync] must not spring the system prompt on them
+  /// later; alarms still schedule and start showing if they grant
+  /// the permission in system settings.
+  static Future<void> markPrimingDecided({required bool enabled}) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_primingKey, enabled);
+    } catch (_) {}
+    if (enabled) await requestPermission();
+  }
 
   static int _idFor(String key) => key.hashCode & 0x7fffffff;
 
@@ -64,7 +92,11 @@ abstract final class LocalNotifications {
       for (final id in previous.difference(desired.keys.toSet())) {
         await _channel.invokeMethod('cancel', {'id': id});
       }
-      if (desired.isNotEmpty && !_permissionAsked) {
+      // Existing users who never saw the priming page keep the old
+      // behaviour (ask once when the first reminder is armed).
+      // Users who declined priming are not prompted again.
+      final primingEnabled = prefs.getBool(_primingKey);
+      if (desired.isNotEmpty && !_permissionAsked && primingEnabled != false) {
         _permissionAsked = true;
         await _channel.invokeMethod('requestPermission');
       }
