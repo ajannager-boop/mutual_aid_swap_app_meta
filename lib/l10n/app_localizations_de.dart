@@ -750,6 +750,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sortDistance => 'Nächste zuerst';
 
   @override
+  String get recentSearches => 'Letzte Suchen';
+
+  @override
+  String get clearRecentSearches => 'Letzte löschen';
+
+  @override
+  String get clearAllFilters => 'Alle Filter löschen';
+
+  @override
+  String get similarListings => 'Ähnliche Anzeigen';
+
+  @override
+  String get shareListing => 'Anzeige teilen';
+
+  @override
+  String get listingLinkCopied => 'Anzeigenlink kopiert';
+
+  @override
   String get radiusAll => 'Beliebige Entfernung';
 
   @override

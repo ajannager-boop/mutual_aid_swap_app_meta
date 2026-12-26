@@ -746,6 +746,24 @@ class AppLocalizationsNl extends AppLocalizations {
   String get sortDistance => 'Dichtstbij eerst';
 
   @override
+  String get recentSearches => 'Recente zoekopdrachten';
+
+  @override
+  String get clearRecentSearches => 'Recente wissen';
+
+  @override
+  String get clearAllFilters => 'Alle filters wissen';
+
+  @override
+  String get similarListings => 'Vergelijkbare advertenties';
+
+  @override
+  String get shareListing => 'Advertentie delen';
+
+  @override
+  String get listingLinkCopied => 'Advertentielink gekopieerd';
+
+  @override
   String get radiusAll => 'Elke afstand';
 
   @override

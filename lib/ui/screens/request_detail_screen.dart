@@ -1,8 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import '../../core/demo/demo_store.dart';
+import '../../core/listing_discovery.dart';
+import '../../core/models/user_model.dart';
 import '../../core/repositories/rating_repository.dart';
 import '../../core/models/request_model.dart';
 import '../../core/theme/app_theme.dart';
@@ -13,6 +16,7 @@ import '../widgets/listing_photo.dart';
 import '../widgets/safety_menu.dart';
 import '../widgets/translatable_text.dart';
 import '../widgets/map_view.dart';
+import '../widgets/request_card.dart';
 import 'public_profile_screen.dart';
 import '../../core/providers.dart';
 
@@ -70,6 +74,14 @@ class RequestDetailScreen extends ConsumerWidget {
                     );
                   },
                 ),
+              IconButton(
+                tooltip: l10n.shareListing,
+                icon: const Icon(Icons.share_rounded),
+                color: Colors.white,
+                style:
+                    IconButton.styleFrom(backgroundColor: Colors.black26),
+                onPressed: () => _shareListing(context),
+              ),
               SafetyMenu(
                 listingId: request.id,
                 ownerId: request.ownerId,
@@ -78,7 +90,7 @@ class RequestDetailScreen extends ConsumerWidget {
                     ? DemoStore.demoUid
                     : (FirebaseAuth.instance.currentUser?.uid ?? ''),
                 hasPhoto: request.hasPhoto,
-                onBlocked: () => Navigator.of(context).pop(false),
+                onBlocked: () => Navigator.of(context).pop(),
               ),
             ],
             flexibleSpace: FlexibleSpaceBar(
@@ -274,6 +286,12 @@ class RequestDetailScreen extends ConsumerWidget {
                             );
                           },
                         ),
+                        _OwnerExtras(
+                          ownerId: request.ownerId,
+                          text: text,
+                          muted: muted,
+                          rowBuilder: _infoRow,
+                        ),
                         Divider(height: 26, color: AppColors.borderOf(context)),
                         _infoRow(Icons.category_rounded, l10n.category, request.subcategory.isEmpty ? localizedCategory(context, request.offerCategory) : '${localizedCategory(context, request.offerCategory)} · ${localizedSkill(context, request.subcategory)}', text, muted),
                         if (request.isGroup) ...[
@@ -362,7 +380,10 @@ class RequestDetailScreen extends ConsumerWidget {
                     width: double.infinity,
                     height: 54,
                     child: FilledButton.icon(
-                      onPressed: () => Navigator.of(context).pop(true),
+                      // Pops with the listing itself so the caller can
+                      // start the interest flow for the right listing
+                      // even when reached via "similar listings".
+                      onPressed: () => Navigator.of(context).pop(request),
                       icon: const Icon(Icons.favorite_rounded),
                       label: Text(request.isFull
                           ? l10n.joinWaitlist
@@ -377,12 +398,24 @@ class RequestDetailScreen extends ConsumerWidget {
                       ),
                     ),
                   ),
+                  _SimilarListings(current: request),
                 ],
               ),
             ),
           ),
         ],
       ),
+    );
+  }
+
+  /// No share_plus dependency: copy title + location + public web
+  /// link to the clipboard so it can be pasted anywhere.
+  Future<void> _shareListing(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    await Clipboard.setData(ClipboardData(text: listingShareText(request)));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l10n.listingLinkCopied)),
     );
   }
 
@@ -438,10 +471,172 @@ class RequestDetailScreen extends ConsumerWidget {
           child: Icon(icon, size: 20, color: AppColors.primary),
         ),
         const SizedBox(width: 12),
-        Text(label, style: TextStyle(fontSize: 13, color: muted)),
-        const Spacer(),
-        Text(value, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: text)),
+        Expanded(
+          child: Text(label, style: TextStyle(fontSize: 13, color: muted)),
+        ),
+        const SizedBox(width: 12),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 200),
+          child: Text(
+            value,
+            textAlign: TextAlign.end,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+                fontSize: 14, fontWeight: FontWeight.w600, color: text),
+          ),
+        ),
       ],
+    );
+  }
+}
+/// Member-since / completed-helps rows for the listing owner, from
+/// the same public profile data the public profile screen reads.
+/// Renders nothing while loading or when no profile is available;
+/// in demo mode seed owners have no profile document (the demo
+/// repository would return the demo user's own profile), so only
+/// the demo user's own listings show these rows there.
+class _OwnerExtras extends ConsumerStatefulWidget {
+  final String ownerId;
+  final Color text;
+  final Color muted;
+  final Widget Function(
+      IconData icon, String label, String value, Color text, Color muted)
+      rowBuilder;
+
+  const _OwnerExtras({
+    required this.ownerId,
+    required this.text,
+    required this.muted,
+    required this.rowBuilder,
+  });
+
+  @override
+  ConsumerState<_OwnerExtras> createState() => _OwnerExtrasState();
+}
+
+class _OwnerExtrasState extends ConsumerState<_OwnerExtras> {
+  Future<UserModel?>? _future;
+
+  @override
+  void initState() {
+    super.initState();
+    final demo = DemoStore.instance.demoMode;
+    if (!demo || widget.ownerId == DemoStore.demoUid) {
+      _future = ref
+          .read(userRepositoryProvider)
+          .getUser(widget.ownerId)
+          .catchError((_) => null);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final future = _future;
+    if (future == null) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context)!;
+    return FutureBuilder<UserModel?>(
+      future: future,
+      builder: (context, snap) {
+        final user = snap.data;
+        if (user == null || user.uid != widget.ownerId) {
+          return const SizedBox.shrink();
+        }
+        return Column(
+          children: [
+            Divider(height: 26, color: AppColors.borderOf(context)),
+            widget.rowBuilder(
+              Icons.calendar_month_rounded,
+              l10n.memberSince(DateFormat.yMMMM(
+                      Localizations.localeOf(context).languageCode)
+                  .format(user.createdAt)),
+              '',
+              widget.text,
+              widget.muted,
+            ),
+            if (user.helpGiven > 0) ...[
+              Divider(height: 26, color: AppColors.borderOf(context)),
+              widget.rowBuilder(
+                Icons.volunteer_activism_rounded,
+                l10n.completedHelpsLabel,
+                '${user.helpGiven}',
+                widget.text,
+                widget.muted,
+              ),
+            ],
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// "Similar listings": same category, newest relevant first, at
+/// most four. Tapping one opens its detail; an interest expressed
+/// there pops back through this screen to the original caller.
+class _SimilarListings extends ConsumerStatefulWidget {
+  final RequestModel current;
+
+  const _SimilarListings({required this.current});
+
+  @override
+  ConsumerState<_SimilarListings> createState() => _SimilarListingsState();
+}
+
+class _SimilarListingsState extends ConsumerState<_SimilarListings> {
+  late final Stream<List<RequestModel>> _stream;
+
+  @override
+  void initState() {
+    super.initState();
+    _stream = ref.read(requestRepositoryProvider).watchRequests();
+  }
+
+  Future<void> _openSimilar(RequestModel similar) async {
+    final interested = await Navigator.of(context).push<RequestModel>(
+      MaterialPageRoute(
+          builder: (_) => RequestDetailScreen(request: similar)),
+    );
+    if (interested != null && mounted) {
+      Navigator.of(context).pop(interested);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return StreamBuilder<List<RequestModel>>(
+      stream: _stream,
+      builder: (context, snap) {
+        final similar = similarListings(
+          widget.current,
+          snap.data ?? const [],
+          isBlockedOwner: DemoStore.instance.isBlocked,
+        );
+        if (similar.isEmpty) return const SizedBox.shrink();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 30),
+            Text(
+              l10n.similarListings,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: AppColors.textOf(context),
+              ),
+            ),
+            const SizedBox(height: 12),
+            for (final r in similar)
+              RequestCard(
+                request: r,
+                showInterestButton: false,
+                onInterest: () {},
+                onTap: () => _openSimilar(r),
+              ),
+          ],
+        );
+      },
     );
   }
 }

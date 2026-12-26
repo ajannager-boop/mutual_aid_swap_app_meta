@@ -400,6 +400,12 @@
     }
   },
   "sortDistance": "Nearest first",
+  "recentSearches": "Recent searches",
+  "clearRecentSearches": "Clear recents",
+  "clearAllFilters": "Clear all filters",
+  "similarListings": "Similar listings",
+  "shareListing": "Share listing",
+  "listingLinkCopied": "Listing link copied",
   "radiusAll": "Any distance",
   "radiusKm": "{km} km",
   "verifyEmailTitle": "Verify your email",

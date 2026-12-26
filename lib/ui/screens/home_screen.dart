@@ -2,7 +2,9 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/demo/demo_store.dart';
+import '../../core/listing_discovery.dart';
 import '../../core/geo.dart';
 import '../../core/local_notifications.dart';
 import '../../core/models/application_model.dart';
@@ -50,6 +52,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   late final StreamSubscription<void> _storeSub;
   late final StreamSubscription<List<AppNotification>> _notifSub;
   final _searchController = TextEditingController();
+  final _searchFocus = FocusNode();
+  List<String> _recentSearches = [];
   bool _loading = true;
   int _tab = 0;
   String _category = 'all';
@@ -83,6 +87,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    _loadRecentSearches();
+    _searchFocus.addListener(() {
+      if (!mounted) return;
+      // Leaving the field commits the typed query as a recent
+      // search (typing alone would record partial queries).
+      if (!_searchFocus.hasFocus) {
+        _commitRecentSearch(_searchController.text);
+      }
+      setState(() {});
+    });
     _reqSub = ref.read(requestRepositoryProvider).watchRequests().listen((list) {
       if (!mounted) return;
       setState(() {
@@ -294,6 +308,77 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     } catch (_) {}
   }
 
+  static const _recentSearchesKey = 'recent_searches_v1';
+
+  Future<void> _loadRecentSearches() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final stored = prefs.getStringList(_recentSearchesKey) ?? const [];
+      if (mounted) {
+        setState(() => _recentSearches = normalizeRecentSearches(stored));
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _persistRecentSearches() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_recentSearchesKey, _recentSearches);
+    } catch (_) {}
+  }
+
+  void _commitRecentSearch(String raw) {
+    final next = addRecentSearch(_recentSearches, raw);
+    if (next.length == _recentSearches.length &&
+        next.every(_recentSearches.contains)) {
+      // Still refresh order when an existing entry moved to front.
+      if (next.isEmpty || next.first == _recentSearches.first) return;
+    }
+    setState(() => _recentSearches = next);
+    _persistRecentSearches();
+  }
+
+  void _applyRecentSearch(String query) {
+    _debounce?.cancel();
+    _searchController.value = TextEditingValue(
+      text: query,
+      selection: TextSelection.collapsed(offset: query.length),
+    );
+    setState(() => _query = query.trim().toLowerCase());
+    _commitRecentSearch(query);
+    _searchFocus.unfocus();
+  }
+
+  void _removeRecentSearch(String query) {
+    setState(() => _recentSearches =
+        _recentSearches.where((e) => e != query).toList());
+    _persistRecentSearches();
+  }
+
+  void _clearRecentSearches() {
+    setState(() => _recentSearches = []);
+    _persistRecentSearches();
+  }
+
+  bool get _filtersActive =>
+      _query.isNotEmpty ||
+      _kindFilter != 'all' ||
+      _category != 'all' ||
+      _radiusKm != null ||
+      _sort != 'new';
+
+  void _clearAllFilters() {
+    _debounce?.cancel();
+    _searchController.clear();
+    setState(() {
+      _query = '';
+      _kindFilter = 'all';
+      _category = 'all';
+      _radiusKm = null;
+      _sort = 'new';
+    });
+  }
+
   @override
   void dispose() {
     _debounce?.cancel();
@@ -307,6 +392,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       s.cancel();
     }
     _searchController.dispose();
+    _searchFocus.dispose();
     super.dispose();
   }
 
@@ -341,21 +427,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           _radiusKm == null || (dist != null && dist <= _radiusKm!);
       return matchesKind && matchesCategory && matchesQuery && matchesRadius;
     }).toList();
-    int matchScore(RequestModel r) => _matchLabel(r) == null ? 0 : 1;
-    list.sort((a, b) {
-      if (_sort == 'distance') {
-        final da = _distanceKm(a) ?? double.infinity;
-        final db = _distanceKm(b) ?? double.infinity;
-        final byDist = da.compareTo(db);
-        if (byDist != 0) return byDist;
-        return b.createdAt.compareTo(a.createdAt);
-      }
-      final byMatch = matchScore(b).compareTo(matchScore(a));
-      if (byMatch != 0) return byMatch;
-      return _sort == 'soon'
-          ? a.expiresAt.compareTo(b.expiresAt)
-          : b.createdAt.compareTo(a.createdAt);
-    });
+    list.sort((a, b) => compareListings(
+          a,
+          b,
+          _sort,
+          distanceKm: _distanceKm,
+          matchScore: (r) => _matchLabel(r) == null ? 0 : 1,
+        ));
     return list;
   }
 
@@ -474,10 +552,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Future<void> _openDetail(RequestModel r) async {
-    final interested = await Navigator.of(context).push<bool>(
+    // Detail pops with the listing the user wants to help with,
+    // which may be a "similar listing" rather than [r] itself.
+    final interested = await Navigator.of(context).push<RequestModel>(
       MaterialPageRoute(builder: (_) => RequestDetailScreen(request: r)),
     );
-    if (interested == true && mounted) _interest(r);
+    if (interested != null && mounted) _interest(interested);
   }
 
   void _openChat(ApplicationModel app) {
@@ -603,12 +683,34 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               children: [
                 _buildVerifyBanner(),
                 _buildSearchField(),
+                _buildRecentSearches(),
                 const SizedBox(height: 14),
                 _buildKindFilter(),
                 const SizedBox(height: 12),
                 _buildCategoryChips(),
                 const SizedBox(height: 10),
                 _buildNearbyToggle(),
+                if (_filtersActive) ...[
+                  const SizedBox(height: 6),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: _clearAllFilters,
+                      icon: const Icon(Icons.filter_alt_off_rounded,
+                          size: 17),
+                      label: Text(
+                          AppLocalizations.of(context)!.clearAllFilters),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.primary,
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 4),
+                        textStyle: const TextStyle(
+                            fontSize: 13, fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 14),
                 _buildSectionTitle(filtered.length),
                 const SizedBox(height: 6),
@@ -825,40 +927,100 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   Widget _buildSectionTitle(int count) {
     final text = AppColors.textOf(context);
+    final l10n = AppLocalizations.of(context)!;
+    final sortOptions = <(String, String, IconData)>[
+      ('new', l10n.sortNewest, Icons.new_releases_outlined),
+      ('soon', l10n.sortEndingSoon, Icons.hourglass_bottom_rounded),
+      ('distance', l10n.sortDistance, Icons.near_me_outlined),
+    ];
+    final currentSort =
+        sortOptions.firstWhere((o) => o.$1 == _sort, orElse: () => sortOptions.first);
     return Row(
       children: [
-        Text(
-          AppLocalizations.of(context)!.activeRequests,
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: text),
+        Expanded(
+          child: Row(
+            children: [
+              Flexible(
+                child: Text(
+                  l10n.activeRequests,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.w700, color: text),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withOpacity(0.14),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  '$count',
+                  style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primary),
+                ),
+              ),
+            ],
+          ),
         ),
         const SizedBox(width: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: BoxDecoration(
-            color: AppColors.primary.withOpacity(0.14),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Text(
-            '$count',
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primary),
-          ),
-        ),
-        const Spacer(),
         PopupMenuButton<String>(
-          tooltip: AppLocalizations.of(context)!.sortTooltip,
-          icon: Icon(
-            Icons.sort_rounded,
-            color: AppColors.mutedOf(context),
-            size: 20,
-          ),
+          tooltip: l10n.sortTooltip,
           initialValue: _sort,
           onSelected: (v) => setState(() => _sort = v),
           itemBuilder: (_) => [
-            PopupMenuItem(value: 'new', child: Text(AppLocalizations.of(context)!.sortNewest)),
-            PopupMenuItem(value: 'soon', child: Text(AppLocalizations.of(context)!.sortEndingSoon)),
-            PopupMenuItem(value: 'distance', child: Text(AppLocalizations.of(context)!.sortDistance)),
+            for (final o in sortOptions)
+              PopupMenuItem(
+                value: o.$1,
+                child: Row(
+                  children: [
+                    Icon(o.$3,
+                        size: 18,
+                        color: o.$1 == _sort
+                            ? AppColors.primary
+                            : AppColors.mutedOf(context)),
+                    const SizedBox(width: 10),
+                    Expanded(child: Text(o.$2)),
+                    if (o.$1 == _sort)
+                      const Icon(Icons.check_rounded,
+                          size: 18, color: AppColors.primary),
+                  ],
+                ),
+              ),
           ],
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: AppColors.softOf(context),
+              borderRadius: BorderRadius.circular(AppRadius.pill),
+              border: Border.all(color: AppColors.borderOf(context)),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.sort_rounded,
+                    size: 15, color: AppColors.mutedOf(context)),
+                const SizedBox(width: 5),
+                Text(
+                  currentSort.$2,
+                  style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textOf(context)),
+                ),
+                const SizedBox(width: 2),
+                Icon(Icons.arrow_drop_down_rounded,
+                    size: 17, color: AppColors.mutedOf(context)),
+              ],
+            ),
+          ),
         ),
+        const SizedBox(width: 8),
         if (DemoStore.instance.demoMode)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -875,10 +1037,81 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
+  Widget _buildRecentSearches() {
+    if (!_searchFocus.hasFocus ||
+        _query.isNotEmpty ||
+        _recentSearches.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final l10n = AppLocalizations.of(context)!;
+    final muted = AppColors.mutedOf(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.history_rounded, size: 16, color: muted),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  l10n.recentSearches,
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: muted),
+                ),
+              ),
+              TextButton(
+                onPressed: _clearRecentSearches,
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.primary,
+                  visualDensity: VisualDensity.compact,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  textStyle: const TextStyle(
+                      fontSize: 12.5, fontWeight: FontWeight.w700),
+                ),
+                child: Text(l10n.clearRecentSearches),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final query in _recentSearches)
+                InputChip(
+                  avatar: Icon(Icons.history_rounded,
+                      size: 15, color: muted),
+                  label: Text(query),
+                  onPressed: () => _applyRecentSearch(query),
+                  onDeleted: () => _removeRecentSearch(query),
+                  deleteIconColor: muted,
+                  backgroundColor: AppColors.softOf(context),
+                  side: BorderSide(color: AppColors.borderOf(context)),
+                  labelStyle: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textOf(context)),
+                  visualDensity: VisualDensity.compact,
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildSearchField() {
     final muted = AppColors.mutedOf(context);
     return TextField(
       controller: _searchController,
+      focusNode: _searchFocus,
+      textInputAction: TextInputAction.search,
+      onSubmitted: _commitRecentSearch,
       onChanged: (v) {
         _debounce?.cancel();
         _debounce = Timer(const Duration(milliseconds: 250), () {

@@ -1401,6 +1401,42 @@ abstract class AppLocalizations {
   /// **'Nearest first'**
   String get sortDistance;
 
+  /// No description provided for @recentSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent searches'**
+  String get recentSearches;
+
+  /// No description provided for @clearRecentSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear recents'**
+  String get clearRecentSearches;
+
+  /// No description provided for @clearAllFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all filters'**
+  String get clearAllFilters;
+
+  /// No description provided for @similarListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar listings'**
+  String get similarListings;
+
+  /// No description provided for @shareListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Share listing'**
+  String get shareListing;
+
+  /// No description provided for @listingLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing link copied'**
+  String get listingLinkCopied;
+
   /// No description provided for @radiusAll.
   ///
   /// In en, this message translates to:

@@ -743,6 +743,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sortDistance => 'Nearest first';
 
   @override
+  String get recentSearches => 'Recent searches';
+
+  @override
+  String get clearRecentSearches => 'Clear recents';
+
+  @override
+  String get clearAllFilters => 'Clear all filters';
+
+  @override
+  String get similarListings => 'Similar listings';
+
+  @override
+  String get shareListing => 'Share listing';
+
+  @override
+  String get listingLinkCopied => 'Listing link copied';
+
+  @override
   String get radiusAll => 'Any distance';
 
   @override

@@ -741,6 +741,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sortDistance => 'Önce en yakın';
 
   @override
+  String get recentSearches => 'Son aramalar';
+
+  @override
+  String get clearRecentSearches => 'Son aramaları temizle';
+
+  @override
+  String get clearAllFilters => 'Tüm filtreleri temizle';
+
+  @override
+  String get similarListings => 'Benzer ilanlar';
+
+  @override
+  String get shareListing => 'İlanı paylaş';
+
+  @override
+  String get listingLinkCopied => 'İlan bağlantısı kopyalandı';
+
+  @override
   String get radiusAll => 'Mesafe fark etmez';
 
   @override
