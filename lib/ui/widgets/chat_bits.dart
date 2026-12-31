@@ -189,10 +189,13 @@ class _ChatPhotoBubbleState extends ConsumerState<ChatPhotoBubble> {
       builder: (context, snap) {
         final bytes = snap.data;
         if (bytes == null) {
-          return const SizedBox(
+          return SizedBox(
             width: 220,
             height: 150,
-            child: Center(child: CircularProgressIndicator()),
+            child: Center(
+                child: CircularProgressIndicator(
+                    semanticsLabel:
+                        AppLocalizations.of(context)!.commonLoading)),
           );
         }
         return Semantics(

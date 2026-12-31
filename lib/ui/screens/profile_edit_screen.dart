@@ -141,7 +141,9 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(AppLocalizations.of(context)!.editProfile)),
       body: !_loaded
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(
+              child: CircularProgressIndicator(
+                  semanticsLabel: AppLocalizations.of(context)!.commonLoading))
           : SingleChildScrollView(
               padding: const EdgeInsets.all(20),
               child: Column(

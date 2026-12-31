@@ -1088,20 +1088,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 destinations: [
                   NavigationDestination(
                     icon: Icon(Icons.home_outlined),
-                    selectedIcon:
-                        Icon(Icons.home_rounded),
+                    selectedIcon: Icon(Icons.home_rounded),
                     label: l10n.navHome,
                   ),
                   NavigationDestination(
                     icon: Icon(Icons.event_outlined),
-                    selectedIcon:
-                        Icon(Icons.event_rounded),
+                    selectedIcon: Icon(Icons.event_rounded),
                     label: l10n.navEvents,
                   ),
                   NavigationDestination(
                     icon: Icon(Icons.map_outlined),
-                    selectedIcon:
-                        Icon(Icons.map_rounded),
+                    selectedIcon: Icon(Icons.map_rounded),
                     label: l10n.navMap,
                   ),
                   NavigationDestination(
@@ -1119,8 +1116,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                   NavigationDestination(
                     icon: Icon(Icons.person_outline_rounded),
-                    selectedIcon:
-                        Icon(Icons.person_rounded),
+                    selectedIcon: Icon(Icons.person_rounded),
                     label: l10n.navProfile,
                   ),
                 ],
@@ -1330,43 +1326,50 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           : AppLocalizations.of(context)!.notifications,
       child: GestureDetector(
         onTap: _openNotifications,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Container(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                // Opaque surface: the old translucent-white bell
-                // (pine-hero remnant) vanished on the cream /
-                // illustration hero.
-                color: AppColors.surfaceOf(context).withOpacity(0.94),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppColors.borderOf(context)),
-              ),
-              child: Icon(Icons.notifications_rounded,
-                  color: AppColors.primaryOf(context)),
-            ),
-            if (_unread > 0)
-              Positioned(
-                right: -4,
-                top: -4,
-                child: Container(
-                  padding: const EdgeInsets.all(5),
-                  decoration: const BoxDecoration(
-                    color: AppColors.badgeRed,
-                    shape: BoxShape.circle,
+        // 48dp hit area; the visual box stays [size].
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: Center(
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: size,
+                  height: size,
+                  decoration: BoxDecoration(
+                    // Opaque surface: the old translucent-white bell
+                    // (pine-hero remnant) vanished on the cream /
+                    // illustration hero.
+                    color: AppColors.surfaceOf(context).withOpacity(0.94),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: AppColors.borderOf(context)),
                   ),
-                  child: Text(
-                    '$_unread',
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800),
-                  ),
+                  child: Icon(Icons.notifications_rounded,
+                      color: AppColors.primaryOf(context)),
                 ),
-              ),
-          ],
+                if (_unread > 0)
+                  Positioned(
+                    right: -4,
+                    top: -4,
+                    child: Container(
+                      padding: const EdgeInsets.all(5),
+                      decoration: const BoxDecoration(
+                        color: AppColors.badgeRed,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text(
+                        '$_unread',
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -1381,21 +1384,32 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           _tab = 4;
           _visitedTabs.add(4);
         }),
-        child: Container(
-          width: size,
-          height: size,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(colors: [
-              AppColors.amber,
-              Color(0xFFE76F2E),
-            ]),
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Text(
-            _profile.name.isNotEmpty ? _profile.name.substring(0, 1) : 'E',
-            style: const TextStyle(
-                color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800),
+        // 48dp hit area; the visual box stays [size]. Gradient
+        // darkened so the white initial keeps AA contrast
+        // (white on the decorative orange was 2.9:1).
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: Center(
+            child: Container(
+              width: size,
+              height: size,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(colors: [
+                  AppColors.accentText,
+                  AppColors.accentDeep,
+                ]),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Text(
+                _profile.name.isNotEmpty ? _profile.name.substring(0, 1) : 'E',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800),
+              ),
+            ),
           ),
         ),
       ),
@@ -1409,9 +1423,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget _buildHeader() {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final expanded = 248.0 +
-            ((MediaQuery.textScalerOf(context).scale(1) - 1) * 90)
-                .clamp(0.0, 40.0);
+        // Narrow screens wrap the stat pills onto a second row;
+        // give the hero room for it instead of clipping.
+        final expanded = 268.0 +
+            (constraints.maxWidth < 400 ? 40.0 : 0.0) +
+            ((MediaQuery.textScalerOf(context).scale(1) - 1) * 170)
+                .clamp(0.0, 70.0);
         const collapsed = 64.0;
         final t = ((expanded - constraints.maxHeight) / (expanded - collapsed))
             .clamp(0.0, 1.0);
@@ -1570,7 +1587,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                     ],
                                   ),
                                   const SizedBox(height: 16),
-                                  Row(
+                                  // Wrap: DE/NL pill labels overflowed
+                                  // 320dp (and 360dp at 1.3 text scale).
+                                  Wrap(
+                                    spacing: 10,
+                                    runSpacing: 8,
                                     children: [
                                       _statPill(
                                         Icons.volunteer_activism_rounded,
@@ -1583,7 +1604,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                                     _filteredRequests().length,
                                                     _radiusKm!),
                                       ),
-                                      const SizedBox(width: 10),
                                       Semantics(
                                         button: true,
                                         label:
@@ -1659,6 +1679,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   Widget _statPill(IconData icon, String label) {
     return Container(
+      // 48dp tall: the interests pill is a tap target.
+      constraints: const BoxConstraints(minHeight: 48),
+      alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: AppColors.isDark(context)

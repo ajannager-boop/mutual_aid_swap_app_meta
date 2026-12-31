@@ -27,6 +27,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get commonOk => 'Tamam';
 
   @override
+  String get commonLoading => 'Yükleniyor…';
+
+  @override
   String get onboarding1Title => 'Yardım istemek çok kolay';
 
   @override

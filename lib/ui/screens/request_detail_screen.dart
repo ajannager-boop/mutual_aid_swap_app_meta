@@ -87,8 +87,11 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
           final community = snap.data;
           if (community == null &&
               snap.connectionState == ConnectionState.waiting) {
-            return const Scaffold(
-                body: Center(child: CircularProgressIndicator()));
+            return Scaffold(
+                body: Center(
+                    child: CircularProgressIndicator(
+                        semanticsLabel:
+                            AppLocalizations.of(context)!.commonLoading)));
           }
           if (community != null && community.isMember(_myUid)) {
             return _buildDetail(context);

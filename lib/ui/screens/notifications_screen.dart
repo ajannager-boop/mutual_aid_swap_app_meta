@@ -395,12 +395,16 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     final surface = AppColors.surfaceOf(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.notifications),
+        title: Text(AppLocalizations.of(context)!.notifications,
+            maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
-          TextButton(
+          // Icon, not a text button: "Alle als gelesen markieren"
+          // overflowed the app bar by >100dp on narrow screens.
+          IconButton(
+            tooltip: AppLocalizations.of(context)!.markAllRead,
+            icon: const Icon(Icons.done_all_rounded),
             onPressed: () =>
                 ref.read(notificationRepositoryProvider).markAllRead(_uid),
-            child: Text(AppLocalizations.of(context)!.markAllRead),
           ),
           IconButton(
             tooltip: AppLocalizations.of(context)!.clearReadNotifications,
@@ -428,7 +432,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           }
           if (snap.connectionState == ConnectionState.waiting &&
               !snap.hasData) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(
+                child: CircularProgressIndicator(
+                    semanticsLabel:
+                        AppLocalizations.of(context)!.commonLoading));
           }
           if (list.isEmpty) {
             return Center(

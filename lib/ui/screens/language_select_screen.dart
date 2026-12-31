@@ -235,7 +235,7 @@ class _LanguageOption extends StatelessWidget {
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.6,
-                    color: dark ? AppColors.darkText : AppColors.accentText,
+                    color: dark ? AppColors.darkText : AppColors.accentDeep,
                   ),
                 ),
               ),

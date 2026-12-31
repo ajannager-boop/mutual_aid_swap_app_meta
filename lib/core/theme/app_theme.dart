@@ -14,6 +14,11 @@ class AppColors {
   static const Color primaryLight = Color(0xFF7ED3B2); // dark-mode fg
   static const Color accent = Color(0xFFF97316); // decorative only
   static const Color accentText = Color(0xFFC2410C);
+
+  /// Deeper orange for text on peach (accentText on peach is
+  /// 4.45:1, just under AA; this is 6.3:1) and gradient ends
+  /// under white text.
+  static const Color accentDeep = Color(0xFF9A3412);
   static const Color background = Color(0xFFFFF7E8); // warm cream
   static const Color surface = Colors.white;
   static const Color textDark = Color(0xFF1B2B2F);
@@ -340,6 +345,10 @@ class AppTheme {
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: fill,
+        // Default 40dp side insets leave a 240dp dialog on a
+        // 320dp phone; forms (kind selector, date row) overflowed
+        // in DE/NL. 20dp keeps dialogs usable on narrow screens.
+        insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         titleTextStyle: TextStyle(
           fontSize: 18,
@@ -351,7 +360,50 @@ class AppTheme {
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.primaryDark,
         contentTextStyle: const TextStyle(color: Colors.white, fontSize: 14),
+        // Default action colour is the seed primary, which is
+        // near-invisible on primaryDark; light amber is AA there.
+        actionTextColor: const Color(0xFFFFB74D),
+        closeIconColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: AppColors.primaryDark,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        textStyle: const TextStyle(color: Colors.white, fontSize: 13),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: scheme.brightness == Brightness.dark
+            ? AppColors.primaryLight
+            : AppColors.primary,
+      ),
+      radioTheme: RadioThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? (scheme.brightness == Brightness.dark
+                  ? AppColors.primaryLight
+                  : AppColors.primary)
+              : scheme.onSurfaceVariant,
+        ),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? (scheme.brightness == Brightness.dark
+                  ? AppColors.primaryLight
+                  : AppColors.primary)
+              : Colors.transparent,
+        ),
+        checkColor: WidgetStateProperty.all(scheme.brightness == Brightness.dark
+            ? AppColors.primaryDark
+            : Colors.white),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      ),
+      badgeTheme: const BadgeThemeData(
+        backgroundColor: AppColors.badgeRed,
+        textColor: Colors.white,
       ),
       dividerTheme: DividerThemeData(
         color: scheme.brightness == Brightness.dark

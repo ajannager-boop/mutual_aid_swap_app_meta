@@ -23,7 +23,7 @@ class EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    final content = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 48),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -71,6 +71,15 @@ class EmptyState extends StatelessWidget {
           ],
         ],
       ),
+    );
+    // Short screens / large text scale: the fixed disc + texts +
+    // CTA overflowed a bounded height (e.g. under the My
+    // Listings filter chips at 320dp). Scroll when the height is
+    // bounded; inside a sliver/list (unbounded) stay plain.
+    return LayoutBuilder(
+      builder: (context, constraints) => constraints.maxHeight.isFinite
+          ? SingleChildScrollView(child: content)
+          : content,
     );
   }
 }

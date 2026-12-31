@@ -90,7 +90,9 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.viewProfile)),
       body: _loading || user == null
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(
+              child: CircularProgressIndicator(
+                  semanticsLabel: AppLocalizations.of(context)!.commonLoading))
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [

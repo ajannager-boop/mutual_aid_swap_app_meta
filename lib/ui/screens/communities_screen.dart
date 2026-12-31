@@ -121,7 +121,10 @@ class _CommunitiesScreenState extends ConsumerState<CommunitiesScreen> {
                   return ErrorState(onRetry: () => setState(() {}));
                 }
                 if (!snap.hasData) {
-                  return const Center(child: CircularProgressIndicator());
+                  return Center(
+                      child: CircularProgressIndicator(
+                          semanticsLabel:
+                              AppLocalizations.of(context)!.commonLoading));
                 }
                 final all = sortCommunitiesForDiscovery(
                   snap.data!
@@ -284,38 +287,41 @@ class _CommunitiesScreenState extends ConsumerState<CommunitiesScreen> {
                 ),
               ],
               const SizedBox(height: 10),
-              Row(
+              // Wrap, not Row: members + approval badge + owner
+              // overflowed 320dp cards in DE at large text scale.
+              Wrap(
+                spacing: 12,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Icon(Icons.people_outline_rounded, size: 16, color: muted),
-                  const SizedBox(width: 5),
-                  Text(
-                    l10n.communityMembersCount(c.memberCount),
-                    style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w600,
-                        color: muted),
-                  ),
-                  if (c.isApproval) ...[
-                    const SizedBox(width: 12),
-                    Icon(Icons.how_to_reg_rounded, size: 16, color: muted),
-                    const SizedBox(width: 4),
-                    Text(l10n.approvalBadge,
-                        style: TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
-                            color: muted)),
-                  ],
-                  if (joined) ...[
-                    const SizedBox(width: 10),
-                    CommunityUnreadBadge(communityId: c.id, uid: uid),
-                  ],
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(Icons.people_outline_rounded, size: 16, color: muted),
+                    const SizedBox(width: 5),
+                    Text(
+                      l10n.communityMembersCount(c.memberCount),
+                      style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          color: muted),
+                    ),
+                  ]),
+                  if (c.isApproval)
+                    Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(Icons.how_to_reg_rounded, size: 16, color: muted),
+                      const SizedBox(width: 4),
+                      Text(l10n.approvalBadge,
+                          style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                              color: muted)),
+                    ]),
+                  if (joined) CommunityUnreadBadge(communityId: c.id, uid: uid),
                   LiveName(
                     uid: c.ownerId,
                     fallback: c.ownerName,
                     builder: (ownerName) => ownerName.isEmpty
                         ? const SizedBox.shrink()
                         : Row(mainAxisSize: MainAxisSize.min, children: [
-                            const SizedBox(width: 12),
                             Icon(Icons.person_outline_rounded,
                                 size: 16, color: muted),
                             const SizedBox(width: 4),

@@ -346,30 +346,44 @@ class _ModerationScreenState extends ConsumerState<ModerationScreen> {
       appBar: AppBar(title: Text(l10n.moderation)),
       body: Column(
         children: [
-          _buildMetrics(context),
-          StreamBuilder<List<Map<String, dynamic>>>(
-            stream: ref.read(moderationRepositoryProvider).watchAdminAudit(),
-            builder: (context, snap) {
-              final entries = snap.data ?? const [];
-              if (entries.isEmpty) return const SizedBox.shrink();
-              return ExpansionTile(
-                title: Text('${l10n.adminAuditTitle} (${entries.length})',
-                    style: const TextStyle(
-                        fontSize: 13, fontWeight: FontWeight.w700)),
+          // Header scrolls internally when metrics/audit grow
+          // (large text scale overflowed the column, squeezing
+          // the report list out).
+          Flexible(
+            child: SingleChildScrollView(
+              child: Column(
                 children: [
-                  for (final e in entries.take(20))
-                    ListTile(
-                      dense: true,
-                      title: Text(
-                          '${e['action']} · ${e['targetType']}/${e['targetId']}',
-                          style: const TextStyle(fontSize: 12)),
-                      subtitle: Text(
-                          'admin ${e['adminUid']} · report ${e['reportId']}',
-                          style: const TextStyle(fontSize: 11)),
-                    ),
+                  _buildMetrics(context),
+                  StreamBuilder<List<Map<String, dynamic>>>(
+                    stream: ref
+                        .read(moderationRepositoryProvider)
+                        .watchAdminAudit(),
+                    builder: (context, snap) {
+                      final entries = snap.data ?? const [];
+                      if (entries.isEmpty) return const SizedBox.shrink();
+                      return ExpansionTile(
+                        title: Text(
+                            '${l10n.adminAuditTitle} (${entries.length})',
+                            style: const TextStyle(
+                                fontSize: 13, fontWeight: FontWeight.w700)),
+                        children: [
+                          for (final e in entries.take(20))
+                            ListTile(
+                              dense: true,
+                              title: Text(
+                                  '${e['action']} · ${e['targetType']}/${e['targetId']}',
+                                  style: const TextStyle(fontSize: 12)),
+                              subtitle: Text(
+                                  'admin ${e['adminUid']} · report ${e['reportId']}',
+                                  style: const TextStyle(fontSize: 11)),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
                 ],
-              );
-            },
+              ),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
@@ -487,7 +501,14 @@ class _ModerationScreenState extends ConsumerState<ModerationScreen> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Row(
+                                    // Wrap: checkbox + reason/photo/
+                                    // status chips + date overflowed
+                                    // 320dp cards in DE.
+                                    Wrap(
+                                      spacing: 8,
+                                      runSpacing: 4,
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
                                       children: [
                                         Checkbox(
                                           value: _selected.contains(report.id),
@@ -503,7 +524,6 @@ class _ModerationScreenState extends ConsumerState<ModerationScreen> {
                                           label: Text(_reasonLabel(
                                               l10n, report.reason)),
                                         ),
-                                        const SizedBox(width: 8),
                                         if (report.reason == 'photo' ||
                                             listing?.hasPhoto == true)
                                           Chip(
@@ -512,12 +532,10 @@ class _ModerationScreenState extends ConsumerState<ModerationScreen> {
                                                 size: 15),
                                             label: Text(l10n.photoReportChip),
                                           ),
-                                        const SizedBox(width: 8),
                                         Chip(
                                           label: Text(_statusLabel(
                                               l10n, report.status)),
                                         ),
-                                        const Spacer(),
                                         if (report.createdAt != null)
                                           Text(
                                             DateFormat.MMMd(
@@ -1079,7 +1097,10 @@ class _ModerationHistoryScreenState
             future: _history,
             builder: (ctx, snap) {
               if (snap.connectionState == ConnectionState.waiting) {
-                return const Center(child: CircularProgressIndicator());
+                return Center(
+                    child: CircularProgressIndicator(
+                        semanticsLabel:
+                            AppLocalizations.of(context)!.commonLoading));
               }
               final list = snap.data ?? const <ReportEntry>[];
               if (list.isEmpty) {

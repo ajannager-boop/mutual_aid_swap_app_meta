@@ -809,8 +809,8 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                                 duration: const Duration(milliseconds: 200),
                                 constraints:
                                     const BoxConstraints(minHeight: 44),
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 11),
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 11, horizontal: 6),
                                 decoration: BoxDecoration(
                                   color: _kind == option.$1
                                       ? Colors.white
@@ -827,6 +827,9 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                                         ]
                                       : null,
                                 ),
+                                // Flexible + centred wrap: "Ich brauche
+                                // Hilfe" overflowed a half-dialog
+                                // segment on narrow screens.
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
@@ -836,14 +839,17 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                                             ? AppColors.primary
                                             : AppColors.mutedOf(context)),
                                     const SizedBox(width: 7),
-                                    Text(
-                                      option.$2,
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w700,
-                                        color: _kind == option.$1
-                                            ? AppColors.primary
-                                            : AppColors.mutedOf(context),
+                                    Flexible(
+                                      child: Text(
+                                        option.$2,
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w700,
+                                          color: _kind == option.$1
+                                              ? AppColors.primary
+                                              : AppColors.mutedOf(context),
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -1286,44 +1292,56 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: AppColors.borderOf(context)),
                     ),
-                    child: Row(
+                    // Stacked: icon+texts+clear+pick button in one
+                    // row squeezed the label to a sliver at 320dp.
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Icon(Icons.event_rounded,
-                            color: AppColors.primaryOf(context)),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                AppLocalizations.of(context)!.eventDateLabel,
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.w700),
+                        Row(
+                          children: [
+                            Icon(Icons.event_rounded,
+                                color: AppColors.primaryOf(context)),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    AppLocalizations.of(context)!
+                                        .eventDateLabel,
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w700),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    _eventStartsAt == null
+                                        ? AppLocalizations.of(context)!
+                                            .eventDatePick
+                                        : '${_eventStartsAt!.day}.${_eventStartsAt!.month}.${_eventStartsAt!.year} · ${_eventStartsAt!.hour.toString().padLeft(2, '0')}:${_eventStartsAt!.minute.toString().padLeft(2, '0')}',
+                                    style: TextStyle(
+                                        color: AppColors.mutedOf(context)),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(height: 2),
-                              Text(
-                                _eventStartsAt == null
-                                    ? AppLocalizations.of(context)!
-                                        .eventDatePick
-                                    : '${_eventStartsAt!.day}.${_eventStartsAt!.month}.${_eventStartsAt!.year} · ${_eventStartsAt!.hour.toString().padLeft(2, '0')}:${_eventStartsAt!.minute.toString().padLeft(2, '0')}',
-                                style: TextStyle(
-                                    color: AppColors.mutedOf(context)),
+                            ),
+                            if (_eventStartsAt != null)
+                              IconButton(
+                                tooltip: AppLocalizations.of(context)!
+                                    .eventDateClear,
+                                onPressed: () =>
+                                    setState(() => _eventStartsAt = null),
+                                icon: const Icon(Icons.close_rounded),
                               ),
-                            ],
-                          ),
+                          ],
                         ),
-                        if (_eventStartsAt != null)
-                          IconButton(
-                            tooltip:
-                                AppLocalizations.of(context)!.eventDateClear,
-                            onPressed: () =>
-                                setState(() => _eventStartsAt = null),
-                            icon: const Icon(Icons.close_rounded),
+                        const SizedBox(height: 10),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: FilledButton.tonal(
+                            onPressed: _pickEventDate,
+                            child: Text(
+                                AppLocalizations.of(context)!.eventDatePick),
                           ),
-                        FilledButton.tonal(
-                          onPressed: _pickEventDate,
-                          child:
-                              Text(AppLocalizations.of(context)!.eventDatePick),
                         ),
                       ],
                     ),

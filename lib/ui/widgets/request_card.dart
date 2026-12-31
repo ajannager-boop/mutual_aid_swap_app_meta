@@ -114,7 +114,7 @@ class RequestCard extends StatelessWidget {
     final dark = AppColors.isDark(context);
     final badgeFg = request.isOffer
         ? (dark ? AppColors.primaryLight : AppColors.primary)
-        : (dark ? const Color(0xFFFFB74D) : AppColors.accentText);
+        : (dark ? const Color(0xFFFFB74D) : AppColors.accentDeep);
     final badge = Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
       decoration: BoxDecoration(
@@ -270,10 +270,15 @@ class RequestCard extends StatelessWidget {
                               Icon(Icons.person_outline_rounded,
                                   size: 14, color: muted),
                               const SizedBox(width: 4),
-                              LiveNameText(
-                                  uid: request.ownerId,
-                                  fallback: request.ownerName,
-                                  style: TextStyle(fontSize: 12, color: muted)),
+                              Flexible(
+                                child: LiveNameText(
+                                    uid: request.ownerId,
+                                    fallback: request.ownerName,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style:
+                                        TextStyle(fontSize: 12, color: muted)),
+                              ),
                               if (request.ownerVerified &&
                                   !DemoStore.instance.demoMode) ...[
                                 const SizedBox(width: 3),
@@ -290,9 +295,13 @@ class RequestCard extends StatelessWidget {
                                 Icon(Icons.near_me_outlined,
                                     size: 14, color: muted),
                                 const SizedBox(width: 3),
-                                Text(distanceLabel!,
-                                    style:
-                                        TextStyle(fontSize: 12, color: muted)),
+                                Flexible(
+                                  child: Text(distanceLabel!,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                          fontSize: 12, color: muted)),
+                                ),
                               ]),
                             if (request.locationLabel.isNotEmpty)
                               Row(mainAxisSize: MainAxisSize.min, children: [
@@ -315,8 +324,13 @@ class RequestCard extends StatelessWidget {
                               Icon(Icons.schedule_rounded,
                                   size: 14, color: muted),
                               const SizedBox(width: 3),
-                              Text(daysLabel,
-                                  style: TextStyle(fontSize: 12, color: muted)),
+                              Flexible(
+                                child: Text(daysLabel,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style:
+                                        TextStyle(fontSize: 12, color: muted)),
+                              ),
                             ]),
                           ],
                         ),

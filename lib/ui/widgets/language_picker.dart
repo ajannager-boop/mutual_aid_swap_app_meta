@@ -66,9 +66,16 @@ class LanguagePickerButton extends ConsumerWidget {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.language_rounded, size: 17, color: fg),
           const SizedBox(width: 6),
-          Text(label,
-              style: TextStyle(
-                  fontSize: 13, fontWeight: FontWeight.w700, color: fg)),
+          // "Systemsprache" + Skip overflowed 320dp onboarding;
+          // cap the pill label and ellipsize instead.
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 132),
+            child: Text(label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                    fontSize: 13, fontWeight: FontWeight.w700, color: fg)),
+          ),
           Icon(Icons.arrow_drop_down_rounded, size: 18, color: fg),
         ]),
       ),

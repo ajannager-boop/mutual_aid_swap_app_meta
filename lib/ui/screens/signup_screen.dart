@@ -171,11 +171,22 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                             : null,
                       ),
                       const SizedBox(height: 12),
+                      // Visible label above the field: the long DE/NL
+                      // question as an inline decorator label
+                      // overflowed at 320dp/1.3 text scale, and a
+                      // hint would hide behind the selected value.
+                      Text(
+                        AppLocalizations.of(context)!.referralQuestion,
+                        style: TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.mutedOf(context)),
+                      ),
+                      const SizedBox(height: 8),
                       DropdownButtonFormField<String>(
                         value: _referral,
+                        isExpanded: true,
                         decoration: InputDecoration(
-                          labelText:
-                              AppLocalizations.of(context)!.referralQuestion,
                           prefixIcon: Icon(Icons.campaign_outlined,
                               color: AppColors.mutedOf(context)),
                         ),

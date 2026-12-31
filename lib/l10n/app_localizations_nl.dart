@@ -27,6 +27,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get commonOk => 'OK';
 
   @override
+  String get commonLoading => 'Laden…';
+
+  @override
   String get onboarding1Title => 'Hulp vragen is makkelijk';
 
   @override

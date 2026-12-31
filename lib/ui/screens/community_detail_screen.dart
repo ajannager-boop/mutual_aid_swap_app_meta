@@ -229,7 +229,10 @@ class _CommunityDetailScreenState extends ConsumerState<CommunityDetailScreen> {
                         hint: l10n.noCommunitiesHint,
                       ),
                     )
-                  : const Center(child: CircularProgressIndicator()))
+                  : Center(
+                      child: CircularProgressIndicator(
+                          semanticsLabel:
+                              AppLocalizations.of(context)!.commonLoading)))
               : _buildBody(context, community),
         );
       },
@@ -846,9 +849,11 @@ class _CommunityDetailScreenState extends ConsumerState<CommunityDetailScreen> {
       }).catchError((_) {
         if (mounted) setState(() => _inviteCodeCache = '');
       });
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 12),
-        child: Center(child: CircularProgressIndicator()),
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Center(
+            child: CircularProgressIndicator(
+                semanticsLabel: AppLocalizations.of(context)!.commonLoading)),
       );
     }
     final code = _inviteCodeCache!;

@@ -218,36 +218,41 @@ class AppLogo extends StatelessWidget {
 
     if (!showText) return mark;
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        mark,
-        const SizedBox(width: 14),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'Elver',
-              style: TextStyle(
-                fontSize: size * 0.42,
-                fontWeight: FontWeight.w800,
-                color: textColor,
-                letterSpacing: 0.2,
+    // Long slogans (DE/NL) at large text scale overflowed narrow
+    // screens; the lockup scales down as one piece instead.
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          mark,
+          const SizedBox(width: 14),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Elver',
+                style: TextStyle(
+                  fontSize: size * 0.42,
+                  fontWeight: FontWeight.w800,
+                  color: textColor,
+                  letterSpacing: 0.2,
+                ),
               ),
-            ),
-            Text(
-              AppLocalizations.of(context)!.appSlogan,
-              style: TextStyle(
-                fontSize: size * 0.2,
-                color: textColor.withOpacity(0.85),
-                fontWeight: FontWeight.w500,
-                letterSpacing: 1.2,
+              Text(
+                AppLocalizations.of(context)!.appSlogan,
+                style: TextStyle(
+                  fontSize: size * 0.2,
+                  color: textColor.withOpacity(0.85),
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: 1.2,
+                ),
               ),
-            ),
-          ],
-        ),
-      ],
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

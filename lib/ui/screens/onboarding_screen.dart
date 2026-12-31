@@ -115,16 +115,28 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   child: LanguagePickerButton(),
                 ),
                 const Spacer(),
-                TextButton.icon(
-                  onPressed: _finish,
-                  icon: const Icon(Icons.skip_next_rounded, size: 18),
-                  label: Text(l10n.commonSkip),
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppColors.mutedOf(context),
-                    textStyle: const TextStyle(
-                        fontSize: 14, fontWeight: FontWeight.w700),
+                // Narrow screen / large text: "Systemsprache" pill
+                // + "Überspringen" overflowed 320dp, so Skip
+                // collapses to an icon button with a tooltip.
+                if (MediaQuery.sizeOf(context).width < 380 ||
+                    MediaQuery.textScalerOf(context).scale(1) > 1.15)
+                  IconButton(
+                    tooltip: l10n.commonSkip,
+                    onPressed: _finish,
+                    icon: Icon(Icons.skip_next_rounded,
+                        color: AppColors.mutedOf(context)),
+                  )
+                else
+                  TextButton.icon(
+                    onPressed: _finish,
+                    icon: const Icon(Icons.skip_next_rounded, size: 18),
+                    label: Text(l10n.commonSkip),
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.mutedOf(context),
+                      textStyle: const TextStyle(
+                          fontSize: 14, fontWeight: FontWeight.w700),
+                    ),
                   ),
-                ),
               ],
             ),
             Expanded(
@@ -134,67 +146,80 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 itemCount: items.length,
                 itemBuilder: (context, i) {
                   final item = items[i];
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 28),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (i == 0)
-                          const BrandIllustration(height: 230)
-                        else
-                          Container(
-                            width: 210,
-                            height: 210,
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: item.gradient,
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                              ),
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: item.gradient.last.withOpacity(0.35),
-                                  blurRadius: 40,
-                                  offset: const Offset(0, 18),
-                                ),
-                              ],
-                            ),
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                const Positioned.fill(
-                                  child: ClipOval(
-                                    child: DecorativePattern(opacity: 0.16),
+                  // Scrollable page: illustration + text overflowed
+                  // short screens / landscape / 1.3 text scale.
+                  return LayoutBuilder(
+                    builder: (context, constraints) => SingleChildScrollView(
+                      child: ConstrainedBox(
+                        constraints:
+                            BoxConstraints(minHeight: constraints.maxHeight),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 28),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              if (i == 0)
+                                const BrandIllustration(height: 230)
+                              else
+                                Container(
+                                  width: 210,
+                                  height: 210,
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      colors: item.gradient,
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                    ),
+                                    shape: BoxShape.circle,
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: item.gradient.last
+                                            .withOpacity(0.35),
+                                        blurRadius: 40,
+                                        offset: const Offset(0, 18),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      const Positioned.fill(
+                                        child: ClipOval(
+                                          child:
+                                              DecorativePattern(opacity: 0.16),
+                                        ),
+                                      ),
+                                      Icon(item.icon,
+                                          size: 92, color: Colors.white),
+                                    ],
                                   ),
                                 ),
-                                Icon(item.icon, size: 92, color: Colors.white),
-                              ],
-                            ),
-                          ),
-                        const SizedBox(height: 40),
-                        Text(
-                          item.title,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 27,
-                            height: 1.15,
-                            letterSpacing: -0.4,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.textOf(context),
+                              const SizedBox(height: 40),
+                              Text(
+                                item.title,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 27,
+                                  height: 1.15,
+                                  letterSpacing: -0.4,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.textOf(context),
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                item.description,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  height: 1.5,
+                                  color: AppColors.mutedOf(context),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        const SizedBox(height: 12),
-                        Text(
-                          item.description,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 15,
-                            height: 1.5,
-                            color: AppColors.mutedOf(context),
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   );
                 },
