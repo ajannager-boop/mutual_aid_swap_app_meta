@@ -179,6 +179,7 @@ void main() {
     (640.0, 360.0, 1.0, 'de', false), // landscape
     (360.0, 640.0, 1.3, 'de', true), // dark
     (412.0, 915.0, 1.3, 'tr', false),
+    (412.0, 915.0, 1.0, 'de', false),
   ];
 
   for (final entry in screens.entries) {

@@ -1193,9 +1193,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             pinned: true,
             // Grow with the system font scale: at 1.3 the fixed
             // 204 hero overflowed by 20px (stats row clipped).
-            expandedHeight: 248 +
-                ((MediaQuery.textScalerOf(context).scale(1) - 1) * 90)
-                    .clamp(0.0, 40.0),
+            expandedHeight:
+                _heroExpandedHeight(MediaQuery.sizeOf(context).width),
             toolbarHeight: 64,
             automaticallyImplyLeading: false,
             backgroundColor: Colors.transparent,
@@ -1420,15 +1419,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   /// the top of the feed; as the user scrolls it shrinks smoothly
   /// to a compact bar with logo + bell + avatar. Greeting and the
   /// stats chips exist only in the expanded state.
+  /// Expanded hero height. The SliverAppBar and the header's
+  /// collapse math must agree, or the greeting sits faded and
+  /// the stat pills clip at rest. Narrow screens wrap the pills
+  /// onto a second row; large text scale grows every line.
+  double _heroExpandedHeight(double width) =>
+      268.0 +
+      (width < 400 ? 40.0 : 0.0) +
+      ((MediaQuery.textScalerOf(context).scale(1) - 1) * 170).clamp(0.0, 70.0);
+
   Widget _buildHeader() {
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Narrow screens wrap the stat pills onto a second row;
-        // give the hero room for it instead of clipping.
-        final expanded = 268.0 +
-            (constraints.maxWidth < 400 ? 40.0 : 0.0) +
-            ((MediaQuery.textScalerOf(context).scale(1) - 1) * 170)
-                .clamp(0.0, 70.0);
+        final expanded = _heroExpandedHeight(constraints.maxWidth);
         const collapsed = 64.0;
         final t = ((expanded - constraints.maxHeight) / (expanded - collapsed))
             .clamp(0.0, 1.0);
@@ -1679,10 +1682,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   Widget _statPill(IconData icon, String label) {
     return Container(
-      // 48dp tall: the interests pill is a tap target.
-      constraints: const BoxConstraints(minHeight: 48),
-      alignment: Alignment.center,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      // ~48dp tall: the interests pill is a tap target. (No
+      // alignment/constraints: that stretched pills full-width.)
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
       decoration: BoxDecoration(
         color: AppColors.isDark(context)
             ? AppColors.darkSurface
