@@ -1469,6 +1469,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get appSlogan => 'Steek een handje toe, in de buurt';
 
   @override
+  String get heroHeadline => 'Steek een hand toe.\nHelp je buren.';
+
+  @override
   String get favorites => 'Favorieten';
 
   @override

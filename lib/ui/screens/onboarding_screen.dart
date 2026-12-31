@@ -5,6 +5,7 @@ import '../../core/local_notifications.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../widgets/brand_hero.dart';
 import '../widgets/decorative_pattern.dart';
 import '../widgets/language_picker.dart';
 import 'home_screen.dart';
@@ -30,19 +31,19 @@ List<_OnboardingItem> _items(AppLocalizations l10n) => [
         Icons.emoji_people_rounded,
         l10n.onboarding1Title,
         l10n.onboarding1Body,
-        const [Color(0xFF26A69A), Color(0xFF00695C)],
+        const [Color(0xFF0E6B57), Color(0xFF0B4F3A)],
       ),
       _OnboardingItem(
         Icons.handshake_rounded,
         l10n.onboarding2Title,
         l10n.onboarding2Body,
-        const [Color(0xFFF2A93B), Color(0xFFE76F2E)],
+        const [Color(0xFFF97316), Color(0xFFC2410C)],
       ),
       _OnboardingItem(
         Icons.favorite_rounded,
         l10n.onboarding3Title,
         l10n.onboarding3Body,
-        const [Color(0xFF14B8A6), Color(0xFF0B3D36)],
+        const [Color(0xFF0E6B57), Color(0xFF07382A)],
       ),
       // Only where on-device reminders exist (Android); the web
       // build has no local notifications to prime for.
@@ -51,7 +52,7 @@ List<_OnboardingItem> _items(AppLocalizations l10n) => [
           Icons.notifications_active_rounded,
           l10n.onboardingNotifTitle,
           l10n.onboardingNotifBody,
-          const [Color(0xFF00897B), Color(0xFF0B3D36)],
+          const [Color(0xFF0B4F3A), Color(0xFF07382A)],
           isNotificationPriming: true,
         ),
     ];
@@ -138,42 +139,47 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Container(
-                          width: 210,
-                          height: 210,
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: item.gradient,
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: item.gradient.last.withOpacity(0.35),
-                                blurRadius: 40,
-                                offset: const Offset(0, 18),
+                        if (i == 0)
+                          const BrandIllustration(height: 230)
+                        else
+                          Container(
+                            width: 210,
+                            height: 210,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: item.gradient,
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
                               ),
-                            ],
-                          ),
-                          child: Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              const Positioned.fill(
-                                child: ClipOval(
-                                  child: DecorativePattern(opacity: 0.16),
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: item.gradient.last.withOpacity(0.35),
+                                  blurRadius: 40,
+                                  offset: const Offset(0, 18),
                                 ),
-                              ),
-                              Icon(item.icon, size: 92, color: Colors.white),
-                            ],
+                              ],
+                            ),
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                const Positioned.fill(
+                                  child: ClipOval(
+                                    child: DecorativePattern(opacity: 0.16),
+                                  ),
+                                ),
+                                Icon(item.icon, size: 92, color: Colors.white),
+                              ],
+                            ),
                           ),
-                        ),
                         const SizedBox(height: 40),
                         Text(
                           item.title,
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 24,
+                            fontSize: 27,
+                            height: 1.15,
+                            letterSpacing: -0.4,
                             fontWeight: FontWeight.w800,
                             color: AppColors.textOf(context),
                           ),
@@ -204,9 +210,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   width: active ? 26 : 8,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: active
-                        ? AppColors.primary
-                        : AppColors.borderOf(context),
+                    color:
+                        active ? AppColors.accent : AppColors.borderOf(context),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 );

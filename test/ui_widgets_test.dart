@@ -235,7 +235,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Login shows platform/QR card on dark hero (TR+EN)',
+  testWidgets('Login shows platform/QR cards on cream brand hero (TR+EN)',
       (tester) async {
     for (final locale in [const Locale('tr'), const Locale('en')]) {
       tester.view.physicalSize = const Size(800, 1400);
@@ -251,7 +251,8 @@ void main() {
       ));
       await tester.pumpAndSettle();
       expect(find.byType(PlatformCard), findsOneWidget);
-      expect(find.byIcon(Icons.qr_code_2_rounded), findsOneWidget);
+      // Invite QR card + platform card both carry a QR icon.
+      expect(find.byIcon(Icons.qr_code_2_rounded), findsNWidgets(2));
       expect(find.byIcon(Icons.play_arrow_rounded), findsOneWidget);
       expect(find.byIcon(Icons.phone_iphone_rounded), findsOneWidget);
       tester.takeException(); // pre-existing login row overflow in test font

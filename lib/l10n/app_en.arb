@@ -717,6 +717,7 @@
   "rateLimitReached": "You are doing this too often. Please wait a bit and try again.",
   "blockedChatNote": "You blocked this person, so this chat is closed. Unblock them in Settings to write again.",
   "appSlogan": "Lend a hand, nearby",
+  "heroHeadline": "Lend a hand.\nHelp your neighbours.",
   "favorites": "Favorites",
   "favoriteAdd": "Save to favorites",
   "favoriteRemove": "Remove from favorites",

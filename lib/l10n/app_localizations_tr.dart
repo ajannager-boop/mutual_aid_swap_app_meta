@@ -1461,6 +1461,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appSlogan => 'Bir el de sen ver';
 
   @override
+  String get heroHeadline => 'Bir el de sen ver.\nKomşuna yardım et.';
+
+  @override
   String get favorites => 'Favoriler';
 
   @override

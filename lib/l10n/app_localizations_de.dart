@@ -1475,6 +1475,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appSlogan => 'Hilf mit, gleich in der Nähe';
 
   @override
+  String get heroHeadline => 'Reich eine Hand.\nHilf deinen Nachbarn.';
+
+  @override
   String get favorites => 'Favoriten';
 
   @override

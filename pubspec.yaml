@@ -34,6 +34,8 @@ dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  assets:
+    - assets/images/elver-neighbourhood.webp
 
 
 dev_dependencies:

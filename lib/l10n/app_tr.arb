@@ -601,6 +601,7 @@
   "rateLimitReached": "Bunu çok sık yapıyorsun. Biraz bekleyip tekrar dene.",
   "blockedChatNote": "Bu kişiyi engelledin, bu sohbet kapalı. Tekrar yazmak için Ayarlar’dan engeli kaldır.",
   "appSlogan": "Bir el de sen ver",
+  "heroHeadline": "Bir el de sen ver.\nKomşuna yardım et.",
   "favorites": "Favoriler",
   "favoriteAdd": "Favorilere ekle",
   "favoriteRemove": "Favorilerden çıkar",

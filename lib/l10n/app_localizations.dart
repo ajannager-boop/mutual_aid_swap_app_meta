@@ -2721,6 +2721,12 @@ abstract class AppLocalizations {
   /// **'Lend a hand, nearby'**
   String get appSlogan;
 
+  /// No description provided for @heroHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Lend a hand.\nHelp your neighbours.'**
+  String get heroHeadline;
+
   /// No description provided for @favorites.
   ///
   /// In en, this message translates to:

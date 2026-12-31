@@ -3,17 +3,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class AppColors {
-  /// AA: white text on primary is 5.3:1; primary text on cream
-  /// 4.9:1 (was #00897B at 4.3:1 / 4.0:1).
-  static const Color primary = Color(0xFF00796B);
-  static const Color primaryDark = Color(0xFF0B3D36); // deep pine
-  static const Color primaryLight = Color(0xFF4DB6AC);
-  static const Color accent = Color(0xFFFFB74D);
-  static const Color background = Color(0xFFF7F5EF); // warm cream
+  /// Direction D palette (2026-12-31, user-approved mockup):
+  /// warm cream, deep forest green, vivid orange, peach/sage.
+  /// Contrast (WCAG): white on primary 9.6:1, primary on cream
+  /// 9.0:1, muted on cream 5.6:1. Vivid orange is decorative
+  /// only (2.6:1 on cream); orange text/icons use accentText
+  /// #C2410C (4.9:1 on cream, white on it 5.2:1).
+  static const Color primary = Color(0xFF0B4F3A);
+  static const Color primaryDark = Color(0xFF07382A); // deep pine
+  static const Color primaryLight = Color(0xFF7ED3B2); // dark-mode fg
+  static const Color accent = Color(0xFFF97316); // decorative only
+  static const Color accentText = Color(0xFFC2410C);
+  static const Color background = Color(0xFFFFF7E8); // warm cream
   static const Color surface = Colors.white;
   static const Color textDark = Color(0xFF1B2B2F);
   static const Color textMuted = Color(0xFF54666D); // >=4.5:1 on cream/white
-  static const Color border = Color(0xFFE1E9EB);
+  static const Color border = Color(0xFFEADFC8);
+  static const Color peach = Color(0xFFFDEBD7);
+  static const Color sage = Color(0xFFE6F0E4);
+  static const Color softCream = Color(0xFFF6EEDD);
 
   static const Color darkBackground = Color(0xFF0C171A);
   static const Color darkSurface = Color(0xFF152529);
@@ -21,31 +29,27 @@ class AppColors {
   static const Color darkText = Color(0xFFE8F2F3);
   static const Color darkMuted = Color(0xFF93A8AE);
 
-  /// Deep pine -> teal -> warm amber kiss at the corner. The amber
-  /// stop is subtle on purpose: brand warmth without losing the
-  /// calm, trustworthy green the identity is built on.
+  /// Deep pine -> forest green. Brand hero surfaces; the orange
+  /// underline stroke is drawn separately where used.
   static const LinearGradient heroGradient = LinearGradient(
     colors: [
-      Color(0xFF082E29),
-      Color(0xFF0B3D36),
-      Color(0xFF00796B),
-      Color(0xFF00796B)
+      Color(0xFF07382A),
+      Color(0xFF0B4F3A),
+      Color(0xFF0E6B57),
     ],
-    stops: [0.0, 0.35, 0.78, 1.0],
+    stops: [0.0, 0.55, 1.0],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
-  static const Color amber = Color(0xFFF2A93B);
-  static const Color amberDeep = Color(0xFFBF360C);
+  static const Color amber = Color(0xFFF97316);
+  static const Color amberDeep = Color(0xFFC2410C);
 
-  /// Amber as *text* needs a much darker tone on light surfaces
-  /// (#9C5700 = 5.1:1 on cream, 5.6:1 on white; raw amber was
-  /// ~2:1). On dark surfaces the bright amber is already AA.
-  static const Color amberText = Color(0xFF9C5700);
+  /// Orange as *text* on light surfaces (see accentText note).
+  /// On dark surfaces the bright orange is already AA.
+  static const Color amberText = Color(0xFFC2410C);
 
-  /// Unread badge background: white digits on #C62828 = 5.6:1
-  /// (was #FF5252 at 3.2:1).
+  /// Unread badge background: white digits on #C62828 = 5.6:1.
   static const Color badgeRed = Color(0xFFC62828);
 
   static Color amberOf(BuildContext context) =>
@@ -78,15 +82,15 @@ class AppColors {
       isDark(context) ? darkBorder : border;
 
   static Color softOf(BuildContext context) =>
-      isDark(context) ? const Color(0xFF1E3238) : const Color(0xFFF0F5F6);
+      isDark(context) ? const Color(0xFF1E3238) : softCream;
 }
 
 /// Shared design tokens: one radius/spacing scale everywhere.
 class AppRadius {
   static const double sm = 10;
-  static const double md = 14;
-  static const double lg = 18;
-  static const double xl = 22;
+  static const double md = 16;
+  static const double lg = 20;
+  static const double xl = 24;
   static const double pill = 999;
 }
 
@@ -156,19 +160,20 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: fill,
+        fillColor:
+            scheme.brightness == Brightness.dark ? fill : AppColors.softCream,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: BorderSide(color: scheme.outlineVariant),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: BorderSide(color: scheme.outlineVariant),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide:
               const BorderSide(color: AppColors.primaryLight, width: 1.6),
         ),
@@ -179,7 +184,7 @@ class AppTheme {
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
           textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
           minimumSize: const Size(48, 48),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
@@ -196,7 +201,7 @@ class AppTheme {
                   : AppColors.primary,
               width: 1.2),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
           textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
           minimumSize: const Size(48, 48),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
@@ -217,7 +222,7 @@ class AppTheme {
       chipTheme: ChipThemeData(
         backgroundColor: scheme.brightness == Brightness.dark
             ? AppColors.darkSurface
-            : const Color(0xFFF0F5F4),
+            : AppColors.sage,
         selectedColor: AppColors.primary,
         checkmarkColor: Colors.white,
         labelStyle: TextStyle(
@@ -278,11 +283,11 @@ class AppTheme {
         ),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: AppColors.primaryDark,
+        backgroundColor: Color(0xFFEA580C),
         foregroundColor: Colors.white,
         elevation: 4,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(18)),
+          borderRadius: BorderRadius.all(Radius.circular(999)),
         ),
         extendedTextStyle: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
       ),
@@ -304,7 +309,7 @@ class AppTheme {
           selectedForegroundColor: Colors.white,
           textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
         ),
       ),
       dialogTheme: DialogThemeData(
