@@ -2959,4 +2959,43 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get connStatusRemoved => 'Entfernt';
+
+  @override
+  String get navEvents => 'Veranstaltungen';
+
+  @override
+  String get eventsTitle => 'Veranstaltungen in der Nachbarschaft';
+
+  @override
+  String get eventsSubtitle =>
+      'Gruppenaktivitäten mit Termin — mitmachen und Nachbarn treffen.';
+
+  @override
+  String get eventsEmpty =>
+      'Noch keine kommenden Veranstaltungen. Starte eine mit einem Gruppeninserat mit Termin.';
+
+  @override
+  String get addToCalendar => 'Zum Kalender hinzufügen';
+
+  @override
+  String get eventDateLabel => 'Termin (Gruppenaktivitäten)';
+
+  @override
+  String get eventDatePick => 'Termin wählen';
+
+  @override
+  String get eventDateClear => 'Termin löschen';
+
+  @override
+  String placesLeft(int count) {
+    return '$count Plätze frei';
+  }
+
+  @override
+  String get digestTitle => 'Nachbarschaftspuls';
+
+  @override
+  String digestBody(int listings, int events, int communities) {
+    return '$listings offene Inserate · $events kommende Veranstaltungen · $communities Gemeinschaften in deiner Nähe';
+  }
 }

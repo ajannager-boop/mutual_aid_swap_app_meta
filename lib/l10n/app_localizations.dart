@@ -5264,6 +5264,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Removed'**
   String get connStatusRemoved;
+
+  /// No description provided for @navEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get navEvents;
+
+  /// No description provided for @eventsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Neighbourhood events'**
+  String get eventsTitle;
+
+  /// No description provided for @eventsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group activities with a date — join, meet, help together.'**
+  String get eventsSubtitle;
+
+  /// No description provided for @eventsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming events yet. Start one with a group listing and a date.'**
+  String get eventsEmpty;
+
+  /// No description provided for @addToCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to calendar'**
+  String get addToCalendar;
+
+  /// No description provided for @eventDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Event date & time (group activities)'**
+  String get eventDateLabel;
+
+  /// No description provided for @eventDatePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick date & time'**
+  String get eventDatePick;
+
+  /// No description provided for @eventDateClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get eventDateClear;
+
+  /// No description provided for @placesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} places left'**
+  String placesLeft(int count);
+
+  /// No description provided for @digestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Neighbourhood pulse'**
+  String get digestTitle;
+
+  /// No description provided for @digestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{listings} open listings · {events} upcoming events · {communities} communities near you'**
+  String digestBody(int listings, int events, int communities);
 }
 
 class _AppLocalizationsDelegate

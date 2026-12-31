@@ -2926,4 +2926,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get connStatusRemoved => 'Removed';
+
+  @override
+  String get navEvents => 'Events';
+
+  @override
+  String get eventsTitle => 'Neighbourhood events';
+
+  @override
+  String get eventsSubtitle =>
+      'Group activities with a date — join, meet, help together.';
+
+  @override
+  String get eventsEmpty =>
+      'No upcoming events yet. Start one with a group listing and a date.';
+
+  @override
+  String get addToCalendar => 'Add to calendar';
+
+  @override
+  String get eventDateLabel => 'Event date & time (group activities)';
+
+  @override
+  String get eventDatePick => 'Pick date & time';
+
+  @override
+  String get eventDateClear => 'Clear date';
+
+  @override
+  String placesLeft(int count) {
+    return '$count places left';
+  }
+
+  @override
+  String get digestTitle => 'Neighbourhood pulse';
+
+  @override
+  String digestBody(int listings, int events, int communities) {
+    return '$listings open listings · $events upcoming events · $communities communities near you';
+  }
 }

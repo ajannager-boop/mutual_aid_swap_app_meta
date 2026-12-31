@@ -103,3 +103,25 @@ reviews or feature batches. Newest first.
 - Spark plan only: no Blaze, no paid push, no phone verification,
   App Check enforcement off until Ercan decides otherwise.
 - Goal: community benefit + portfolio; money secondary.
+
+## 2026-12-31 design direction D + events (Ercan approved)
+
+- Visual identity direction D: warm cream `#FFF7E8`, deep forest
+  green `#0B4F3A`, vivid orange `#F97316` (decorative; text uses
+  `#C2410C` for AA), peach/sage tints, 20px cards, pill buttons,
+  original painterly Dutch-neighbourhood illustration, photo-left
+  listing cards, desktop left rail + right rail (neighbourhood
+  pulse, categories, communities, saved searches).
+- **Events are first-class** (supersedes the earlier removal of
+  event dates): group activities may carry `eventStartsAt`, shown
+  in the Events tab sorted by date with places left, join/interest
+  through the existing selection logic, and add-to-calendar via
+  .ics. Location stays approximate (area label only).
+- **Neighbourhood-first location labelling:** reverse geocoding
+  prefers buurt/neighbourhood, then quarter/wijk, then street,
+  then stadsdeel — e.g. Grasrijk rather than the larger Strijp
+  district. Coordinates remain snapped ~500 m, never a house
+  number.
+- Neighbourhood pulse digest (open listings, events in the next
+  7 days, my communities) surfaces on Home, Events and the
+  desktop right rail.

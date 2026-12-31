@@ -2922,4 +2922,43 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get connStatusRemoved => 'Çıkarıldı';
+
+  @override
+  String get navEvents => 'Etkinlikler';
+
+  @override
+  String get eventsTitle => 'Mahalle etkinlikleri';
+
+  @override
+  String get eventsSubtitle =>
+      'Tarihli grup etkinlikleri — katıl, tanış, birlikte yardım et.';
+
+  @override
+  String get eventsEmpty =>
+      'Henüz yaklaşan etkinlik yok. Tarihli bir grup ilanıyla ilkini başlat.';
+
+  @override
+  String get addToCalendar => 'Takvime ekle';
+
+  @override
+  String get eventDateLabel => 'Etkinlik tarihi ve saati (grup etkinlikleri)';
+
+  @override
+  String get eventDatePick => 'Tarih ve saat seç';
+
+  @override
+  String get eventDateClear => 'Tarihi kaldır';
+
+  @override
+  String placesLeft(int count) {
+    return '$count yer kaldı';
+  }
+
+  @override
+  String get digestTitle => 'Mahalle nabzı';
+
+  @override
+  String digestBody(int listings, int events, int communities) {
+    return '$listings açık ilan · $events yaklaşan etkinlik · yakınında $communities topluluk';
+  }
 }

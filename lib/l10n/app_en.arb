@@ -1474,5 +1474,36 @@
   "connHintReopenRequested": "A request to message again is waiting for an answer.",
   "connHintListingExpired": "The listing itself has expired.",
   "connHintListingClosed": "The listing itself is closed.",
-  "connStatusRemoved": "Removed"
+  "connStatusRemoved": "Removed",
+  "navEvents": "Events",
+  "eventsTitle": "Neighbourhood events",
+  "eventsSubtitle": "Group activities with a date — join, meet, help together.",
+  "eventsEmpty": "No upcoming events yet. Start one with a group listing and a date.",
+  "addToCalendar": "Add to calendar",
+  "eventDateLabel": "Event date & time (group activities)",
+  "eventDatePick": "Pick date & time",
+  "eventDateClear": "Clear date",
+  "placesLeft": "{count} places left",
+  "@placesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "digestTitle": "Neighbourhood pulse",
+  "digestBody": "{listings} open listings · {events} upcoming events · {communities} communities near you",
+  "@digestBody": {
+    "placeholders": {
+      "listings": {
+        "type": "int"
+      },
+      "events": {
+        "type": "int"
+      },
+      "communities": {
+        "type": "int"
+      }
+    }
+  }
 }

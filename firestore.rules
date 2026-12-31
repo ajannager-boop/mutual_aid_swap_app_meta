@@ -656,7 +656,7 @@ service cloud.firestore {
                  'participants', 'hasPhoto', 'photoCount',
                  'repeatWeekly', 'repeatDays',
                  'communityId', 'communityName', 'visibility',
-                 'groupActivity', 'expiresAtTs'])
+                 'groupActivity', 'expiresAtTs', 'eventStartsAt'])
           && isBoundedString(data.get('ownerName', ''), 80)
           && data.get('kind', 'request') in ['request', 'offer']
           && isValidCategory(data.get('offerCategory', 'other'))
@@ -704,7 +704,10 @@ service cloud.firestore {
           // legacy documents without it are owner-swept only
           // until the owner's client backfills it.
           && (data.get('expiresAtTs', null) == null
-              || data.expiresAtTs is timestamp);
+              || data.expiresAtTs is timestamp)
+          // Event start (group activities): ISO string or null.
+          && (data.get('eventStartsAt', null) == null
+              || isIsoDateString(data.eventStartsAt));
       }
       // A listing may be posted into a community only by a member,
       // and the denormalized name must be the community's real name.

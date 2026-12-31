@@ -1276,5 +1276,36 @@
   "connHintReopenRequested": "Een verzoek om opnieuw te berichten wacht op antwoord.",
   "connHintListingExpired": "De advertentie zelf is verlopen.",
   "connHintListingClosed": "De advertentie zelf is gesloten.",
-  "connStatusRemoved": "Verwijderd"
+  "connStatusRemoved": "Verwijderd",
+  "navEvents": "Evenementen",
+  "eventsTitle": "Buurtactiviteiten",
+  "eventsSubtitle": "Groepsactiviteiten met datum — doe mee en ontmoet je buren.",
+  "eventsEmpty": "Nog geen komende activiteiten. Start er een met een groepsoproep met datum.",
+  "addToCalendar": "Aan agenda toevoegen",
+  "eventDateLabel": "Datum en tijd (groepsactiviteiten)",
+  "eventDatePick": "Kies datum en tijd",
+  "eventDateClear": "Datum wissen",
+  "placesLeft": "{count} plekken vrij",
+  "@placesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "digestTitle": "Buurtpuls",
+  "digestBody": "{listings} open oproepen · {events} komende activiteiten · {communities} communities bij jou",
+  "@digestBody": {
+    "placeholders": {
+      "listings": {
+        "type": "int"
+      },
+      "events": {
+        "type": "int"
+      },
+      "communities": {
+        "type": "int"
+      }
+    }
+  }
 }

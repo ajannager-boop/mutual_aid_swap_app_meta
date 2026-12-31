@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import '../../core/demo/demo_store.dart';
+import '../../core/event_ics.dart';
+import '../../core/export_download.dart';
 import '../../core/status.dart';
 import '../../core/application_flow.dart';
 import '../../core/listing_discovery.dart';
@@ -264,7 +266,7 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
                           horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
                         color: request.isOffer
-                            ? const Color(0xFFFF8F00).withOpacity(0.14)
+                            ? AppColors.accent.withOpacity(0.14)
                             : AppColors.primary.withOpacity(0.12),
                         borderRadius: BorderRadius.circular(999),
                       ),
@@ -277,7 +279,7 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
                                 : Icons.front_hand_rounded,
                             size: 15,
                             color: request.isOffer
-                                ? const Color(0xFFBF360C)
+                                ? AppColors.accentText
                                 : AppColors.primary,
                           ),
                           const SizedBox(width: 6),
@@ -289,7 +291,7 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
                               fontSize: 13,
                               fontWeight: FontWeight.w800,
                               color: request.isOffer
-                                  ? const Color(0xFFBF360C)
+                                  ? AppColors.accentText
                                   : AppColors.primaryOf(context),
                             ),
                           ),
@@ -298,6 +300,85 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
                     ),
                   ),
                   const SizedBox(height: 14),
+                  if (request.isEvent) ...[
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        gradient: AppColors.heroGradient,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                width: 52,
+                                height: 52,
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withOpacity(0.18),
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: const Icon(Icons.event_rounded,
+                                    color: Colors.white, size: 28),
+                              ),
+                              const SizedBox(width: 14),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      DateFormat.yMMMMEEEEd(
+                                              Localizations.localeOf(context)
+                                                  .languageCode)
+                                          .format(request.eventStartsAt!),
+                                      style: const TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w800,
+                                          fontSize: 16),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      '${DateFormat.Hm(Localizations.localeOf(context).languageCode).format(request.eventStartsAt!)} · ${request.locationLabel}',
+                                      style: TextStyle(
+                                          color:
+                                              Colors.white.withOpacity(0.85)),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 14),
+                          FilledButton.icon(
+                            onPressed: () async {
+                              final ics = buildEventIcs(request);
+                              final ok = downloadTextFile(
+                                  'elver-event.ics', ics,
+                                  mime: 'text/calendar;charset=utf-8');
+                              if (!ok) {
+                                await Clipboard.setData(
+                                    ClipboardData(text: ics));
+                              }
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                        content: Text(l10n.addToCalendar)));
+                              }
+                            },
+                            style: FilledButton.styleFrom(
+                              backgroundColor: AppColors.accent,
+                              foregroundColor: Colors.white,
+                            ),
+                            icon: const Icon(Icons.calendar_month_rounded,
+                                size: 18),
+                            label: Text(l10n.addToCalendar),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
                   if (translateContent)
                     TranslatableText(
                       original: request.title,

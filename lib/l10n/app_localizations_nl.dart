@@ -2947,4 +2947,43 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get connStatusRemoved => 'Verwijderd';
+
+  @override
+  String get navEvents => 'Evenementen';
+
+  @override
+  String get eventsTitle => 'Buurtactiviteiten';
+
+  @override
+  String get eventsSubtitle =>
+      'Groepsactiviteiten met datum — doe mee en ontmoet je buren.';
+
+  @override
+  String get eventsEmpty =>
+      'Nog geen komende activiteiten. Start er een met een groepsoproep met datum.';
+
+  @override
+  String get addToCalendar => 'Aan agenda toevoegen';
+
+  @override
+  String get eventDateLabel => 'Datum en tijd (groepsactiviteiten)';
+
+  @override
+  String get eventDatePick => 'Kies datum en tijd';
+
+  @override
+  String get eventDateClear => 'Datum wissen';
+
+  @override
+  String placesLeft(int count) {
+    return '$count plekken vrij';
+  }
+
+  @override
+  String get digestTitle => 'Buurtpuls';
+
+  @override
+  String digestBody(int listings, int events, int communities) {
+    return '$listings open oproepen · $events komende activiteiten · $communities communities bij jou';
+  }
 }

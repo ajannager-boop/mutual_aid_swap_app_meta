@@ -47,6 +47,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
   bool _photoLoaded = false;
   int _capacity = 1;
   bool _groupActivity = false;
+  DateTime? _eventStartsAt;
   // Optional community tag: only communities the poster joined.
   String _communityId = '';
   String _communityName = '';
@@ -95,6 +96,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
     _subcategory = e?.subcategory ?? '';
     _capacity = e?.capacity ?? 1;
     _groupActivity = e?.isGroup ?? false;
+    _eventStartsAt = e?.eventStartsAt;
     _repeatWeekly = e?.repeatWeekly ?? false;
     _kind = e?.kind ?? 'request';
     _communityId = e?.communityId ?? '';
@@ -210,6 +212,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
       }
       _capacity = draft.capacity;
       _groupActivity = draft.groupActivity;
+      _eventStartsAt = draft.eventStartsAt;
       _repeatWeekly = draft.repeatWeekly;
       _validDays = validDayOptionsFor(_kind).contains(draft.validDays)
           ? draft.validDays
@@ -236,6 +239,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
         kind: _kind,
         capacity: _capacity,
         groupActivity: _groupActivity,
+        eventStartsAt: _groupActivity ? _eventStartsAt : null,
         validDays: _validDays,
         repeatWeekly: _repeatWeekly,
         city: _place?.city ?? '',
@@ -281,6 +285,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
       _subcategory = '';
       _capacity = 1;
       _groupActivity = false;
+      _eventStartsAt = null;
       _repeatWeekly = false;
       _validDays = defaultValidDaysFor(_kind);
       _photos = [];
@@ -462,6 +467,28 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
         .showSnackBar(SnackBar(content: Text(l10n.templateAppliedSnack)));
   }
 
+  Future<void> _pickEventDate() async {
+    final now = DateTime.now();
+    final initial = _eventStartsAt ?? now.add(const Duration(days: 3));
+    final date = await showDatePicker(
+      context: context,
+      initialDate: initial.isBefore(now) ? now : initial,
+      firstDate: now,
+      lastDate: now.add(const Duration(days: 365)),
+    );
+    if (date == null || !mounted) return;
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(initial),
+    );
+    if (!mounted) return;
+    setState(() {
+      _eventStartsAt = DateTime(date.year, date.month, date.day,
+          time?.hour ?? initial.hour, time?.minute ?? initial.minute);
+    });
+    _scheduleDraftSave();
+  }
+
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context)!;
     if (!isListingTitleValid(_title.text) ||
@@ -510,6 +537,8 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
           kind: _kind,
           capacity: _capacity,
           groupActivity: _groupActivity,
+          eventStartsAt: _groupActivity ? _eventStartsAt : null,
+          clearEventStartsAt: !_groupActivity || _eventStartsAt == null,
           repeatWeekly: _repeatWeekly && (_kind == 'offer' || _groupActivity),
           repeatDays: _validDays,
           locationLabel: place.areaLabel,
@@ -550,6 +579,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
               kind: _kind,
               capacity: _capacity,
               groupActivity: _groupActivity,
+              eventStartsAt: _groupActivity ? _eventStartsAt : null,
               repeatWeekly:
                   _repeatWeekly && (_kind == 'offer' || _groupActivity),
               validDays: _validDays,
@@ -577,6 +607,8 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
             kind: _kind,
             capacity: _capacity,
             groupActivity: _groupActivity,
+            eventStartsAt: _groupActivity ? _eventStartsAt : null,
+            clearEventStartsAt: !_groupActivity || _eventStartsAt == null,
             locationLabel: place.areaLabel,
             countryCode: place.countryCode,
             city: place.city,
@@ -1243,6 +1275,59 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                   subtitle:
                       Text(AppLocalizations.of(context)!.groupActivityHint),
                 ),
+                if (_groupActivity) ...[
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: AppColors.sage.withOpacity(0.55),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: AppColors.borderOf(context)),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.event_rounded,
+                            color: AppColors.primary),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                AppLocalizations.of(context)!.eventDateLabel,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w700),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                _eventStartsAt == null
+                                    ? AppLocalizations.of(context)!
+                                        .eventDatePick
+                                    : '${_eventStartsAt!.day}.${_eventStartsAt!.month}.${_eventStartsAt!.year} · ${_eventStartsAt!.hour.toString().padLeft(2, '0')}:${_eventStartsAt!.minute.toString().padLeft(2, '0')}',
+                                style: TextStyle(
+                                    color: AppColors.mutedOf(context)),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (_eventStartsAt != null)
+                          IconButton(
+                            tooltip:
+                                AppLocalizations.of(context)!.eventDateClear,
+                            onPressed: () =>
+                                setState(() => _eventStartsAt = null),
+                            icon: const Icon(Icons.close_rounded),
+                          ),
+                        FilledButton.tonal(
+                          onPressed: _pickEventDate,
+                          child:
+                              Text(AppLocalizations.of(context)!.eventDatePick),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 Align(
                   alignment: Alignment.centerLeft,
                   child: SizedBox(

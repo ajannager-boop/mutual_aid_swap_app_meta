@@ -52,6 +52,7 @@ abstract class RequestRepository {
     bool ownerVerified = false,
     int capacity = 1,
     bool groupActivity = false,
+    DateTime? eventStartsAt,
     bool repeatWeekly = false,
     String communityId = '',
     String communityName = '',

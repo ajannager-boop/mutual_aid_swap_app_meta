@@ -1276,5 +1276,36 @@
   "connHintReopenRequested": "Tekrar yazma isteği cevap bekliyor.",
   "connHintListingExpired": "İlanın süresi doldu.",
   "connHintListingClosed": "İlan kapatıldı.",
-  "connStatusRemoved": "Çıkarıldı"
+  "connStatusRemoved": "Çıkarıldı",
+  "navEvents": "Etkinlikler",
+  "eventsTitle": "Mahalle etkinlikleri",
+  "eventsSubtitle": "Tarihli grup etkinlikleri — katıl, tanış, birlikte yardım et.",
+  "eventsEmpty": "Henüz yaklaşan etkinlik yok. Tarihli bir grup ilanıyla ilkini başlat.",
+  "addToCalendar": "Takvime ekle",
+  "eventDateLabel": "Etkinlik tarihi ve saati (grup etkinlikleri)",
+  "eventDatePick": "Tarih ve saat seç",
+  "eventDateClear": "Tarihi kaldır",
+  "placesLeft": "{count} yer kaldı",
+  "@placesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "digestTitle": "Mahalle nabzı",
+  "digestBody": "{listings} açık ilan · {events} yaklaşan etkinlik · yakınında {communities} topluluk",
+  "@digestBody": {
+    "placeholders": {
+      "listings": {
+        "type": "int"
+      },
+      "events": {
+        "type": "int"
+      },
+      "communities": {
+        "type": "int"
+      }
+    }
+  }
 }

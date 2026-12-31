@@ -515,6 +515,7 @@ class DemoStore {
         expiresAt: now.add(const Duration(days: 6)),
         capacity: 8,
         groupActivity: true,
+        eventStartsAt: DateTime(now.year, now.month, now.day + 3, 10, 30),
         participants: const ['seed-demo-group', demoUid, 'seed-demo-5'],
       ));
       _persistRequests();
@@ -1676,6 +1677,7 @@ class DemoStore {
     bool ownerVerified = false,
     int capacity = 1,
     bool groupActivity = false,
+    DateTime? eventStartsAt,
     bool repeatWeekly = false,
     String communityId = '',
     String communityName = '',
@@ -1702,6 +1704,7 @@ class DemoStore {
       expiresAt: now.add(Duration(days: validDays)),
       capacity: capacity,
       groupActivity: groupActivity,
+      eventStartsAt: groupActivity ? eventStartsAt : null,
       repeatWeekly: repeatWeekly,
       repeatDays: validDays,
       communityId: communityId,

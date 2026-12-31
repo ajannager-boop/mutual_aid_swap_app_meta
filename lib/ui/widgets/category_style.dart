@@ -264,9 +264,9 @@ CategoryStyle categoryStyle(String category) {
     case 'social':
       return const CategoryStyle(
         Icons.groups_rounded,
-        Color(0xFF00796B),
-        Color(0xFFE0F2F1),
-        [Color(0xFF4DB6AC), Color(0xFF00796B)],
+        Color(0xFF0B4F3A),
+        Color(0xFFE6F0E4),
+        [Color(0xFF2E7D5B), Color(0xFF0B4F3A)],
       );
     case 'other':
       return const CategoryStyle(

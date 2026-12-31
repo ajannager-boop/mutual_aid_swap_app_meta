@@ -179,7 +179,7 @@ void main() {
           isTrue);
     });
 
-    test('reverse geocode proposes street area, snapped, no number', () {
+    test('reverse geocode proposes neighbourhood, snapped, no number', () {
       final body = jsonEncode({
         'name': 'Lindelaan',
         'addresstype': 'road',
@@ -196,10 +196,35 @@ void main() {
       });
       final place = parseNominatimReverse(body,
           snappedLatitude: 51.445, snappedLongitude: 5.4)!;
-      expect(place.areaLabel, 'Lindelaan, Eindhoven');
+      expect(place.areaLabel, 'Voorbeeldbuurt, Eindhoven');
+      expect(place.areaKind, 'neighbourhood');
       expect(place.label.contains('42'), isFalse);
       expect(place.latitude, 51.445);
       expect(place.longitude, 5.4);
+    });
+
+    test('reverse geocode: buurt beats wijk and stadsdeel', () {
+      // Real Nominatim hierarchy for western Eindhoven:
+      // neighbourhood Grasrijk < quarter Meerhoven < suburb
+      // Strijp. The label must be the buurt, not the stadsdeel.
+      final body = jsonEncode({
+        'name': 'Voorbeeldstraat',
+        'addresstype': 'road',
+        'lat': '51.4366',
+        'lon': '5.4162',
+        'address': {
+          'road': 'Voorbeeldstraat',
+          'neighbourhood': 'Grasrijk',
+          'quarter': 'Meerhoven',
+          'suburb': 'Strijp',
+          'city': 'Eindhoven',
+          'country_code': 'nl',
+        },
+      });
+      final place = parseNominatimReverse(body,
+          snappedLatitude: 51.44, snappedLongitude: 5.42)!;
+      expect(place.areaLabel, 'Grasrijk, Eindhoven');
+      expect(place.areaKind, 'neighbourhood');
     });
 
     test('stored neighbourhood label round-trips through placeFromStored', () {

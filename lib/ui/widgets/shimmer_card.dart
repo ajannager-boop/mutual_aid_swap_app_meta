@@ -55,11 +55,11 @@ class _ShimmerCardState extends State<ShimmerCard>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 48,
-                height: 48,
+                width: 132,
+                height: 150,
                 decoration: BoxDecoration(
                   color: base.withOpacity(t),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(16),
                 ),
               ),
               const SizedBox(width: 12),

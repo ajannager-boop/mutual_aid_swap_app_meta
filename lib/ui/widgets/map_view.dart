@@ -558,7 +558,7 @@ class _Pin extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = categoryStyle(request.offerCategory);
-    final color = request.isOffer ? const Color(0xFFBF360C) : style.color;
+    final color = request.isOffer ? AppColors.accentText : style.color;
     final size = selected ? 46.0 : 40.0;
     return Center(
       child: AnimatedContainer(

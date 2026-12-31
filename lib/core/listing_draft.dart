@@ -26,6 +26,7 @@ class ListingDraft {
   final String kind; // request | offer
   final int capacity;
   final bool groupActivity;
+  final DateTime? eventStartsAt;
   final int validDays;
   final bool repeatWeekly;
   final String city;
@@ -42,6 +43,7 @@ class ListingDraft {
     this.kind = 'request',
     this.capacity = 1,
     this.groupActivity = false,
+    this.eventStartsAt,
     this.validDays = 14,
     this.repeatWeekly = false,
     this.city = '',
@@ -66,6 +68,7 @@ class ListingDraft {
         'kind': kind,
         'capacity': capacity,
         'groupActivity': groupActivity,
+        'eventStartsAt': eventStartsAt?.toIso8601String(),
         'validDays': validDays,
         'repeatWeekly': repeatWeekly,
         'city': city,
@@ -98,6 +101,9 @@ class ListingDraft {
                 : (map['capacity'] as num).toInt().clamp(1, 20))
             : 1,
         groupActivity: map['groupActivity'] == true,
+        eventStartsAt: map['eventStartsAt'] == null
+            ? null
+            : DateTime.tryParse(map['eventStartsAt'].toString()),
         validDays:
             (map['validDays'] is num) ? (map['validDays'] as num).toInt() : 14,
         repeatWeekly: map['repeatWeekly'] == true,

@@ -323,8 +323,8 @@ Future<Place?> reverseGeocodePlace(double latitude, double longitude,
       snappedLatitude: lat, snappedLongitude: lng);
 }
 
-/// Pure reverse parser: street area first ("Kerkstraat, Eindhoven"),
-/// then neighbourhood, then district, then city alone. Never a
+/// Pure reverse parser: neighbourhood first ("Grasrijk, Eindhoven"),
+/// then quarter, street area, district, then city alone. Never a
 /// house number; coordinates are the snapped input, not the
 /// result's exact point.
 Place? parseNominatimReverse(String body,
@@ -334,10 +334,16 @@ Place? parseNominatimReverse(String body,
   final address = decoded['address'];
   if (address is! Map) return null;
   final road = _text(address['road']);
-  // Present the street as the area even though the address also
-  // carries its neighbourhood/district parents.
+  // Area hierarchy: neighbourhood (buurt, e.g. Grasrijk) beats
+  // quarter (wijk, Meerhoven) beats the stadsdeel suburb
+  // (Strijp) — the district alone mislabels where people live.
+  // The street is only the fallback when Nominatim knows no
+  // neighbourhood/quarter for the snapped point.
   final item = Map<String, dynamic>.from(decoded);
-  if (road.isNotEmpty) item['addresstype'] = 'road';
-  return _placeFromItem(item, road,
+  final hasArea = ['neighbourhood', 'quarter', 'residential']
+      .any((k) => _text(address[k]).isNotEmpty);
+  item['addresstype'] = hasArea ? 'neighbourhood' : 'road';
+  if (hasArea) item['name'] = '';
+  return _placeFromItem(item, hasArea ? '' : road,
       snappedLat: snappedLatitude, snappedLng: snappedLongitude);
 }

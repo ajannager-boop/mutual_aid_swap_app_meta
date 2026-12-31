@@ -59,6 +59,12 @@ class RequestModel {
   /// Untagged legacy documents are public.
   final String visibility;
 
+  /// Event start for group activities/events (2026-12-31 events
+  /// decision supersedes the old no-date rule). Null for plain
+  /// listings and legacy documents. Approximate place only —
+  /// the exact meeting point is shared in chat by choice.
+  final DateTime? eventStartsAt;
+
   RequestModel({
     required this.id,
     required this.ownerId,
@@ -88,6 +94,7 @@ class RequestModel {
     this.communityId = '',
     this.communityName = '',
     String visibility = 'public',
+    this.eventStartsAt,
   })  : visibility = resolveListingVisibility(
             visibility: visibility, communityId: communityId),
         offerCategory = categoryCode(offerCategory),
@@ -113,6 +120,7 @@ class RequestModel {
   bool get isCommunityOnly => visibility == 'community';
   bool get isOffer => kind == 'offer';
   bool get isGroup => groupActivity;
+  bool get isEvent => groupActivity && eventStartsAt != null;
   bool get isUnlimited => capacity == 0;
 
   /// "3/10" or "3/∞" — capacity 0 is the unlimited sentinel and
@@ -153,6 +161,8 @@ class RequestModel {
     String? communityId,
     String? communityName,
     String? visibility,
+    DateTime? eventStartsAt,
+    bool clearEventStartsAt = false,
   }) {
     return RequestModel(
       id: id ?? this.id,
@@ -186,6 +196,8 @@ class RequestModel {
       communityId: communityId ?? this.communityId,
       communityName: communityName ?? this.communityName,
       visibility: visibility ?? this.visibility,
+      eventStartsAt:
+          clearEventStartsAt ? null : (eventStartsAt ?? this.eventStartsAt),
     );
   }
 
@@ -218,6 +230,7 @@ class RequestModel {
         'communityId': communityId,
         'communityName': communityName,
         'visibility': visibility,
+        'eventStartsAt': eventStartsAt?.toIso8601String(),
       };
 
   factory RequestModel.fromJson(Map<String, dynamic> json, {String? id}) {
@@ -274,6 +287,9 @@ class RequestModel {
       communityName: parseString(json['communityName']),
       visibility: parseString(json['visibility'],
           parseString(json['communityId']).isEmpty ? 'public' : 'community'),
+      eventStartsAt: json['eventStartsAt'] == null
+          ? null
+          : DateTime.tryParse(parseString(json['eventStartsAt'])),
     );
   }
 

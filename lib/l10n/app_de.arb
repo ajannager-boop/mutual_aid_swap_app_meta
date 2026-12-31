@@ -1276,5 +1276,36 @@
   "connHintReopenRequested": "Eine Anfrage, erneut zu schreiben, wartet auf Antwort.",
   "connHintListingExpired": "Das Inserat selbst ist abgelaufen.",
   "connHintListingClosed": "Das Inserat selbst ist geschlossen.",
-  "connStatusRemoved": "Entfernt"
+  "connStatusRemoved": "Entfernt",
+  "navEvents": "Veranstaltungen",
+  "eventsTitle": "Veranstaltungen in der Nachbarschaft",
+  "eventsSubtitle": "Gruppenaktivitäten mit Termin — mitmachen und Nachbarn treffen.",
+  "eventsEmpty": "Noch keine kommenden Veranstaltungen. Starte eine mit einem Gruppeninserat mit Termin.",
+  "addToCalendar": "Zum Kalender hinzufügen",
+  "eventDateLabel": "Termin (Gruppenaktivitäten)",
+  "eventDatePick": "Termin wählen",
+  "eventDateClear": "Termin löschen",
+  "placesLeft": "{count} Plätze frei",
+  "@placesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "digestTitle": "Nachbarschaftspuls",
+  "digestBody": "{listings} offene Inserate · {events} kommende Veranstaltungen · {communities} Gemeinschaften in deiner Nähe",
+  "@digestBody": {
+    "placeholders": {
+      "listings": {
+        "type": "int"
+      },
+      "events": {
+        "type": "int"
+      },
+      "communities": {
+        "type": "int"
+      }
+    }
+  }
 }
