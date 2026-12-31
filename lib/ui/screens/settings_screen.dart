@@ -294,11 +294,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
           const SizedBox(height: 10),
-          Container(
-            decoration: BoxDecoration(
-              color: AppColors.surfaceOf(context),
-              borderRadius: BorderRadius.circular(14),
-            ),
+          Material(
+            color: AppColors.surfaceOf(context),
+            borderRadius: BorderRadius.circular(14),
+            clipBehavior: Clip.antiAlias,
             child: StatefulBuilder(
               builder: (context, setLocalState) => SwitchListTile(
                 secondary: const Icon(Icons.translate_rounded,
@@ -323,11 +322,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           const SizedBox(height: 10),
           const TranslationStatusCard(),
           const SizedBox(height: 10),
-          Container(
-            decoration: BoxDecoration(
-              color: AppColors.surfaceOf(context),
-              borderRadius: BorderRadius.circular(14),
-            ),
+          Material(
+            color: AppColors.surfaceOf(context),
+            borderRadius: BorderRadius.circular(14),
+            clipBehavior: Clip.antiAlias,
             child: StatefulBuilder(
               builder: (context, setLocalState) => SwitchListTile(
                 secondary: const Icon(Icons.notifications_active_rounded,
@@ -359,11 +357,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             () => _pickLanguage(context, ref),
           ),
           const SizedBox(height: 10),
-          Container(
-            decoration: BoxDecoration(
-              color: AppColors.surfaceOf(context),
-              borderRadius: BorderRadius.circular(14),
-            ),
+          Material(
+            color: AppColors.surfaceOf(context),
+            borderRadius: BorderRadius.circular(14),
+            clipBehavior: Clip.antiAlias,
             child: StatefulBuilder(
               builder: (context, setLocalState) => SwitchListTile(
                 secondary: const Icon(Icons.done_all_rounded,
@@ -627,26 +624,28 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     const dangerColor = Color(0xFFC62828);
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(
+      child: Material(
         color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(14),
-      ),
-      child: ListTile(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        leading: Icon(icon, color: danger ? dangerColor : AppColors.primary),
-        title: Text(
-          title,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: danger ? dangerColor : text,
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          leading: Icon(icon, color: danger ? dangerColor : AppColors.primary),
+          title: Text(
+            title,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: danger ? dangerColor : text,
+            ),
           ),
+          subtitle: subtitle.isEmpty
+              ? null
+              : Text(subtitle, style: TextStyle(fontSize: 12, color: muted)),
+          trailing: Icon(Icons.chevron_right_rounded, color: muted),
+          onTap: onTap,
         ),
-        subtitle: subtitle.isEmpty
-            ? null
-            : Text(subtitle, style: TextStyle(fontSize: 12, color: muted)),
-        trailing: Icon(Icons.chevron_right_rounded, color: muted),
-        onTap: onTap,
       ),
     );
   }

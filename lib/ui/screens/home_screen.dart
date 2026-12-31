@@ -1126,17 +1126,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                 ],
               ),
-        floatingActionButton: _tab == 0
-            ? FloatingActionButton.extended(
-                elevation: 2,
-                highlightElevation: 2,
-                onPressed: _showAddDialog,
-                backgroundColor: const Color(0xFFEA580C),
-                foregroundColor: Colors.white,
-                icon: const Icon(Icons.add_rounded),
-                label: Text(l10n.addRequest),
-              )
-            : null,
+        // Wide layout already has the orange CTA in the left
+        // rail; the scaffold FAB duplicated it over the right rail.
+        floatingActionButton:
+            _tab == 0 && MediaQuery.sizeOf(context).width < 1100
+                ? FloatingActionButton.extended(
+                    elevation: 2,
+                    highlightElevation: 2,
+                    onPressed: _showAddDialog,
+                    backgroundColor: const Color(0xFFEA580C),
+                    foregroundColor: Colors.white,
+                    icon: const Icon(Icons.add_rounded),
+                    label: Text(l10n.addRequest),
+                  )
+                : null,
       ),
     );
   }
@@ -1335,12 +1338,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               width: size,
               height: size,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.18),
+                // Opaque surface: the old translucent-white bell
+                // (pine-hero remnant) vanished on the cream /
+                // illustration hero.
+                color: AppColors.surfaceOf(context).withOpacity(0.94),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: Colors.white.withOpacity(0.3)),
+                border: Border.all(color: AppColors.borderOf(context)),
               ),
-              child:
-                  const Icon(Icons.notifications_rounded, color: Colors.white),
+              child: Icon(Icons.notifications_rounded,
+                  color: AppColors.primaryOf(context)),
             ),
             if (_unread > 0)
               Positioned(
@@ -1427,13 +1433,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   right: 0,
                   top: 0,
                   bottom: 0,
-                  width: MediaQuery.sizeOf(context).width * 0.52,
+                  // Cap by the header's own width, not the screen:
+                  // on desktop the centre column is ~760 wide, so a
+                  // screen-relative width covered the whole header
+                  // and the greeting sat on the illustration.
+                  width: (constraints.maxWidth * 0.46).clamp(0.0, 420.0),
                   child: Opacity(
                     opacity: heroOpacity,
                     child: ShaderMask(
                       shaderCallback: (rect) => const LinearGradient(
                         colors: [Colors.transparent, Colors.white],
-                        stops: [0.0, 0.45],
+                        stops: [0.0, 0.7],
                       ).createShader(rect),
                       blendMode: BlendMode.dstIn,
                       child: Image.asset(
@@ -3731,30 +3741,36 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.borderOf(context)),
       ),
-      child: ListTile(
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.lg)),
-        leading: Container(
-          width: 38,
-          height: 38,
-          decoration: BoxDecoration(
-            color: AppColors.primary
-                .withOpacity(AppColors.isDark(context) ? 0.22 : 0.10),
-            borderRadius: BorderRadius.circular(11),
+      // Material owns the background so the ListTile ink splash
+      // is visible (a DecoratedBox background hid it).
+      child: Material(
+        color: AppColors.surfaceOf(context),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadius.lg)),
+          leading: Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: AppColors.primary
+                  .withOpacity(AppColors.isDark(context) ? 0.22 : 0.10),
+              borderRadius: BorderRadius.circular(11),
+            ),
+            child: Icon(icon, color: AppColors.primary, size: 20),
           ),
-          child: Icon(icon, color: AppColors.primary, size: 20),
+          title: Text(
+            label,
+            style: TextStyle(
+                fontSize: 14, fontWeight: FontWeight.w600, color: text),
+          ),
+          trailing: Icon(Icons.chevron_right_rounded, color: muted),
+          onTap: onTap,
         ),
-        title: Text(
-          label,
-          style:
-              TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: text),
-        ),
-        trailing: Icon(Icons.chevron_right_rounded, color: muted),
-        onTap: onTap,
       ),
     );
   }

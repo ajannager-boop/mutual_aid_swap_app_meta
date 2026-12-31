@@ -142,8 +142,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         BrandHeadline(text: l10n.heroHeadline, fontSize: wide ? 42 : 34),
         const SizedBox(height: 20),
         BrandIllustration(height: wide ? 300 : 190),
-        const SizedBox(height: 16),
-        const InviteQrCard(),
+        // No InviteQrCard here: the PlatformCard under the form
+        // already carries the same invite + QR (the two cards
+        // duplicated each other on the login screen).
       ],
     );
   }

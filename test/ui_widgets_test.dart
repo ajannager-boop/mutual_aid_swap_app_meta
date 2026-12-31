@@ -251,8 +251,9 @@ void main() {
       ));
       await tester.pumpAndSettle();
       expect(find.byType(PlatformCard), findsOneWidget);
-      // Invite QR card + platform card both carry a QR icon.
-      expect(find.byIcon(Icons.qr_code_2_rounded), findsNWidgets(2));
+      // Only the platform card carries a QR icon now (the brand
+      // column's duplicate invite card was removed 2026-12-31).
+      expect(find.byIcon(Icons.qr_code_2_rounded), findsOneWidget);
       expect(find.byIcon(Icons.play_arrow_rounded), findsOneWidget);
       expect(find.byIcon(Icons.phone_iphone_rounded), findsOneWidget);
       tester.takeException(); // pre-existing login row overflow in test font

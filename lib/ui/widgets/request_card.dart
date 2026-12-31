@@ -155,13 +155,17 @@ class RequestCard extends StatelessWidget {
                 ),
               ],
             ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            // Stack, not Row+IntrinsicHeight (the CTA LayoutBuilder
+            // has no intrinsic size): the photo column is pinned
+            // top-to-bottom so it stretches to the content height
+            // (a fixed 176 left an empty strip under taller cards).
+            child: Stack(
               children: [
-                // Photo column with badge + favourite overlays.
-                SizedBox(
+                Positioned(
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
                   width: 132,
-                  height: 176,
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
@@ -187,13 +191,18 @@ class RequestCard extends StatelessWidget {
                       ),
                       Positioned(left: 8, top: 8, child: badge),
                       if (onFavoriteToggle != null)
+                        // Bottom-right: top-right overlapped the
+                        // Request/Offer badge on the 132-wide photo.
                         Positioned(
-                          right: 4,
-                          top: 4,
+                          right: 6,
+                          bottom: 6,
                           child: Material(
-                            color: Colors.white.withOpacity(0.92),
+                            color: Colors.white.withOpacity(0.94),
                             shape: const CircleBorder(),
                             child: IconButton(
+                              constraints: const BoxConstraints(
+                                  minWidth: 40, minHeight: 40),
+                              padding: EdgeInsets.zero,
                               tooltip: isFavorite
                                   ? l10n.favoriteRemove
                                   : l10n.favoriteAdd,
@@ -213,7 +222,8 @@ class RequestCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                Expanded(
+                Padding(
+                  padding: const EdgeInsets.only(left: 132),
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
                     child: Column(

@@ -151,7 +151,18 @@ class AppTheme {
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        centerTitle: true,
+        // Left-aligned brand title everywhere (direction D):
+        // centred titles on Communities/Settings clashed with the
+        // left-aligned Events/Connections headers.
+        centerTitle: false,
+        titleTextStyle: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w800,
+          letterSpacing: -0.3,
+          color: scheme.brightness == Brightness.dark
+              ? AppColors.darkText
+              : AppColors.primary,
+        ),
         foregroundColor: scheme.onSurface,
         surfaceTintColor: Colors.transparent,
         systemOverlayStyle: scheme.brightness == Brightness.light

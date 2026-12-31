@@ -189,21 +189,25 @@ String localizedSkill(BuildContext context, String skill) {
   }
 }
 
+/// Direction D warm-earth palette: muted greens, terracotta,
+/// bronze and clay (the old rainbow set clashed with the cream /
+/// forest / orange identity). Text colours stay dark enough for
+/// AA on their soft tints.
 CategoryStyle categoryStyle(String category) {
   switch (categoryCode(category)) {
     case 'home_repair':
       return const CategoryStyle(
         Icons.handyman_rounded,
-        Color(0xFF6D4C41),
-        Color(0xFFEFEBE9),
-        [Color(0xFFA1887F), Color(0xFF6D4C41)],
+        Color(0xFF8A5A2B),
+        Color(0xFFF3E5D3),
+        [Color(0xFFC98F4E), Color(0xFF8A5A2B)],
       );
     case 'cleaning':
       return const CategoryStyle(
         Icons.cleaning_services_rounded,
-        Color(0xFF01579B),
-        Color(0xFFE1F5FE),
-        [Color(0xFF4FC3F7), Color(0xFF01579B)],
+        Color(0xFF2F6F5E),
+        Color(0xFFE0EFE7),
+        [Color(0xFF5FA88F), Color(0xFF2F6F5E)],
       );
     case 'food':
       return const CategoryStyle(
@@ -215,51 +219,51 @@ CategoryStyle categoryStyle(String category) {
     case 'care':
       return const CategoryStyle(
         Icons.favorite_rounded,
-        Color(0xFFC2185B),
-        Color(0xFFFCE4EC),
-        [Color(0xFFF06292), Color(0xFFC2185B)],
+        Color(0xFFA63D40),
+        Color(0xFFF9E3E0),
+        [Color(0xFFD97762), Color(0xFFA63D40)],
       );
     case 'education':
       return const CategoryStyle(
         Icons.school_rounded,
-        Color(0xFF3949AB),
-        Color(0xFFE8EAF6),
-        [Color(0xFF7986CB), Color(0xFF3949AB)],
+        Color(0xFF63556E),
+        Color(0xFFECE7F0),
+        [Color(0xFF9A8AA6), Color(0xFF63556E)],
       );
     case 'tech':
       return const CategoryStyle(
         Icons.devices_rounded,
-        Color(0xFF006064),
-        Color(0xFFE0F7FA),
-        [Color(0xFF4DD0E1), Color(0xFF006064)],
+        Color(0xFF205E63),
+        Color(0xFFE0EDED),
+        [Color(0xFF4E8D91), Color(0xFF205E63)],
       );
     case 'transport':
       return const CategoryStyle(
         Icons.local_shipping_rounded,
-        Color(0xFF33691E),
-        Color(0xFFF1F8E9),
-        [Color(0xFF9CCC65), Color(0xFF33691E)],
+        Color(0xFF527A2E),
+        Color(0xFFEAF1DE),
+        [Color(0xFF8FAE5C), Color(0xFF527A2E)],
       );
     case 'vehicle':
       return const CategoryStyle(
         Icons.pedal_bike_rounded,
-        Color(0xFF4527A0),
-        Color(0xFFEDE7F6),
-        [Color(0xFF9575CD), Color(0xFF4527A0)],
+        Color(0xFF8C4A2F),
+        Color(0xFFF7E8DD),
+        [Color(0xFFC07A4E), Color(0xFF8C4A2F)],
       );
     case 'official':
       return const CategoryStyle(
         Icons.description_rounded,
-        Color(0xFF37474F),
-        Color(0xFFECEFF1),
-        [Color(0xFF90A4AE), Color(0xFF37474F)],
+        Color(0xFF4A5A52),
+        Color(0xFFE7ECE8),
+        [Color(0xFF7E9186), Color(0xFF4A5A52)],
       );
     case 'crafts':
       return const CategoryStyle(
         Icons.palette_rounded,
-        Color(0xFF7B1FA2),
-        Color(0xFFF3E5F5),
-        [Color(0xFFBA68C8), Color(0xFF7B1FA2)],
+        Color(0xFF9C5B3C),
+        Color(0xFFF6E9DE),
+        [Color(0xFFC98A5E), Color(0xFF9C5B3C)],
       );
     case 'social':
       return const CategoryStyle(
@@ -271,9 +275,9 @@ CategoryStyle categoryStyle(String category) {
     case 'other':
       return const CategoryStyle(
         Icons.category_rounded,
-        Color(0xFF455A64),
-        Color(0xFFECEFF1),
-        [Color(0xFF455A64), Color(0xFF263238)],
+        Color(0xFF5A6B62),
+        Color(0xFFE7ECE8),
+        [Color(0xFF7E9186), Color(0xFF43534A)],
       );
     default:
       return const CategoryStyle(

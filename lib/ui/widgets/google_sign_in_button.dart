@@ -54,8 +54,8 @@ class _GoogleSignInButtonState extends ConsumerState<GoogleSignInButton> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text(
-                '${AppLocalizations.of(context)!.signInFailed} ($e)')),
+            content:
+                Text('${AppLocalizations.of(context)!.signInFailed} ($e)')),
       );
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -97,7 +97,13 @@ class _GoogleSignInButtonState extends ConsumerState<GoogleSignInButton> {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Text(AppLocalizations.of(context)!.continueWithGoogle),
+                  Flexible(
+                    child: Text(
+                      AppLocalizations.of(context)!.continueWithGoogle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                 ],
               ),
       ),

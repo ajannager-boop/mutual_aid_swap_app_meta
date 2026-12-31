@@ -25,7 +25,9 @@ class LanguageSelectScreen extends ConsumerStatefulWidget {
       _LanguageSelectScreenState();
 }
 
-const _flags = {'en': '🇬🇧', 'tr': '🇹🇷', 'nl': '🇳🇱', 'de': '🇩🇪'};
+// No flag emoji: they render as tofu boxes in Flutter web /
+// on Windows (no colour-emoji fallback), so options carry a
+// language-code badge instead.
 
 class _LanguageSelectScreenState extends ConsumerState<LanguageSelectScreen> {
   String _selected = '';
@@ -110,7 +112,7 @@ class _LanguageSelectScreenState extends ConsumerState<LanguageSelectScreen> {
           const SizedBox(height: 18),
           for (final code in supportedLanguageCodes) ...[
             _LanguageOption(
-              flag: _flags[code] ?? '🌐',
+              code: code,
               label: languageNativeNames[code] ?? code,
               selected: _selected == code,
               onTap: () => _pick(code),
@@ -183,13 +185,13 @@ class _LanguageSelectScreenState extends ConsumerState<LanguageSelectScreen> {
 }
 
 class _LanguageOption extends StatelessWidget {
-  final String flag;
+  final String code;
   final String label;
   final bool selected;
   final VoidCallback onTap;
 
   const _LanguageOption({
-    required this.flag,
+    required this.code,
     required this.label,
     required this.selected,
     required this.onTap,
@@ -219,7 +221,24 @@ class _LanguageOption extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Text(flag, style: const TextStyle(fontSize: 22)),
+              Container(
+                width: 44,
+                height: 32,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: dark ? AppColors.darkBorder : AppColors.peach,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  code.toUpperCase(),
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.6,
+                    color: dark ? AppColors.darkText : AppColors.accentText,
+                  ),
+                ),
+              ),
               const SizedBox(width: 14),
               Expanded(
                 child: Text(
