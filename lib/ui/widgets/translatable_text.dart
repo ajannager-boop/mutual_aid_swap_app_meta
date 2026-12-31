@@ -171,7 +171,7 @@ class _TranslatableTextState extends State<TranslatableText> {
         LinkifiedText(
           text: showingTranslated ? translated : widget.original,
           style: widget.style,
-          linkColor: AppColors.primary,
+          linkColor: AppColors.primaryOf(context),
           maxLines: widget.maxLines,
         ),
         if (_loading && (widget.showLoading || _downloading))
@@ -237,10 +237,10 @@ class _TranslatableTextState extends State<TranslatableText> {
                             horizontal: 4, vertical: 3),
                         child: Text(
                           l10n.translationRetry,
-                          style: const TextStyle(
-                            fontSize: 10.5,
+                          style: TextStyle(
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
+                            color: AppColors.primaryOf(context),
                           ),
                         ),
                       ),
@@ -270,10 +270,10 @@ class _TranslatableTextState extends State<TranslatableText> {
                         showingTranslated
                             ? l10n.showOriginal
                             : l10n.showTranslation,
-                        style: const TextStyle(
-                          fontSize: 10.5,
+                        style: TextStyle(
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
+                          color: AppColors.primaryOf(context),
                         ),
                       ),
                     ],

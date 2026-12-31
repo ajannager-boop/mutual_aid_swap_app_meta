@@ -1107,7 +1107,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                         ),
                                         linkColor: mine
                                             ? Colors.white
-                                            : AppColors.primary,
+                                            : AppColors.primaryOf(context),
                                       ),
                                   ],
                                 ),

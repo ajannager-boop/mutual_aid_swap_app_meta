@@ -109,10 +109,18 @@ class RequestCard extends StatelessWidget {
         fontSize: 16.5, fontWeight: FontWeight.w800, height: 1.25, color: text);
     final descStyle = TextStyle(fontSize: 13.5, color: muted, height: 1.4);
 
+    // Light sage/peach pills glare on dark cards; use deep tints
+    // with light foregrounds there (both AA on the tint).
+    final dark = AppColors.isDark(context);
+    final badgeFg = request.isOffer
+        ? (dark ? AppColors.primaryLight : AppColors.primary)
+        : (dark ? const Color(0xFFFFB74D) : AppColors.accentText);
     final badge = Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
       decoration: BoxDecoration(
-        color: request.isOffer ? AppColors.sage : AppColors.peach,
+        color: request.isOffer
+            ? (dark ? AppColors.primary.withOpacity(0.35) : AppColors.sage)
+            : (dark ? AppColors.accent.withOpacity(0.22) : AppColors.peach),
         borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -121,16 +129,12 @@ class RequestCard extends StatelessWidget {
               ? Icons.volunteer_activism_rounded
               : Icons.front_hand_rounded,
           size: 13,
-          color: request.isOffer ? AppColors.primary : AppColors.accentText,
+          color: badgeFg,
         ),
         const SizedBox(width: 5),
         Text(request.isOffer ? l10n.badgeOffer : l10n.badgeRequest,
             style: TextStyle(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w800,
-                color: request.isOffer
-                    ? AppColors.primary
-                    : AppColors.accentText)),
+                fontSize: 11.5, fontWeight: FontWeight.w800, color: badgeFg)),
       ]),
     );
 

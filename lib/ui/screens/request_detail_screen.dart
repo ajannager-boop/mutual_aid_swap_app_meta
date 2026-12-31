@@ -367,7 +367,7 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
                               }
                             },
                             style: FilledButton.styleFrom(
-                              backgroundColor: AppColors.accent,
+                              backgroundColor: AppColors.accentText,
                               foregroundColor: Colors.white,
                             ),
                             icon: const Icon(Icons.calendar_month_rounded,
@@ -581,8 +581,9 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
                                     color: AppColors.primary.withOpacity(0.12),
                                     borderRadius: BorderRadius.circular(10),
                                   ),
-                                  child: const Icon(Icons.card_giftcard_rounded,
-                                      size: 20, color: AppColors.primary),
+                                  child: Icon(Icons.card_giftcard_rounded,
+                                      size: 20,
+                                      color: AppColors.primaryOf(context)),
                                 ),
                                 const SizedBox(width: 12),
                                 Text(l10n.inReturn,
@@ -691,7 +692,7 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
             color: AppColors.primary.withOpacity(0.12),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(icon, size: 20, color: AppColors.primary),
+          child: Icon(icon, size: 20, color: AppColors.primaryOf(context)),
         ),
         const SizedBox(width: 12),
         Expanded(

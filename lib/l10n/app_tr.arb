@@ -87,7 +87,7 @@
   "requestTitleLabel": "Başlık",
   "requestDescriptionLabel": "Açıklama",
   "eventDateInTextHint": "Buluşma veya etkinlik mi? Tarih ve saati buraya metne yaz.",
-  "rewardNoteLabel": "Karşılık / teşekkür notu (opsiyonel)",
+  "rewardNoteLabel": "Karşılık (opsiyonel)",
   "durationLabel": "Süre",
   "create": "Oluştur",
   "saveError": "Kayıt hatası: {error}",

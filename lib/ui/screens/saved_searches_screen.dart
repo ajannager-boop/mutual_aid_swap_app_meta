@@ -61,8 +61,8 @@ class SavedSearchesScreen extends ConsumerWidget {
                 Card(
                   margin: const EdgeInsets.only(bottom: 10),
                   child: ListTile(
-                    leading: const Icon(Icons.bookmark_rounded,
-                        color: AppColors.primary),
+                    leading: Icon(Icons.bookmark_rounded,
+                        color: AppColors.primaryOf(context)),
                     title: Text(
                       _label(context, s),
                       style: const TextStyle(fontWeight: FontWeight.w600),

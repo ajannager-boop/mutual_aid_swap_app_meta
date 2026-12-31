@@ -162,6 +162,11 @@ class _ListingMapState extends State<ListingMap> {
           FlutterMap(
             mapController: _controller,
             options: MapOptions(
+              // Behind tiles (loading / failed): match the theme
+              // instead of flutter_map's light grey in dark mode.
+              backgroundColor: AppColors.isDark(context)
+                  ? AppColors.darkBackground
+                  : AppColors.softCream,
               initialCenter: _center,
               initialZoom: _initialZoom,
               minZoom: 3,
@@ -187,7 +192,23 @@ class _ListingMapState extends State<ListingMap> {
             ),
             children: [
               TileLayer(
-                key: ValueKey('tiles-$_tileEpoch'),
+                key: ValueKey(
+                    'tiles-$_tileEpoch-${AppColors.isDark(context)}'),
+                // OSM tiles are light-only; in dark mode run them
+                // through invert + hue-rotate(180) so streets stay
+                // readable on a deep-pine ground (verified on a
+                // real Eindhoven tile).
+                tileBuilder: AppColors.isDark(context)
+                    ? (context, tileWidget, tile) => ColorFiltered(
+                          colorFilter: const ColorFilter.matrix([
+                            0.574, -1.430, -0.144, 0, 255, //
+                            -0.426, -0.430, -0.144, 0, 255, //
+                            -0.426, -1.430, 0.856, 0, 255, //
+                            0, 0, 0, 1, 0,
+                          ]),
+                          child: tileWidget,
+                        )
+                    : null,
                 urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                 userAgentPackageName: 'com.nagerlabs.elver',
                 maxNativeZoom: 19,
@@ -480,8 +501,8 @@ class _ListingMapState extends State<ListingMap> {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.map_outlined,
-                        color: AppColors.primary, size: 26),
+                    Icon(Icons.map_outlined,
+                        color: AppColors.primaryOf(context), size: 26),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
@@ -529,8 +550,8 @@ class _ListingMapState extends State<ListingMap> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.privacy_tip_outlined,
-                        size: 14, color: AppColors.primary),
+                    Icon(Icons.privacy_tip_outlined,
+                        size: 14, color: AppColors.primaryOf(context)),
                     const SizedBox(width: 6),
                     Text(
                       '${widget.centerLabel} · ${l10n.mapApproximateArea}',
@@ -779,7 +800,8 @@ class _SelectedCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: AppColors.primary),
+              Icon(Icons.chevron_right_rounded,
+                  color: AppColors.primaryOf(context)),
             ],
           ),
         ),

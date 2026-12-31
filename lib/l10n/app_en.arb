@@ -87,7 +87,7 @@
   "requestTitleLabel": "Title",
   "requestDescriptionLabel": "Description",
   "eventDateInTextHint": "Meeting or event? Write the date and time here in the text.",
-  "rewardNoteLabel": "In return / thank-you note (optional)",
+  "rewardNoteLabel": "In return (optional)",
   "durationLabel": "Duration",
   "create": "Create",
   "saveError": "Save error: {error}",
@@ -165,7 +165,7 @@
   "interestSavedSnack": "Interest saved — added to the Connections tab.",
   "interestFailedSnack": "Could not save your interest, please try again.",
   "requestNoLongerAvailable": "This request is no longer available.",
-  "openRequestsCount": "{count} open listings",
+  "openRequestsCount": "{count, plural, =1{1 open listing} other{{count} open listings}}",
   "@openRequestsCount": {
     "placeholders": {
       "count": {
@@ -366,7 +366,7 @@
   "accountExistsDifferent": "An account with this email already exists with a different sign-in method. Sign in with your password first.",
   "deleteAccountFailed": "Account could not be deleted. Please try again.",
   "deleteNeedsRelogin": "For security, sign out and sign in again, then delete your account right away.",
-  "listingsWithinKm": "{count} listings within {km} km",
+  "listingsWithinKm": "{count, plural, =1{1 listing within {km} km} other{{count} listings within {km} km}}",
   "@listingsWithinKm": {
     "placeholders": {
       "count": {
@@ -1492,7 +1492,7 @@
     }
   },
   "digestTitle": "Neighbourhood pulse",
-  "digestBody": "{listings} open listings · {events} upcoming events · {communities} communities near you",
+  "digestBody": "{listings, plural, =1{1 open listing} other{{listings} open listings}} · {events, plural, =1{1 upcoming event} other{{events} upcoming events}} · {communities, plural, =1{1 community near you} other{{communities} communities near you}}",
   "@digestBody": {
     "placeholders": {
       "listings": {

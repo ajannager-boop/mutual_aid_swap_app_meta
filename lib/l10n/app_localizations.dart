@@ -540,7 +540,7 @@ abstract class AppLocalizations {
   /// No description provided for @rewardNoteLabel.
   ///
   /// In en, this message translates to:
-  /// **'In return / thank-you note (optional)'**
+  /// **'In return (optional)'**
   String get rewardNoteLabel;
 
   /// No description provided for @durationLabel.
@@ -798,7 +798,7 @@ abstract class AppLocalizations {
   /// No description provided for @openRequestsCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} open listings'**
+  /// **'{count, plural, =1{1 open listing} other{{count} open listings}}'**
   String openRequestsCount(int count);
 
   /// No description provided for @sortNewest.
@@ -1470,7 +1470,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingsWithinKm.
   ///
   /// In en, this message translates to:
-  /// **'{count} listings within {km} km'**
+  /// **'{count, plural, =1{1 listing within {km} km} other{{count} listings within {km} km}}'**
   String listingsWithinKm(int count, int km);
 
   /// No description provided for @republish.
@@ -5328,7 +5328,7 @@ abstract class AppLocalizations {
   /// No description provided for @digestBody.
   ///
   /// In en, this message translates to:
-  /// **'{listings} open listings · {events} upcoming events · {communities} communities near you'**
+  /// **'{listings, plural, =1{1 open listing} other{{listings} open listings}} · {events, plural, =1{1 upcoming event} other{{events} upcoming events}} · {communities, plural, =1{1 community near you} other{{communities} communities near you}}'**
   String digestBody(int listings, int events, int communities);
 }
 

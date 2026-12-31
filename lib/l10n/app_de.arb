@@ -87,7 +87,7 @@
   "requestTitleLabel": "Titel",
   "requestDescriptionLabel": "Beschreibung",
   "eventDateInTextHint": "Treffen oder Veranstaltung? Schreib Datum und Uhrzeit hier in den Text.",
-  "rewardNoteLabel": "Gegenleistung / Dankesnotiz (optional)",
+  "rewardNoteLabel": "Gegenleistung (optional)",
   "durationLabel": "Dauer",
   "create": "Erstellen",
   "saveError": "Speicherfehler: {error}",
@@ -165,7 +165,7 @@
   "interestSavedSnack": "Interesse gespeichert — zum Tab Verbindungen hinzugefügt.",
   "interestFailedSnack": "Interesse konnte nicht gespeichert werden, bitte erneut versuchen.",
   "requestNoLongerAvailable": "Diese Anfrage ist nicht mehr verfügbar.",
-  "openRequestsCount": "{count} offene Anzeigen",
+  "openRequestsCount": "{count, plural, =1{1 offene Anzeige} other{{count} offene Anzeigen}}",
   "@openRequestsCount": {
     "placeholders": {
       "count": {
@@ -298,7 +298,7 @@
   "accountExistsDifferent": "Es gibt bereits ein Konto mit dieser E-Mail über eine andere Anmeldemethode. Melde dich zuerst mit deinem Passwort an.",
   "deleteAccountFailed": "Konto konnte nicht gelöscht werden. Bitte versuche es erneut.",
   "deleteNeedsRelogin": "Melde dich aus Sicherheitsgründen ab und wieder an und lösche dein Konto dann sofort.",
-  "listingsWithinKm": "{count} Anzeigen innerhalb von {km} km",
+  "listingsWithinKm": "{count, plural, =1{1 Anzeige innerhalb von {km} km} other{{count} Anzeigen innerhalb von {km} km}}",
   "republish": "Erneut veröffentlichen",
   "incomingInterests": "Eingegangene Interessen ({count})",
   "myOffersTab": "Meine Angebote",
@@ -1294,7 +1294,7 @@
     }
   },
   "digestTitle": "Nachbarschaftspuls",
-  "digestBody": "{listings} offene Inserate · {events} kommende Veranstaltungen · {communities} Gemeinschaften in deiner Nähe",
+  "digestBody": "{listings, plural, =1{1 offenes Inserat} other{{listings} offene Inserate}} · {events, plural, =1{1 kommende Veranstaltung} other{{events} kommende Veranstaltungen}} · {communities, plural, =1{1 Gemeinschaft in deiner Nähe} other{{communities} Gemeinschaften in deiner Nähe}}",
   "@digestBody": {
     "placeholders": {
       "listings": {

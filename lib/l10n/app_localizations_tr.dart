@@ -249,7 +249,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Buluşma veya etkinlik mi? Tarih ve saati buraya metne yaz.';
 
   @override
-  String get rewardNoteLabel => 'Karşılık / teşekkür notu (opsiyonel)';
+  String get rewardNoteLabel => 'Karşılık (opsiyonel)';
 
   @override
   String get durationLabel => 'Süre';

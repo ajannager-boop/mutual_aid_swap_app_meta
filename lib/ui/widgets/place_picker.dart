@@ -251,8 +251,8 @@ class _PlacePickerState extends State<PlacePicker> {
             ),
             child: Row(
               children: [
-                const Icon(Icons.my_location_rounded,
-                    size: 18, color: AppColors.primary),
+                Icon(Icons.my_location_rounded,
+                    size: 18, color: AppColors.primaryOf(context)),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -306,7 +306,7 @@ class _PlacePickerState extends State<PlacePicker> {
                                       ? Icons.holiday_village_outlined
                                       : Icons.location_city_rounded,
                               size: 18,
-                              color: AppColors.primary),
+                              color: AppColors.primaryOf(context)),
                           title: Text(place.label,
                               style: const TextStyle(fontSize: 14)),
                           onTap: () => _select(place),

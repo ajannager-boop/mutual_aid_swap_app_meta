@@ -1084,24 +1084,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   _visitedTabs.add(i);
                 }),
                 backgroundColor: AppColors.surfaceOf(context),
-                indicatorColor: AppColors.primary.withOpacity(0.16),
+                indicatorColor: AppColors.primaryOf(context).withOpacity(0.20),
                 destinations: [
                   NavigationDestination(
                     icon: Icon(Icons.home_outlined),
                     selectedIcon:
-                        Icon(Icons.home_rounded, color: AppColors.primary),
+                        Icon(Icons.home_rounded),
                     label: l10n.navHome,
                   ),
                   NavigationDestination(
                     icon: Icon(Icons.event_outlined),
                     selectedIcon:
-                        Icon(Icons.event_rounded, color: AppColors.primary),
+                        Icon(Icons.event_rounded),
                     label: l10n.navEvents,
                   ),
                   NavigationDestination(
                     icon: Icon(Icons.map_outlined),
                     selectedIcon:
-                        Icon(Icons.map_rounded, color: AppColors.primary),
+                        Icon(Icons.map_rounded),
                     label: l10n.navMap,
                   ),
                   NavigationDestination(
@@ -1113,15 +1113,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     selectedIcon: Badge(
                       isLabelVisible: _totalUnread > 0,
                       label: Text('$_totalUnread'),
-                      child: const Icon(Icons.handshake_rounded,
-                          color: AppColors.primary),
+                      child: const Icon(Icons.handshake_rounded),
                     ),
                     label: l10n.navConnections,
                   ),
                   NavigationDestination(
                     icon: Icon(Icons.person_outline_rounded),
                     selectedIcon:
-                        Icon(Icons.person_rounded, color: AppColors.primary),
+                        Icon(Icons.person_rounded),
                     label: l10n.navProfile,
                   ),
                 ],
@@ -1134,7 +1133,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     elevation: 2,
                     highlightElevation: 2,
                     onPressed: _showAddDialog,
-                    backgroundColor: const Color(0xFFEA580C),
+                    backgroundColor: AppColors.accentText,
                     foregroundColor: Colors.white,
                     icon: const Icon(Icons.add_rounded),
                     label: Text(l10n.addRequest),
@@ -1739,13 +1738,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     Icon(o.$3,
                         size: 18,
                         color: o.$1 == _sort
-                            ? AppColors.primary
+                            ? AppColors.primaryOf(context)
                             : AppColors.mutedOf(context)),
                     const SizedBox(width: 10),
                     Expanded(child: Text(o.$2)),
                     if (o.$1 == _sort)
-                      const Icon(Icons.check_rounded,
-                          size: 18, color: AppColors.primary),
+                      Icon(Icons.check_rounded,
+                          size: 18, color: AppColors.primaryOf(context)),
                   ],
                 ),
               ),
@@ -2462,7 +2461,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Material(
-                color: _tab == i ? AppColors.sage : Colors.transparent,
+                color: _tab == i
+                    ? (AppColors.isDark(context)
+                        ? AppColors.primaryLight.withOpacity(0.18)
+                        : AppColors.sage)
+                    : Colors.transparent,
                 borderRadius: BorderRadius.circular(AppRadius.pill),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -2475,7 +2478,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         Icon(
                             _tab == i ? destinations[i].$2 : destinations[i].$1,
                             color: _tab == i
-                                ? AppColors.primary
+                                ? AppColors.primaryOf(context)
                                 : AppColors.mutedOf(context)),
                         const SizedBox(width: 12),
                         Text(destinations[i].$3,
@@ -2483,7 +2486,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               fontWeight:
                                   _tab == i ? FontWeight.w800 : FontWeight.w600,
                               color: _tab == i
-                                  ? AppColors.primary
+                                  ? AppColors.primaryOf(context)
                                   : AppColors.textOf(context),
                             )),
                         if (i == 3 && _totalUnread > 0) ...[
@@ -2500,7 +2503,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           FilledButton.icon(
             onPressed: _showAddDialog,
             style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFFEA580C),
+              backgroundColor: AppColors.accentText,
               minimumSize: const Size.fromHeight(52),
             ),
             icon: const Icon(Icons.add_rounded),
@@ -3761,7 +3764,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   .withOpacity(AppColors.isDark(context) ? 0.22 : 0.10),
               borderRadius: BorderRadius.circular(11),
             ),
-            child: Icon(icon, color: AppColors.primary, size: 20),
+            child: Icon(icon, color: AppColors.primaryOf(context), size: 20),
           ),
           title: Text(
             label,

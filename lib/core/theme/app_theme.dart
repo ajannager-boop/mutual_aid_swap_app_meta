@@ -135,7 +135,9 @@ class AppTheme {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16),
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadius.md)),
-        iconColor: AppColors.primary,
+        iconColor: scheme.brightness == Brightness.dark
+            ? AppColors.primaryLight
+            : AppColors.primary,
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: fill,
@@ -185,8 +187,11 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide:
-              const BorderSide(color: AppColors.primaryLight, width: 1.6),
+          borderSide: BorderSide(
+              color: scheme.brightness == Brightness.dark
+                  ? AppColors.primaryLight
+                  : AppColors.primary,
+              width: 1.6),
         ),
         labelStyle: TextStyle(color: scheme.onSurfaceVariant),
       ),
@@ -280,7 +285,9 @@ class AppTheme {
                 ? FontWeight.w800
                 : FontWeight.w600,
             color: states.contains(WidgetState.selected)
-                ? AppColors.primary
+                ? (scheme.brightness == Brightness.dark
+                    ? AppColors.primaryLight
+                    : AppColors.primary)
                 : scheme.onSurfaceVariant,
           ),
         ),
@@ -288,13 +295,17 @@ class AppTheme {
           (states) => IconThemeData(
             size: 24,
             color: states.contains(WidgetState.selected)
-                ? AppColors.primary
+                ? (scheme.brightness == Brightness.dark
+                    ? AppColors.primaryLight
+                    : AppColors.primary)
                 : scheme.onSurfaceVariant,
           ),
         ),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: Color(0xFFEA580C),
+        // accentText, not the brighter orange: white label needs
+        // AA contrast (5.2:1 vs 3.6:1).
+        backgroundColor: AppColors.accentText,
         foregroundColor: Colors.white,
         elevation: 4,
         shape: RoundedRectangleBorder(
@@ -305,12 +316,16 @@ class AppTheme {
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? Colors.white
+              ? (scheme.brightness == Brightness.dark
+                  ? AppColors.primaryDark
+                  : Colors.white)
               : scheme.onSurfaceVariant,
         ),
         trackColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? AppColors.primary
+              ? (scheme.brightness == Brightness.dark
+                  ? AppColors.primaryLight
+                  : AppColors.primary)
               : scheme.surfaceContainerHighest,
         ),
       ),

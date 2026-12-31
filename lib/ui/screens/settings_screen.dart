@@ -245,8 +245,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.brightness_6_rounded,
-                        color: AppColors.primary),
+                    Icon(Icons.brightness_6_rounded,
+                        color: AppColors.primaryOf(context)),
                     const SizedBox(width: 12),
                     Text(
                       AppLocalizations.of(context)!.themeLabel,
@@ -300,8 +300,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             clipBehavior: Clip.antiAlias,
             child: StatefulBuilder(
               builder: (context, setLocalState) => SwitchListTile(
-                secondary: const Icon(Icons.translate_rounded,
-                    color: AppColors.primary),
+                secondary: Icon(Icons.translate_rounded,
+                    color: AppColors.primaryOf(context)),
                 title: Text(
                   AppLocalizations.of(context)!.settingsTranslateMessages,
                   style: TextStyle(
@@ -328,8 +328,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             clipBehavior: Clip.antiAlias,
             child: StatefulBuilder(
               builder: (context, setLocalState) => SwitchListTile(
-                secondary: const Icon(Icons.notifications_active_rounded,
-                    color: AppColors.primary),
+                secondary: Icon(Icons.notifications_active_rounded,
+                    color: AppColors.primaryOf(context)),
                 title: Text(
                   AppLocalizations.of(context)!.notifReminders,
                   style: TextStyle(
@@ -363,8 +363,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             clipBehavior: Clip.antiAlias,
             child: StatefulBuilder(
               builder: (context, setLocalState) => SwitchListTile(
-                secondary: const Icon(Icons.done_all_rounded,
-                    color: AppColors.primary),
+                secondary: Icon(Icons.done_all_rounded,
+                    color: AppColors.primaryOf(context)),
                 title: Text(
                   AppLocalizations.of(context)!.settingsPresence,
                   style: TextStyle(
@@ -621,7 +621,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }) {
     final text = AppColors.textOf(context);
     final muted = AppColors.mutedOf(context);
-    const dangerColor = Color(0xFFC62828);
+    // #C62828 is AA on white but not on the dark surface.
+    final dangerColor = AppColors.adaptive(
+        context, const Color(0xFFC62828), const Color(0xFFFF8A80));
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       child: Material(
@@ -631,7 +633,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         child: ListTile(
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          leading: Icon(icon, color: danger ? dangerColor : AppColors.primary),
+          leading: Icon(icon,
+              color: danger ? dangerColor : AppColors.primaryOf(context)),
           title: Text(
             title,
             style: TextStyle(

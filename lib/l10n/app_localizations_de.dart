@@ -251,7 +251,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Treffen oder Veranstaltung? Schreib Datum und Uhrzeit hier in den Text.';
 
   @override
-  String get rewardNoteLabel => 'Gegenleistung / Dankesnotiz (optional)';
+  String get rewardNoteLabel => 'Gegenleistung (optional)';
 
   @override
   String get durationLabel => 'Dauer';
@@ -397,7 +397,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String openRequestsCount(int count) {
-    return '$count offene Anzeigen';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offene Anzeigen',
+      one: '1 offene Anzeige',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -786,7 +792,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String listingsWithinKm(int count, int km) {
-    return '$count Anzeigen innerhalb von $km km';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Anzeigen innerhalb von $km km',
+      one: '1 Anzeige innerhalb von $km km',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2996,6 +3008,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String digestBody(int listings, int events, int communities) {
-    return '$listings offene Inserate · $events kommende Veranstaltungen · $communities Gemeinschaften in deiner Nähe';
+    String _temp0 = intl.Intl.pluralLogic(
+      listings,
+      locale: localeName,
+      other: '$listings offene Inserate',
+      one: '1 offenes Inserat',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      events,
+      locale: localeName,
+      other: '$events kommende Veranstaltungen',
+      one: '1 kommende Veranstaltung',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      communities,
+      locale: localeName,
+      other: '$communities Gemeinschaften in deiner Nähe',
+      one: '1 Gemeinschaft in deiner Nähe',
+    );
+    return '$_temp0 · $_temp1 · $_temp2';
   }
 }

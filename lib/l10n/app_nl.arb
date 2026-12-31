@@ -87,7 +87,7 @@
   "requestTitleLabel": "Titel",
   "requestDescriptionLabel": "Beschrijving",
   "eventDateInTextHint": "Afspraak of activiteit? Schrijf datum en tijd hier in de tekst.",
-  "rewardNoteLabel": "Tegenprestatie / bedankje (optioneel)",
+  "rewardNoteLabel": "Bedankje (optioneel)",
   "durationLabel": "Duur",
   "create": "Maken",
   "saveError": "Opslagfout: {error}",
@@ -165,7 +165,7 @@
   "interestSavedSnack": "Interesse opgeslagen — toegevoegd aan het tabblad Verbindingen.",
   "interestFailedSnack": "Interesse opslaan mislukt, probeer het opnieuw.",
   "requestNoLongerAvailable": "Dit verzoek is niet meer beschikbaar.",
-  "openRequestsCount": "{count} open advertenties",
+  "openRequestsCount": "{count, plural, =1{1 open advertentie} other{{count} open advertenties}}",
   "@openRequestsCount": {
     "placeholders": {
       "count": {
@@ -298,7 +298,7 @@
   "accountExistsDifferent": "Er bestaat al een account met dit e-mailadres via een andere inlogmethode. Log eerst in met je wachtwoord.",
   "deleteAccountFailed": "Account kon niet worden verwijderd. Probeer het opnieuw.",
   "deleteNeedsRelogin": "Log voor de veiligheid uit en opnieuw in, en verwijder daarna meteen je account.",
-  "listingsWithinKm": "{count} advertenties binnen {km} km",
+  "listingsWithinKm": "{count, plural, =1{1 advertentie binnen {km} km} other{{count} advertenties binnen {km} km}}",
   "republish": "Opnieuw plaatsen",
   "incomingInterests": "Ontvangen interesses ({count})",
   "myOffersTab": "Mijn aanbod",
@@ -1294,7 +1294,7 @@
     }
   },
   "digestTitle": "Buurtpuls",
-  "digestBody": "{listings} open oproepen · {events} komende activiteiten · {communities} communities bij jou",
+  "digestBody": "{listings, plural, =1{1 open oproep} other{{listings} open oproepen}} · {events, plural, =1{1 komende activiteit} other{{events} komende activiteiten}} · {communities, plural, =1{1 community bij jou} other{{communities} communities bij jou}}",
   "@digestBody": {
     "placeholders": {
       "listings": {

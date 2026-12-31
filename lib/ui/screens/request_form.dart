@@ -682,7 +682,7 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                       ),
                       child: Icon(
                         isEdit ? Icons.edit_rounded : Icons.add_rounded,
-                        color: AppColors.primary,
+                        color: AppColors.primaryOf(context),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -721,8 +721,8 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.drafts_rounded,
-                            size: 17, color: AppColors.primary),
+                        Icon(Icons.drafts_rounded,
+                            size: 17, color: AppColors.primaryOf(context)),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -1224,8 +1224,8 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                       onPressed: (!_selectionLocked && _capacity > 1)
                           ? () => setState(() => _capacity--)
                           : null,
-                      icon: const Icon(Icons.remove_circle_outline_rounded,
-                          color: AppColors.primary),
+                      icon: Icon(Icons.remove_circle_outline_rounded,
+                          color: AppColors.primaryOf(context)),
                     ),
                     Text(_capacity == 0 ? '∞' : '$_capacity',
                         style: TextStyle(
@@ -1239,8 +1239,8 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                               _capacity < 20)
                           ? () => setState(() => _capacity++)
                           : null,
-                      icon: const Icon(Icons.add_circle_outline_rounded,
-                          color: AppColors.primary),
+                      icon: Icon(Icons.add_circle_outline_rounded,
+                          color: AppColors.primaryOf(context)),
                     ),
                   ],
                 ),
@@ -1280,14 +1280,16 @@ class _RequestFormDialogState extends ConsumerState<RequestFormDialog> {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: AppColors.sage.withOpacity(0.55),
+                      color: AppColors.isDark(context)
+                          ? AppColors.primary.withOpacity(0.25)
+                          : AppColors.sage.withOpacity(0.55),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: AppColors.borderOf(context)),
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.event_rounded,
-                            color: AppColors.primary),
+                        Icon(Icons.event_rounded,
+                            color: AppColors.primaryOf(context)),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Column(

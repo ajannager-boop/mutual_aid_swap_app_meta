@@ -769,6 +769,8 @@ class _CommunityDetailScreenState extends ConsumerState<CommunityDetailScreen> {
                     fallback: pending[i].name,
                     builder: (name) => Text(
                       name.isEmpty ? l10n.userFallback : name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -778,6 +780,11 @@ class _CommunityDetailScreenState extends ConsumerState<CommunityDetailScreen> {
                   ),
                   subtitle: Text(
                     '${pending[i].createdAt.day}.${pending[i].createdAt.month}.${pending[i].createdAt.year}',
+                    // Trailing actions squeeze this column; never
+                    // wrap the date mid-number.
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 12, color: muted),
                   ),
                   trailing: Row(
@@ -798,6 +805,11 @@ class _CommunityDetailScreenState extends ConsumerState<CommunityDetailScreen> {
                                 )),
                       ),
                       FilledButton(
+                        // Compact padding so name + date keep room.
+                        style: FilledButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 14),
+                          minimumSize: const Size(0, 44),
+                        ),
                         onPressed: _busy
                             ? null
                             : () => _run(() => ref

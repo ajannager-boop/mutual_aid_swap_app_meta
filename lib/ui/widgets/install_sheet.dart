@@ -32,8 +32,8 @@ Future<void> showInstallSheet(BuildContext context) async {
                     color: AppColors.primary.withOpacity(0.12),
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: const Icon(Icons.install_mobile_rounded,
-                      color: AppColors.primary),
+                  child: Icon(Icons.install_mobile_rounded,
+                      color: AppColors.primaryOf(context)),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
