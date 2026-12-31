@@ -17,6 +17,7 @@ import '../../core/models/community_model.dart';
 import '../../core/models/reward_model.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../widgets/centered_content.dart';
 import '../widgets/category_style.dart';
 import '../widgets/decorative_pattern.dart';
 import '../widgets/listing_photo.dart';
@@ -140,7 +141,7 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
       backgroundColor: AppColors.isDark(context)
           ? AppColors.darkBackground
           : AppColors.background,
-      body: CustomScrollView(
+      body: CenteredContent(maxWidth: 820, child: CustomScrollView(
         slivers: [
           SliverAppBar(
             expandedHeight: 240,
@@ -630,7 +631,7 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
             ),
           ),
         ],
-      ),
+      )),
     );
   }
 

@@ -1206,7 +1206,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           SliverPersistentHeader(
             pinned: true,
             delegate: _StickySearchDelegate(
-              extent: 132 +
+              extent: 136 +
                   ((MediaQuery.textScalerOf(context).scale(1) - 1) * 44)
                       .clamp(0.0, 26.0)
                       .ceilToDouble(),
@@ -2009,7 +2009,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 onTap: () => setState(() => _kindFilter = o.$1),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
-                  constraints: const BoxConstraints(minHeight: 44),
+                  constraints: const BoxConstraints(minHeight: 48),
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   decoration: BoxDecoration(
                     color: selected
@@ -2032,7 +2032,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       Icon(o.$3,
                           size: 16,
                           color: selected
-                              ? AppColors.primary
+                              ? AppColors.primaryOf(context)
                               : AppColors.mutedOf(context)),
                       const SizedBox(width: 5),
                       Flexible(

@@ -170,7 +170,7 @@ class _TranslationStatusCardState extends State<TranslationStatusCard> {
         children: [
           Row(
             children: [
-              Icon(icon, color: AppColors.primary, size: 20),
+              Icon(icon, color: AppColors.primaryOf(context), size: 20),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(

@@ -123,46 +123,66 @@ class InviteQrCard extends StatelessWidget {
         ),
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: AppColors.accent,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: const Icon(Icons.qr_code_2_rounded,
-                    color: Colors.white, size: 28),
+          child: LayoutBuilder(builder: (context, constraints) {
+            final iconBox = Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: AppColors.accent,
+                borderRadius: BorderRadius.circular(14),
               ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.inviteFriends,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.textOf(context),
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      l10n.inviteSubtitle,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: AppColors.mutedOf(context),
-                      ),
-                    ),
-                  ],
-                ),
+              child: const Icon(Icons.qr_code_2_rounded,
+                  color: Colors.white, size: 28),
+            );
+            final title = Text(
+              l10n.inviteFriends,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                color: AppColors.textOf(context),
               ),
-              Icon(Icons.chevron_right_rounded,
-                  color: AppColors.mutedOf(context)),
-            ],
-          ),
+            );
+            final subtitle = Text(
+              l10n.inviteSubtitle,
+              style: TextStyle(
+                fontSize: 13,
+                color: AppColors.mutedOf(context),
+              ),
+            );
+            final chevron = Icon(Icons.chevron_right_rounded,
+                color: AppColors.mutedOf(context));
+            // Desktop left rail is ~196 wide: side-by-side squeezed
+            // the title into mid-word breaks, so stack there.
+            if (constraints.maxWidth < 280) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(children: [iconBox, const Spacer(), chevron]),
+                  const SizedBox(height: 12),
+                  title,
+                  const SizedBox(height: 2),
+                  subtitle,
+                ],
+              );
+            }
+            return Row(
+              children: [
+                iconBox,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      title,
+                      const SizedBox(height: 2),
+                      subtitle,
+                    ],
+                  ),
+                ),
+                chevron,
+              ],
+            );
+          }),
         ),
       ),
     );

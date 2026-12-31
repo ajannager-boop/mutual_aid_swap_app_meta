@@ -15,6 +15,7 @@ import 'feedback_screen.dart';
 import 'invite_screen.dart';
 import 'moderation_screen.dart';
 import 'saved_searches_screen.dart';
+import '../widgets/centered_content.dart';
 import '../widgets/install_sheet.dart';
 import '../widgets/live_name.dart';
 import '../widgets/translation_status_card.dart';
@@ -202,7 +203,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final text = AppColors.textOf(context);
     return Scaffold(
       appBar: AppBar(title: Text(AppLocalizations.of(context)!.settingsTitle)),
-      body: ListView(
+      body: CenteredContent(
+          child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           _section(context, AppLocalizations.of(context)!.settingsAccount),
@@ -506,7 +508,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             danger: true,
           ),
         ],
-      ),
+      )),
     );
   }
 

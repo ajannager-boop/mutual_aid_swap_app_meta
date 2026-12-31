@@ -6,6 +6,7 @@ import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/brand_hero.dart';
+import '../widgets/centered_content.dart';
 import '../widgets/decorative_pattern.dart';
 import '../widgets/language_picker.dart';
 import 'home_screen.dart';
@@ -106,7 +107,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ? AppColors.darkBackground
           : AppColors.background,
       body: SafeArea(
-        child: Column(
+        child: CenteredContent(maxWidth: 640, child: Column(
           children: [
             Row(
               children: [
@@ -285,7 +286,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               ),
             ),
           ],
-        ),
+        )),
       ),
     );
   }

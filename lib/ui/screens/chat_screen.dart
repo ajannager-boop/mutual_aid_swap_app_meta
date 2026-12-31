@@ -15,6 +15,7 @@ import '../../core/rate_limiter.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/chat_format.dart';
 import '../widgets/translatable_text.dart';
+import '../widgets/centered_content.dart';
 import '../widgets/chat_bits.dart';
 import '../widgets/presence_bits.dart';
 import '../../core/chat_presence.dart';
@@ -976,7 +977,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           ),
         ],
       ),
-      body: Column(
+      body: CenteredContent(maxWidth: 820, child: Column(
         children: [
           if (widget.application.intro.isNotEmpty)
             Container(
@@ -1199,7 +1200,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             ),
           ),
         ],
-      ),
+      )),
     );
   }
 }
